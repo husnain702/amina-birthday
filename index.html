@@ -131,10 +131,10 @@
   </button>
 
   <nav id="progressNav" class="progress-nav" aria-label="Section Progress">
-    <span class="progress-label" id="progressLabel">1 / 6 • Welcome</span>
+    <span class="progress-label" id="progressLabel">1 / 6 • Cake Ceremony</span>
     <div class="progress-dots" id="progressDots" role="tablist">
-      <button type="button" class="progress-dot active" data-index="0" aria-label="Birthday Hero"></button>
-      <button type="button" class="progress-dot" data-index="1" aria-label="Cake Cutting"></button>
+      <button type="button" class="progress-dot active" data-index="0" aria-label="Cake Cutting"></button>
+      <button type="button" class="progress-dot" data-index="1" aria-label="Birthday Hero"></button>
       <button type="button" class="progress-dot" data-index="2" aria-label="Amina's Photo"></button>
       <button type="button" class="progress-dot" data-index="3" aria-label="Birthday Wish"></button>
       <button type="button" class="progress-dot" data-index="4" aria-label="Why You Are Special"></button>
@@ -147,50 +147,32 @@
        ========================================================= -->
   <main id="mainExperience" class="main-experience">
 
-    <!-- SECTION 1: BIRTHDAY DATE & HERO -->
-    <section class="story-section section-hero" id="hero" data-title="Welcome">
-      <div class="section-inner hero-inner">
-        <div class="date-badge reveal-up">
-          <span class="badge-ornament" aria-hidden="true">✦</span>
-          <span>30 DECEMBER ❤️</span>
-          <span class="badge-ornament" aria-hidden="true">✦</span>
-        </div>
-
-        <p class="hero-eyebrow reveal-up">Celebrating The Queen Of My Heart</p>
-
-        <h1 class="hero-heading reveal-up">Happy Birthday Begum G! ❤️🎂</h1>
-
-        <div class="rose-divider reveal-up" aria-hidden="true">
-          <span></span><i>♥</i><span></span>
-        </div>
-
-        <p class="hero-subtitle reveal-up">
-          Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘
-        </p>
-
-        <div class="hero-cta-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft" data-goto="1">
-            <span>Time To Cut Your Cake 🎂</span>
-          </button>
-          <span class="swipe-cue">Scroll down, tap arrows, or swipe ← →</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: INTERACTIVE CAKE CUTTING (MUST COME FIRST!) -->
+    <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
     <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
-        <span class="section-tag reveal-up">First Celebration • Make A Wish</span>
+        <span class="section-tag reveal-up">30 DECEMBER ❤️ • First Surprise</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
-        <p class="section-lead reveal-up">Close your eyes, make the sweetest wish, and tap below to cut your birthday cake.</p>
+        <p class="section-lead reveal-up">Close your eyes, make a sweet wish, and drag the knife across your birthday cake to cut it.</p>
 
         <div class="cake-card glass-card reveal-up" id="cakeCard">
           <div class="cake-stage" id="cakeStage">
-            <!-- Animated Rose-Gold Cake Knife -->
-            <div class="cake-knife" id="cakeKnife" aria-hidden="true">
-              <div class="knife-blade"></div>
+            <!-- Realistic Draggable Rose-Gold & Silver Cake Knife -->
+            <div class="cake-knife interactive-knife" id="cakeKnife" aria-label="Drag knife across cake to cut">
+              <div class="knife-blade">
+                <span class="blade-shine"></span>
+              </div>
+              <div class="knife-bolster"></div>
               <div class="knife-handle"></div>
             </div>
+
+            <!-- Subtle Drag Guide Across Cake -->
+            <div class="cut-guide" id="cutGuide" aria-hidden="true">
+              <span class="cut-guide-line"></span>
+              <span class="cut-guide-pill">Slide finger across cake 🔪✨</span>
+            </div>
+
+            <!-- Live Slice Trail Progress Bar -->
+            <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
 
             <!-- Luxury 3-Tier Pink & White Couture Birthday Cake -->
             <div class="luxury-cake" id="luxuryCake">
@@ -245,14 +227,43 @@
           </div>
 
           <div class="cake-actions">
-            <button type="button" id="cutCakeBtn" class="btn-luxury btn-glow">
-              <span class="btn-shimmer" aria-hidden="true"></span>
-              <span>Cut Your Cake 🎂</span>
+            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-soft hidden" data-goto="1">
+              <span>Continue Your Surprise →</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
               Light Candles Again ✨
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: BIRTHDAY DATE & HERO -->
+    <section class="story-section section-hero" id="hero" data-title="Welcome">
+      <div class="section-inner hero-inner">
+        <div class="date-badge reveal-up">
+          <span class="badge-ornament" aria-hidden="true">✦</span>
+          <span>30 DECEMBER ❤️</span>
+          <span class="badge-ornament" aria-hidden="true">✦</span>
+        </div>
+
+        <p class="hero-eyebrow reveal-up">Celebrating The Queen Of My Heart</p>
+
+        <h1 class="hero-heading reveal-up">Happy Birthday Begum G! ❤️🎂</h1>
+
+        <div class="rose-divider reveal-up" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+
+        <p class="hero-subtitle reveal-up">
+          Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘
+        </p>
+
+        <div class="hero-cta-wrap reveal-up">
+          <button type="button" class="btn-luxury btn-soft" data-goto="2">
+            <span>See Your Surprise ❤️</span>
+          </button>
+          <span class="swipe-cue">Scroll down, tap arrows, or swipe ← →</span>
         </div>
       </div>
     </section>
