@@ -1211,15 +1211,9 @@ body.locked {
   transform: translateX(-50%);
 }
 
-.cake-stage.cut .flame {
-  opacity: 0;
-  transform: translateX(-50%) scale(0.1);
-  animation: none;
-}
+/* Flames are controlled individually via .candle-btn.blown-out */
 
-.cake-stage.cut .smoke {
-  animation: smokeRise 1.6s ease-out forwards;
-}
+/* Smoke is triggered per-candle via .candle-btn.blown-out .smoke */
 
 @keyframes smokeRise {
   0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.8); }
@@ -3064,5 +3058,650 @@ body.locked {
 
   .room-teddy {
     width: clamp(82px, 22vw, 128px);
+  }
+}
+
+
+/* ==========================================================================
+   PREMIUM UPGRADE: INTERACTIVE REALISTIC CAKE, BOUQUET PETAL REVEAL,
+   ONE CONTINUOUS SCROLLING PAGE & RIBBON BIRTHDAY CARDS
+   ========================================================================== */
+
+/* 1. Ceremony Progress Pills & Mic Bar */
+.ceremony-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ceremony-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(114, 52, 68, 0.72);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(212, 166, 106, 0.35);
+  transition: all 0.35s ease;
+}
+
+.ceremony-pill.active {
+  color: #6b1830;
+  background: linear-gradient(135deg, #fff5f8, #ffe7ef);
+  border-color: rgba(216, 118, 148, 0.7);
+  box-shadow: 0 4px 12px rgba(216, 118, 148, 0.2);
+}
+
+.ceremony-pill.done {
+  color: #1f5e39;
+  background: linear-gradient(135deg, #f0fbf4, #def5e7);
+  border-color: rgba(72, 158, 104, 0.45);
+}
+
+.mic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.mic-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 166, 106, 0.48);
+  background: rgba(255, 250, 252, 0.88);
+  color: #7c243d;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mic-pill-btn.listening {
+  background: linear-gradient(135deg, #ffe4ec, #fff2d9);
+  border-color: #d66889;
+  box-shadow: 0 0 14px rgba(224, 110, 145, 0.35);
+}
+
+.mic-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d87a96;
+}
+
+.mic-pill-btn.listening .mic-dot {
+  background: #e12d4b;
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.candle-counter {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--rose-gold-deep);
+}
+
+/* 2. Realistic Split-able SVG Cake & Individual Interactive Candles */
+.cake-stage {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 295px;
+  padding-top: 8px;
+}
+
+.cake-candle-aura {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 220px;
+  height: 110px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 222, 138, 0.46) 0%, rgba(255, 192, 145, 0.16) 52%, transparent 74%);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  z-index: 1;
+}
+
+.cake-stage.candles-out .cake-candle-aura {
+  opacity: 0;
+}
+
+.luxury-cake.realistic-cake {
+  width: min(312px, 88vw);
+  position: relative;
+  z-index: 3;
+}
+
+.candles-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: -24px;
+  padding: 18px 16px 4px;
+  z-index: 20;
+}
+
+.candle-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  padding: 22px 8px 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.candle-body {
+  display: block;
+  width: 10px;
+  height: 36px;
+  border-radius: 4px 4px 2px 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fffdf9,
+    #fffdf9 4px,
+    #f1a2b9 4px,
+    #f1a2b9 7px,
+    #e5be76 7px,
+    #e5be76 8.5px
+  );
+  box-shadow: inset -2px 0 3px rgba(130, 58, 76, 0.2), 0 3px 6px rgba(130, 58, 76, 0.22);
+}
+
+.candle-body.candle-med { height: 42px; }
+.candle-body.candle-tall { height: 49px; }
+
+.candle-wick {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: #4e3638;
+  border-radius: 1px;
+  margin-bottom: -1px;
+}
+
+.candle-btn .flame {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 13px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 45% 45% / 68% 68% 32% 32%;
+  background: radial-gradient(circle at 50% 76%, #7fd8ff 0%, #fffef4 26%, #ffd15c 58%, #ff7b3b 100%);
+  box-shadow: 0 0 14px 4px rgba(255, 206, 98, 0.82), 0 0 28px 8px rgba(255, 148, 92, 0.42);
+  animation: realisticFlicker 0.38s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.candle-btn .flame-core {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.92;
+}
+
+.candle-btn:nth-child(2n) .flame { animation-duration: 0.46s; animation-delay: 0.1s; }
+.candle-btn:nth-child(3n) .flame { animation-duration: 0.34s; animation-delay: 0.18s; }
+
+@keyframes realisticFlicker {
+  0% { transform: translateX(-50%) scale(0.94, 0.98) skewX(-3deg); }
+  50% { transform: translateX(-50%) scale(1.04, 1.07) skewX(2deg); }
+  100% { transform: translateX(-50%) scale(0.97, 1.03) skewX(4deg); }
+}
+
+.candle-btn.blowing .flame {
+  transform: translateX(-50%) scale(0.75, 0.55) skewX(24deg);
+}
+
+.candle-btn.blown-out .flame {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.08);
+  animation: none;
+}
+
+.candle-btn .smoke {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 215, 222, 0.85) 0%, rgba(225, 215, 222, 0) 72%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle-btn.blown-out .smoke {
+  animation: smokeWisp 1.9s ease-out forwards;
+}
+
+@keyframes smokeWisp {
+  0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.8); }
+  45% { opacity: 0.55; transform: translate(-18%, -22px) scale(1.8); }
+  100% { opacity: 0; transform: translate(-65%, -48px) scale(3.1); }
+}
+
+.cake-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.cake-svg-name {
+  font-family: var(--font-script);
+  font-size: 23px;
+  fill: #9b5b2a;
+}
+
+.cake-svg-emblem {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: #9e4b62;
+}
+
+.cake-half {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+}
+
+.cake-half-left { transform-origin: right bottom; }
+.cake-half-right { transform-origin: left bottom; }
+
+.cake-interior-reveal {
+  opacity: 0;
+  transition: opacity 0.55s ease 0.15s;
+}
+
+.cake-svg-cut-line {
+  opacity: 0;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 0.55s ease, opacity 0.3s ease;
+}
+
+.cake-stage.cut .cake-half-left {
+  transform: translateX(-20px) rotate(-2.4deg);
+}
+
+.cake-stage.cut .cake-half-right {
+  transform: translateX(22px) rotate(2.6deg);
+}
+
+.cake-stage.cut .cake-interior-reveal {
+  opacity: 1;
+}
+
+.cake-stage.cut .cake-svg-cut-line {
+  opacity: 0.9;
+  stroke-dashoffset: 0;
+  animation: cutFlashFade 1.2s ease forwards;
+}
+
+@keyframes cutFlashFade {
+  0% { opacity: 1; }
+  60% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.cake-stage.cut .cut-guide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 3. Interactive Red Roses Bouquet Tap-Reveal & Falling Petals */
+.section-bouquet {
+  position: relative;
+  overflow: hidden;
+}
+
+.petal-shower-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.falling-rose-petal {
+  position: absolute;
+  top: -30px;
+  width: 16px;
+  height: 22px;
+  border-radius: 65% 35% 65% 35% / 60% 40% 60% 40%;
+  background: radial-gradient(circle at 35% 30%, #ff5c7c 0%, #c81436 62%, #75061c 100%);
+  box-shadow: 0 3px 8px rgba(115, 10, 30, 0.25);
+  opacity: 0.92;
+  animation: petalFall var(--petal-dur, 4.4s) ease-in forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% { opacity: 0.95; }
+  55% {
+    transform: translate3d(var(--petal-sway, 42px), 52vh, 0) rotate(170deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 42px) * -0.6), 106vh, 0) rotate(350deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.bouquet-tap-hint {
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+
+.svg-bouquet-wrap {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s ease;
+}
+
+.svg-bouquet-wrap:active {
+  transform: scale(0.97);
+}
+
+.bouquet-aura-ring {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%) scale(0.8);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 168, 192, 0.38) 0%, rgba(236, 208, 147, 0.18) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.svg-bouquet-wrap.tapped .bouquet-aura-ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.svg-bouquet-wrap.pulse-bloom .svg-bouquet {
+  animation: bouquetTapPulse 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bouquetTapPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06) translateY(-6px); }
+  100% { transform: scale(1); }
+}
+
+.bouquet-reveal-card {
+  max-width: 440px;
+  width: 100%;
+  margin: 14px auto 4px;
+  padding: 0 20px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 252, 253, 0.94), rgba(255, 238, 244, 0.9));
+  border: 1px solid rgba(218, 174, 114, 0.42);
+  box-shadow: 0 12px 28px rgba(158, 72, 96, 0.14);
+  text-align: center;
+  transform: translateY(14px) scale(0.96);
+  transition: max-height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.65s ease,
+              padding 0.65s ease,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bouquet-reveal-card.revealed {
+  max-height: 220px;
+  padding: 18px 20px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bouquet-reveal-bow {
+  display: inline-block;
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.bouquet-reveal-script {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  color: #a61e3f;
+  margin: 0 0 6px;
+}
+
+.bouquet-reveal-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0;
+}
+
+/* 4. ONE CONTINUOUS VERTICAL SCROLLING PAGE AFTER RED ROSES */
+.rest-of-surprises.stage-visible {
+  display: block;
+  animation: pageFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rest-of-surprises.stage-visible .story-section {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-height: auto;
+  padding: 58px 18px;
+  position: relative;
+  animation: none;
+}
+
+.rest-of-surprises.stage-visible .section-hero {
+  min-height: 82dvh;
+  padding-top: calc(74px + var(--safe-top));
+  padding-bottom: 48px;
+}
+
+.rest-of-surprises.stage-visible .story-section + .story-section::before {
+  content: "✦  ♥  ✦";
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.45em;
+  color: rgba(196, 144, 88, 0.58);
+  margin-bottom: 34px;
+}
+
+.rest-of-surprises.stage-visible .section-finale {
+  min-height: 76dvh;
+  padding-bottom: calc(64px + var(--safe-bottom));
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  color: var(--rose-gold-deep);
+  opacity: 0.85;
+}
+
+.scroll-cue-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.scroll-cue-arrow {
+  font-size: 1.2rem;
+  animation: gentleBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* 5. ROMANTIC RIBBON BIRTHDAY CARDS & SMOOTH OPENING ANIMATION */
+.ribbon-card {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(216, 174, 114, 0.52);
+  box-shadow: 0 18px 42px rgba(158, 72, 96, 0.14), inset 0 0 0 6px rgba(255, 250, 252, 0.72);
+}
+
+.card-ribbon-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: -6px -10px 10px;
+}
+
+.card-ribbon-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e0b878, #df7f9b, transparent);
+}
+
+.card-ribbon-bow {
+  font-size: 1.25rem;
+  filter: drop-shadow(0 2px 4px rgba(160, 40, 72, 0.2));
+}
+
+.letter-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 18px;
+  margin: 6px 0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff5f8 0%, #fde3ec 55%, #fff7ea 100%);
+  border: 1px dashed rgba(204, 148, 92, 0.65);
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, max-height 0.6s ease, padding 0.5s ease, margin 0.5s ease;
+  max-height: 220px;
+}
+
+.letter-cover:active {
+  transform: scale(0.98);
+}
+
+.letter-cover-kicker {
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: var(--rose-gold-deep);
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.letter-cover-title {
+  font-family: var(--font-script);
+  font-size: 1.95rem;
+  color: #9e2144;
+  margin: 0 0 12px;
+}
+
+.letter-cover-cta {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e07a98, #c45478);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(196, 84, 120, 0.28);
+}
+
+.letter-card:not(.card-opened) .wish-typing-wrap,
+.letter-card:not(.card-opened) .small-divider,
+.letter-card:not(.card-opened) .wish-signature {
+  display: none;
+}
+
+.letter-card.card-opened .letter-cover {
+  opacity: 0;
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.letter-card.card-opened .wish-typing-wrap {
+  animation: cardUnfoldIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardUnfoldIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ribbon-accent-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid rgba(218, 174, 114, 0.58);
+}
+
+.ribbon-accent-card::after {
+  content: "🎀";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.92rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 680px) {
+  .rest-of-surprises.stage-visible .story-section {
+    padding: 42px 14px;
+  }
+  .rest-of-surprises.stage-visible .section-hero {
+    min-height: 74dvh;
+    padding-top: calc(64px + var(--safe-top));
+  }
+  .letter-cover-title {
+    font-size: 1.7rem;
   }
 }

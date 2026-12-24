@@ -543,8 +543,16 @@
   }
 
   // ========================================================================
-  // 5. ROCK-SOLID TOUCHSCREEN CAKE CUTTING (NO KNIFE / NO BUTTON) + CANDLES
+  // 5. INTERACTIVE CAKE CUTTING (FINGER SWIPE) & BLOWABLE CANDLES (MIC + TAP)
   // ========================================================================
+  const candleBtns = Array.from(document.querySelectorAll(".candle-btn"));
+  const candleCounterEl = document.getElementById("candleCounter");
+  const micBlowBtn = document.getElementById("micBlowBtn");
+  const micBtnLabel = document.getElementById("micBtnLabel");
+  const pillCandles = document.getElementById("pillCandles");
+  const pillCut = document.getElementById("pillCut");
+
+  let blownSet = new Set();
   let candlesBlownOut = false;
   let isSlicingCake = false;
   let sliceStartX = 0;
@@ -552,47 +560,166 @@
   let sliceMinX = Infinity;
   let sliceMaxX = -Infinity;
   let lastSparkTime = 0;
-  let candleLock = false;
+
+  // Microphone Blow Detection State
+  let micStream = null;
+  let audioCtx = null;
+  let micRaf = null;
+  let micActive = false;
+  let blowCooldown = 0;
+
+  function stopMicBlow() {
+    micActive = false;
+    if (micRaf) cancelAnimationFrame(micRaf);
+    micRaf = null;
+    if (micStream) {
+      micStream.getTracks().forEach((t) => t.stop());
+      micStream = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    }
+    if (micBlowBtn) micBlowBtn.classList.remove("listening");
+    if (micBtnLabel && !candlesBlownOut) micBtnLabel.textContent = "Use Mic to Blow 🎤";
+  }
+
+  function updateCakeStatusUI() {
+    const remaining = candleBtns.length - blownSet.size;
+    if (candleCounterEl) {
+      candleCounterEl.textContent = remaining > 0
+        ? `${remaining} candle${remaining === 1 ? "" : "s"} lit`
+        : "All candles blown! ✨";
+    }
+    if (pillCandles) {
+      pillCandles.classList.toggle("done", candlesBlownOut);
+      pillCandles.classList.toggle("active", !candlesBlownOut);
+    }
+    if (pillCut) {
+      pillCut.classList.toggle("done", cakeHasBeenCut);
+      pillCut.classList.toggle("active", candlesBlownOut && !cakeHasBeenCut);
+    }
+  }
 
   function checkCeremonyComplete() {
+    updateCakeStatusUI();
     if (cakeHasBeenCut && candlesBlownOut) {
+      stopMicBlow();
+      if (cakeInstruction) {
+        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
+      }
       setTimeout(() => {
         cakeCelebrationMsg.classList.add("show");
         if (continueAfterCakeBtn) continueAfterCakeBtn.classList.remove("hidden");
         if (relightCakeBtn) relightCakeBtn.classList.remove("hidden");
-      }, 360);
+      }, 380);
     }
   }
 
-  function blowOutCandles(e) {
-    if (e) e.stopPropagation();
-    if (candlesBlownOut || candleLock) return;
-    candleLock = true;
-    candlesBlownOut = true;
-    cakeStage.classList.add("candles-out");
+  function extinguishSingleCandle(idx) {
+    if (blownSet.has(idx) || !candleBtns[idx]) return;
+    blownSet.add(idx);
+    const btn = candleBtns[idx];
+    btn.classList.remove("blowing");
+    btn.classList.add("blown-out");
 
-    if (candlesRow) {
-      const r = candlesRow.getBoundingClientRect();
-      launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 42);
-      launchFirework(vw * 0.5, vh * 0.24);
-    }
+    const r = btn.getBoundingClientRect();
+    launchConfetti(r.left + r.width / 2, r.top + 8, 12);
 
-    if (!cakeHasBeenCut) {
-      if (cutGuidePill) cutGuidePill.textContent = "Now swipe your finger across the cake ✨";
-      if (cakeInstruction) cakeInstruction.textContent = "Candles blown out! Now swipe your finger across the cake to cut it 🎂";
-    } else {
-      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
+    if (blownSet.size >= candleBtns.length) {
+      candlesBlownOut = true;
+      cakeStage.classList.add("candles-out");
+      stopMicBlow();
+      if (micBtnLabel) micBtnLabel.textContent = "Candles Blown ✨";
+      launchFirework(vw * 0.5, vh * 0.22);
+
+      if (!cakeHasBeenCut) {
+        if (cutGuidePill) cutGuidePill.textContent = "Now swipe your finger across the cake ✨";
+        if (cakeInstruction) cakeInstruction.textContent = "Wish made! Now swipe your finger across the cake to cut it 🎂";
+      }
       checkCeremonyComplete();
+    } else {
+      updateCakeStatusUI();
     }
-    setTimeout(() => { candleLock = false; }, 350);
   }
 
-  if (candlesRow) {
-    candlesRow.addEventListener("touchend", (e) => {
+  // Tap-to-blow fallback on each candle (works reliably on iPhone Safari)
+  candleBtns.forEach((btn, idx) => {
+    let touched = false;
+    btn.addEventListener("touchend", (e) => {
       e.preventDefault();
-      blowOutCandles(e);
+      e.stopPropagation();
+      touched = true;
+      extinguishSingleCandle(idx);
+      setTimeout(() => { touched = false; }, 350);
     }, { passive: false });
-    candlesRow.addEventListener("click", blowOutCandles);
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (touched) return;
+      extinguishSingleCandle(idx);
+    });
+  });
+
+  // Microphone Blow Detection (with automatic graceful fallback to tap)
+  async function startMicBlow() {
+    if (candlesBlownOut) return;
+    if (micActive) {
+      stopMicBlow();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (micBtnLabel) micBtnLabel.textContent = "Tap candles to blow 🕯️";
+      return;
+    }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaStreamSource(micStream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      micActive = true;
+      if (micBlowBtn) micBlowBtn.classList.add("listening");
+      if (micBtnLabel) micBtnLabel.textContent = "Blow into mic now! 💨";
+
+      const listenLoop = () => {
+        if (!micActive || candlesBlownOut) return;
+        analyser.getByteFrequencyData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) sum += data[i];
+        const avg = sum / data.length;
+
+        // Flicker flames when air/sound hits mic
+        candleBtns.forEach((btn, i) => {
+          if (!blownSet.has(i)) btn.classList.toggle("blowing", avg > 24);
+        });
+
+        const now = Date.now();
+        if (avg > 42 && now - blowCooldown > 240) {
+          blowCooldown = now;
+          const litIndices = candleBtns
+            .map((_, i) => i)
+            .filter((i) => !blownSet.has(i));
+          if (litIndices.length > 0) {
+            const pick = litIndices[Math.floor(Math.random() * litIndices.length)];
+            extinguishSingleCandle(pick);
+          }
+        }
+        micRaf = requestAnimationFrame(listenLoop);
+      };
+      listenLoop();
+    } catch (_) {
+      stopMicBlow();
+      if (micBtnLabel) micBtnLabel.textContent = "Tap candles to blow 🕯️";
+    }
+  }
+
+  if (micBlowBtn) {
+    micBlowBtn.addEventListener("click", startMicBlow);
   }
 
   function completeCakeCut() {
@@ -604,19 +731,19 @@
 
     const rect = cakeStage.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height * 0.46;
+    const cy = rect.top + rect.height * 0.52;
 
-    if (sliceTrail) sliceTrail.style.width = "230px";
+    if (sliceTrail) sliceTrail.style.width = "240px";
 
-    launchConfetti(cx, cy, 130);
-    launchFirework(vw * 0.25, vh * 0.26);
+    launchConfetti(cx, cy, 135);
+    launchFirework(vw * 0.25, vh * 0.25);
     setTimeout(() => launchFirework(vw * 0.75, vh * 0.24), 240);
     burstBalloons(10);
 
     if (!candlesBlownOut) {
-      if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now tap the glowing candles to blow them out 🕯️✨";
+      if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now blow or tap the glowing candles to make your wish 🕯️✨";
+      updateCakeStatusUI();
     } else {
-      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
       checkCeremonyComplete();
     }
   }
@@ -638,20 +765,20 @@
 
     const horizSpan = sliceMaxX - sliceMinX;
     const totalDist = Math.hypot(clientX - sliceStartX, clientY - sliceStartY);
-    const progressSpan = Math.max(horizSpan, totalDist * 0.85);
+    const progressSpan = Math.max(horizSpan, totalDist * 0.88);
 
     if (sliceTrail) {
-      sliceTrail.style.width = `${Math.min(230, progressSpan * 2.4)}px`;
+      sliceTrail.style.width = `${Math.min(240, progressSpan * 2.6)}px`;
     }
 
     const now = Date.now();
-    if (now - lastSparkTime > 65 && progressSpan > 8) {
+    if (now - lastSparkTime > 55 && progressSpan > 6) {
       lastSparkTime = now;
-      launchConfetti(clientX, clientY, 6);
+      launchConfetti(clientX, clientY, 7);
     }
 
-    // Responsive 65px swipe threshold so ANY natural iPhone swipe cuts smoothly!
-    if (progressSpan >= 65) {
+    // Smooth 55px finger swipe threshold for effortless iPhone cutting
+    if (progressSpan >= 55) {
       completeCakeCut();
     }
   }
@@ -665,7 +792,7 @@
     }
   }
 
-  // Dedicated Touch Events (iPhone Safari & Android) — zero pointer-event double-firing!
+  // Dedicated Touch Events (iPhone Safari & Android)
   cakeStage.addEventListener("touchstart", (e) => {
     if (cakeHasBeenCut || e.touches.length !== 1 || e.target.closest("#candlesRow")) return;
     e.preventDefault();
@@ -700,18 +827,74 @@
       cakeHasBeenCut = false;
       candlesBlownOut = false;
       isSlicingCake = false;
+      blownSet.clear();
+      stopMicBlow();
+      candleBtns.forEach((btn) => btn.classList.remove("blown-out", "blowing"));
       cakeStage.classList.remove("dragging", "cut", "candles-out");
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
       if (continueAfterCakeBtn) continueAfterCakeBtn.classList.add("hidden");
       if (sliceTrail) sliceTrail.style.width = "0px";
       if (cutGuidePill) cutGuidePill.textContent = "Swipe your finger across the cake ✨";
-      if (cakeInstruction) cakeInstruction.textContent = "Swipe your finger across the cake to cut it, then tap the candles to blow them out ✨";
+      if (cakeInstruction) cakeInstruction.textContent = "Blow out the candles (mic or tap), then swipe your finger across the cake to cut it ✨";
+      if (micBtnLabel) micBtnLabel.textContent = "Use Mic to Blow 🎤";
+      updateCakeStatusUI();
     });
   }
 
   // ========================================================================
-  // 6. PHOTO REVEAL GALLERY & FULL-SCREEN LIGHTBOX
+  // 6. INTERACTIVE RED ROSE BOUQUET — TAP PETAL SHOWER & ROMANTIC REVEAL
+  // ========================================================================
+  const bouquetInteractive = document.getElementById("bouquetInteractive");
+  const bouquetRevealCard = document.getElementById("bouquetRevealCard");
+  const bouquetTapHint = document.getElementById("bouquetTapHint");
+  const petalShowerLayer = document.getElementById("petalShowerLayer");
+
+  function spawnRosePetals(count = 30) {
+    if (!petalShowerLayer) return;
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const petal = document.createElement("span");
+        petal.className = "falling-rose-petal";
+        petal.style.left = `${4 + Math.random() * 92}%`;
+        const size = 12 + Math.random() * 12;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.32}px`;
+        petal.style.setProperty("--petal-dur", `${3.4 + Math.random() * 2.4}s`);
+        petal.style.setProperty("--petal-sway", `${(Math.random() - 0.5) * 110}px`);
+        petalShowerLayer.appendChild(petal);
+        setTimeout(() => petal.remove(), 6200);
+      }, i * 65);
+    }
+  }
+
+  function triggerBouquetSurprise() {
+    if (!bouquetInteractive) return;
+    bouquetInteractive.classList.add("tapped");
+    bouquetInteractive.classList.remove("pulse-bloom");
+    void bouquetInteractive.offsetWidth;
+    bouquetInteractive.classList.add("pulse-bloom");
+
+    spawnRosePetals(32);
+    const rect = bouquetInteractive.getBoundingClientRect();
+    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.38, 45);
+
+    if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
+    if (bouquetTapHint) bouquetTapHint.textContent = "Tap again anytime for more petals 🌹❤️";
+  }
+
+  if (bouquetInteractive) {
+    bouquetInteractive.addEventListener("click", triggerBouquetSurprise);
+    bouquetInteractive.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerBouquetSurprise();
+      }
+    });
+  }
+
+  // ========================================================================
+  // 7. PHOTO REVEAL GALLERY & FULL-SCREEN LIGHTBOX
   // ========================================================================
   let activePhotoIdx = 0;
 
@@ -763,7 +946,6 @@
     { passive: true }
   );
 
-  // Lightbox
   function openLightbox() {
     lightboxImg.src = featuredPhoto.src;
     lightboxCaption.textContent = photoCaptionMain.textContent;
@@ -782,8 +964,11 @@
   });
 
   // ========================================================================
-  // 7. PERSONAL BIRTHDAY WISH — TYPING + FADE-IN ANIMATION
+  // 8. INTERACTIVE RIBBON BIRTHDAY LETTER CARD (SMOOTH OPEN, ZERO AUTO-SKIP)
   // ========================================================================
+  const wishCard = document.getElementById("wishCard");
+  const letterCover = document.getElementById("letterCover");
+
   function animateWishLetter() {
     if (wishAnimated) return;
     wishAnimated = true;
@@ -794,42 +979,83 @@
     lines.forEach((line, idx) => {
       setTimeout(() => {
         line.classList.add("shown");
-      }, idx * 420);
+      }, idx * 380);
     });
 
     setTimeout(() => {
       if (signature) signature.classList.add("shown");
-    }, lines.length * 420 + 200);
+    }, lines.length * 380 + 180);
   }
 
-  // ========================================================================
-  // 8. CAKE -> SVG RED ROSE BOUQUET -> STEP-BY-STEP WISHES WITH NEXT BUTTONS
-  // ========================================================================
-  const wishSteps = restOfSurprises
-    ? Array.from(restOfSurprises.querySelectorAll(".story-section"))
-    : [];
+  function openWishCard() {
+    if (!wishCard || wishCard.classList.contains("card-opened")) return;
+    wishCard.classList.add("card-opened");
+    const r = wishCard.getBoundingClientRect();
+    launchConfetti(r.left + r.width / 2, Math.max(80, r.top + 60), 42);
+    animateWishLetter();
+  }
 
-  function showWishStep(stepIndex) {
-    const idx = Math.max(0, Math.min(wishSteps.length - 1, stepIndex));
-    wishSteps.forEach((sec, i) => {
-      sec.classList.toggle("active-wish-step", i === idx);
-    });
-    const activeSec = wishSteps[idx];
-    if (activeSec) {
-      activeSec.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
-      if (activeSec.id === "wish") animateWishLetter();
-      if (activeSec.id === "finale") {
-        startFinaleFireworks();
-      } else if (finaleInterval) {
-        stopFinaleFireworks();
+  if (letterCover) {
+    letterCover.addEventListener("click", openWishCard);
+    letterCover.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openWishCard();
       }
-    }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    });
   }
 
-  // After Cake & Candles, clicking "Next →" opens Code-Generated Red Rose Bouquet
+  // ========================================================================
+  // 9. CAKE -> RED ROSE BOUQUET -> ONE CONTINUOUS VERTICAL SCROLLING PAGE
+  // ========================================================================
+  let scrollRevealObserver = null;
+
+  function setupContinuousScrollReveals() {
+    if (!restOfSurprises) return;
+    const revealEls = Array.from(restOfSurprises.querySelectorAll(".reveal-up"));
+    const finaleSec = document.getElementById("finale");
+
+    if ("IntersectionObserver" in window) {
+      scrollRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              scrollRevealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach((el) => scrollRevealObserver.observe(el));
+
+      if (finaleSec) {
+        const finaleObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) startFinaleFireworks();
+              else stopFinaleFireworks();
+            });
+          },
+          { threshold: 0.25 }
+        );
+        finaleObserver.observe(finaleSec);
+      }
+    } else {
+      revealEls.forEach((el) => el.classList.add("in-view"));
+    }
+
+    // Immediately reveal Hero elements visible at top of page
+    const heroSec = document.getElementById("hero");
+    if (heroSec) {
+      heroSec.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+    }
+  }
+
+  // After Cake & Candles, clicking "Next →" opens Red Rose Bouquet
   if (continueAfterCakeBtn) {
     continueAfterCakeBtn.addEventListener("click", () => {
+      stopMicBlow();
       if (cakeSection) cakeSection.classList.add("cake-hidden");
       if (bouquetStage) {
         bouquetStage.classList.remove("bouquet-hidden");
@@ -841,7 +1067,7 @@
     });
   }
 
-  // Clicking "Next Step →" below the Bouquet starts Step-by-Step Wishes (Step 0 = Hero)
+  // Clicking "Next →" below the Bouquet reveals ALL remaining surprises on ONE continuous scrolling page
   if (bouquetNextStepBtn) {
     bouquetNextStepBtn.addEventListener("click", () => {
       if (bouquetStage) {
@@ -852,21 +1078,16 @@
         restOfSurprises.classList.remove("hidden-stage");
         restOfSurprises.classList.add("stage-visible");
       }
-      showWishStep(0);
+      setupContinuousScrollReveals();
+      launchConfetti(vw / 2, vh * 0.28, 60);
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
   }
 
-  // Step-by-step Next buttons
-  document.querySelectorAll("[data-step-next]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      showWishStep(Number(btn.dataset.stepNext));
-    });
-  });
-
-  // "Replay From Top ↑" restarts from first wish step
+  // "Replay From Top ↑" scrolls smoothly back to the top of the continuous page
   document.querySelectorAll("[data-goto]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showWishStep(0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
@@ -875,7 +1096,7 @@
   });
 
   // ========================================================================
-  // 9. FINALE FIREWORKS CELEBRATION
+  // 10. FINALE FIREWORKS CELEBRATION
   // ========================================================================
   function startFinaleFireworks() {
     if (finaleInterval) return;

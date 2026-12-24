@@ -202,14 +202,29 @@
        ========================================================= -->
   <main id="mainExperience" class="main-experience">
 
-    <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
+        <!-- SECTION 1: REALISTIC INTERACTIVE CAKE CUTTING & BLOWABLE CANDLES -->
     <section class="story-section section-cake cake-hidden" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
         <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
-        <p class="section-lead reveal-up" id="cakeInstruction">Swipe your finger across the cake to cut it, then tap the candles to blow them out ✨</p>
+        <p class="section-lead reveal-up" id="cakeInstruction">Blow out the candles (mic or tap), then swipe your finger across the cake to cut it ✨</p>
+
+        <!-- Compact Ceremony Progress Pills -->
+        <div class="ceremony-steps reveal-up" aria-label="Cake ceremony steps">
+          <span class="ceremony-pill active" id="pillCandles">🕯️ 1. Blow Candles</span>
+          <span class="ceremony-pill" id="pillCut">🎂 2. Swipe To Cut</span>
+        </div>
 
         <div class="cake-card glass-card reveal-up" id="cakeCard">
+          <!-- Optional Mic Blow Control (graceful fallback to tap) -->
+          <div class="mic-bar">
+            <button type="button" id="micBlowBtn" class="mic-pill-btn">
+              <span class="mic-dot" aria-hidden="true"></span>
+              <span id="micBtnLabel">Use Mic to Blow 🎤</span>
+            </button>
+            <span class="candle-counter" id="candleCounter">5 candles lit</span>
+          </div>
+
           <div class="cake-stage" id="cakeStage">
             <!-- Subtle Touch Swipe Guide Across Cake (No Knife / No Cut Button) -->
             <div class="cut-guide" id="cutGuide" aria-hidden="true">
@@ -217,64 +232,212 @@
               <span class="cut-guide-pill" id="cutGuidePill">Swipe your finger across the cake ✨</span>
             </div>
 
-            <!-- Live Shimmer Slice Trail Following Finger Touch -->
+            <!-- Live Golden Shimmer Slice Trail Following Finger -->
             <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
 
-            <!-- VIP Couture 3-Tier Pink, White & Champagne-Gold Birthday Cake -->
-            <div class="luxury-cake vip-cake" id="luxuryCake">
-              <!-- VIP Gold Crown Topper -->
-              <div class="vip-crown-topper" aria-hidden="true">👑</div>
+            <!-- Ambient Warm Candlelight Glow Behind Cake -->
+            <div class="cake-candle-aura" id="cakeCandleAura" aria-hidden="true"></div>
 
-              <!-- Interactive Blowable Candles -->
-              <div class="candles-row" id="candlesRow" role="button" tabindex="0" aria-label="Tap to blow out birthday candles">
-                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
-                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
-                <div class="candle candle-tall"><span class="flame"></span><span class="smoke"></span></div>
-                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
-                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <!-- Realistic Luxury 3-Tier Couture Cake + Interactive Individual Candles -->
+            <div class="luxury-cake realistic-cake" id="luxuryCake">
+              <!-- Interactive Individually Blowable Candles -->
+              <div class="candles-row" id="candlesRow" aria-label="Tap or blow on candles to extinguish them">
+                <button type="button" class="candle-btn" data-candle="0" aria-label="Blow out candle 1">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke"></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="1" aria-label="Blow out candle 2">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke"></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body candle-med"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="2" aria-label="Blow out candle 3">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke"></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body candle-tall"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="3" aria-label="Blow out candle 4">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke"></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body candle-med"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="4" aria-label="Blow out candle 5">
+                  <span class="flame"><span class="flame-core"></span></span>
+                  <span class="smoke"></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body"></span>
+                </button>
               </div>
 
-              <!-- Gold Monogram Topper -->
-              <div class="cake-topper" aria-hidden="true">Amina</div>
+              <!-- Realistic Split-able Couture Birthday Cake SVG -->
+              <svg class="cake-svg" viewBox="0 0 340 255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury 3-tier birthday cake for Amina">
+                <defs>
+                  <!-- Creamy Blush & Ivory Frosting Gradients -->
+                  <linearGradient id="tierTopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f6ccd7" />
+                    <stop offset="28%" stop-color="#fff8fa" />
+                    <stop offset="68%" stop-color="#fde4ec" />
+                    <stop offset="100%" stop-color="#e9a9bc" />
+                  </linearGradient>
+                  <linearGradient id="tierMidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e39bb1" />
+                    <stop offset="25%" stop-color="#fad5e0" />
+                    <stop offset="65%" stop-color="#f4bacb" />
+                    <stop offset="100%" stop-color="#cf7b96" />
+                  </linearGradient>
+                  <linearGradient id="tierBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f5cbd7" />
+                    <stop offset="24%" stop-color="#fff9fb" />
+                    <stop offset="68%" stop-color="#fce5ec" />
+                    <stop offset="100%" stop-color="#e2a0b4" />
+                  </linearGradient>
+                  <!-- Glossy Champagne Gold Ganache Drip -->
+                  <linearGradient id="goldDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fff3cf" />
+                    <stop offset="45%" stop-color="#e6be74" />
+                    <stop offset="100%" stop-color="#b8843b" />
+                  </linearGradient>
+                  <!-- Rose-Gold Stand -->
+                  <linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#b37c3b" />
+                    <stop offset="30%" stop-color="#fbe6bd" />
+                    <stop offset="62%" stop-color="#d7a45c" />
+                    <stop offset="100%" stop-color="#9e692c" />
+                  </linearGradient>
+                  <!-- Berry / Rose Garnish -->
+                  <radialGradient id="berryGrad" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#ff6b8b" />
+                    <stop offset="55%" stop-color="#c4193b" />
+                    <stop offset="100%" stop-color="#6b081b" />
+                  </radialGradient>
+                  <!-- Sponge Interior (Revealed on Cut!) -->
+                  <linearGradient id="spongeFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fff0d8" />
+                    <stop offset="22%" stop-color="#f7cfa0" />
+                    <stop offset="32%" stop-color="#fff9f5" />
+                    <stop offset="44%" stop-color="#e65c7b" />
+                    <stop offset="56%" stop-color="#f7cfa0" />
+                    <stop offset="72%" stop-color="#fff9f5" />
+                    <stop offset="84%" stop-color="#e65c7b" />
+                    <stop offset="100%" stop-color="#edc08d" />
+                  </linearGradient>
+                  <filter id="cakeSoftShadow" x="-10%" y="-10%" width="120%" height="125%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#7a2c44" flood-opacity="0.22" />
+                  </filter>
+                  <!-- Left & Right Clip Paths for Realistic Clean Separation -->
+                  <clipPath id="clipCakeLeft">
+                    <rect x="0" y="0" width="170" height="220" />
+                  </clipPath>
+                  <clipPath id="clipCakeRight">
+                    <rect x="170" y="0" width="170" height="220" />
+                  </clipPath>
+                </defs>
 
-              <!-- Top Tier -->
-              <div class="cake-tier tier-top">
-                <div class="frosting-drip"></div>
-                <div class="gold-foil-band"></div>
-                <div class="pearl-band"></div>
-              </div>
+                <!-- Ornate Rose-Gold Pedestal Stand (Stays Grounded) -->
+                <g class="cake-stand-svg">
+                  <ellipse cx="170" cy="242" rx="74" ry="8" fill="rgba(140, 74, 92, 0.18)" />
+                  <path d="M116,238 Q170,228 224,238 L216,245 Q170,250 124,245 Z" fill="url(#standGold)" />
+                  <path d="M153,210 L187,210 L181,236 L159,236 Z" fill="url(#standGold)" />
+                  <ellipse cx="170" cy="211" rx="136" ry="12" fill="url(#standGold)" stroke="#fff3d4" stroke-width="1.2" />
+                  <ellipse cx="170" cy="209" rx="124" ry="7.5" fill="rgba(255, 250, 240, 0.55)" />
+                </g>
 
-              <!-- Middle Tier -->
-              <div class="cake-tier tier-mid">
-                <div class="frosting-drip"></div>
-                <div class="tier-ribbon"></div>
-                <div class="vip-swags" aria-hidden="true"></div>
-                <div class="pearl-band"></div>
-              </div>
+                <!-- REVEALED LAYERED SPONGE & STRAWBERRY CREAM INTERIOR (Shows when cake separates!) -->
+                <g class="cake-interior-reveal" id="cakeInteriorReveal">
+                  <!-- Interior cross-section wedge -->
+                  <rect x="148" y="34" width="44" height="44" rx="4" fill="url(#spongeFill)" stroke="#e9a9bc" stroke-width="1" />
+                  <rect x="144" y="78" width="52" height="58" rx="4" fill="url(#spongeFill)" stroke="#e39bb1" stroke-width="1" />
+                  <rect x="140" y="136" width="60" height="68" rx="4" fill="url(#spongeFill)" stroke="#e9a9bc" stroke-width="1" />
+                  <!-- Cream & strawberry jam shine lines -->
+                  <line x1="145" y1="98" x2="195" y2="98" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
+                  <line x1="145" y1="115" x2="195" y2="115" stroke="#d93b5e" stroke-width="2.5" opacity="0.85" />
+                  <line x1="141" y1="158" x2="199" y2="158" stroke="#ffffff" stroke-width="3" opacity="0.9" />
+                  <line x1="141" y1="178" x2="199" y2="178" stroke="#d93b5e" stroke-width="3" opacity="0.85" />
+                </g>
 
-              <!-- Bottom Tier -->
-              <div class="cake-tier tier-base">
-                <div class="frosting-drip"></div>
-                <div class="gold-foil-band"></div>
-                <div class="base-emblem">30 Dec ♥</div>
-                <div class="pearl-band"></div>
-              </div>
+                <!-- Reusable Full Cake Body (Rendered twice: Left Half & Right Half for real separation!) -->
+                <defs>
+                  <g id="fullCakeBody" filter="url(#cakeSoftShadow)">
+                    <!-- BOTTOM TIER -->
+                    <path d="M52,140 L288,140 L288,198 Q170,214 52,198 Z" fill="url(#tierBaseGrad)" />
+                    <ellipse cx="170" cy="140" rx="118" ry="12" fill="#fff7fa" stroke="#f0c3d1" stroke-width="1" />
+                    <!-- Champagne Gold Drips on Bottom Tier -->
+                    <path d="M54,142 Q64,166 72,150 Q84,174 96,152 Q112,168 124,150 Q140,176 154,152 Q170,170 184,150 Q200,176 216,152 Q232,168 246,150 Q262,172 274,150 Q282,162 286,142 Z" fill="url(#goldDripGrad)" opacity="0.88" />
+                    <!-- Gold Foil Band & Emblem -->
+                    <path d="M52,184 Q170,198 288,184 L288,191 Q170,205 52,191 Z" fill="url(#goldDripGrad)" opacity="0.85" />
+                    <text x="170" y="177" text-anchor="middle" class="cake-svg-emblem">30 DEC ♥</text>
+                    <!-- Bottom Pearl Trim -->
+                    <g fill="#fffdf9" stroke="#e4c3cc" stroke-width="0.6">
+                      <circle cx="62" cy="197" r="4" /><circle cx="78" cy="199" r="4" /><circle cx="94" cy="201" r="4" />
+                      <circle cx="110" cy="203" r="4" /><circle cx="126" cy="204" r="4" /><circle cx="142" cy="205" r="4" />
+                      <circle cx="158" cy="205.5" r="4" /><circle cx="174" cy="205.5" r="4" /><circle cx="190" cy="205" r="4" />
+                      <circle cx="206" cy="204" r="4" /><circle cx="222" cy="203" r="4" /><circle cx="238" cy="201" r="4" />
+                      <circle cx="254" cy="199" r="4" /><circle cx="270" cy="197" r="4" /><circle cx="282" cy="195" r="3.6" />
+                    </g>
 
-              <!-- Slice Reveal Glow -->
-              <div class="cake-cut-glow" aria-hidden="true"></div>
+                    <!-- MIDDLE TIER -->
+                    <path d="M82,82 L258,82 L258,136 Q170,150 82,136 Z" fill="url(#tierMidGrad)" />
+                    <ellipse cx="170" cy="82" rx="88" ry="10" fill="#fce1ea" stroke="#e6a7ba" stroke-width="1" />
+                    <!-- White Buttercream Swags on Middle Tier -->
+                    <path d="M82,102 Q104,122 126,104 Q148,124 170,105 Q192,124 214,104 Q236,122 258,102" fill="none" stroke="#fff8fb" stroke-width="2.4" stroke-linecap="round" opacity="0.92" />
+                    <g fill="#ffe8b8">
+                      <circle cx="104" cy="113" r="2.6" /><circle cx="148" cy="115" r="2.6" /><circle cx="192" cy="115" r="2.6" /><circle cx="236" cy="113" r="2.6" />
+                    </g>
+                    <!-- Middle Tier Ribbon & Pearls -->
+                    <path d="M82,126 Q170,138 258,126 L258,133 Q170,145 82,133 Z" fill="url(#goldDripGrad)" />
+                    <g fill="#fffdf9" stroke="#d89fb0" stroke-width="0.5">
+                      <circle cx="92" cy="136" r="3.4" /><circle cx="108" cy="138" r="3.4" /><circle cx="124" cy="139.5" r="3.4" />
+                      <circle cx="140" cy="140.5" r="3.4" /><circle cx="156" cy="141" r="3.4" /><circle cx="172" cy="141" r="3.4" />
+                      <circle cx="188" cy="140.5" r="3.4" /><circle cx="204" cy="139.5" r="3.4" /><circle cx="220" cy="138" r="3.4" />
+                      <circle cx="236" cy="136" r="3.4" /><circle cx="250" cy="134" r="3.2" />
+                    </g>
 
-              <!-- Ornate Rose-Gold Pedestal Stand -->
-              <div class="cake-stand">
-                <div class="stand-plate"></div>
-                <div class="stand-stem"></div>
-                <div class="stand-foot"></div>
-              </div>
+                    <!-- TOP TIER -->
+                    <path d="M112,34 L228,34 L228,78 Q170,89 112,78 Z" fill="url(#tierTopGrad)" />
+                    <ellipse cx="170" cy="34" rx="58" ry="8" fill="#ffffff" stroke="#f0c3d1" stroke-width="1" />
+                    <!-- Top Tier Gold Ganache Drip -->
+                    <path d="M113,36 Q122,56 130,44 Q142,60 152,44 Q164,58 174,43 Q186,60 198,44 Q210,56 218,44 Q224,52 227,36 Z" fill="url(#goldDripGrad)" opacity="0.92" />
+                    <!-- Script Name "Amina" on Top Tier -->
+                    <text x="170" y="72" text-anchor="middle" class="cake-svg-name">Amina</text>
+
+                    <!-- Piped Rosettes & Fresh Red Berries Garnish -->
+                    <g>
+                      <circle cx="72" cy="135" r="7.5" fill="url(#berryGrad)" />
+                      <circle cx="70" cy="132.5" r="2" fill="rgba(255,255,255,0.45)" />
+                      <circle cx="268" cy="135" r="7.5" fill="url(#berryGrad)" />
+                      <circle cx="266" cy="132.5" r="2" fill="rgba(255,255,255,0.45)" />
+                      <circle cx="100" cy="78" r="6.5" fill="url(#berryGrad)" />
+                      <circle cx="240" cy="78" r="6.5" fill="url(#berryGrad)" />
+                      <circle cx="130" cy="30" r="5.5" fill="url(#berryGrad)" />
+                      <circle cx="210" cy="30" r="5.5" fill="url(#berryGrad)" />
+                    </g>
+                  </g>
+                </defs>
+
+                <!-- Left Cake Half (Separates Left on Swipe) -->
+                <g class="cake-half cake-half-left" clip-path="url(#clipCakeLeft)">
+                  <use href="#fullCakeBody" />
+                </g>
+
+                <!-- Right Cake Half (Separates Right on Swipe) -->
+                <g class="cake-half cake-half-right" clip-path="url(#clipCakeRight)">
+                  <use href="#fullCakeBody" />
+                </g>
+
+                <!-- Glowing Cut Line Flash -->
+                <line class="cake-svg-cut-line" x1="170" y1="22" x2="170" y2="210" stroke="#fff4cf" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
             </div>
           </div>
 
-          <!-- Celebration Banner revealed after cake cutting & candle blowing -->
+          <!-- Celebration Banner revealed after BOTH candles blown & cake cut -->
           <div class="cake-celebration-msg" id="cakeCelebrationMsg" aria-live="polite">
-            <p class="celebration-script">Happy Birthday Meri Jaan! ❤️</p>
+            <p class="celebration-script">Happy Birthday Meri Jaan Amina! ❤️</p>
             <p class="celebration-sub">May every single wish in your heart come true today &amp; always. Ameen! ✨</p>
           </div>
 
@@ -284,181 +447,208 @@
               <span>Next →</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
-              Light Candles Again ✨
+              Replay Cake Ceremony ✨
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 5: 100% CODE-GENERATED LUXURY RED ROSE BOUQUET ("Meri Amina" Ribbon) -->
+        <!-- STAGE 5: INTERACTIVE 100% CODE-GENERATED LUXURY RED ROSE BOUQUET -->
     <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
+      <div id="petalShowerLayer" class="petal-shower-layer" aria-hidden="true"></div>
       <div class="section-inner bouquet-inner">
         <span class="section-tag reveal-up">A Special Birthday Gift</span>
         <h2 class="section-heading reveal-up">Red Roses For Meri Jaan Amina ❤️</h2>
+        <p class="section-lead reveal-up bouquet-tap-hint" id="bouquetTapHint">Tap the bouquet to release rose petals &amp; reveal your note 🌹✨</p>
 
-        <div class="svg-bouquet-wrap reveal-up" aria-label="Luxury red rose bouquet with Meri Amina written on the ribbon">
-          <svg class="svg-bouquet" viewBox="0 0 380 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury red rose bouquet with Meri Amina ribbon">
+        <div class="svg-bouquet-wrap reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap the luxury red rose bouquet for a romantic petal animation and reveal">
+          <div class="bouquet-aura-ring" aria-hidden="true"></div>
+          <svg class="svg-bouquet" viewBox="0 0 380 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury red rose bouquet with Meri Amina ribbon">
             <defs>
               <!-- Pleated Boutique Wrapping Paper Gradients -->
               <linearGradient id="wrapDeep" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#9e142d" />
-                <stop offset="50%" stop-color="#6c0a1d" />
-                <stop offset="100%" stop-color="#3f0410" />
+                <stop offset="50%" stop-color="#69091b" />
+                <stop offset="100%" stop-color="#3b030e" />
               </linearGradient>
               <linearGradient id="wrapBrightL" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#cc1d3b" />
-                <stop offset="55%" stop-color="#8f0f26" />
-                <stop offset="100%" stop-color="#550615" />
+                <stop offset="0%" stop-color="#d11e3d" />
+                <stop offset="52%" stop-color="#920f27" />
+                <stop offset="100%" stop-color="#520514" />
               </linearGradient>
               <linearGradient id="wrapBrightR" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#bf1936" />
-                <stop offset="55%" stop-color="#810d22" />
-                <stop offset="100%" stop-color="#4c0513" />
+                <stop offset="0%" stop-color="#c41a38" />
+                <stop offset="52%" stop-color="#830d23" />
+                <stop offset="100%" stop-color="#480412" />
               </linearGradient>
               <linearGradient id="tissueCream" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fff8ee" />
-                <stop offset="100%" stop-color="#ebd2b0" />
+                <stop offset="0%" stop-color="#fffaf2" />
+                <stop offset="55%" stop-color="#f7e2c8" />
+                <stop offset="100%" stop-color="#e3c19a" />
               </linearGradient>
 
-              <!-- Multi-Tone Velvet Crimson Rose Gradients -->
-              <radialGradient id="roseOuter" cx="38%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#e32245" />
-                <stop offset="55%" stop-color="#9c0c25" />
-                <stop offset="100%" stop-color="#4e0411" />
+              <!-- Deep Velvet Crimson Rose Gradients -->
+              <radialGradient id="roseOuter" cx="36%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#e82448" />
+                <stop offset="52%" stop-color="#9c0b24" />
+                <stop offset="100%" stop-color="#47030f" />
               </radialGradient>
-              <radialGradient id="roseMid" cx="42%" cy="34%" r="64%">
-                <stop offset="0%" stop-color="#ff4769" />
-                <stop offset="48%" stop-color="#bf1231" />
-                <stop offset="100%" stop-color="#6d071a" />
+              <radialGradient id="roseMid" cx="40%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ff4d6f" />
+                <stop offset="46%" stop-color="#c21232" />
+                <stop offset="100%" stop-color="#690618" />
               </radialGradient>
-              <radialGradient id="roseCore" cx="46%" cy="38%" r="58%">
-                <stop offset="0%" stop-color="#ff7a93" />
-                <stop offset="45%" stop-color="#d6183b" />
-                <stop offset="100%" stop-color="#76081d" />
+              <radialGradient id="roseCore" cx="45%" cy="36%" r="58%">
+                <stop offset="0%" stop-color="#ff859d" />
+                <stop offset="44%" stop-color="#d8183c" />
+                <stop offset="100%" stop-color="#70071b" />
               </radialGradient>
 
-              <!-- Botanical Foliage & Eucalyptus -->
+              <!-- Botanical Foliage & Silvery Eucalyptus -->
               <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#47875b" />
-                <stop offset="58%" stop-color="#255936" />
-                <stop offset="100%" stop-color="#13331e" />
+                <stop offset="0%" stop-color="#4e9464" />
+                <stop offset="55%" stop-color="#255d38" />
+                <stop offset="100%" stop-color="#11311c" />
+              </linearGradient>
+              <linearGradient id="eucGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#79a88c" />
+                <stop offset="100%" stop-color="#35614a" />
               </linearGradient>
 
               <!-- Champagne-Gold & Crimson Satin Ribbons -->
               <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff4db" />
-                <stop offset="32%" stop-color="#e9c786" />
-                <stop offset="68%" stop-color="#c69348" />
-                <stop offset="100%" stop-color="#f7e2b2" />
+                <stop offset="0%" stop-color="#fff6e0" />
+                <stop offset="30%" stop-color="#ecd093" />
+                <stop offset="68%" stop-color="#c49045" />
+                <stop offset="100%" stop-color="#f8e4b6" />
               </linearGradient>
               <linearGradient id="ribbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#df2848" />
+                <stop offset="0%" stop-color="#e3294a" />
                 <stop offset="50%" stop-color="#9a0c25" />
-                <stop offset="100%" stop-color="#610515" />
+                <stop offset="100%" stop-color="#5d0514" />
               </linearGradient>
 
               <filter id="bouquetShadow" x="-15%" y="-10%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#560a19" flood-opacity="0.26" />
+                <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#560a19" flood-opacity="0.28" />
               </filter>
 
-              <!-- Realistic Layered Spiral Velvet Rose -->
+              <!-- Multi-Layered Realistic Velvet Rose With Dewdrop Highlight -->
               <g id="luxuryRose">
-                <ellipse cx="0" cy="-15" rx="19" ry="15" fill="url(#roseOuter)" />
-                <ellipse cx="-15" cy="-5" rx="18" ry="15" transform="rotate(-30 -15 -5)" fill="url(#roseOuter)" />
-                <ellipse cx="15" cy="-5" rx="18" ry="15" transform="rotate(30 15 -5)" fill="url(#roseOuter)" />
-                <ellipse cx="-11" cy="12" rx="18" ry="14" transform="rotate(-15 -11 12)" fill="url(#roseOuter)" />
-                <ellipse cx="11" cy="12" rx="18" ry="14" transform="rotate(15 11 12)" fill="url(#roseOuter)" />
-                <!-- Mid velvet layer -->
-                <ellipse cx="0" cy="-9" rx="14.5" ry="11.5" fill="url(#roseMid)" />
-                <ellipse cx="-10" cy="2" rx="13.5" ry="11" transform="rotate(-24 -10 2)" fill="url(#roseMid)" />
-                <ellipse cx="10" cy="2" rx="13.5" ry="11" transform="rotate(24 10 2)" fill="url(#roseMid)" />
-                <ellipse cx="0" cy="10" rx="14.5" ry="10.5" fill="url(#roseMid)" />
-                <!-- Inner spiral heart -->
-                <circle cx="0" cy="0" r="10.8" fill="url(#roseCore)" />
-                <path d="M-6.5,-2 C-5.5,-8.5 6.5,-8.5 7.5,-1 C8.5,5.5 -2,8.5 -5.5,3 C-7.5,0 -2,-5 3,-2 C5,0 2,4 -1,2" fill="none" stroke="#ffdce3" stroke-opacity="0.52" stroke-width="1.35" stroke-linecap="round" />
-                <path d="M-13,-7 C-6.5,-16 8.5,-16 14,-5.5" fill="none" stroke="#ffb8c6" stroke-opacity="0.36" stroke-width="1.2" stroke-linecap="round" />
-                <path d="M-11,9 C-4,15 6,15 12,8" fill="none" stroke="#ff9fb2" stroke-opacity="0.26" stroke-width="1.1" stroke-linecap="round" />
+                <!-- Outer cupped petals -->
+                <ellipse cx="0" cy="-16" rx="20" ry="15.5" fill="url(#roseOuter)" />
+                <ellipse cx="-16" cy="-5" rx="19" ry="15.5" transform="rotate(-32 -16 -5)" fill="url(#roseOuter)" />
+                <ellipse cx="16" cy="-5" rx="19" ry="15.5" transform="rotate(32 16 -5)" fill="url(#roseOuter)" />
+                <ellipse cx="-12" cy="13" rx="18.5" ry="14.5" transform="rotate(-16 -12 13)" fill="url(#roseOuter)" />
+                <ellipse cx="12" cy="13" rx="18.5" ry="14.5" transform="rotate(16 12 13)" fill="url(#roseOuter)" />
+                <!-- Mid velvet petals -->
+                <ellipse cx="0" cy="-9.5" rx="15" ry="12" fill="url(#roseMid)" />
+                <ellipse cx="-10.5" cy="2" rx="14" ry="11.5" transform="rotate(-24 -10.5 2)" fill="url(#roseMid)" />
+                <ellipse cx="10.5" cy="2" rx="14" ry="11.5" transform="rotate(24 10.5 2)" fill="url(#roseMid)" />
+                <ellipse cx="0" cy="10.5" rx="15" ry="11" fill="url(#roseMid)" />
+                <!-- Inner swirling rosebud heart -->
+                <circle cx="0" cy="0" r="11" fill="url(#roseCore)" />
+                <path d="M-7,-2 C-6,-9 7,-9 8,-1 C9,6 -2.5,9 -6,3.5 C-8,0 -2,-5.5 3.5,-2 C5.5,0 2,4.5 -1,2" fill="none" stroke="#ffe0e7" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" />
+                <path d="M-14,-7 C-7,-17 9,-17 15,-5.5" fill="none" stroke="#ffbecb" stroke-opacity="0.4" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M-12,9.5 C-4,16 6.5,16 13,8.5" fill="none" stroke="#ffa3b6" stroke-opacity="0.3" stroke-width="1.15" stroke-linecap="round" />
+                <!-- Subtle Dewdrop Specular Highlight -->
+                <circle cx="-6" cy="-11" r="1.4" fill="#ffffff" opacity="0.65" />
               </g>
             </defs>
 
             <g filter="url(#bouquetShadow)">
-              <!-- Back Pleated Luxury Red Paper with Gold Trim -->
-              <path d="M190,378 L58,142 Q84,88 142,80 L190,122 L238,80 Q296,88 322,142 Z" fill="url(#wrapDeep)" stroke="#e9c786" stroke-width="2.2" />
-              <!-- Inner Cream Tissue Paper Ruffles -->
-              <path d="M190,356 L82,152 Q112,102 156,96 L190,120 L224,96 Q268,102 298,152 Z" fill="url(#tissueCream)" opacity="0.42" />
+              <!-- Back Pleated Luxury Burgundy Paper with Double Gold Trim -->
+              <path d="M190,382 L52,140 Q80,82 140,74 L190,118 L240,74 Q300,82 328,140 Z" fill="url(#wrapDeep)" stroke="#ecd093" stroke-width="2.4" />
+              <path d="M190,372 L64,144 Q88,92 142,84 L190,122 L238,84 Q292,92 316,144 Z" fill="none" stroke="#fff3d4" stroke-opacity="0.35" stroke-width="1" />
+              <!-- Inner Cream Silk Tissue Paper Ruffles -->
+              <path d="M190,358 L76,150 Q108,96 154,90 L190,118 L226,90 Q272,96 304,150 Z" fill="url(#tissueCream)" opacity="0.52" />
 
               <!-- Natural Green Stems at Base -->
-              <g stroke="url(#leafGrad)" stroke-width="4.8" stroke-linecap="round">
-                <line x1="176" y1="342" x2="168" y2="410" />
-                <line x1="185" y1="342" x2="182" y2="414" />
-                <line x1="195" y1="342" x2="198" y2="414" />
-                <line x1="204" y1="342" x2="212" y2="410" />
+              <g stroke="url(#leafGrad)" stroke-width="5" stroke-linecap="round">
+                <line x1="175" y1="344" x2="167" y2="416" />
+                <line x1="185" y1="344" x2="182" y2="420" />
+                <line x1="195" y1="344" x2="198" y2="420" />
+                <line x1="205" y1="344" x2="213" y2="416" />
               </g>
 
-              <!-- Lush Botanical Leaves & Eucalyptus -->
+              <!-- Lush Botanical Rose Leaves & Silvery Eucalyptus Sprigs -->
               <g fill="url(#leafGrad)">
-                <path d="M106,164 Q64,142 58,172 Q84,188 114,176 Z" />
-                <path d="M274,164 Q316,142 322,172 Q296,188 266,176 Z" />
-                <path d="M128,116 Q92,78 118,68 Q146,88 144,122 Z" />
-                <path d="M252,116 Q288,78 262,68 Q234,88 236,122 Z" />
-                <path d="M190,100 Q174,58 190,50 Q206,58 190,100 Z" />
-                <path d="M100,208 Q62,202 74,228 Q102,232 120,214 Z" />
-                <path d="M280,208 Q318,202 306,228 Q278,232 260,214 Z" />
+                <path d="M104,162 Q58,138 52,170 Q80,188 112,176 Z" />
+                <path d="M276,162 Q322,138 328,170 Q300,188 268,176 Z" />
+                <path d="M126,112 Q88,72 116,62 Q146,84 144,120 Z" />
+                <path d="M254,112 Q292,72 264,62 Q234,84 236,120 Z" />
+                <path d="M190,98 Q172,52 190,44 Q208,52 190,98 Z" />
+                <path d="M98,208 Q58,200 72,228 Q102,234 120,214 Z" />
+                <path d="M282,208 Q322,200 308,228 Q278,234 260,214 Z" />
+              </g>
+              <g fill="url(#eucGrad)" opacity="0.88">
+                <ellipse cx="82" cy="126" rx="8" ry="12" transform="rotate(-35 82 126)" />
+                <ellipse cx="94" cy="108" rx="7" ry="10" transform="rotate(-28 94 108)" />
+                <ellipse cx="298" cy="126" rx="8" ry="12" transform="rotate(35 298 126)" />
+                <ellipse cx="286" cy="108" rx="7" ry="10" transform="rotate(28 286 108)" />
               </g>
 
               <!-- Delicate Baby's Breath Pearl Clusters -->
-              <g fill="#fffafc" opacity="0.94">
-                <circle cx="96" cy="140" r="3.2" /><circle cx="105" cy="132" r="2.3" /><circle cx="88" cy="148" r="2.2" />
-                <circle cx="284" cy="140" r="3.2" /><circle cx="275" cy="132" r="2.3" /><circle cx="292" cy="148" r="2.2" />
-                <circle cx="150" cy="96" r="2.8" /><circle cx="230" cy="96" r="2.8" /><circle cx="190" cy="84" r="3" />
-                <circle cx="122" cy="190" r="2.5" /><circle cx="258" cy="190" r="2.5" />
-                <circle cx="164" cy="144" r="2.2" /><circle cx="216" cy="144" r="2.2" />
-                <circle cx="142" cy="176" r="2.1" /><circle cx="238" cy="176" r="2.1" />
+              <g fill="#fffafc" opacity="0.96">
+                <circle cx="94" cy="140" r="3.4" /><circle cx="104" cy="131" r="2.4" /><circle cx="86" cy="149" r="2.3" />
+                <circle cx="286" cy="140" r="3.4" /><circle cx="276" cy="131" r="2.4" /><circle cx="294" cy="149" r="2.3" />
+                <circle cx="148" cy="92" r="3" /><circle cx="232" cy="92" r="3" /><circle cx="190" cy="80" r="3.2" />
+                <circle cx="120" cy="192" r="2.6" /><circle cx="260" cy="192" r="2.6" />
+                <circle cx="164" cy="142" r="2.3" /><circle cx="216" cy="142" r="2.3" />
+                <circle cx="140" cy="176" r="2.2" /><circle cx="240" cy="176" r="2.2" />
               </g>
 
-              <!-- 13 Individually Crafted Deep Velvet Red Roses -->
-              <use href="#luxuryRose" transform="translate(154,116) scale(0.88)" />
-              <use href="#luxuryRose" transform="translate(226,116) scale(0.88)" />
-              <use href="#luxuryRose" transform="translate(190,106) scale(0.96)" />
-              <use href="#luxuryRose" transform="translate(114,152) scale(0.92)" />
-              <use href="#luxuryRose" transform="translate(266,152) scale(0.92)" />
-              <use href="#luxuryRose" transform="translate(156,150) scale(1.02)" />
-              <use href="#luxuryRose" transform="translate(224,150) scale(1.02)" />
-              <use href="#luxuryRose" transform="translate(190,146) scale(1.06)" />
-              <use href="#luxuryRose" transform="translate(122,194) scale(0.94)" />
-              <use href="#luxuryRose" transform="translate(258,194) scale(0.94)" />
-              <use href="#luxuryRose" transform="translate(160,192) scale(1.04)" />
-              <use href="#luxuryRose" transform="translate(220,192) scale(1.04)" />
-              <use href="#luxuryRose" transform="translate(190,204) scale(1.1)" />
+              <!-- 15 Individually Layered Velvet Red Roses -->
+              <use href="#luxuryRose" transform="translate(152,112) scale(0.9)" />
+              <use href="#luxuryRose" transform="translate(228,112) scale(0.9)" />
+              <use href="#luxuryRose" transform="translate(190,102) scale(0.98)" />
+              <use href="#luxuryRose" transform="translate(110,150) scale(0.94)" />
+              <use href="#luxuryRose" transform="translate(270,150) scale(0.94)" />
+              <use href="#luxuryRose" transform="translate(154,148) scale(1.04)" />
+              <use href="#luxuryRose" transform="translate(226,148) scale(1.04)" />
+              <use href="#luxuryRose" transform="translate(190,144) scale(1.08)" />
+              <use href="#luxuryRose" transform="translate(118,194) scale(0.96)" />
+              <use href="#luxuryRose" transform="translate(262,194) scale(0.96)" />
+              <use href="#luxuryRose" transform="translate(158,192) scale(1.05)" />
+              <use href="#luxuryRose" transform="translate(222,192) scale(1.05)" />
+              <use href="#luxuryRose" transform="translate(190,204) scale(1.12)" />
+              <use href="#luxuryRose" transform="translate(142,226) scale(0.86)" />
+              <use href="#luxuryRose" transform="translate(238,226) scale(0.86)" />
 
-              <!-- Front Layered Boutique Red Wrapping Paper -->
-              <path d="M72,202 Q132,232 190,276 L170,382 L126,368 Z" fill="url(#wrapBrightL)" stroke="#e9c786" stroke-width="1.9" />
-              <path d="M308,202 Q248,232 190,276 L210,382 L254,368 Z" fill="url(#wrapBrightR)" stroke="#e9c786" stroke-width="1.9" />
-              <path d="M132,250 Q190,284 248,250 L226,384 Q190,396 154,384 Z" fill="url(#wrapDeep)" stroke="#e9c786" stroke-width="1.7" />
+              <!-- Front Layered Couture Red Wrapping Paper -->
+              <path d="M68,200 Q130,234 190,280 L170,386 L124,372 Z" fill="url(#wrapBrightL)" stroke="#ecd093" stroke-width="2" />
+              <path d="M312,200 Q250,234 190,280 L210,386 L256,372 Z" fill="url(#wrapBrightR)" stroke="#ecd093" stroke-width="2" />
+              <path d="M130,252 Q190,288 250,252 L226,388 Q190,400 154,388 Z" fill="url(#wrapDeep)" stroke="#ecd093" stroke-width="1.8" />
 
               <!-- Satin Ribbon Waistband & Flowing Tails -->
-              <rect x="148" y="308" width="84" height="24" rx="9" fill="url(#ribbonRed)" stroke="#f5dca8" stroke-width="1.5" />
-              <path d="M176,326 Q150,376 122,430 L148,422 L162,438 Q182,382 192,330 Z" fill="url(#ribbonRed)" stroke="#f5dca8" stroke-width="1.3" />
-              <path d="M204,326 Q230,376 258,430 L232,422 L218,438 Q198,382 188,330 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.3" />
+              <rect x="146" y="310" width="88" height="26" rx="10" fill="url(#ribbonRed)" stroke="#f8e4b6" stroke-width="1.6" />
+              <path d="M175,328 Q148,380 118,438 L146,428 L161,444 Q182,386 192,332 Z" fill="url(#ribbonRed)" stroke="#f8e4b6" stroke-width="1.4" />
+              <path d="M205,328 Q232,380 262,438 L234,428 L219,444 Q198,386 188,332 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.4" />
 
-              <!-- Full Satin Bow Loops -->
-              <path d="M182,318 C134,288 112,334 146,342 C164,346 180,334 185,324 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.3" />
-              <path d="M198,318 C246,288 268,334 234,342 C216,346 200,334 195,324 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.3" />
-              <ellipse cx="190" cy="320" rx="12" ry="13" fill="url(#ribbonRed)" stroke="#f7e2b2" stroke-width="1.6" />
+              <!-- Full Sculpted Satin Bow Loops -->
+              <path d="M182,320 C130,286 108,336 144,344 C163,348 180,336 185,326 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.4" />
+              <path d="M198,320 C250,286 272,336 236,344 C217,348 200,336 195,326 Z" fill="url(#ribbonGold)" stroke="#b37c34" stroke-width="1.4" />
+              <ellipse cx="190" cy="322" rx="12.5" ry="13.5" fill="url(#ribbonRed)" stroke="#f8e4b6" stroke-width="1.6" />
 
               <!-- Curved Champagne-Gold Satin Ribbon Banner With "Meri Amina" -->
-              <path d="M98,306 Q190,334 282,306 L274,340 Q190,366 106,340 Z" fill="url(#ribbonGold)" stroke="#9e142d" stroke-width="1.7" />
-              <text x="190" y="337" text-anchor="middle" class="ribbon-name-text">Meri Amina</text>
+              <path d="M94,308 Q190,336 286,308 L278,344 Q190,370 102,344 Z" fill="url(#ribbonGold)" stroke="#9e142d" stroke-width="1.8" />
+              <text x="190" y="340" text-anchor="middle" class="ribbon-name-text">Meri Amina</text>
             </g>
           </svg>
           <p class="bouquet-caption">For You, <span>Meri Amina</span> — With All My Heart ❤️</p>
         </div>
 
+        <!-- Romantic Reveal Note Card (Unfolds smoothly on bouquet tap) -->
+        <div class="bouquet-reveal-card" id="bouquetRevealCard" aria-live="polite">
+          <span class="bouquet-reveal-bow" aria-hidden="true">🎀</span>
+          <p class="bouquet-reveal-script">Every Rose Whispers Your Name…</p>
+          <p class="bouquet-reveal-text">Each red rose carries a thousand duas, endless smiles, and all my love for you, Meri Jaan Amina ❤️</p>
+        </div>
+
         <div class="stage-action-wrap reveal-up">
           <button type="button" id="bouquetNextStepBtn" class="btn-luxury btn-glow">
             <span class="btn-shimmer" aria-hidden="true"></span>
-            <span>Next Step →</span>
+            <span>Next →</span>
           </button>
         </div>
       </div>
@@ -489,10 +679,9 @@
 
         <p class="romantic-tagline reveal-up">Meri Jaan Amina ❤️</p>
 
-        <div class="stage-action-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft step-next-btn" data-step-next="1">
-            <span>Next →</span>
-          </button>
+        <div class="scroll-cue reveal-up" aria-hidden="true">
+          <span class="scroll-cue-text">Scroll down for your birthday wishes</span>
+          <span class="scroll-cue-arrow">↓</span>
         </div>
       </div>
     </section>
@@ -557,12 +746,6 @@
             <p class="photo-caption-sub">Alhamdulillah, I Found My Happiness In You.</p>
           </div>
         </div>
-
-        <div class="stage-action-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft step-next-btn" data-step-next="2">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -572,8 +755,20 @@
         <span class="section-tag reveal-up">From My Heart To Yours</span>
         <h2 class="section-heading reveal-up">A Letter For Meri Jaan Amina ❤️</h2>
 
-        <article class="letter-card glass-card reveal-up" id="wishCard">
-          <div class="letter-seal-top" aria-hidden="true">♥</div>
+        <article class="letter-card ribbon-card glass-card reveal-up" id="wishCard">
+          <div class="card-ribbon-top" aria-hidden="true">
+            <span class="card-ribbon-line"></span>
+            <span class="card-ribbon-bow">🎀</span>
+            <span class="card-ribbon-line"></span>
+          </div>
+          <div class="letter-seal-top" aria-hidden="true">A ♥</div>
+
+          <!-- Smooth Interactive Card Cover (Tap to Unfold Letter) -->
+          <div class="letter-cover" id="letterCover" role="button" tabindex="0" aria-label="Tap to open your birthday letter">
+            <p class="letter-cover-kicker">30 DECEMBER ❤️</p>
+            <p class="letter-cover-title">A Romantic Birthday Card For You</p>
+            <span class="letter-cover-cta">Tap To Open Card 💌</span>
+          </div>
 
           <div class="wish-typing-wrap" id="wishTypingWrap">
             <p class="wish-para wish-lead" data-line="0">Happy Birthday Meri Jaan Amina ❤️🎂</p>
@@ -591,12 +786,6 @@
 
           <p class="wish-signature" id="wishSignature">With Endless Love, Your Husband ❤️</p>
         </article>
-
-        <div class="stage-action-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft step-next-btn" data-step-next="3">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -607,41 +796,35 @@
         <h2 class="section-heading reveal-up">Why You Are So Special To Me ❤️</h2>
 
         <div class="reasons-grid">
-          <article class="reason-card glass-card reveal-up" style="--delay: 0.05s">
+          <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.05s">
             <span class="reason-num">01</span>
             <h3 class="reason-title">My Beautiful Pookie ❤️</h3>
             <p class="reason-desc">Your smile alone turns my ordinary days into my favourite memories.</p>
           </article>
 
-          <article class="reason-card glass-card reveal-up" style="--delay: 0.14s">
+          <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.14s">
             <span class="reason-num">02</span>
             <h3 class="reason-title">My Happiness 😘</h3>
             <p class="reason-desc">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
           </article>
 
-          <article class="reason-card glass-card reveal-up" style="--delay: 0.23s">
+          <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.23s">
             <span class="reason-num">03</span>
             <h3 class="reason-title">My Favourite Person 👑</h3>
             <p class="reason-desc">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
           </article>
 
-          <article class="reason-card glass-card reveal-up" style="--delay: 0.32s">
+          <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.32s">
             <span class="reason-num">04</span>
             <h3 class="reason-title">My Forever Love ❤️</h3>
             <p class="reason-desc">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
           </article>
 
-          <article class="reason-card glass-card reason-card-wide reveal-up" style="--delay: 0.41s">
+          <article class="reason-card ribbon-accent-card glass-card reason-card-wide reveal-up" style="--delay: 0.41s">
             <span class="reason-num">05</span>
             <h3 class="reason-title">My Life Partner 💍</h3>
             <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
           </article>
-        </div>
-
-        <div class="stage-action-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft step-next-btn" data-step-next="4">
-            <span>Next →</span>
-          </button>
         </div>
       </div>
     </section>
