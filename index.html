@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FADADD" />
+  <title>Happy Birthday Begum G! ❤️</title>
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta name="description" content="Something Beautiful Is Waiting For You… To My Most Favourite Person ❤️ — 30 December" />
+  <meta property="og:title" content="Happy Birthday Begum G! ❤️" />
+  <meta property="og:description" content="Something Beautiful Is Waiting For You… Open Your Birthday Surprise ❤️" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="amina.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Luxury Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Background Layers -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div id="balloonLayer" class="balloon-layer" aria-hidden="true"></div>
+
+  <!-- Delicate Top Fairy Lights Canopy -->
+  <div class="fairy-lights" aria-hidden="true">
+    <svg class="fairy-wire" viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <path d="M0,12 Q150,58 300,18 T600,22 T900,18 T1200,14" fill="none" stroke="rgba(212, 175, 106, 0.45)" stroke-width="1.5" />
+    </svg>
+    <div class="fairy-bulbs" id="fairyBulbs"></div>
+  </div>
+
+  <!-- Hidden Official YouTube Player Container for "Ishqa (From Dar-E-Nijaat)" -->
+  <div class="yt-audio-host" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
+  <!-- Optional Local MP3 Audio Element (auto-used if assets/audio/ishqa.mp3 is present) -->
+  <audio id="localAudio" preload="none" loop playsinline></audio>
+
+  <!-- =========================================================
+       OPENING INVITATION OVERLAY (FULL-SCREEN 3D ENVELOPE)
+       ========================================================= -->
+  <section id="openingOverlay" class="opening-overlay" role="dialog" aria-modal="true" aria-label="Birthday Invitation">
+    <div class="opening-backdrop-glow" aria-hidden="true"></div>
+
+    <div class="opening-inner">
+      <p class="opening-kicker">30 DECEMBER • VIP BIRTHDAY INVITATION</p>
+      <h1 class="opening-title">Something Beautiful Is Waiting For You…</h1>
+      <p class="opening-subtitle">To My Most Favourite Person ❤️</p>
+
+      <!-- 3D Luxury Pink Envelope with Satin Ribbon -->
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-aura" aria-hidden="true"></div>
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Inner Invitation Card Rising Out -->
+          <div class="envelope-letter">
+            <div class="letter-foil-border">
+              <span class="letter-date">30 DECEMBER ❤️</span>
+              <span class="letter-script">Happy Birthday</span>
+              <span class="letter-name">Begum G!</span>
+            </div>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Satin Ribbon & Bow -->
+          <div class="ribbon-wrap" id="ribbonWrap">
+            <div class="ribbon-band ribbon-horizontal"></div>
+            <div class="ribbon-band ribbon-vertical"></div>
+            <div class="ribbon-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-tail tail-left"></span>
+              <span class="bow-tail tail-right"></span>
+              <span class="wax-seal" aria-hidden="true">A ♥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="openSurpriseBtn" class="btn-luxury btn-glow">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span>Open Your Surprise ❤️</span>
+      </button>
+
+      <p class="opening-hint">Tap to untie the ribbon &amp; begin with music 🎶</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLOATING LUXURY MUSIC PLAYER ("Ishqa — Dar-E-Nijaat")
+       ========================================================= -->
+  <aside id="musicPlayer" class="music-player" aria-label="Background Music Controls">
+    <div class="music-disc" id="musicDisc" aria-hidden="true">
+      <div class="music-bars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="music-meta">
+      <span class="music-title">Ishqa</span>
+      <span class="music-artist" id="musicStatus">Dar-E-Nijaat • Tap Play</span>
+    </div>
+    <div class="music-actions">
+      <button type="button" id="musicPlayBtn" class="music-btn" aria-label="Play or Pause Music" title="Play / Pause">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button type="button" id="musicMuteBtn" class="music-btn" aria-label="Mute or Unmute Music" title="Mute / Unmute">
+        <svg class="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       FLOATING SECTION NAVIGATION ARROWS & PROGRESS INDICATOR
+       ========================================================= -->
+  <button type="button" id="navPrev" class="nav-arrow nav-prev" aria-label="Previous Section" title="Previous Section (←)">
+    <span aria-hidden="true">←</span>
+  </button>
+  <button type="button" id="navNext" class="nav-arrow nav-next" aria-label="Next Section" title="Next Section (→)">
+    <span aria-hidden="true">→</span>
+  </button>
+
+  <nav id="progressNav" class="progress-nav" aria-label="Section Progress">
+    <span class="progress-label" id="progressLabel">1 / 6 • Welcome</span>
+    <div class="progress-dots" id="progressDots" role="tablist">
+      <button type="button" class="progress-dot active" data-index="0" aria-label="Birthday Hero"></button>
+      <button type="button" class="progress-dot" data-index="1" aria-label="Cake Cutting"></button>
+      <button type="button" class="progress-dot" data-index="2" aria-label="Amina's Photo"></button>
+      <button type="button" class="progress-dot" data-index="3" aria-label="Birthday Wish"></button>
+      <button type="button" class="progress-dot" data-index="4" aria-label="Why You Are Special"></button>
+      <button type="button" class="progress-dot" data-index="5" aria-label="Final Celebration"></button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE (NORMAL VERTICAL SCROLL + SWIPE)
+       ========================================================= -->
+  <main id="mainExperience" class="main-experience">
+
+    <!-- SECTION 1: BIRTHDAY DATE & HERO -->
+    <section class="story-section section-hero" id="hero" data-title="Welcome">
+      <div class="section-inner hero-inner">
+        <div class="date-badge reveal-up">
+          <span class="badge-ornament" aria-hidden="true">✦</span>
+          <span>30 DECEMBER ❤️</span>
+          <span class="badge-ornament" aria-hidden="true">✦</span>
+        </div>
+
+        <p class="hero-eyebrow reveal-up">Celebrating The Queen Of My Heart</p>
+
+        <h1 class="hero-heading reveal-up">Happy Birthday Begum G! ❤️🎂</h1>
+
+        <div class="rose-divider reveal-up" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+
+        <p class="hero-subtitle reveal-up">
+          Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘
+        </p>
+
+        <div class="hero-cta-wrap reveal-up">
+          <button type="button" class="btn-luxury btn-soft" data-goto="1">
+            <span>Time To Cut Your Cake 🎂</span>
+          </button>
+          <span class="swipe-cue">Scroll down, tap arrows, or swipe ← →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CAKE CUTTING (MUST COME FIRST!) -->
+    <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
+      <div class="section-inner cake-inner">
+        <span class="section-tag reveal-up">First Celebration • Make A Wish</span>
+        <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
+        <p class="section-lead reveal-up">Close your eyes, make the sweetest wish, and tap below to cut your birthday cake.</p>
+
+        <div class="cake-card glass-card reveal-up" id="cakeCard">
+          <div class="cake-stage" id="cakeStage">
+            <!-- Animated Rose-Gold Cake Knife -->
+            <div class="cake-knife" id="cakeKnife" aria-hidden="true">
+              <div class="knife-blade"></div>
+              <div class="knife-handle"></div>
+            </div>
+
+            <!-- Luxury 3-Tier Pink & White Couture Birthday Cake -->
+            <div class="luxury-cake" id="luxuryCake">
+              <!-- Candles -->
+              <div class="candles-row" id="candlesRow">
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle candle-tall"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+              </div>
+
+              <!-- Gold Monogram Topper -->
+              <div class="cake-topper" aria-hidden="true">Amina</div>
+
+              <!-- Top Tier -->
+              <div class="cake-tier tier-top">
+                <div class="frosting-drip"></div>
+                <div class="pearl-band"></div>
+              </div>
+
+              <!-- Middle Tier -->
+              <div class="cake-tier tier-mid">
+                <div class="frosting-drip"></div>
+                <div class="tier-ribbon"></div>
+                <div class="pearl-band"></div>
+              </div>
+
+              <!-- Bottom Tier -->
+              <div class="cake-tier tier-base">
+                <div class="frosting-drip"></div>
+                <div class="base-emblem">30 Dec ♥</div>
+                <div class="pearl-band"></div>
+              </div>
+
+              <!-- Slice Reveal Overlay (shown after cutting) -->
+              <div class="cake-cut-glow" aria-hidden="true"></div>
+
+              <!-- Rose-Gold Cake Stand -->
+              <div class="cake-stand">
+                <div class="stand-plate"></div>
+                <div class="stand-stem"></div>
+                <div class="stand-foot"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Celebration Banner revealed after cutting -->
+          <div class="cake-celebration-msg" id="cakeCelebrationMsg" aria-live="polite">
+            <p class="celebration-script">Happy Birthday Meri Jaan! ❤️</p>
+            <p class="celebration-sub">May every single wish in your heart come true today &amp; always. Ameen! ✨</p>
+          </div>
+
+          <div class="cake-actions">
+            <button type="button" id="cutCakeBtn" class="btn-luxury btn-glow">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span>Cut Your Cake 🎂</span>
+            </button>
+            <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
+              Light Candles Again ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AMINA'S ACTUAL PHOTOGRAPH REVEAL & LUXURY FRAME -->
+    <section class="story-section section-photo" id="photo" data-title="My Queen">
+      <div class="section-inner photo-inner">
+        <span class="section-tag reveal-up">The Most Beautiful Soul</span>
+        <h2 class="section-heading reveal-up">My Forever Favourite Person ❤️</h2>
+
+        <div class="photo-showcase reveal-up" id="photoShowcase">
+          <!-- Floating Romantic Hearts Around Frame -->
+          <div class="frame-hearts" aria-hidden="true">
+            <span class="f-heart fh-1">♥</span>
+            <span class="f-heart fh-2">♥</span>
+            <span class="f-heart fh-3">♥</span>
+            <span class="f-heart fh-4">♥</span>
+          </div>
+
+          <!-- Large Rose-Gold Luxury Portrait Frame -->
+          <div class="portrait-frame" id="portraitFrame">
+            <span class="corner-ornament tl" aria-hidden="true"></span>
+            <span class="corner-ornament tr" aria-hidden="true"></span>
+            <span class="corner-ornament bl" aria-hidden="true"></span>
+            <span class="corner-ornament br" aria-hidden="true"></span>
+
+            <div class="portrait-viewport">
+              <img
+                id="featuredPhoto"
+                src="amina.jpg"
+                alt="Amina — My Forever Favourite Person"
+                class="portrait-img"
+                loading="eager"
+              />
+              <button type="button" id="zoomPhotoBtn" class="photo-zoom-btn" aria-label="View Full Photo" title="View Full Screen">
+                ⤢
+              </button>
+            </div>
+
+            <!-- In-Frame Photo Controls for All 5 Real Photographs -->
+            <div class="photo-switcher" aria-label="Switch Amina's Photos">
+              <button type="button" class="photo-thumb active" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️" aria-label="Photo 1">
+                <img src="amina.jpg" alt="Amina portrait 1" loading="lazy" />
+              </button>
+              <button type="button" class="photo-thumb" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑" aria-label="Photo 2">
+                <img src="amina-2.jpg" alt="Amina portrait 2" loading="lazy" />
+              </button>
+              <button type="button" class="photo-thumb" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️" aria-label="Photo 3">
+                <img src="amina-3.jpg" alt="Amina portrait 3" loading="lazy" />
+              </button>
+              <button type="button" class="photo-thumb" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨" aria-label="Photo 4">
+                <img src="amina-4.jpg" alt="Amina portrait 4" loading="lazy" />
+              </button>
+              <button type="button" class="photo-thumb" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍" aria-label="Photo 5">
+                <img src="amina-5.jpg" alt="Amina portrait 5" loading="lazy" />
+              </button>
+            </div>
+          </div>
+
+          <div class="photo-caption-box">
+            <p class="photo-caption-main" id="photoCaptionMain">My Forever Favourite Person ❤️</p>
+            <p class="photo-caption-sub">Alhamdulillah, I Found My Happiness In You.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERSONAL BIRTHDAY WISH (EXACT ROMAN URDU + ENGLISH) -->
+    <section class="story-section section-wish" id="wish" data-title="My Wish">
+      <div class="section-inner wish-inner">
+        <span class="section-tag reveal-up">From My Heart To Yours</span>
+        <h2 class="section-heading reveal-up">A Letter For My Begum G ❤️</h2>
+
+        <article class="letter-card glass-card reveal-up" id="wishCard">
+          <div class="letter-seal-top" aria-hidden="true">♥</div>
+
+          <div class="wish-typing-wrap" id="wishTypingWrap">
+            <p class="wish-para wish-lead" data-line="0">Happy Birthday Begum G! ❤️🎂</p>
+            <p class="wish-para wish-nicknames" data-line="1">Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘❤️</p>
+            <p class="wish-para" data-line="2">Allah hamesha meri jaan ko khush rakhay, tumhari zindagi ko dher sari khushiyon, mohabbat aur kamyabiyon se bhar de. Tumhari har dua qabool ho aur tumhari muskurahat hamesha yunhi qayam rahay. Ameen! 🤲❤️</p>
+            <p class="wish-para" data-line="3">Tum sirf meri wife nahi, meri best friend, meri happiness aur meri duniya ka sab se khoobsurat hissa ho.</p>
+            <p class="wish-para" data-line="4">Chahe kitni bhi nok-jhok ho, tum meri favourite person hamesha rahogi. 😂❤️</p>
+            <p class="wish-para" data-line="5">Hamesha aise hi hansti muskurati rehna, meri Pookie. Allah hum dono ka saath hamesha salamat rakhay aur hamari mohabbat har guzartay din ke saath aur gehri hoti jaye.</p>
+            <p class="wish-para wish-love-line" data-line="6">I Love You Meri Jaan! ❤️😘</p>
+          </div>
+
+          <div class="rose-divider small-divider" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <p class="wish-signature" id="wishSignature">With Endless Love, Your Husband ❤️</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REASONS WHY I LOVE YOU -->
+    <section class="story-section section-reasons" id="reasons" data-title="Why I Love You">
+      <div class="section-inner reasons-inner">
+        <span class="section-tag reveal-up">Five Reasons Out Of Infinite</span>
+        <h2 class="section-heading reveal-up">Why You Are So Special To Me ❤️</h2>
+
+        <div class="reasons-grid">
+          <article class="reason-card glass-card reveal-up" style="--delay: 0.05s">
+            <span class="reason-num">01</span>
+            <h3 class="reason-title">My Beautiful Pookie ❤️</h3>
+            <p class="reason-desc">Your smile alone turns my ordinary days into my favourite memories.</p>
+          </article>
+
+          <article class="reason-card glass-card reveal-up" style="--delay: 0.14s">
+            <span class="reason-num">02</span>
+            <h3 class="reason-title">My Happiness 😘</h3>
+            <p class="reason-desc">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
+          </article>
+
+          <article class="reason-card glass-card reveal-up" style="--delay: 0.23s">
+            <span class="reason-num">03</span>
+            <h3 class="reason-title">My Favourite Person 👑</h3>
+            <p class="reason-desc">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
+          </article>
+
+          <article class="reason-card glass-card reveal-up" style="--delay: 0.32s">
+            <span class="reason-num">04</span>
+            <h3 class="reason-title">My Forever Love ❤️</h3>
+            <p class="reason-desc">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
+          </article>
+
+          <article class="reason-card glass-card reason-card-wide reveal-up" style="--delay: 0.41s">
+            <span class="reason-num">05</span>
+            <h3 class="reason-title">My Life Partner 💍</h3>
+            <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
+    <section class="story-section section-finale" id="finale" data-title="Forever Yours">
+      <div class="finale-glow" aria-hidden="true"></div>
+      <div class="section-inner finale-inner">
+        <span class="finale-crown reveal-up" aria-hidden="true">👑</span>
+        <p class="section-tag finale-tag reveal-up">30 December • Forever Celebration</p>
+
+        <h2 class="finale-heading reveal-up">Happy Birthday Meri Shahzadi! ❤️</h2>
+        <p class="finale-date-line reveal-up">30 December — A Day As Special As You.</p>
+        <p class="finale-promise reveal-up">I Love You Today, Tomorrow &amp; Forever.</p>
+
+        <div class="rose-divider finale-divider reveal-up" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+
+        <p class="finale-signature reveal-up">Forever Yours, Meri Jaan. ❤️</p>
+
+        <div class="finale-actions reveal-up">
+          <button type="button" id="moreFireworksBtn" class="btn-luxury btn-glow">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span>Celebrate With Fireworks ✨</span>
+          </button>
+          <button type="button" class="btn-ghost finale-top-btn" data-goto="0">
+            Replay From Top ↑
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full Screen Photograph" hidden>
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close Photo">✕</button>
+    <img id="lightboxImg" src="" alt="Amina" class="lightbox-img" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Official YouTube IFrame API (loads asynchronously for Ishqa playback) -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script src="app.js"></script>
+</body>
+</html>
