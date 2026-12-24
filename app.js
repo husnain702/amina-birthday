@@ -26,7 +26,9 @@
   const openingOverlay = document.getElementById("openingOverlay");
   const envelope = document.getElementById("envelope");
   const cakeSection = document.getElementById("cake");
-  const restOfSurprises = document.getElementById("restOfSurprises");
+  const candlesRow = document.getElementById("candlesRow");
+  const cutGuidePill = document.getElementById("cutGuidePill");
+  const cakeInstruction = document.getElementById("cakeInstruction");
   const openSurpriseBtn = document.getElementById("openSurpriseBtn");
 
   const musicPlayerEl = document.getElementById("musicPlayer");
@@ -478,10 +480,8 @@
   musicMuteBtn.addEventListener("click", toggleMute);
 
   // ========================================================================
-  // 4. MAGICAL 3D ENVELOPE OPENING -> DIRECTLY TO STANDALONE CAKE PAGE
+  // 4. MAGICAL 3D ENVELOPE OPENING -> DIRECTLY TO PAGE 1 (VIP CAKE)
   // ========================================================================
-  let surprisesUnlocked = false;
-
   openSurpriseBtn.addEventListener("click", () => {
     if (isOpened) return;
     isOpened = true;
@@ -492,30 +492,58 @@
     openSurpriseBtn.disabled = true;
     if (envelope) envelope.classList.add("opening");
 
-    // Sparkles & hearts burst from envelope center
     const rect = envelope ? envelope.getBoundingClientRect() : { left: vw / 2, top: vh / 2, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     setTimeout(() => launchConfetti(cx, cy, 75), 320);
     setTimeout(() => launchFirework(cx, cy - 40), 520);
 
-    // Transition directly into the Standalone Cake Ceremony screen
     setTimeout(() => {
       openingOverlay.classList.add("dismissed");
       document.body.classList.remove("locked");
       musicPlayerEl.classList.add("visible");
-      if (cakeSection) {
-        cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
-      }
+      navPrev.classList.add("visible");
+      navNext.classList.add("visible");
+      progressNav.classList.add("visible");
+      goToSection(0);
       burstBalloons(6);
-      window.scrollTo({ top: 0, behavior: "instant" });
     }, 1550);
   });
 
   // ========================================================================
   // 5. MANUAL INTERACTIVE CAKE CUTTING (DRAG FINGER / MOUSE ACROSS CAKE)
   // ========================================================================
+  let candlesBlownOut = false;
   let isSlicingCake = false;
+
+  function blowOutCandles() {
+    if (candlesBlownOut) return;
+    candlesBlownOut = true;
+    cakeStage.classList.add("candles-out");
+    if (candlesRow) {
+      const r = candlesRow.getBoundingClientRect();
+      launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 28);
+    }
+    if (cutGuidePill) cutGuidePill.textContent = "Now drag your finger across the cake 🔪✨";
+    if (cakeInstruction) cakeInstruction.textContent = "Wish made! Now slide your finger across the cake to cut it ✨";
+  }
+
+  if (candlesRow) {
+    candlesRow.addEventListener("click", (e) => {
+      e.stopPropagation();
+      blowOutCandles();
+    });
+    candlesRow.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!candlesBlownOut) {
+          e.stopPropagation();
+          blowOutCandles();
+        }
+      },
+      { passive: true }
+    );
+  }
   let sliceMinX = Infinity;
   let sliceMaxX = -Infinity;
   let lastSparkTime = 0;
@@ -525,7 +553,8 @@
     cakeHasBeenCut = true;
     isSlicingCake = false;
     cakeStage.classList.remove("dragging");
-    cakeStage.classList.add("cut");
+    candlesBlownOut = true;
+    cakeStage.classList.add("candles-out", "cut");
 
     const rect = cakeStage.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
@@ -668,10 +697,13 @@
   if (relightCakeBtn) {
     relightCakeBtn.addEventListener("click", () => {
       cakeHasBeenCut = false;
+      candlesBlownOut = false;
       isSlicingCake = false;
       sliceMinX = Infinity;
       sliceMaxX = -Infinity;
-      cakeStage.classList.remove("dragging", "cut");
+      cakeStage.classList.remove("dragging", "cut", "candles-out");
+      if (cutGuidePill) cutGuidePill.textContent = "1. Tap candles 🕯️ • 2. Drag knife across cake 🔪";
+      if (cakeInstruction) cakeInstruction.textContent = "Tap the candles to blow them out, then drag your finger across the cake to cut it ✨";
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
       if (continueAfterCakeBtn) continueAfterCakeBtn.classList.add("hidden");
@@ -795,52 +827,30 @@
     navNext.classList.toggle("disabled", currentSectionIndex === sections.length - 1);
   }
 
-  function openAllRemainingSurprises() {
-    surprisesUnlocked = true;
-    if (cakeSection) cakeSection.classList.add("cake-hidden");
-    if (restOfSurprises) {
-      restOfSurprises.classList.remove("hidden-stage");
-      restOfSurprises.classList.add("stage-visible");
-    }
-    navPrev.classList.add("visible");
-    navNext.classList.add("visible");
-    progressNav.classList.add("visible");
-    updateNavUI(1);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
+  function activatePageReveal(sectionEl) {
+    sectionEl.querySelectorAll(".reveal-up").forEach((el) => {
+      el.classList.add("in-view");
+    });
 
-  function showCakeStageAgain() {
-    surprisesUnlocked = false;
-    if (restOfSurprises) {
-      restOfSurprises.classList.add("hidden-stage");
-      restOfSurprises.classList.remove("stage-visible");
+    if (sectionEl.id === "wish") {
+      animateWishLetter();
     }
-    if (cakeSection) {
-      cakeSection.classList.remove("cake-hidden");
-      cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
-    }
-    navPrev.classList.remove("visible");
-    navNext.classList.remove("visible");
-    progressNav.classList.remove("visible");
-    updateNavUI(0);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
 
-  if (continueAfterCakeBtn) {
-    continueAfterCakeBtn.addEventListener("click", openAllRemainingSurprises);
+    if (sectionEl.id === "finale") {
+      startFinaleFireworks();
+    } else if (finaleInterval) {
+      stopFinaleFireworks();
+    }
   }
 
   function goToSection(index) {
     const clamped = Math.max(0, Math.min(sections.length - 1, index));
-    if (clamped === 0) {
-      showCakeStageAgain();
-      return;
-    }
-    if (!surprisesUnlocked) {
-      openAllRemainingSurprises();
-    }
-    sections[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
+    sections.forEach((sec, i) => {
+      sec.classList.toggle("active-page", i === clamped);
+    });
     updateNavUI(clamped);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    activatePageReveal(sections[clamped]);
   }
 
   navPrev.addEventListener("click", () => goToSection(currentSectionIndex - 1));
@@ -854,9 +864,9 @@
     btn.addEventListener("click", () => goToSection(Number(btn.dataset.goto)));
   });
 
-  // Keyboard arrow navigation (when on remaining surprises page)
+  // Keyboard arrow navigation
   window.addEventListener("keydown", (e) => {
-    if (!isOpened || !surprisesUnlocked || !photoLightbox.hidden) {
+    if (!isOpened || !photoLightbox.hidden) {
       if (e.key === "Escape" && !photoLightbox.hidden) closeLightbox();
       return;
     }
@@ -864,17 +874,17 @@
     if (e.key === "ArrowLeft") goToSection(currentSectionIndex - 1);
   });
 
-  // Safe Touch Swipe (only on remaining surprises page, never interferes with vertical scroll or cake cutting)
+  // Safe Touch Swipe between pages (never interferes with vertical scroll, photo gallery, or cake cutting)
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
-  let touchInsideGallery = false;
+  let touchInsideInteractive = false;
 
   document.addEventListener(
     "touchstart",
     (e) => {
-      if (!isOpened || !surprisesUnlocked || e.touches.length !== 1) return;
-      touchInsideGallery = Boolean(e.target.closest("#portraitFrame") || e.target.closest("#cakeStage"));
+      if (!isOpened || e.touches.length !== 1) return;
+      touchInsideInteractive = Boolean(e.target.closest("#portraitFrame") || e.target.closest("#cakeStage"));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
       touchStartTime = Date.now();
@@ -885,7 +895,7 @@
   document.addEventListener(
     "touchend",
     (e) => {
-      if (!isOpened || !surprisesUnlocked || touchInsideGallery || !photoLightbox.hidden || e.changedTouches.length !== 1) return;
+      if (!isOpened || touchInsideInteractive || !photoLightbox.hidden || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       const dt = Date.now() - touchStartTime;
@@ -893,51 +903,13 @@
       if (dt < 700 && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.65) {
         if (dx < 0 && currentSectionIndex < sections.length - 1) {
           goToSection(currentSectionIndex + 1);
-        } else if (dx > 0 && currentSectionIndex > 1) {
+        } else if (dx > 0 && currentSectionIndex > 0) {
           goToSection(currentSectionIndex - 1);
         }
       }
     },
     { passive: true }
   );
-
-  // IntersectionObserver for smooth scroll reveals, wish letter & finale fireworks
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting || !surprisesUnlocked) return;
-        const idx = sections.indexOf(entry.target);
-        if (idx > 0) updateNavUI(idx);
-
-        if (entry.target.id === "wish") {
-          animateWishLetter();
-        }
-
-        if (entry.target.id === "finale") {
-          startFinaleFireworks();
-        } else if (finaleInterval) {
-          stopFinaleFireworks();
-        }
-      });
-    },
-    { threshold: 0.38 }
-  );
-
-  sections.forEach((sec) => sectionObserver.observe(sec));
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  document.querySelectorAll(".reveal-up").forEach((el) => revealObserver.observe(el));
 
   // ========================================================================
   // 9. FINALE FIREWORKS CELEBRATION

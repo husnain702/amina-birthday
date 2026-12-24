@@ -148,11 +148,11 @@
   <main id="mainExperience" class="main-experience">
 
     <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
-    <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
+    <section class="story-section section-cake active-page" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
-        <span class="section-tag reveal-up">30 DECEMBER ❤️ • First Surprise</span>
+        <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
-        <p class="section-lead reveal-up">Close your eyes, make a sweet wish, and drag the knife across your birthday cake to cut it.</p>
+        <p class="section-lead reveal-up" id="cakeInstruction">Tap the candles to blow them out, then drag your finger across the cake to cut it ✨</p>
 
         <div class="cake-card glass-card reveal-up" id="cakeCard">
           <div class="cake-stage" id="cakeStage">
@@ -168,16 +168,19 @@
             <!-- Subtle Drag Guide Across Cake -->
             <div class="cut-guide" id="cutGuide" aria-hidden="true">
               <span class="cut-guide-line"></span>
-              <span class="cut-guide-pill">Slide finger across cake 🔪✨</span>
+              <span class="cut-guide-pill" id="cutGuidePill">1. Tap candles 🕯️ • 2. Drag knife across cake 🔪</span>
             </div>
 
             <!-- Live Slice Trail Progress Bar -->
             <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
 
-            <!-- Luxury 3-Tier Pink & White Couture Birthday Cake -->
-            <div class="luxury-cake" id="luxuryCake">
-              <!-- Candles -->
-              <div class="candles-row" id="candlesRow">
+            <!-- VIP Couture 3-Tier Pink, White & Champagne-Gold Birthday Cake -->
+            <div class="luxury-cake vip-cake" id="luxuryCake">
+              <!-- VIP Gold Crown Topper -->
+              <div class="vip-crown-topper" aria-hidden="true">👑</div>
+
+              <!-- Interactive Blowable Candles -->
+              <div class="candles-row" id="candlesRow" role="button" tabindex="0" aria-label="Tap to blow out birthday candles">
                 <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
                 <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
                 <div class="candle candle-tall"><span class="flame"></span><span class="smoke"></span></div>
@@ -191,6 +194,7 @@
               <!-- Top Tier -->
               <div class="cake-tier tier-top">
                 <div class="frosting-drip"></div>
+                <div class="gold-foil-band"></div>
                 <div class="pearl-band"></div>
               </div>
 
@@ -198,20 +202,22 @@
               <div class="cake-tier tier-mid">
                 <div class="frosting-drip"></div>
                 <div class="tier-ribbon"></div>
+                <div class="vip-swags" aria-hidden="true"></div>
                 <div class="pearl-band"></div>
               </div>
 
               <!-- Bottom Tier -->
               <div class="cake-tier tier-base">
                 <div class="frosting-drip"></div>
+                <div class="gold-foil-band"></div>
                 <div class="base-emblem">30 Dec ♥</div>
                 <div class="pearl-band"></div>
               </div>
 
-              <!-- Slice Reveal Overlay (shown after cutting) -->
+              <!-- Slice Reveal Overlay -->
               <div class="cake-cut-glow" aria-hidden="true"></div>
 
-              <!-- Rose-Gold Cake Stand -->
+              <!-- Ornate Rose-Gold Pedestal Stand -->
               <div class="cake-stand">
                 <div class="stand-plate"></div>
                 <div class="stand-stem"></div>
@@ -227,7 +233,8 @@
           </div>
 
           <div class="cake-actions">
-            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow hidden">
+            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow page-next-btn hidden" data-goto="1">
+              <span class="btn-shimmer" aria-hidden="true"></span>
               <span>Next →</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
@@ -238,8 +245,6 @@
       </div>
     </section>
 
-    <!-- ALL REMAINING SURPRISES ON ONE SCROLLABLE PAGE (SHOWN AFTER CLICKING "Next →" ON CAKE) -->
-    <div id="restOfSurprises" class="rest-of-surprises hidden-stage">
     <!-- SECTION 1: BIRTHDAY DATE & HERO -->
     <section class="story-section section-hero" id="hero" data-title="Welcome">
       <div class="section-inner hero-inner">
@@ -264,10 +269,9 @@
         <p class="romantic-tagline reveal-up">Tumhari Ki Jaan, Meri Jaan ❤️</p>
 
         <div class="hero-cta-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft" data-goto="2">
-            <span>See Your Photos &amp; Wishes ❤️</span>
+          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="2">
+            <span>Next →</span>
           </button>
-          <span class="swipe-cue">Scroll down, tap arrows, or swipe ← →</span>
         </div>
       </div>
     </section>
@@ -333,6 +337,12 @@
           </div>
         </div>
 
+
+        <div class="page-next-wrap reveal-up">
+          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="3">
+            <span>Next →</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -362,6 +372,12 @@
           <p class="wish-signature" id="wishSignature">With Endless Love, Your Husband ❤️</p>
         </article>
 
+
+        <div class="page-next-wrap reveal-up">
+          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="4">
+            <span>Next →</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -403,6 +419,12 @@
           </article>
         </div>
 
+
+        <div class="page-next-wrap reveal-up">
+          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="5">
+            <span>Next →</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -434,7 +456,6 @@
         </div>
       </div>
     </section>
-    </div>
   </main>
 
   <!-- Full-Screen Photo Lightbox -->
