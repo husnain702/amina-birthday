@@ -83,7 +83,7 @@ body.locked {
 #ambientCanvas,
 #fxCanvas {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -99,7 +99,7 @@ body.locked {
 
 .balloon-layer {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 2;
@@ -175,7 +175,7 @@ body.locked {
 
 .fairy-bulbs {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
 }
 
 .fairy-bulb {
@@ -219,7 +219,7 @@ body.locked {
 
 .opening-overlay {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -320,7 +320,7 @@ body.locked {
 
 .envelope-back {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   border-radius: 14px;
   background: linear-gradient(145deg, #f9d5de 0%, #f1b7c6 100%);
 }
@@ -378,7 +378,7 @@ body.locked {
 /* Front Pocket */
 .envelope-pocket {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 3;
   border-radius: 14px;
   overflow: hidden;
@@ -389,7 +389,7 @@ body.locked {
 .envelope-pocket::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
 }
 
 .envelope-pocket::before {
@@ -405,7 +405,7 @@ body.locked {
 .envelope-back::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 4;
   border-radius: 0 0 14px 14px;
   background: linear-gradient(180deg, #f8ccd7 0%, #f3bac9 100%);
@@ -427,7 +427,7 @@ body.locked {
 .envelope-flap::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   border-radius: 14px 14px 0 0;
   background: linear-gradient(180deg, #ffe7ed 0%, #f6c6d3 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
@@ -437,7 +437,7 @@ body.locked {
 /* Satin Ribbon & Wax Seal */
 .ribbon-wrap {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 6;
   pointer-events: none;
   transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1798,9 +1798,15 @@ body.locked {
    FULL-SCREEN PHOTO LIGHTBOX
    ========================================================================== */
 
+
+[hidden],
+.lightbox[hidden] {
+  display: none !important;
+}
+
 .lightbox {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 120;
   background: rgba(34, 14, 22, 0.92);
   backdrop-filter: blur(12px);
