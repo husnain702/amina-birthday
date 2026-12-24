@@ -2708,3 +2708,213 @@ body.locked {
   padding: calc(46px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
   animation: pageFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+
+/* ==========================================================================
+   EXACT GREETING CARD + WEDDING-STAGE TOP LIGHTS & GOLDEN RAYS ROOM SCENE
+   ========================================================================== */
+
+.greeting-main-line {
+  font-family: var(--font-script);
+  font-size: clamp(1.95rem, 6.4vw, 2.7rem);
+  color: var(--rose-gold-deep);
+  line-height: 1.25;
+  margin: 4px 0 20px;
+}
+
+.room-photo-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  background: url("room-bg.jpg") center center / cover no-repeat;
+  filter: brightness(0.16) saturate(0.8);
+  transform: scale(1.04);
+  transition: filter 1.8s cubic-bezier(0.22, 1, 0.36, 1), transform 2.2s ease;
+  z-index: 0;
+}
+
+.dark-room-overlay.lights-on .room-photo-bg {
+  filter: brightness(0.95) saturate(1.08);
+  transform: scale(1);
+}
+
+.room-dark-veil {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(28, 12, 20, 0.65), rgba(8, 3, 6, 0.92));
+  transition: opacity 1.7s ease;
+  z-index: 1;
+}
+
+.dark-room-overlay.lights-on .room-dark-veil {
+  opacity: 0.14;
+}
+
+/* Glowing Golden & Warm-White Light Rays Shining Down From Top */
+.room-light-rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 75vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1.6s ease 0.2s;
+}
+
+.dark-room-overlay.lights-on .room-light-rays {
+  opacity: 1;
+}
+
+.light-ray {
+  position: absolute;
+  top: -12px;
+  width: 24vw;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 220, 0.58) 0%,
+    rgba(255, 224, 150, 0.24) 45%,
+    rgba(250, 218, 221, 0) 100%
+  );
+  transform-origin: top center;
+  filter: blur(10px);
+  animation: rayShimmer 4.2s ease-in-out infinite alternate;
+}
+
+.ray-1 { left: 2%; transform: rotate(-16deg); animation-delay: 0s; }
+.ray-2 { left: 22%; transform: rotate(-7deg); animation-delay: 0.6s; }
+.ray-3 { left: 40%; width: 28vw; transform: rotate(0deg); animation-delay: 0.2s; }
+.ray-4 { left: 60%; transform: rotate(7deg); animation-delay: 0.9s; }
+.ray-5 { left: 76%; transform: rotate(16deg); animation-delay: 0.4s; }
+
+@keyframes rayShimmer {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+/* Multiple Vertical Wedding-Stage Hanging Fairy Light Strings */
+.room-hanging-strings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52vh;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.light-string {
+  position: relative;
+  width: 2px;
+  height: 0%;
+  background: linear-gradient(180deg, rgba(255, 232, 178, 0.72), rgba(255, 232, 178, 0.08));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  transition: height 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark-room-overlay.lights-on .light-string.s1 { height: 64%; transition-delay: 0.05s; }
+.dark-room-overlay.lights-on .light-string.s2 { height: 82%; transition-delay: 0.14s; }
+.dark-room-overlay.lights-on .light-string.s3 { height: 54%; transition-delay: 0.22s; }
+.dark-room-overlay.lights-on .light-string.s4 { height: 88%; transition-delay: 0.1s; }
+.dark-room-overlay.lights-on .light-string.s5 { height: 68%; transition-delay: 0.18s; }
+.dark-room-overlay.lights-on .light-string.s6 { height: 80%; transition-delay: 0.08s; }
+.dark-room-overlay.lights-on .light-string.s7 { height: 58%; transition-delay: 0.24s; }
+
+.light-string i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fffef5;
+  box-shadow: 0 0 12px 4px rgba(255, 224, 150, 0.92), 0 0 24px 8px rgba(255, 198, 130, 0.55);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.45s;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.dark-room-overlay.lights-on .light-string i {
+  opacity: 1;
+}
+
+/* Cute Corner Teddy Bears at Top Corners */
+.room-top-teddy {
+  position: absolute;
+  top: calc(44px + var(--safe-top));
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.22;
+  filter: brightness(0.28);
+  transition: opacity 1.4s ease, filter 1.5s ease, transform 1.4s ease;
+}
+
+.top-teddy-left { left: 10px; }
+.top-teddy-right { right: 10px; }
+
+.room-top-teddy img {
+  width: clamp(54px, 13vw, 84px);
+  height: auto;
+  display: block;
+}
+
+.dark-room-overlay.lights-on .room-top-teddy {
+  opacity: 0.95;
+  filter: brightness(1) drop-shadow(0 8px 16px rgba(130, 60, 76, 0.3));
+}
+
+/* Side Red Roses & Small Hearts */
+.room-side-accents {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 1.05rem;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.4s ease;
+}
+
+.side-left { left: 10px; }
+.side-right { right: 10px; }
+
+.dark-room-overlay.lights-on .room-side-accents {
+  opacity: 0.9;
+}
+
+/* Keep Bottom Teddy Bears & Centre Card Crisp and Unobstructed */
+.room-decor {
+  z-index: 4;
+}
+
+.dark-room-inner {
+  z-index: 6;
+  padding: 22px 20px;
+  border-radius: 26px;
+  margin-bottom: clamp(54px, 11vh, 92px);
+  transition: background 1.2s ease, box-shadow 1.2s ease, border-color 1.2s ease;
+}
+
+.dark-room-overlay.lights-on .dark-room-inner {
+  background: rgba(255, 250, 252, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  box-shadow: 0 18px 44px rgba(120, 56, 72, 0.22);
+}

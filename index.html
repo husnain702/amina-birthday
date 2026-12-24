@@ -97,20 +97,14 @@
 
 
   <!-- =========================================================
-       STAGE 2: ROMANTIC GREETING CARD (OPENS AFTER "Open Your Surprise")
+       STAGE 2: ORIGINAL GREETING CARD (EXACT WORDING ONLY)
        ========================================================= -->
   <section id="greetingCardStage" class="stage-overlay greeting-stage" role="dialog" aria-modal="true" aria-label="Birthday Greeting Card">
     <div class="greeting-card glass-card">
       <div class="greeting-seal" aria-hidden="true">♥</div>
-      <span class="section-tag">30 DECEMBER ❤️</span>
-      <h2 class="greeting-heading">Happy Birthday Begum G! ❤️🎂</h2>
+      <h2 class="greeting-heading">Begum Ji ❤️</h2>
       <div class="rose-divider small-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
-      <p class="greeting-nicknames">Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘</p>
-      <p class="greeting-body">
-        Every moment with you is my favourite blessing. May Allah fill your life with endless joy, love, and smiles today &amp; forever.
-      </p>
-      <p class="greeting-tagline">Tumhari Ki Jaan, Meri Jaan ❤️</p>
-      <p class="greeting-sign">With Endless Love, Your Husband ❤️</p>
+      <p class="greeting-main-line">Happy Birthday Meri Jaan, Amina</p>
       <div class="stage-action-wrap">
         <button type="button" id="greetingNextBtn" class="btn-luxury btn-glow">
           <span class="btn-shimmer" aria-hidden="true"></span>
@@ -121,20 +115,50 @@
   </section>
 
   <!-- =========================================================
-       STAGE 3: DARK ROMANTIC BIRTHDAY ROOM (TEDDY BEARS, RED ROSES & LIGHTS)
+       STAGE 3: ROMANTIC BIRTHDAY ROOM WITH WEDDING-STAGE TOP LIGHTS
        ========================================================= -->
   <section id="darkRoomOverlay" class="dark-room-overlay" role="dialog" aria-modal="true" aria-label="Birthday Room">
-    <div class="room-light-bloom" id="roomLightBloom" aria-hidden="true"></div>
+    <!-- Romantic Decorated Birthday Room Background -->
+    <div class="room-photo-bg" aria-hidden="true"></div>
+    <div class="room-dark-veil" aria-hidden="true"></div>
 
-    <!-- Top Fairy Lights & Hanging Hearts -->
-    <div class="room-unlit-lights" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="room-top-hearts" aria-hidden="true">
-      <span>❤️</span><span>🌹</span><span>✨</span><span>🌹</span><span>❤️</span>
+    <!-- Glowing Golden & Warm-White Light Rays Shining Down From Top -->
+    <div class="room-light-rays" aria-hidden="true">
+      <span class="light-ray ray-1"></span>
+      <span class="light-ray ray-2"></span>
+      <span class="light-ray ray-3"></span>
+      <span class="light-ray ray-4"></span>
+      <span class="light-ray ray-5"></span>
     </div>
 
-    <!-- Side & Bottom Romantic Decorations (Teddy Bears, Red Roses, Glowing Hearts — Clean Centre!) -->
+    <!-- Vertical Wedding-Stage Hanging Fairy Light Strings From Top -->
+    <div class="room-hanging-strings" aria-hidden="true">
+      <div class="light-string s1"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s3"><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s4"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s5"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s6"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="light-string s7"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- Subtle Cute Corner Teddy Bears (Top Corners — Clean Centre!) -->
+    <div class="room-top-teddy top-teddy-left" aria-hidden="true">
+      <img src="teddy.png" alt="" />
+    </div>
+    <div class="room-top-teddy top-teddy-right" aria-hidden="true">
+      <img src="teddy.png" alt="" class="room-teddy-mirror" />
+    </div>
+
+    <!-- Side Red Roses & Small Hearts -->
+    <div class="room-side-accents side-left" aria-hidden="true">
+      <span>🌹</span><span>❤️</span><span>🌹</span>
+    </div>
+    <div class="room-side-accents side-right" aria-hidden="true">
+      <span>🌹</span><span>❤️</span><span>🌹</span>
+    </div>
+
+    <!-- Bottom Left & Bottom Right Plush Teddy Bears + Red Roses -->
     <div class="room-decor room-decor-left" aria-hidden="true">
       <img src="teddy.png" alt="" class="room-teddy" />
       <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
@@ -143,16 +167,11 @@
       <img src="teddy.png" alt="" class="room-teddy room-teddy-mirror" />
       <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
     </div>
-    <div class="room-bottom-garland" aria-hidden="true">
-      <span>🌹</span><span>❤️</span><span>✨</span><span>🌹</span><span>❤️</span>
-    </div>
 
     <!-- Clean Unobstructed Centre Content -->
-    <div class="dark-room-inner">
-      <div class="room-candle-icon" id="roomCandleIcon" aria-hidden="true">🕯️</div>
+    <div class="dark-room-inner" id="darkRoomCard">
       <p class="dark-room-kicker">30 DECEMBER ❤️</p>
       <h2 class="dark-room-title" id="darkRoomTitle">The Room Is Waiting For You</h2>
-      <p class="dark-room-sub" id="darkRoomSub">Tap below to illuminate your birthday surprise ✨</p>
 
       <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
         <span class="btn-shimmer" aria-hidden="true"></span>
