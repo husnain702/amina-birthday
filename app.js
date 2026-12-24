@@ -27,8 +27,6 @@
   const envelope = document.getElementById("envelope");
   const openSurpriseBtn = document.getElementById("openSurpriseBtn");
 
-  const greetingCardStage = document.getElementById("greetingCardStage");
-  const greetingNextBtn = document.getElementById("greetingNextBtn");
   const darkRoomOverlay = document.getElementById("darkRoomOverlay");
   const turnOnLightsBtn = document.getElementById("turnOnLightsBtn");
   const enterCakeBtn = document.getElementById("enterCakeBtn");
@@ -486,8 +484,8 @@
   musicMuteBtn.addEventListener("click", toggleMute);
 
   // ========================================================================
-  // 4. ENVELOPE -> GREETING CARD -> DARK ROOM -> TURN ON LIGHTS -> CAKE
-  //    (EVERY STEP WAITS FOR AMINA'S CLICK — ZERO AUTO-SKIPPING!)
+  // 4. ORIGINAL ENVELOPE -> DARK ROOM -> TURN ON LIGHTS -> CAKE
+  //    (NO EXTRA GREETING CARD — ZERO AUTO-SKIPPING!)
   // ========================================================================
   openSurpriseBtn.addEventListener("click", () => {
     if (isOpened) return;
@@ -505,43 +503,32 @@
     setTimeout(() => launchConfetti(cx, cy, 75), 320);
     setTimeout(() => launchFirework(cx, cy - 40), 520);
 
-    // Show Stage 2: Romantic Greeting Card (stays open until Next is clicked!)
+    // Go directly to Dark Romantic Room ("The Room Is Waiting For You")
     setTimeout(() => {
       openingOverlay.classList.add("dismissed");
       musicPlayerEl.classList.add("visible");
-      if (greetingCardStage) {
-        greetingCardStage.classList.add("active");
+      if (darkRoomOverlay) {
+        darkRoomOverlay.classList.add("active");
       }
     }, 1500);
   });
 
-  // Greeting Card "Next →" -> Stage 3: Dark Romantic Room
-  if (greetingNextBtn && greetingCardStage && darkRoomOverlay) {
-    greetingNextBtn.addEventListener("click", () => {
-      greetingCardStage.classList.remove("active");
-      darkRoomOverlay.classList.add("active");
-    });
-  }
-
-  // Dark Room "Turn On The Lights" -> Gradually illuminates room, teddy bears, roses & reveals Next button
+  // Dark Room "Turn On The Lights" -> Golden hanging lights from top + teddy bears + Next button
   if (turnOnLightsBtn && darkRoomOverlay) {
     turnOnLightsBtn.addEventListener("click", () => {
       turnOnLightsBtn.classList.add("hidden");
       darkRoomOverlay.classList.add("lights-on");
-      if (roomCandleIcon) roomCandleIcon.textContent = "✨";
-      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday Meri Jaan! ❤️";
-      if (darkRoomSub) darkRoomSub.textContent = "Look around — everything is decorated just for you ✨";
-      launchConfetti(vw / 2, vh * 0.42, 80);
+      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday Meri Jaan Amina ❤️";
+      launchConfetti(vw / 2, vh * 0.42, 85);
       burstBalloons(8);
 
-      // Reveal Next button once lights are warmly illuminated (no auto-skip!)
       setTimeout(() => {
         if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
-      }, 1250);
+      }, 1300);
     });
   }
 
-  // Lit Room "Next →" -> Stage 4: Birthday Cake & Candle Ceremony
+  // Lit Room "Next →" -> Birthday Cake & Candle Ceremony
   if (enterCakeBtn && darkRoomOverlay) {
     enterCakeBtn.addEventListener("click", () => {
       darkRoomOverlay.classList.add("dismissed");
@@ -841,11 +828,31 @@
   }
 
   // ========================================================================
-  // 8. CAKE -> SPECIAL RED ROSES BOUQUET -> ONE CONTINUOUS SCROLLING WEBSITE
+  // 8. CAKE -> SVG RED ROSE BOUQUET -> STEP-BY-STEP WISHES WITH NEXT BUTTONS
   // ========================================================================
-  let surprisesUnlocked = false;
+  const wishSteps = restOfSurprises
+    ? Array.from(restOfSurprises.querySelectorAll(".story-section"))
+    : [];
 
-  // After Cake Ceremony, clicking "Next →" opens Stage 5: Red Roses Bouquet ("Meri Amina")
+  function showWishStep(stepIndex) {
+    const idx = Math.max(0, Math.min(wishSteps.length - 1, stepIndex));
+    wishSteps.forEach((sec, i) => {
+      sec.classList.toggle("active-wish-step", i === idx);
+    });
+    const activeSec = wishSteps[idx];
+    if (activeSec) {
+      activeSec.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+      if (activeSec.id === "wish") animateWishLetter();
+      if (activeSec.id === "finale") {
+        startFinaleFireworks();
+      } else if (finaleInterval) {
+        stopFinaleFireworks();
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // After Cake & Candles, clicking "Next →" opens Code-Generated Red Rose Bouquet
   if (continueAfterCakeBtn) {
     continueAfterCakeBtn.addEventListener("click", () => {
       if (cakeSection) cakeSection.classList.add("cake-hidden");
@@ -859,10 +866,9 @@
     });
   }
 
-  // Clicking "Next Step →" below the Bouquet opens ALL remaining surprises on ONE continuous scrolling page
+  // Clicking "Next Step →" below the Bouquet starts Step-by-Step Wishes (Step 0 = Hero)
   if (bouquetNextStepBtn) {
     bouquetNextStepBtn.addEventListener("click", () => {
-      surprisesUnlocked = true;
       if (bouquetStage) {
         bouquetStage.classList.add("bouquet-hidden");
         bouquetStage.classList.remove("bouquet-visible");
@@ -871,50 +877,27 @@
         restOfSurprises.classList.remove("hidden-stage");
         restOfSurprises.classList.add("stage-visible");
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
+      showWishStep(0);
     });
   }
 
-  // "Replay From Top ↑" scrolls smoothly back to top of the continuous surprises page
+  // Step-by-step Next buttons
+  document.querySelectorAll("[data-step-next]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showWishStep(Number(btn.dataset.stepNext));
+    });
+  });
+
+  // "Replay From Top ↑" restarts from first wish step
   document.querySelectorAll("[data-goto]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showWishStep(0);
     });
   });
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !photoLightbox.hidden) closeLightbox();
   });
-
-  // Smooth scroll reveal for all sections, wish letter & finale fireworks
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-  document.querySelectorAll(".reveal-up").forEach((el) => revealObserver.observe(el));
-
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting || !surprisesUnlocked) return;
-        if (entry.target.id === "wish") animateWishLetter();
-        if (entry.target.id === "finale") {
-          startFinaleFireworks();
-        } else if (finaleInterval) {
-          stopFinaleFireworks();
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-  sections.forEach((sec) => sectionObserver.observe(sec));
 
   // ========================================================================
   // 9. FINALE FIREWORKS CELEBRATION
