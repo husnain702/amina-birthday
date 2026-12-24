@@ -11,6 +11,8 @@
   // Official TuneCore / ARY Digital YouTube Upload:
   // "Ishqa (From Dar-E-Nijaat)" — Naveed Nashad, Osaf Fateh Ali Khan & Nabeel Shaukat Ali
   const ISHQA_YT_VIDEO_ID = "A_Sdgoik66k";
+  // Exact lead-in (1:30) right before "Tujhe jo dekhoon toh dekhoon na kisi ko" (1:31)
+  const ISHQA_START_SECONDS = 90;
   const LOCAL_MP3_PATH = "ishqa.mp3";
 
   const sections = Array.from(document.querySelectorAll(".story-section"));
@@ -290,8 +292,7 @@
 
   // ========================================================================
   // 3. BACKGROUND MUSIC ENGINE — "ISHQA (FROM DAR-E-NIJAAT)"
-  //    Priority 1: Local MP3 (assets/audio/ishqa.mp3) if user adds it
-  //    Priority 2: Official YouTube Embed (A_Sdgoik66k)
+  //    Starts smoothly at 1:30 (right before "Tujhe jo dekhoon toh dekhoon na kisi ko")
   // ========================================================================
   let musicMode = "youtube"; // "local" | "youtube"
   let ytPlayer = null;
@@ -299,6 +300,24 @@
   let pendingPlay = false;
   let isPlaying = false;
   let isMuted = false;
+  let hasStartedOnce = false;
+  let fadeTimer = null;
+
+  function fadeInAudio(applyVol, targetVol = 85) {
+    if (fadeTimer) clearInterval(fadeTimer);
+    let step = 0;
+    const totalSteps = 18;
+    applyVol(0);
+    fadeTimer = setInterval(() => {
+      step += 1;
+      const v = Math.min(targetVol, Math.round((step / totalSteps) * targetVol));
+      applyVol(v);
+      if (step >= totalSteps) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }, 55);
+  }
 
   // Check if local MP3 exists (silently falls back to official YouTube embed)
   fetch(LOCAL_MP3_PATH, { method: "HEAD" })
@@ -306,6 +325,16 @@
       if (res.ok) {
         musicMode = "local";
         localAudio.src = LOCAL_MP3_PATH;
+        localAudio.loop = false;
+        localAudio.addEventListener("loadedmetadata", () => {
+          if (localAudio.duration > ISHQA_START_SECONDS) {
+            localAudio.currentTime = ISHQA_START_SECONDS;
+          }
+        });
+        localAudio.addEventListener("ended", () => {
+          localAudio.currentTime = localAudio.duration > ISHQA_START_SECONDS ? ISHQA_START_SECONDS : 0;
+          localAudio.play().catch(() => {});
+        });
         localAudio.load();
       }
     })
@@ -323,6 +352,7 @@
       playerVars: {
         autoplay: 0,
         controls: 0,
+        start: ISHQA_START_SECONDS,
         loop: 1,
         playlist: ISHQA_YT_VIDEO_ID,
         playsinline: 1,
@@ -343,6 +373,7 @@
           } else if (e.data === YT.PlayerState.PAUSED) {
             setMusicUI(false, "Paused • Tap Play");
           } else if (e.data === YT.PlayerState.ENDED) {
+            ytPlayer.seekTo(ISHQA_START_SECONDS, true);
             ytPlayer.playVideo();
           }
         },
@@ -364,9 +395,18 @@
   function startMusic() {
     if (musicMode === "local") {
       localAudio.muted = isMuted;
+      if (!hasStartedOnce && (!localAudio.duration || localAudio.duration > ISHQA_START_SECONDS)) {
+        try { localAudio.currentTime = ISHQA_START_SECONDS; } catch (_) {}
+      }
+      hasStartedOnce = true;
       localAudio
         .play()
-        .then(() => setMusicUI(true, "Playing • Dar-E-Nijaat"))
+        .then(() => {
+          setMusicUI(true, "Playing • Dar-E-Nijaat");
+          if (!isMuted) {
+            fadeInAudio((v) => { localAudio.volume = v / 100; }, 90);
+          }
+        })
         .catch(() => setMusicUI(false, "Tap Play for Ishqa 🎶"));
       return;
     }
@@ -375,8 +415,16 @@
       try {
         if (isMuted) ytPlayer.mute();
         else ytPlayer.unMute();
-        ytPlayer.setVolume(85);
+        if (!hasStartedOnce) {
+          ytPlayer.seekTo(ISHQA_START_SECONDS, true);
+          hasStartedOnce = true;
+        }
         ytPlayer.playVideo();
+        if (!isMuted) {
+          fadeInAudio((v) => {
+            try { ytPlayer.setVolume(v); } catch (_) {}
+          }, 85);
+        }
         setMusicUI(true, "Playing • Dar-E-Nijaat");
         pendingPlay = false;
       } catch (_) {
@@ -390,6 +438,10 @@
 
   function pauseMusic() {
     pendingPlay = false;
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
     if (musicMode === "local") {
       localAudio.pause();
       setMusicUI(false, "Paused • Tap Play");
