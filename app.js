@@ -543,13 +543,16 @@
   }
 
   // ========================================================================
-  // 5. DIRECT TOUCHSCREEN CAKE CUTTING (NO KNIFE / NO BUTTON) + CANDLE BLOWING
+  // 5. ROCK-SOLID TOUCHSCREEN CAKE CUTTING (NO KNIFE / NO BUTTON) + CANDLES
   // ========================================================================
   let candlesBlownOut = false;
   let isSlicingCake = false;
+  let sliceStartX = 0;
+  let sliceStartY = 0;
   let sliceMinX = Infinity;
   let sliceMaxX = -Infinity;
   let lastSparkTime = 0;
+  let candleLock = false;
 
   function checkCeremonyComplete() {
     if (cakeHasBeenCut && candlesBlownOut) {
@@ -557,12 +560,14 @@
         cakeCelebrationMsg.classList.add("show");
         if (continueAfterCakeBtn) continueAfterCakeBtn.classList.remove("hidden");
         if (relightCakeBtn) relightCakeBtn.classList.remove("hidden");
-      }, 420);
+      }, 360);
     }
   }
 
-  function blowOutCandles() {
-    if (candlesBlownOut) return;
+  function blowOutCandles(e) {
+    if (e) e.stopPropagation();
+    if (candlesBlownOut || candleLock) return;
+    candleLock = true;
     candlesBlownOut = true;
     cakeStage.classList.add("candles-out");
 
@@ -576,26 +581,18 @@
       if (cutGuidePill) cutGuidePill.textContent = "Now swipe your finger across the cake ✨";
       if (cakeInstruction) cakeInstruction.textContent = "Candles blown out! Now swipe your finger across the cake to cut it 🎂";
     } else {
-      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan! Tap below to see all your surprises ❤️";
+      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
       checkCeremonyComplete();
     }
+    setTimeout(() => { candleLock = false; }, 350);
   }
 
   if (candlesRow) {
-    candlesRow.addEventListener("click", (e) => {
-      e.stopPropagation();
-      blowOutCandles();
-    });
-    candlesRow.addEventListener(
-      "touchstart",
-      (e) => {
-        if (!candlesBlownOut) {
-          e.stopPropagation();
-          blowOutCandles();
-        }
-      },
-      { passive: true }
-    );
+    candlesRow.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      blowOutCandles(e);
+    }, { passive: false });
+    candlesRow.addEventListener("click", blowOutCandles);
   }
 
   function completeCakeCut() {
@@ -607,72 +604,59 @@
 
     const rect = cakeStage.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height * 0.44;
+    const cy = rect.top + rect.height * 0.46;
 
     if (sliceTrail) sliceTrail.style.width = "230px";
 
-    // Cake cutting celebration: confetti, pink fireworks, hearts & balloons
-    launchConfetti(cx, cy, 125);
+    launchConfetti(cx, cy, 130);
     launchFirework(vw * 0.25, vh * 0.26);
     setTimeout(() => launchFirework(vw * 0.75, vh * 0.24), 240);
     burstBalloons(10);
 
     if (!candlesBlownOut) {
-      if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now tap the glowing candles to blow them out & make a wish 🕯️✨";
+      if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now tap the glowing candles to blow them out 🕯️✨";
     } else {
-      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan! Tap below to see all your surprises ❤️";
+      if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
       checkCeremonyComplete();
     }
   }
 
-  function trackFingerSlice(clientX, clientY) {
-    const rect = cakeStage.getBoundingClientRect();
-    const relX = clientX - rect.left;
-    const relY = clientY - rect.top;
+  function beginSlice(clientX, clientY) {
+    if (cakeHasBeenCut) return;
+    isSlicingCake = true;
+    sliceStartX = clientX;
+    sliceStartY = clientY;
+    sliceMinX = clientX;
+    sliceMaxX = clientX;
+    cakeStage.classList.add("dragging");
+  }
 
-    // Cake body touch zone
-    const cakeLeft = rect.width * 0.14;
-    const cakeRight = rect.width * 0.86;
-    const cakeTop = rect.height * 0.22;
-    const cakeBottom = rect.height * 0.92;
+  function moveSlice(clientX, clientY) {
+    if (!isSlicingCake || cakeHasBeenCut) return;
+    sliceMinX = Math.min(sliceMinX, clientX);
+    sliceMaxX = Math.max(sliceMaxX, clientX);
 
-    if (relX >= cakeLeft && relX <= cakeRight && relY >= cakeTop && relY <= cakeBottom) {
-      sliceMinX = Math.min(sliceMinX, relX);
-      sliceMaxX = Math.max(sliceMaxX, relX);
-      const cutSpan = Math.max(0, sliceMaxX - sliceMinX);
-      const requiredSpan = Math.min(130, rect.width * 0.38);
+    const horizSpan = sliceMaxX - sliceMinX;
+    const totalDist = Math.hypot(clientX - sliceStartX, clientY - sliceStartY);
+    const progressSpan = Math.max(horizSpan, totalDist * 0.85);
 
-      if (sliceTrail) {
-        sliceTrail.style.width = `${Math.min(230, cutSpan * 1.5)}px`;
-      }
+    if (sliceTrail) {
+      sliceTrail.style.width = `${Math.min(230, progressSpan * 2.4)}px`;
+    }
 
-      const now = Date.now();
-      if (now - lastSparkTime > 70 && cutSpan > 10) {
-        lastSparkTime = now;
-        launchConfetti(clientX, clientY, 6);
-      }
+    const now = Date.now();
+    if (now - lastSparkTime > 65 && progressSpan > 8) {
+      lastSparkTime = now;
+      launchConfetti(clientX, clientY, 6);
+    }
 
-      if (cutSpan >= requiredSpan) {
-        completeCakeCut();
-      }
+    // Responsive 65px swipe threshold so ANY natural iPhone swipe cuts smoothly!
+    if (progressSpan >= 65) {
+      completeCakeCut();
     }
   }
 
-  function onCakeDown(clientX, clientY) {
-    if (cakeHasBeenCut) return;
-    isSlicingCake = true;
-    sliceMinX = Infinity;
-    sliceMaxX = -Infinity;
-    cakeStage.classList.add("dragging");
-    trackFingerSlice(clientX, clientY);
-  }
-
-  function onCakeMove(clientX, clientY) {
-    if (!isSlicingCake || cakeHasBeenCut) return;
-    trackFingerSlice(clientX, clientY);
-  }
-
-  function onCakeEnd() {
+  function endSlice() {
     if (!isSlicingCake) return;
     isSlicingCake = false;
     cakeStage.classList.remove("dragging");
@@ -681,50 +665,41 @@
     }
   }
 
-  cakeStage.addEventListener("pointerdown", (e) => {
+  // Dedicated Touch Events (iPhone Safari & Android) — zero pointer-event double-firing!
+  cakeStage.addEventListener("touchstart", (e) => {
+    if (cakeHasBeenCut || e.touches.length !== 1 || e.target.closest("#candlesRow")) return;
+    e.preventDefault();
+    beginSlice(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  cakeStage.addEventListener("touchmove", (e) => {
+    if (!isSlicingCake || cakeHasBeenCut || e.touches.length !== 1) return;
+    e.preventDefault();
+    moveSlice(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  cakeStage.addEventListener("touchend", endSlice, { passive: true });
+  cakeStage.addEventListener("touchcancel", endSlice, { passive: true });
+
+  // Desktop Mouse Events
+  cakeStage.addEventListener("mousedown", (e) => {
     if (cakeHasBeenCut || e.target.closest("#candlesRow")) return;
     e.preventDefault();
-    onCakeDown(e.clientX, e.clientY);
+    beginSlice(e.clientX, e.clientY);
   });
 
-  cakeStage.addEventListener("pointermove", (e) => {
+  window.addEventListener("mousemove", (e) => {
     if (!isSlicingCake || cakeHasBeenCut) return;
-    e.preventDefault();
-    onCakeMove(e.clientX, e.clientY);
+    moveSlice(e.clientX, e.clientY);
   });
 
-  cakeStage.addEventListener("pointerup", onCakeEnd);
-  cakeStage.addEventListener("pointercancel", onCakeEnd);
-
-  cakeStage.addEventListener(
-    "touchstart",
-    (e) => {
-      if (cakeHasBeenCut || e.touches.length !== 1 || e.target.closest("#candlesRow")) return;
-      e.preventDefault();
-      onCakeDown(e.touches[0].clientX, e.touches[0].clientY);
-    },
-    { passive: false }
-  );
-
-  cakeStage.addEventListener(
-    "touchmove",
-    (e) => {
-      if (!isSlicingCake || cakeHasBeenCut || e.touches.length !== 1) return;
-      e.preventDefault();
-      onCakeMove(e.touches[0].clientX, e.touches[0].clientY);
-    },
-    { passive: false }
-  );
-
-  cakeStage.addEventListener("touchend", onCakeEnd, { passive: true });
+  window.addEventListener("mouseup", endSlice);
 
   if (relightCakeBtn) {
     relightCakeBtn.addEventListener("click", () => {
       cakeHasBeenCut = false;
       candlesBlownOut = false;
       isSlicingCake = false;
-      sliceMinX = Infinity;
-      sliceMaxX = -Infinity;
       cakeStage.classList.remove("dragging", "cut", "candles-out");
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
