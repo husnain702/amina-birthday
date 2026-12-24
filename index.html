@@ -97,20 +97,71 @@
 
 
   <!-- =========================================================
-       DARK ROMANTIC ROOM — TURN ON THE LIGHTS INTERACTION
+       STAGE 2: ROMANTIC GREETING CARD (OPENS AFTER "Open Your Surprise")
        ========================================================= -->
-  <section id="darkRoomOverlay" class="dark-room-overlay" role="dialog" aria-modal="true" aria-label="Turn On The Room Lights">
-    <div class="room-light-bloom" id="roomLightBloom" aria-hidden="true"></div>
-    <div class="room-unlit-lights" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <section id="greetingCardStage" class="stage-overlay greeting-stage" role="dialog" aria-modal="true" aria-label="Birthday Greeting Card">
+    <div class="greeting-card glass-card">
+      <div class="greeting-seal" aria-hidden="true">♥</div>
+      <span class="section-tag">30 DECEMBER ❤️</span>
+      <h2 class="greeting-heading">Happy Birthday Begum G! ❤️🎂</h2>
+      <div class="rose-divider small-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      <p class="greeting-nicknames">Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘</p>
+      <p class="greeting-body">
+        Every moment with you is my favourite blessing. May Allah fill your life with endless joy, love, and smiles today &amp; forever.
+      </p>
+      <p class="greeting-tagline">Tumhari Ki Jaan, Meri Jaan ❤️</p>
+      <p class="greeting-sign">With Endless Love, Your Husband ❤️</p>
+      <div class="stage-action-wrap">
+        <button type="button" id="greetingNextBtn" class="btn-luxury btn-glow">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span>Next →</span>
+        </button>
+      </div>
     </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: DARK ROMANTIC BIRTHDAY ROOM (TEDDY BEARS, RED ROSES & LIGHTS)
+       ========================================================= -->
+  <section id="darkRoomOverlay" class="dark-room-overlay" role="dialog" aria-modal="true" aria-label="Birthday Room">
+    <div class="room-light-bloom" id="roomLightBloom" aria-hidden="true"></div>
+
+    <!-- Top Fairy Lights & Hanging Hearts -->
+    <div class="room-unlit-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="room-top-hearts" aria-hidden="true">
+      <span>❤️</span><span>🌹</span><span>✨</span><span>🌹</span><span>❤️</span>
+    </div>
+
+    <!-- Side & Bottom Romantic Decorations (Teddy Bears, Red Roses, Glowing Hearts — Clean Centre!) -->
+    <div class="room-decor room-decor-left" aria-hidden="true">
+      <img src="teddy.png" alt="" class="room-teddy" />
+      <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
+    </div>
+    <div class="room-decor room-decor-right" aria-hidden="true">
+      <img src="teddy.png" alt="" class="room-teddy room-teddy-mirror" />
+      <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
+    </div>
+    <div class="room-bottom-garland" aria-hidden="true">
+      <span>🌹</span><span>❤️</span><span>✨</span><span>🌹</span><span>❤️</span>
+    </div>
+
+    <!-- Clean Unobstructed Centre Content -->
     <div class="dark-room-inner">
-      <div class="room-candle-icon" aria-hidden="true">🕯️</div>
+      <div class="room-candle-icon" id="roomCandleIcon" aria-hidden="true">🕯️</div>
       <p class="dark-room-kicker">30 DECEMBER ❤️</p>
-      <h2 class="dark-room-title">A Special Celebration Awaits Inside…</h2>
+      <h2 class="dark-room-title" id="darkRoomTitle">The Room Is Waiting For You</h2>
+      <p class="dark-room-sub" id="darkRoomSub">Tap below to illuminate your birthday surprise ✨</p>
+
       <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
         <span class="btn-shimmer" aria-hidden="true"></span>
-        <span>The Room Is Waiting For You – Turn On The Lights</span>
+        <span>Turn On The Lights</span>
+      </button>
+
+      <button type="button" id="enterCakeBtn" class="btn-luxury btn-glow hidden">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span>Next →</span>
       </button>
     </div>
   </section>
@@ -148,7 +199,7 @@
   <main id="mainExperience" class="main-experience">
 
     <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
-    <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
+    <section class="story-section section-cake cake-hidden" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
         <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
@@ -226,12 +277,46 @@
           <div class="cake-actions">
             <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow hidden">
               <span class="btn-shimmer" aria-hidden="true"></span>
-              <span>See Your Surprises ❤️</span>
+              <span>Next →</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
               Light Candles Again ✨
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: SPECIAL DEEP RED ROSES BOUQUET ("Meri Amina" Ribbon) -->
+    <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
+      <div class="section-inner bouquet-inner">
+        <span class="section-tag reveal-up">A Special Birthday Gift</span>
+        <h2 class="section-heading reveal-up">Red Roses For My Beautiful Queen 🌹</h2>
+        <p class="section-lead reveal-up">Fresh deep red roses wrapped with love — just for my Meri Amina.</p>
+
+        <div class="bouquet-frame-wrap reveal-up">
+          <div class="portrait-frame bouquet-frame">
+            <span class="corner-ornament tl" aria-hidden="true"></span>
+            <span class="corner-ornament tr" aria-hidden="true"></span>
+            <span class="corner-ornament bl" aria-hidden="true"></span>
+            <span class="corner-ornament br" aria-hidden="true"></span>
+            <div class="bouquet-viewport">
+              <img
+                src="bouquet.jpg"
+                alt="Luxury deep red roses bouquet wrapped in red paper with Meri Amina written on the satin ribbon"
+                class="bouquet-img"
+                loading="eager"
+              />
+            </div>
+          </div>
+          <p class="bouquet-caption">For You, <span>Meri Amina</span> — With All My Heart ❤️</p>
+        </div>
+
+        <div class="stage-action-wrap reveal-up">
+          <button type="button" id="bouquetNextStepBtn" class="btn-luxury btn-glow">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span>Next Step →</span>
+          </button>
         </div>
       </div>
     </section>
@@ -394,34 +479,7 @@
       </div>
     </section>
 
-    <!-- SPECIAL FLOWER BOUQUET SURPRISE ("Meri Amina" Ribbon) -->
-    <section class="story-section section-bouquet" id="bouquet" data-title="Flowers For You">
-      <div class="section-inner bouquet-inner">
-        <span class="section-tag reveal-up">A Special Birthday Bouquet</span>
-        <h2 class="section-heading reveal-up">Flowers For My Beautiful Queen 💐</h2>
-        <p class="section-lead reveal-up">Fresh blush roses tied with love — just for my Meri Amina.</p>
-
-        <div class="bouquet-frame-wrap reveal-up">
-          <div class="portrait-frame bouquet-frame">
-            <span class="corner-ornament tl" aria-hidden="true"></span>
-            <span class="corner-ornament tr" aria-hidden="true"></span>
-            <span class="corner-ornament bl" aria-hidden="true"></span>
-            <span class="corner-ornament br" aria-hidden="true"></span>
-            <div class="bouquet-viewport">
-              <img
-                src="bouquet.jpg"
-                alt="Luxury blush pink and white rose bouquet with Meri Amina written on the satin ribbon"
-                class="bouquet-img"
-                loading="lazy"
-              />
-            </div>
-          </div>
-          <p class="bouquet-caption">For You, <span>Meri Amina</span> — With All My Heart ❤️</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
+<!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
     <section class="story-section section-finale" id="finale" data-title="Forever Yours">
       <div class="finale-glow" aria-hidden="true"></div>
       <div class="section-inner finale-inner">

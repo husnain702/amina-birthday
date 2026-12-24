@@ -2482,3 +2482,229 @@ body.locked {
     padding: 10px;
   }
 }
+
+
+/* ==========================================================================
+   STAGE 2: ROMANTIC GREETING CARD & STAGE 3: DECORATED BIRTHDAY ROOM
+   ========================================================================== */
+
+.stage-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
+  background: radial-gradient(circle at 50% 35%, rgba(255, 250, 252, 0.96) 0%, rgba(250, 218, 221, 0.96) 60%, rgba(245, 194, 208, 0.98) 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.stage-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.greeting-card {
+  max-width: 480px;
+  width: 100%;
+  padding: clamp(24px, 5vw, 38px) clamp(20px, 5vw, 34px);
+  text-align: center;
+  border: 1.5px solid rgba(212, 175, 106, 0.6);
+  transform: scale(0.88) translateY(24px);
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.stage-overlay.active .greeting-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.greeting-seal {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3b5c7, #d4a66a);
+  color: #ffffff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(198, 134, 140, 0.35);
+}
+
+.greeting-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6vw, 2.35rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+
+.greeting-nicknames {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.06rem, 3.6vw, 1.24rem);
+  color: var(--rose-gold-deep);
+  margin-bottom: 10px;
+}
+
+.greeting-body {
+  font-size: clamp(0.92rem, 2.9vw, 1.02rem);
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.greeting-tagline {
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 5.4vw, 2.15rem);
+  color: var(--rose-gold-deep);
+  margin: 4px 0;
+}
+
+.greeting-sign {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.stage-action-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* Decorated Dark Romantic Room — Never Overlaps Centre Text/Button! */
+.dark-room-overlay.lights-on {
+  background: radial-gradient(circle at 50% 42%, #fff5e8 0%, #fce0e7 48%, #f2bccb 100%);
+  transition: background 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.dark-room-overlay.lights-on .dark-room-inner {
+  opacity: 1;
+  transform: none;
+}
+
+.dark-room-overlay.lights-on .dark-room-title {
+  color: var(--ink-primary);
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.85);
+}
+
+.dark-room-overlay.lights-on .dark-room-sub {
+  color: var(--ink-secondary);
+}
+
+.dark-room-overlay.lights-on .dark-room-kicker {
+  color: var(--rose-gold-deep);
+}
+
+.dark-room-sub {
+  font-size: 0.9rem;
+  color: rgba(255, 232, 238, 0.78);
+  margin-top: -6px;
+}
+
+.room-top-hearts {
+  position: absolute;
+  top: calc(44px + var(--safe-top));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.15rem;
+  opacity: 0.18;
+  transition: opacity 1.3s ease, transform 1.3s ease;
+  pointer-events: none;
+}
+
+.dark-room-overlay.lights-on .room-top-hearts {
+  opacity: 0.95;
+  transform: translateY(4px);
+}
+
+.room-decor {
+  position: absolute;
+  bottom: calc(22px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  filter: brightness(0.24) saturate(0.7);
+  opacity: 0.55;
+  transform: translateY(10px) scale(0.94);
+  transition: filter 1.5s ease, opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.room-decor-left { left: 10px; }
+.room-decor-right { right: 10px; }
+
+.dark-room-overlay.lights-on .room-decor {
+  filter: brightness(1) saturate(1.05) drop-shadow(0 12px 24px rgba(158, 92, 102, 0.3));
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.room-teddy {
+  width: clamp(92px, 24vw, 156px);
+  height: auto;
+  display: block;
+}
+
+.room-teddy-mirror {
+  transform: scaleX(-1);
+}
+
+.room-rose-cluster {
+  font-size: clamp(0.95rem, 3vw, 1.25rem);
+  letter-spacing: 0.25em;
+}
+
+.room-bottom-garland {
+  position: absolute;
+  bottom: calc(10px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  font-size: 1rem;
+  opacity: 0.2;
+  transition: opacity 1.3s ease;
+  pointer-events: none;
+}
+
+.dark-room-overlay.lights-on .room-bottom-garland {
+  opacity: 0.92;
+}
+
+/* Keep centre content comfortably above bottom teddy bears on small iPhones */
+.dark-room-inner {
+  margin-bottom: clamp(68px, 14vh, 110px);
+  padding: 0 8px;
+}
+
+/* Stage 5: Standalone Red Roses Bouquet Stage */
+.section-bouquet.bouquet-hidden {
+  display: none;
+}
+
+.section-bouquet.bouquet-visible {
+  display: flex;
+  min-height: 100dvh;
+  padding: calc(46px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+  animation: pageFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

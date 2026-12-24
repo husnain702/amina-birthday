@@ -27,8 +27,16 @@
   const envelope = document.getElementById("envelope");
   const openSurpriseBtn = document.getElementById("openSurpriseBtn");
 
+  const greetingCardStage = document.getElementById("greetingCardStage");
+  const greetingNextBtn = document.getElementById("greetingNextBtn");
   const darkRoomOverlay = document.getElementById("darkRoomOverlay");
   const turnOnLightsBtn = document.getElementById("turnOnLightsBtn");
+  const enterCakeBtn = document.getElementById("enterCakeBtn");
+  const darkRoomTitle = document.getElementById("darkRoomTitle");
+  const darkRoomSub = document.getElementById("darkRoomSub");
+  const roomCandleIcon = document.getElementById("roomCandleIcon");
+  const bouquetStage = document.getElementById("bouquetStage");
+  const bouquetNextStepBtn = document.getElementById("bouquetNextStepBtn");
 
   const cakeSection = document.getElementById("cake");
   const restOfSurprises = document.getElementById("restOfSurprises");
@@ -478,7 +486,8 @@
   musicMuteBtn.addEventListener("click", toggleMute);
 
   // ========================================================================
-  // 4. ORIGINAL 3D ENVELOPE -> DARK ROMANTIC ROOM -> TURN ON THE LIGHTS -> CAKE
+  // 4. ENVELOPE -> GREETING CARD -> DARK ROOM -> TURN ON LIGHTS -> CAKE
+  //    (EVERY STEP WAITS FOR AMINA'S CLICK — ZERO AUTO-SKIPPING!)
   // ========================================================================
   openSurpriseBtn.addEventListener("click", () => {
     if (isOpened) return;
@@ -496,32 +505,53 @@
     setTimeout(() => launchConfetti(cx, cy, 75), 320);
     setTimeout(() => launchFirework(cx, cy - 40), 520);
 
-    // Reveal the Dark Romantic Room after the envelope opens
+    // Show Stage 2: Romantic Greeting Card (stays open until Next is clicked!)
     setTimeout(() => {
       openingOverlay.classList.add("dismissed");
       musicPlayerEl.classList.add("visible");
-      if (darkRoomOverlay) {
-        darkRoomOverlay.classList.add("active");
+      if (greetingCardStage) {
+        greetingCardStage.classList.add("active");
       }
     }, 1500);
   });
 
+  // Greeting Card "Next →" -> Stage 3: Dark Romantic Room
+  if (greetingNextBtn && greetingCardStage && darkRoomOverlay) {
+    greetingNextBtn.addEventListener("click", () => {
+      greetingCardStage.classList.remove("active");
+      darkRoomOverlay.classList.add("active");
+    });
+  }
+
+  // Dark Room "Turn On The Lights" -> Gradually illuminates room, teddy bears, roses & reveals Next button
   if (turnOnLightsBtn && darkRoomOverlay) {
     turnOnLightsBtn.addEventListener("click", () => {
-      turnOnLightsBtn.disabled = true;
+      turnOnLightsBtn.classList.add("hidden");
       darkRoomOverlay.classList.add("lights-on");
-      launchConfetti(vw / 2, vh * 0.45, 70);
+      if (roomCandleIcon) roomCandleIcon.textContent = "✨";
+      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday Meri Jaan! ❤️";
+      if (darkRoomSub) darkRoomSub.textContent = "Look around — everything is decorated just for you ✨";
+      launchConfetti(vw / 2, vh * 0.42, 80);
       burstBalloons(8);
 
-      // Gradually transition into the illuminated Cake Ceremony
+      // Reveal Next button once lights are warmly illuminated (no auto-skip!)
       setTimeout(() => {
-        darkRoomOverlay.classList.add("dismissed");
-        document.body.classList.remove("locked");
-        if (cakeSection) {
-          cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
-        }
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }, 1550);
+        if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
+      }, 1250);
+    });
+  }
+
+  // Lit Room "Next →" -> Stage 4: Birthday Cake & Candle Ceremony
+  if (enterCakeBtn && darkRoomOverlay) {
+    enterCakeBtn.addEventListener("click", () => {
+      darkRoomOverlay.classList.add("dismissed");
+      darkRoomOverlay.classList.remove("active");
+      document.body.classList.remove("locked");
+      if (cakeSection) {
+        cakeSection.classList.remove("cake-hidden");
+        cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
   }
 
@@ -811,25 +841,41 @@
   }
 
   // ========================================================================
-  // 8. ALL REMAINING SURPRISES ON ONE CONTINUOUS SCROLLING PAGE
+  // 8. CAKE -> SPECIAL RED ROSES BOUQUET -> ONE CONTINUOUS SCROLLING WEBSITE
   // ========================================================================
   let surprisesUnlocked = false;
 
-  function openAllSurprisesPage() {
-    surprisesUnlocked = true;
-    if (cakeSection) cakeSection.classList.add("cake-hidden");
-    if (restOfSurprises) {
-      restOfSurprises.classList.remove("hidden-stage");
-      restOfSurprises.classList.add("stage-visible");
-    }
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
+  // After Cake Ceremony, clicking "Next →" opens Stage 5: Red Roses Bouquet ("Meri Amina")
   if (continueAfterCakeBtn) {
-    continueAfterCakeBtn.addEventListener("click", openAllSurprisesPage);
+    continueAfterCakeBtn.addEventListener("click", () => {
+      if (cakeSection) cakeSection.classList.add("cake-hidden");
+      if (bouquetStage) {
+        bouquetStage.classList.remove("bouquet-hidden");
+        bouquetStage.classList.add("bouquet-visible");
+        bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+      }
+      launchConfetti(vw / 2, vh * 0.36, 55);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
   }
 
-  // "Replay From Top ↑" scrolls smoothly back to top of the surprises page
+  // Clicking "Next Step →" below the Bouquet opens ALL remaining surprises on ONE continuous scrolling page
+  if (bouquetNextStepBtn) {
+    bouquetNextStepBtn.addEventListener("click", () => {
+      surprisesUnlocked = true;
+      if (bouquetStage) {
+        bouquetStage.classList.add("bouquet-hidden");
+        bouquetStage.classList.remove("bouquet-visible");
+      }
+      if (restOfSurprises) {
+        restOfSurprises.classList.remove("hidden-stage");
+        restOfSurprises.classList.add("stage-visible");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  }
+
+  // "Replay From Top ↑" scrolls smoothly back to top of the continuous surprises page
   document.querySelectorAll("[data-goto]").forEach((btn) => {
     btn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
