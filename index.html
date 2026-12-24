@@ -95,6 +95,26 @@
     </div>
   </section>
 
+
+  <!-- =========================================================
+       DARK ROMANTIC ROOM — TURN ON THE LIGHTS INTERACTION
+       ========================================================= -->
+  <section id="darkRoomOverlay" class="dark-room-overlay" role="dialog" aria-modal="true" aria-label="Turn On The Room Lights">
+    <div class="room-light-bloom" id="roomLightBloom" aria-hidden="true"></div>
+    <div class="room-unlit-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="dark-room-inner">
+      <div class="room-candle-icon" aria-hidden="true">🕯️</div>
+      <p class="dark-room-kicker">30 DECEMBER ❤️</p>
+      <h2 class="dark-room-title">A Special Celebration Awaits Inside…</h2>
+      <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span>The Room Is Waiting For You – Turn On The Lights</span>
+      </button>
+    </div>
+  </section>
+
   <!-- =========================================================
        FLOATING LUXURY MUSIC PLAYER ("Ishqa — Dar-E-Nijaat")
        ========================================================= -->
@@ -120,27 +140,7 @@
     </div>
   </aside>
 
-  <!-- =========================================================
-       FLOATING SECTION NAVIGATION ARROWS & PROGRESS INDICATOR
-       ========================================================= -->
-  <button type="button" id="navPrev" class="nav-arrow nav-prev" aria-label="Previous Section" title="Previous Section (←)">
-    <span aria-hidden="true">←</span>
-  </button>
-  <button type="button" id="navNext" class="nav-arrow nav-next" aria-label="Next Section" title="Next Section (→)">
-    <span aria-hidden="true">→</span>
-  </button>
 
-  <nav id="progressNav" class="progress-nav" aria-label="Section Progress">
-    <span class="progress-label" id="progressLabel">1 / 6 • Cake Ceremony</span>
-    <div class="progress-dots" id="progressDots" role="tablist">
-      <button type="button" class="progress-dot active" data-index="0" aria-label="Cake Cutting"></button>
-      <button type="button" class="progress-dot" data-index="1" aria-label="Birthday Hero"></button>
-      <button type="button" class="progress-dot" data-index="2" aria-label="Amina's Photo"></button>
-      <button type="button" class="progress-dot" data-index="3" aria-label="Birthday Wish"></button>
-      <button type="button" class="progress-dot" data-index="4" aria-label="Why You Are Special"></button>
-      <button type="button" class="progress-dot" data-index="5" aria-label="Final Celebration"></button>
-    </div>
-  </nav>
 
   <!-- =========================================================
        MAIN BIRTHDAY EXPERIENCE (NORMAL VERTICAL SCROLL + SWIPE)
@@ -148,30 +148,21 @@
   <main id="mainExperience" class="main-experience">
 
     <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
-    <section class="story-section section-cake active-page" id="cake" data-title="Cake Ceremony">
+    <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
         <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
-        <p class="section-lead reveal-up" id="cakeInstruction">Tap the candles to blow them out, then drag your finger across the cake to cut it ✨</p>
+        <p class="section-lead reveal-up" id="cakeInstruction">Swipe your finger across the cake to cut it, then tap the candles to blow them out ✨</p>
 
         <div class="cake-card glass-card reveal-up" id="cakeCard">
           <div class="cake-stage" id="cakeStage">
-            <!-- Realistic Draggable Rose-Gold & Silver Cake Knife -->
-            <div class="cake-knife interactive-knife" id="cakeKnife" aria-label="Drag knife across cake to cut">
-              <div class="knife-blade">
-                <span class="blade-shine"></span>
-              </div>
-              <div class="knife-bolster"></div>
-              <div class="knife-handle"></div>
-            </div>
-
-            <!-- Subtle Drag Guide Across Cake -->
+            <!-- Subtle Touch Swipe Guide Across Cake (No Knife / No Cut Button) -->
             <div class="cut-guide" id="cutGuide" aria-hidden="true">
               <span class="cut-guide-line"></span>
-              <span class="cut-guide-pill" id="cutGuidePill">1. Tap candles 🕯️ • 2. Drag knife across cake 🔪</span>
+              <span class="cut-guide-pill" id="cutGuidePill">Swipe your finger across the cake ✨</span>
             </div>
 
-            <!-- Live Slice Trail Progress Bar -->
+            <!-- Live Shimmer Slice Trail Following Finger Touch -->
             <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
 
             <!-- VIP Couture 3-Tier Pink, White & Champagne-Gold Birthday Cake -->
@@ -214,7 +205,7 @@
                 <div class="pearl-band"></div>
               </div>
 
-              <!-- Slice Reveal Overlay -->
+              <!-- Slice Reveal Glow -->
               <div class="cake-cut-glow" aria-hidden="true"></div>
 
               <!-- Ornate Rose-Gold Pedestal Stand -->
@@ -226,16 +217,16 @@
             </div>
           </div>
 
-          <!-- Celebration Banner revealed after cutting -->
+          <!-- Celebration Banner revealed after cake cutting & candle blowing -->
           <div class="cake-celebration-msg" id="cakeCelebrationMsg" aria-live="polite">
             <p class="celebration-script">Happy Birthday Meri Jaan! ❤️</p>
             <p class="celebration-sub">May every single wish in your heart come true today &amp; always. Ameen! ✨</p>
           </div>
 
           <div class="cake-actions">
-            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow page-next-btn hidden" data-goto="1">
+            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow hidden">
               <span class="btn-shimmer" aria-hidden="true"></span>
-              <span>Next →</span>
+              <span>See Your Surprises ❤️</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
               Light Candles Again ✨
@@ -245,6 +236,8 @@
       </div>
     </section>
 
+    <!-- ALL REMAINING SURPRISES ON ONE CONTINUOUS SCROLLING PAGE -->
+    <div id="restOfSurprises" class="rest-of-surprises hidden-stage">
     <!-- SECTION 1: BIRTHDAY DATE & HERO -->
     <section class="story-section section-hero" id="hero" data-title="Welcome">
       <div class="section-inner hero-inner">
@@ -267,12 +260,6 @@
         </p>
 
         <p class="romantic-tagline reveal-up">Tumhari Ki Jaan, Meri Jaan ❤️</p>
-
-        <div class="hero-cta-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="2">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -336,13 +323,6 @@
             <p class="photo-caption-sub">Alhamdulillah, I Found My Happiness In You.</p>
           </div>
         </div>
-
-
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="3">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -371,13 +351,6 @@
 
           <p class="wish-signature" id="wishSignature">With Endless Love, Your Husband ❤️</p>
         </article>
-
-
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="4">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -418,12 +391,32 @@
             <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
           </article>
         </div>
+      </div>
+    </section>
 
+    <!-- SPECIAL FLOWER BOUQUET SURPRISE ("Meri Amina" Ribbon) -->
+    <section class="story-section section-bouquet" id="bouquet" data-title="Flowers For You">
+      <div class="section-inner bouquet-inner">
+        <span class="section-tag reveal-up">A Special Birthday Bouquet</span>
+        <h2 class="section-heading reveal-up">Flowers For My Beautiful Queen 💐</h2>
+        <p class="section-lead reveal-up">Fresh blush roses tied with love — just for my Meri Amina.</p>
 
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="5">
-            <span>Next →</span>
-          </button>
+        <div class="bouquet-frame-wrap reveal-up">
+          <div class="portrait-frame bouquet-frame">
+            <span class="corner-ornament tl" aria-hidden="true"></span>
+            <span class="corner-ornament tr" aria-hidden="true"></span>
+            <span class="corner-ornament bl" aria-hidden="true"></span>
+            <span class="corner-ornament br" aria-hidden="true"></span>
+            <div class="bouquet-viewport">
+              <img
+                src="bouquet.jpg"
+                alt="Luxury blush pink and white rose bouquet with Meri Amina written on the satin ribbon"
+                class="bouquet-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <p class="bouquet-caption">For You, <span>Meri Amina</span> — With All My Heart ❤️</p>
         </div>
       </div>
     </section>
@@ -456,6 +449,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Full-Screen Photo Lightbox -->
