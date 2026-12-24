@@ -43,23 +43,47 @@
   <audio id="localAudio" preload="none" loop playsinline></audio>
 
   <!-- =========================================================
-       OPENING SURPRISE SPLASH (CLEAN, NO VIP INVITATION)
+       MAGICAL OPENING SURPRISE (3D PINK ENVELOPE + SATIN RIBBON)
        ========================================================= -->
   <section id="openingOverlay" class="opening-overlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise">
     <div class="opening-backdrop-glow" aria-hidden="true"></div>
 
     <div class="opening-inner">
-      <div class="date-badge opening-date-pill">
-        <span class="badge-ornament" aria-hidden="true">✦</span>
-        <span>30 DECEMBER ❤️</span>
-        <span class="badge-ornament" aria-hidden="true">✦</span>
-      </div>
-
+      <p class="opening-kicker">30 DECEMBER ❤️</p>
       <h1 class="opening-title">Something Beautiful Is Waiting For You…</h1>
       <p class="opening-subtitle">To My Most Favourite Person ❤️</p>
 
-      <div class="opening-heart-emblem" aria-hidden="true">
-        <span>❤️</span>
+      <!-- 3D Luxury Pink Envelope with Satin Ribbon -->
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-aura" aria-hidden="true"></div>
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Inner Birthday Card Rising Out -->
+          <div class="envelope-letter">
+            <div class="letter-foil-border">
+              <span class="letter-date">30 DECEMBER ❤️</span>
+              <span class="letter-script">Happy Birthday</span>
+              <span class="letter-name">Begum G!</span>
+            </div>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Satin Ribbon & Bow -->
+          <div class="ribbon-wrap" id="ribbonWrap">
+            <div class="ribbon-band ribbon-horizontal"></div>
+            <div class="ribbon-band ribbon-vertical"></div>
+            <div class="ribbon-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-tail tail-left"></span>
+              <span class="bow-tail tail-right"></span>
+              <span class="wax-seal" aria-hidden="true">A ♥</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button type="button" id="openSurpriseBtn" class="btn-luxury btn-glow">
@@ -67,7 +91,7 @@
         <span>Open Your Surprise ❤️</span>
       </button>
 
-      <p class="opening-hint">Tap to begin with music 🎶</p>
+      <p class="opening-hint">Tap to untie the ribbon &amp; begin with music 🎶</p>
     </div>
   </section>
 
@@ -124,7 +148,7 @@
   <main id="mainExperience" class="main-experience">
 
     <!-- SECTION 1: INTERACTIVE MANUAL CAKE CUTTING (IMMEDIATELY AFTER OPENING!) -->
-    <section class="story-section section-cake active-page" id="cake" data-title="Cake Ceremony">
+    <section class="story-section section-cake" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
         <span class="section-tag reveal-up">30 DECEMBER ❤️ • First Surprise</span>
         <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
@@ -203,7 +227,7 @@
           </div>
 
           <div class="cake-actions">
-            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-soft hidden" data-goto="1">
+            <button type="button" id="continueAfterCakeBtn" class="btn-luxury btn-glow hidden">
               <span>Next →</span>
             </button>
             <button type="button" id="relightCakeBtn" class="btn-ghost hidden">
@@ -214,6 +238,8 @@
       </div>
     </section>
 
+    <!-- ALL REMAINING SURPRISES ON ONE SCROLLABLE PAGE (SHOWN AFTER CLICKING "Next →" ON CAKE) -->
+    <div id="restOfSurprises" class="rest-of-surprises hidden-stage">
     <!-- SECTION 1: BIRTHDAY DATE & HERO -->
     <section class="story-section section-hero" id="hero" data-title="Welcome">
       <div class="section-inner hero-inner">
@@ -238,9 +264,10 @@
         <p class="romantic-tagline reveal-up">Tumhari Ki Jaan, Meri Jaan ❤️</p>
 
         <div class="hero-cta-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="2">
-            <span>Next →</span>
+          <button type="button" class="btn-luxury btn-soft" data-goto="2">
+            <span>See Your Photos &amp; Wishes ❤️</span>
           </button>
+          <span class="swipe-cue">Scroll down, tap arrows, or swipe ← →</span>
         </div>
       </div>
     </section>
@@ -306,11 +333,6 @@
           </div>
         </div>
 
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="3">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -340,11 +362,6 @@
           <p class="wish-signature" id="wishSignature">With Endless Love, Your Husband ❤️</p>
         </article>
 
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="4">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -386,11 +403,6 @@
           </article>
         </div>
 
-        <div class="page-next-wrap reveal-up">
-          <button type="button" class="btn-luxury btn-soft page-next-btn" data-goto="5">
-            <span>Next →</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -422,6 +434,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Full-Screen Photo Lightbox -->

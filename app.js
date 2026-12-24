@@ -24,6 +24,9 @@
 
   // DOM Elements
   const openingOverlay = document.getElementById("openingOverlay");
+  const envelope = document.getElementById("envelope");
+  const cakeSection = document.getElementById("cake");
+  const restOfSurprises = document.getElementById("restOfSurprises");
   const openSurpriseBtn = document.getElementById("openSurpriseBtn");
 
   const musicPlayerEl = document.getElementById("musicPlayer");
@@ -475,28 +478,38 @@
   musicMuteBtn.addEventListener("click", toggleMute);
 
   // ========================================================================
-  // 4. OPENING SURPRISE SEQUENCE (DIRECTLY TO PAGE 1: CAKE CEREMONY)
+  // 4. MAGICAL 3D ENVELOPE OPENING -> DIRECTLY TO STANDALONE CAKE PAGE
   // ========================================================================
+  let surprisesUnlocked = false;
+
   openSurpriseBtn.addEventListener("click", () => {
     if (isOpened) return;
     isOpened = true;
 
-    // Start Ishqa right at 1:30 inside the click gesture for iPhone Safari
+    // Start Ishqa at 1:30 inside the click gesture for iPhone Safari
     startMusic();
 
     openSurpriseBtn.disabled = true;
-    launchConfetti(vw / 2, vh * 0.45, 70);
+    if (envelope) envelope.classList.add("opening");
 
+    // Sparkles & hearts burst from envelope center
+    const rect = envelope ? envelope.getBoundingClientRect() : { left: vw / 2, top: vh / 2, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    setTimeout(() => launchConfetti(cx, cy, 75), 320);
+    setTimeout(() => launchFirework(cx, cy - 40), 520);
+
+    // Transition directly into the Standalone Cake Ceremony screen
     setTimeout(() => {
       openingOverlay.classList.add("dismissed");
       document.body.classList.remove("locked");
       musicPlayerEl.classList.add("visible");
-      navPrev.classList.add("visible");
-      navNext.classList.add("visible");
-      progressNav.classList.add("visible");
-      goToSection(0);
+      if (cakeSection) {
+        cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+      }
       burstBalloons(6);
-    }, 450);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, 1550);
   });
 
   // ========================================================================
@@ -782,30 +795,52 @@
     navNext.classList.toggle("disabled", currentSectionIndex === sections.length - 1);
   }
 
-  function activatePageReveal(sectionEl) {
-    sectionEl.querySelectorAll(".reveal-up").forEach((el) => {
-      el.classList.add("in-view");
-    });
-
-    if (sectionEl.id === "wish") {
-      animateWishLetter();
+  function openAllRemainingSurprises() {
+    surprisesUnlocked = true;
+    if (cakeSection) cakeSection.classList.add("cake-hidden");
+    if (restOfSurprises) {
+      restOfSurprises.classList.remove("hidden-stage");
+      restOfSurprises.classList.add("stage-visible");
     }
+    navPrev.classList.add("visible");
+    navNext.classList.add("visible");
+    progressNav.classList.add("visible");
+    updateNavUI(1);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
-    if (sectionEl.id === "finale") {
-      startFinaleFireworks();
-    } else if (finaleInterval) {
-      stopFinaleFireworks();
+  function showCakeStageAgain() {
+    surprisesUnlocked = false;
+    if (restOfSurprises) {
+      restOfSurprises.classList.add("hidden-stage");
+      restOfSurprises.classList.remove("stage-visible");
     }
+    if (cakeSection) {
+      cakeSection.classList.remove("cake-hidden");
+      cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+    }
+    navPrev.classList.remove("visible");
+    navNext.classList.remove("visible");
+    progressNav.classList.remove("visible");
+    updateNavUI(0);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  if (continueAfterCakeBtn) {
+    continueAfterCakeBtn.addEventListener("click", openAllRemainingSurprises);
   }
 
   function goToSection(index) {
     const clamped = Math.max(0, Math.min(sections.length - 1, index));
-    sections.forEach((sec, i) => {
-      sec.classList.toggle("active-page", i === clamped);
-    });
+    if (clamped === 0) {
+      showCakeStageAgain();
+      return;
+    }
+    if (!surprisesUnlocked) {
+      openAllRemainingSurprises();
+    }
+    sections[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
     updateNavUI(clamped);
-    window.scrollTo({ top: 0, behavior: "instant" });
-    activatePageReveal(sections[clamped]);
   }
 
   navPrev.addEventListener("click", () => goToSection(currentSectionIndex - 1));
@@ -819,9 +854,9 @@
     btn.addEventListener("click", () => goToSection(Number(btn.dataset.goto)));
   });
 
-  // Keyboard arrow navigation
+  // Keyboard arrow navigation (when on remaining surprises page)
   window.addEventListener("keydown", (e) => {
-    if (!isOpened || !photoLightbox.hidden) {
+    if (!isOpened || !surprisesUnlocked || !photoLightbox.hidden) {
       if (e.key === "Escape" && !photoLightbox.hidden) closeLightbox();
       return;
     }
@@ -829,7 +864,7 @@
     if (e.key === "ArrowLeft") goToSection(currentSectionIndex - 1);
   });
 
-  // Safe Touch Swipe between separate pages (never interferes with vertical scroll, photo swipe, or cake cutting)
+  // Safe Touch Swipe (only on remaining surprises page, never interferes with vertical scroll or cake cutting)
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
@@ -838,7 +873,7 @@
   document.addEventListener(
     "touchstart",
     (e) => {
-      if (!isOpened || e.touches.length !== 1) return;
+      if (!isOpened || !surprisesUnlocked || e.touches.length !== 1) return;
       touchInsideGallery = Boolean(e.target.closest("#portraitFrame") || e.target.closest("#cakeStage"));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
@@ -850,7 +885,7 @@
   document.addEventListener(
     "touchend",
     (e) => {
-      if (!isOpened || touchInsideGallery || !photoLightbox.hidden || e.changedTouches.length !== 1) return;
+      if (!isOpened || !surprisesUnlocked || touchInsideGallery || !photoLightbox.hidden || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       const dt = Date.now() - touchStartTime;
@@ -858,13 +893,51 @@
       if (dt < 700 && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.65) {
         if (dx < 0 && currentSectionIndex < sections.length - 1) {
           goToSection(currentSectionIndex + 1);
-        } else if (dx > 0 && currentSectionIndex > 0) {
+        } else if (dx > 0 && currentSectionIndex > 1) {
           goToSection(currentSectionIndex - 1);
         }
       }
     },
     { passive: true }
   );
+
+  // IntersectionObserver for smooth scroll reveals, wish letter & finale fireworks
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !surprisesUnlocked) return;
+        const idx = sections.indexOf(entry.target);
+        if (idx > 0) updateNavUI(idx);
+
+        if (entry.target.id === "wish") {
+          animateWishLetter();
+        }
+
+        if (entry.target.id === "finale") {
+          startFinaleFireworks();
+        } else if (finaleInterval) {
+          stopFinaleFireworks();
+        }
+      });
+    },
+    { threshold: 0.38 }
+  );
+
+  sections.forEach((sec) => sectionObserver.observe(sec));
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal-up").forEach((el) => revealObserver.observe(el));
 
   // ========================================================================
   // 9. FINALE FIREWORKS CELEBRATION

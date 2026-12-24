@@ -2076,27 +2076,9 @@ body.locked {
 
 
 /* ==========================================================================
-   SEPARATE SURPRISE PAGES, COMPACT TOP BAR & CLEAN OPENING SPLASH
+   TWO-STAGE FLOW (STANDALONE CAKE FIRST -> ALL REMAINING SURPRISES ON ONE PAGE)
+   & COMPACT TOP BAR SPACING
    ========================================================================== */
-
-.opening-date-pill {
-  margin-bottom: 4px;
-}
-
-.opening-heart-emblem {
-  width: 78px;
-  height: 78px;
-  margin: 8px 0 12px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffffff 0%, #fadadd 60%, #f1b6c5 100%);
-  border: 1.5px solid rgba(212, 175, 106, 0.65);
-  box-shadow: 0 14px 36px rgba(217, 119, 151, 0.32), 0 0 28px rgba(245, 188, 201, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  animation: pulseAura 2.8s ease-in-out infinite;
-}
 
 .romantic-tagline {
   font-family: var(--font-script);
@@ -2107,15 +2089,18 @@ body.locked {
   text-shadow: 0 2px 12px rgba(234, 154, 178, 0.35);
 }
 
-/* Separate Page Architecture: only active page is visible */
-.story-section {
+/* Stage 1: Standalone Cake Page only; Stage 2: All remaining surprises together on one page */
+.rest-of-surprises.hidden-stage {
   display: none;
-  padding: calc(56px + var(--safe-top)) 18px calc(76px + var(--safe-bottom));
-  animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.story-section.active-page {
-  display: flex;
+.section-cake.cake-hidden {
+  display: none;
+}
+
+.rest-of-surprises.stage-visible {
+  display: block;
+  animation: pageFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes pageFadeIn {
@@ -2129,17 +2114,11 @@ body.locked {
   }
 }
 
-.page-next-wrap {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
+/* Compact Top Bar & Tight Section Top Padding */
+.story-section {
+  padding: calc(54px + var(--safe-top)) 18px calc(76px + var(--safe-bottom));
 }
 
-.page-next-btn {
-  min-width: 170px;
-}
-
-/* Compact Top Music Bar & Reduced Top Padding */
 .fairy-lights {
   height: 44px;
 }
@@ -2201,7 +2180,7 @@ body.locked {
 
 @media (max-width: 680px) {
   .story-section {
-    padding: calc(52px + var(--safe-top)) 14px calc(74px + var(--safe-bottom));
+    padding: calc(50px + var(--safe-top)) 14px calc(74px + var(--safe-bottom));
   }
 
   .music-player {
