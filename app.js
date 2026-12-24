@@ -24,7 +24,6 @@
 
   // DOM Elements
   const openingOverlay = document.getElementById("openingOverlay");
-  const envelope = document.getElementById("envelope");
   const openSurpriseBtn = document.getElementById("openSurpriseBtn");
 
   const musicPlayerEl = document.getElementById("musicPlayer");
@@ -476,26 +475,18 @@
   musicMuteBtn.addEventListener("click", toggleMute);
 
   // ========================================================================
-  // 4. OPENING INVITATION SEQUENCE
+  // 4. OPENING SURPRISE SEQUENCE (DIRECTLY TO PAGE 1: CAKE CEREMONY)
   // ========================================================================
   openSurpriseBtn.addEventListener("click", () => {
     if (isOpened) return;
     isOpened = true;
 
-    // Trigger music immediately inside the click gesture for iOS Safari
+    // Start Ishqa right at 1:30 inside the click gesture for iPhone Safari
     startMusic();
 
     openSurpriseBtn.disabled = true;
-    envelope.classList.add("opening");
+    launchConfetti(vw / 2, vh * 0.45, 70);
 
-    // Sparkles & hearts burst from envelope center
-    const rect = envelope.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    setTimeout(() => launchConfetti(cx, cy, 75), 320);
-    setTimeout(() => launchFirework(cx, cy - 40), 520);
-
-    // Transition into the main birthday website
     setTimeout(() => {
       openingOverlay.classList.add("dismissed");
       document.body.classList.remove("locked");
@@ -503,10 +494,9 @@
       navPrev.classList.add("visible");
       navNext.classList.add("visible");
       progressNav.classList.add("visible");
-      updateNavUI(0);
+      goToSection(0);
       burstBalloons(6);
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }, 1550);
+    }, 450);
   });
 
   // ========================================================================
@@ -792,10 +782,30 @@
     navNext.classList.toggle("disabled", currentSectionIndex === sections.length - 1);
   }
 
+  function activatePageReveal(sectionEl) {
+    sectionEl.querySelectorAll(".reveal-up").forEach((el) => {
+      el.classList.add("in-view");
+    });
+
+    if (sectionEl.id === "wish") {
+      animateWishLetter();
+    }
+
+    if (sectionEl.id === "finale") {
+      startFinaleFireworks();
+    } else if (finaleInterval) {
+      stopFinaleFireworks();
+    }
+  }
+
   function goToSection(index) {
     const clamped = Math.max(0, Math.min(sections.length - 1, index));
-    sections[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
+    sections.forEach((sec, i) => {
+      sec.classList.toggle("active-page", i === clamped);
+    });
     updateNavUI(clamped);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    activatePageReveal(sections[clamped]);
   }
 
   navPrev.addEventListener("click", () => goToSection(currentSectionIndex - 1));
@@ -819,7 +829,7 @@
     if (e.key === "ArrowLeft") goToSection(currentSectionIndex - 1);
   });
 
-  // Safe Touch Swipe (never blocks normal vertical scrolling)
+  // Safe Touch Swipe between separate pages (never interferes with vertical scroll, photo swipe, or cake cutting)
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
@@ -845,7 +855,6 @@
       const dy = e.changedTouches[0].clientY - touchStartY;
       const dt = Date.now() - touchStartTime;
 
-      // Require clear horizontal swipe (> 65px, mostly horizontal, under 700ms)
       if (dt < 700 && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.65) {
         if (dx < 0 && currentSectionIndex < sections.length - 1) {
           goToSection(currentSectionIndex + 1);
@@ -856,44 +865,6 @@
     },
     { passive: true }
   );
-
-  // IntersectionObserver for active section progress, reveal animations & finale fireworks
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const idx = sections.indexOf(entry.target);
-        if (idx !== -1) updateNavUI(idx);
-
-        if (entry.target.id === "wish") {
-          animateWishLetter();
-        }
-
-        if (entry.target.id === "finale") {
-          startFinaleFireworks();
-        } else if (finaleInterval) {
-          stopFinaleFireworks();
-        }
-      });
-    },
-    { threshold: 0.42 }
-  );
-
-  sections.forEach((sec) => sectionObserver.observe(sec));
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14 }
-  );
-
-  document.querySelectorAll(".reveal-up").forEach((el) => revealObserver.observe(el));
 
   // ========================================================================
   // 9. FINALE FIREWORKS CELEBRATION
