@@ -425,17 +425,19 @@ function attachSubtle3DTilt(el, maxDeg = 5) {
 function initGsapChoreography() {
   document.querySelectorAll(".gallery-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".scrapbook-card").forEach((c) => attachSubtle3DTilt(c, 5));
+  document.querySelectorAll(".memory-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".reason-card").forEach((c) => attachSubtle3DTilt(c, 4));
 
   if (prefersReducedMotion) return;
 
-  // 1. Main Happy Birthday Wish — Graceful Cinematic Entrance Timeline
+  // 1. Short & Beautiful Birthday Wish — Compact Cinematic Entrance Timeline
+  const shortWishCard = document.querySelector(".short-wish-card");
+  if (shortWishCard) attachSubtle3DTilt(shortWishCard, 4);
   const wishTl = gsap.timeline();
   wishTl
-    .fromTo(".main-wish-cover", { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" })
-    .fromTo(".wish-emblem", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, "-=0.5")
-    .fromTo(".main-wish-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.4")
-    .fromTo(".hero-nicknames-handwritten, .main-wish-quote, .hero-calligraphy-sig, #heroScrollCue", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.35");
+    .fromTo(".short-wish-card", { opacity: 0, y: 28, rotateX: 8, scale: 0.96 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.85, ease: "power3.out" })
+    .fromTo(".short-wish-heading", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, "-=0.45")
+    .fromTo(".short-wish-body, .short-wish-sign, #heroScrollCue", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.14, ease: "power2.out" }, "-=0.35");
 
   // 2. Romantic Photo Gallery Cards — Smooth Depth Reveal While Scrolling
   document.querySelectorAll(".gallery-card").forEach((card, i) => {
@@ -492,7 +494,25 @@ function initGsapChoreography() {
     );
   });
 
-  // 4. Birthday Letter — 3D Wax-Sealed Envelope Entrance & GSAP Opening Timeline
+  // 3B. Our Memories — Elegant Romantic Depth Reveal
+  document.querySelectorAll(".memory-card").forEach((card, i) => {
+    gsap.fromTo(
+      card,
+      { opacity: 0, y: 46, rotateX: 9, scale: 0.94 },
+      {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.85,
+        delay: (i % 2) * 0.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 88%", once: true }
+      }
+    );
+  });
+
+  // 4. Birthday Letter — 3D Wax-Sealed Envelope Entrance & Emotional Text Reveal
   const envStage = document.getElementById("loveEnvelopeStage");
   if (envStage) {
     gsap.fromTo(
@@ -517,7 +537,8 @@ function initGsapChoreography() {
       tl.to(loveEnv, { rotateX: 12, scale: 1.03, duration: 0.25, ease: "power2.out" })
         .to(".love-wax-seal", { scale: 1.45, opacity: 0, duration: 0.35, ease: "back.in(2)" }, "<")
         .to(".love-env-flap", { rotateX: -180, duration: 0.65, ease: "power2.inOut" }, "-=0.15")
-        .to(".love-env-sheet-peek", { y: -64, scale: 1.05, duration: 0.55, ease: "power3.out" }, "-=0.25");
+        .to(".love-env-sheet-peek", { y: -64, scale: 1.05, duration: 0.55, ease: "power3.out" }, "-=0.25")
+        .fromTo("#wishCard .wish-para, #wishSignature", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.14, ease: "power2.out" }, "+=0.15");
     }, { once: true });
   }
 
@@ -536,17 +557,27 @@ function initGsapChoreography() {
     }
   );
 
-  // 6. Final Surprise — Emotional Climax Choreographed Reveal
+  // 6. Outstanding Final Surprise — Dark Cinematic Emotional Climax
   const finaleInner = document.querySelector(".finale-inner");
   if (finaleInner) {
     const climaxTl = gsap.timeline({
-      scrollTrigger: { trigger: "#finale", start: "top 72%", once: true }
+      scrollTrigger: {
+        trigger: "#finale",
+        start: "top 72%",
+        once: true,
+        onEnter: () => {
+          window.dispatchEvent(new CustomEvent("amina:finaleFireworksSalvo"));
+        }
+      }
     });
     climaxTl
-      .fromTo(".finale-crown", { opacity: 0, scale: 0.4, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "back.out(1.7)" })
+      .fromTo(".finale-crown", { opacity: 0, scale: 0.4, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" })
       .fromTo(".finale-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, "-=0.35")
-      .fromTo(".finale-heading", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" }, "-=0.25")
-      .fromTo(".finale-date-line, .finale-promise, .finale-divider, .finale-signature, .finale-actions", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.14, ease: "power2.out" }, "-=0.35");
+      .fromTo(".finale-cinematic-headline", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "power3.out" }, "-=0.2")
+      .fromTo(".finale-divider", { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power2.out" }, "-=0.35")
+      .fromTo(".finale-personal-card", { opacity: 0, y: 28, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" }, "-=0.25")
+      .fromTo(".finale-emblem-visual", { opacity: 0, scale: 0.8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: "back.out(1.3)" }, "-=0.3")
+      .fromTo(".finale-actions", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, "-=0.3");
   }
 }
 

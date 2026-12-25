@@ -700,41 +700,30 @@
         <!-- ALL REMAINING SURPRISES ON ONE CONTINUOUS SCROLLING PAGE -->
     <div id="restOfSurprises" class="rest-of-surprises hidden-stage">
 
-            <!-- SECTION 1: MAIN HAPPY BIRTHDAY WISH -->
-      <section class="story-section section-hero" id="hero" data-title="Happy Birthday">
-        <div class="section-inner hero-inner main-wish-cover">
+                  <!-- SECTION 5: SHORT & BEAUTIFUL BIRTHDAY WISH -->
+      <section class="story-section section-hero section-short-wish" id="hero" data-title="Happy Birthday">
+        <div class="short-wish-aura" aria-hidden="true"></div>
+        <div class="section-inner hero-inner short-wish-card">
           <div class="date-badge reveal-up">
             <span class="badge-ornament" aria-hidden="true">✦</span>
             <span>30 DECEMBER ❤️</span>
             <span class="badge-ornament" aria-hidden="true">✦</span>
           </div>
 
-          <!-- Refined Golden Birthday Crown & Candle Emblem (No Awkward Spinning!) -->
-          <div class="wish-emblem reveal-up" aria-hidden="true">
-            <span class="wish-emblem-glow"></span>
-            <span class="wish-emblem-icon">🎂</span>
-          </div>
-
-          <h1 class="hero-heading main-wish-title reveal-up">Happy Birthday Meri Jaan Amina ❤️</h1>
+          <h1 class="hero-heading short-wish-heading reveal-up">Happy Birthday, Meri Jaan ❤️</h1>
 
           <div class="rose-divider reveal-up" aria-hidden="true">
             <span></span><i>♥</i><span></span>
           </div>
 
-          <p class="hero-subtitle hero-nicknames-handwritten reveal-up">
-            Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘
+          <p class="short-wish-body reveal-up">
+            You are my favourite part of every day, my happiest blessing and my forever love.
           </p>
 
-          <!-- Immediate Heartfelt Birthday Dedication -->
-          <div class="main-wish-quote reveal-up">
-            <p>Allah hamesha meri jaan ko khush rakhay, tumhari zindagi ko dher sari khushiyon, mohabbat aur kamyabiyon se bhar de. Tum sirf meri wife nahi, meri best friend, meri happiness aur meri duniya ka sab se khoobsurat hissa ho. Ameen! 🤲❤️</p>
-          </div>
+          <p class="romantic-tagline short-wish-sign reveal-up">I Love You, Amina ❤️</p>
 
-          <p class="romantic-tagline hero-calligraphy-sig reveal-up">Meri Jaan Amina ❤️</p>
-
-          <!-- Smooth Scroll Cue to Photo Gallery -->
-          <button type="button" class="scroll-cue reveal-up" id="heroScrollCue" data-scroll-to="#photo" aria-label="Scroll down to your romantic photo gallery">
-            <span class="scroll-cue-text">Explore Your Memories</span>
+          <button type="button" class="scroll-cue reveal-up" id="heroScrollCue" data-scroll-to="#photo" aria-label="Scroll down to your photo gallery">
+            <span class="scroll-cue-text">Explore Your Gallery</span>
             <span class="scroll-cue-pill" aria-hidden="true">
               <span class="scroll-cue-arrow">↓</span>
             </span>
@@ -856,6 +845,54 @@
           </div>
 
           <div class="stage-action-wrap reveal-up">
+            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#ourMemories">
+              <span>Our Memories →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      
+      <!-- SECTION 8: OUR MEMORIES (NEW COUPLE PHOTOGRAPHS) -->
+      <section class="story-section section-memories" id="ourMemories" data-title="Our Memories">
+        <div class="section-inner memories-inner">
+          <span class="section-tag reveal-up">You &amp; Me Together</span>
+          <h2 class="section-heading reveal-up">Our Memories ❤️</h2>
+          <p class="section-lead reveal-up memories-lead">
+            Every laugh, every quiet moment, every memory we share together — tap any photo to relive it up close.
+          </p>
+
+          <div class="memories-grid" id="ourMemoriesGrid">
+                        <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 1 full screen">
+              <div class="memory-photo-wrap">
+                <img src="memory-1.jpg" alt="Our favourite rain memory together" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">You &amp; me in the rain — my favourite memory forever ❤️</figcaption>
+            </figure>
+
+            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 2 full screen">
+              <div class="memory-photo-wrap">
+                <img src="memory-2.jpg" alt="Mirror selfie together" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">Every mirror selfie feels sweeter with you beside me ✨</figcaption>
+            </figure>
+
+            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 3 full screen">
+              <div class="memory-photo-wrap">
+                <img src="memory-3.jpg" alt="Quiet cozy moment together" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">Simple moments together that mean the whole world to me 💕</figcaption>
+            </figure>
+
+            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 4 full screen">
+              <div class="memory-photo-wrap">
+                <img src="memory-4.jpg" alt="Warm embrace together" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">Safe in my arms — where you always belong, Meri Jaan ❤️</figcaption>
+            </figure>
+          </div>
+
+          <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#wish">
               <span>Read My Birthday Letter →</span>
             </button>
@@ -864,7 +901,11 @@
       </section>
 
       <!-- SECTION 4: PERSONAL BIRTHDAY LOVE LETTER (3D ROMANTIC ENVELOPE + WAX HEART SEAL) -->
-      <section class="story-section section-wish" id="wish" data-title="My Wish">
+      <section class="story-section section-wish section-wish-premium" id="wish" data-title="My Wish">
+        <div class="letter-ambient-glow" aria-hidden="true"></div>
+        <div class="letter-particles" aria-hidden="true">
+          <span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span>
+        </div>
         <div class="section-inner wish-inner">
           <span class="section-tag reveal-up">From My Heart To Yours</span>
           <h2 class="section-heading reveal-up">A Letter For Meri Jaan Amina ❤️</h2>
@@ -967,22 +1008,57 @@
       </section>
 
       <!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
-      <section class="story-section section-finale" id="finale" data-title="Forever Yours">
+            <!-- SECTION 11: OUTSTANDING CINEMATIC FINAL SURPRISE -->
+      <section class="story-section section-finale section-finale-cinematic" id="finale" data-title="Forever Yours">
         <canvas id="threeFinaleCanvas" class="three-finale-canvas" aria-hidden="true"></canvas>
+        <div class="finale-night-veil" aria-hidden="true"></div>
         <div class="finale-glow" aria-hidden="true"></div>
+        <div class="finale-floating-hearts" aria-hidden="true">
+          <span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>♥</span>
+        </div>
+
         <div class="section-inner finale-inner">
           <span class="finale-crown reveal-up" aria-hidden="true">👑</span>
           <p class="section-tag finale-tag reveal-up">30 December • Forever Celebration</p>
 
-          <h2 class="finale-heading reveal-up">Happy Birthday Meri Shahzadi! ❤️</h2>
-          <p class="finale-date-line reveal-up">30 December — A Day As Special As You.</p>
-          <p class="finale-promise reveal-up">I Love You Today, Tomorrow &amp; Forever.</p>
+          <h2 class="finale-cinematic-headline reveal-up">My Today, My Tomorrow, My Forever — Amina ❤️</h2>
 
           <div class="rose-divider finale-divider reveal-up" aria-hidden="true">
             <span></span><i>♥</i><span></span>
           </div>
 
-          <p class="finale-signature reveal-up">Forever Yours, Meri Jaan. ❤️</p>
+          <div class="finale-personal-card reveal-up">
+            <p class="finale-heading-sub">Happy Birthday Meri Shahzadi! ❤️</p>
+            <p class="finale-date-line">30 December — A Day As Special As You.</p>
+            <p class="finale-promise">I Love You Today, Tomorrow &amp; Forever.</p>
+            <p class="finale-signature">Forever Yours, Meri Jaan. ❤️</p>
+          </div>
+
+          <!-- Memorable Romantic Closing Visual -->
+          <div class="finale-emblem-visual reveal-up" aria-hidden="true">
+            <div class="finale-emblem-halo"></div>
+            <svg class="finale-emblem-svg" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="finGold" x1="0" y1="0" x2="180" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff4cc"/>
+                  <stop offset="50%" stop-color="#f5c97b"/>
+                  <stop offset="100%" stop-color="#e38aa8"/>
+                </linearGradient>
+                <radialGradient id="finHeartGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff8fb1" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#ff8fb1" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="60" r="46" fill="url(#finHeartGlow)"/>
+              <path d="M58 60 C58 39 74 22 94 22 C82 28 76 43 76 60 C76 77 82 92 94 98 C74 98 58 81 58 60 Z" fill="url(#finGold)" opacity="0.92"/>
+              <path d="M108 42 C101 34 89 35 84 44 C79 35 67 34 60 42 C52 51 54 66 66 76 L84 91 L102 76 C114 66 116 51 108 42 Z" transform="translate(18, 2) scale(0.85)" fill="url(#finGold)" stroke="#fff7e2" stroke-width="1.4"/>
+              <circle cx="42" cy="36" r="2.2" fill="#ffe7a8"/>
+              <circle cx="140" cy="34" r="2.5" fill="#ffd1e0"/>
+              <circle cx="146" cy="78" r="1.8" fill="#ffe7a8"/>
+              <circle cx="36" cy="82" r="1.6" fill="#ffd1e0"/>
+            </svg>
+            <span class="finale-emblem-caption">Amina &amp; Forever • Written In The Stars</span>
+          </div>
 
           <div class="finale-actions reveal-up">
             <button type="button" id="moreFireworksBtn" class="btn-luxury btn-glow">

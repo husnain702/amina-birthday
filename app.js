@@ -1401,3 +1401,24 @@
   // Initialize decorative fairy lights
   initFairyLights();
 })();
+
+
+  // Wire "Our Memories" couple gallery cards to the same full-screen swipeable lightbox
+  const memoriesCards = Array.from(document.querySelectorAll("#ourMemoriesGrid .memory-card"));
+  if (memoriesCards.length) {
+    const memoriesPhotos = memoriesCards.map((card) => {
+      const img = card.querySelector("img");
+      const cap = card.querySelector("figcaption");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        caption: cap ? cap.textContent.trim() : "Our Memories ❤️"
+      };
+    });
+    memoriesCards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        if (typeof openLightboxList === "function") {
+          openLightboxList(memoriesPhotos, idx);
+        }
+      });
+    });
+  }
