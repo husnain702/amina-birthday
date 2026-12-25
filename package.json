@@ -1,0 +1,11 @@
+{
+  "name": "amina-birthday-3d",
+  "version": "2.0.0",
+  "private": true,
+  "description": "3D interactive romantic birthday surprise website for Amina powered by Three.js and GSAP ScrollTrigger",
+  "type": "module",
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.160.0"
+  }
+}

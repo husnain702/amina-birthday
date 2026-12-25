@@ -20,6 +20,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+      }
+    }
+  </script>
 </head>
 <body class="locked">
   <!-- Ambient Background Layers -->
@@ -770,31 +780,15 @@
               <span class="corner-ornament br" aria-hidden="true"></span>
               <span class="album-counter-pill" id="albumCounterPill">1 / 5</span>
 
-              <div class="album3d-wrap">
+              <div class="gallery3d-wrap" id="gallery3DWrap">
                 <button type="button" id="album3DPrev" class="album3d-nav prev" aria-label="Previous 3D photo">‹</button>
-                <div class="album3d-stage" id="album3DStage" aria-label="Interactive 3D Memory Album">
-                  <div class="album3d-card is-center" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
-                    <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
-                  </div>
-                  <div class="album3d-card" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
-                    <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
-                  </div>
-                  <div class="album3d-card" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
-                    <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
-                  </div>
-                  <div class="album3d-card" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨">
-                    <img src="amina-4.jpg" alt="Amina — Grace, Elegance and Pure Beauty" loading="lazy" />
-                  </div>
-                  <div class="album3d-card" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
-                    <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
-                  </div>
-                </div>
+                <canvas id="galleryThreeCanvas" class="gallery-three-canvas" aria-label="Interactive Three.js 3D Photo Carousel of Amina"></canvas>
                 <button type="button" id="album3DNext" class="album3d-nav next" aria-label="Next 3D photo">›</button>
                 <!-- Hidden compatibility mirror for legacy lightbox ref -->
                 <img id="featuredPhoto" src="amina.jpg" alt="Amina" class="sr-only-img" aria-hidden="true" />
                 <button type="button" id="zoomPhotoBtn" class="sr-only-img" aria-hidden="true" tabindex="-1"></button>
               </div>
-              <p class="album3d-hint">Swipe or tap a photo to rotate the 3D album • Tap centre to zoom ✨</p>
+              <p class="album3d-hint">Swipe or tap arrows to spin the 3D WebGL gallery • Tap photo to zoom ✨</p>
 
               <!-- In-Frame Photo Controls for All 5 Real Photographs -->
               <div class="photo-switcher" aria-label="Switch Amina's Photos">
@@ -1029,10 +1023,7 @@
   <!-- Official YouTube IFrame API (loads asynchronously for Ishqa playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="app.js"></script>
-  <!-- Real-Time 3D Engine (Three.js WebGL + GSAP ScrollTrigger) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="scene3d.js" defer></script>
+  <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
+  <script type="module" src="scene3d.js"></script>
 </body>
 </html>

@@ -4836,3 +4836,30 @@ body.world-3d-active .main-experience {
     width: min(204px, 58vw);
   }
 }
+
+
+/* ==========================================================================
+   THREE.JS 3D PHOTO GALLERY CAROUSEL & ENLARGED HERO 3D CENTERPIECE
+   ========================================================================== */
+
+.hero-three-canvas {
+  width: min(320px, 86vw);
+  height: 235px;
+}
+
+.gallery3d-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 52vh, 410px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-three-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  touch-action: pan-y;
+}
