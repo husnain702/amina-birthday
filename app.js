@@ -1264,20 +1264,49 @@
     }, { passive: false });
   }
 
-  // Clicking "Next →" below the Bouquet reveals ALL remaining surprises on ONE continuous scrolling page
+  // Clicking "Next →" below the Bouquet triggers a smooth, cinematic rose-gold transition
   if (bouquetNextStepBtn) {
+    let bouquetTransitioning = false;
     bouquetNextStepBtn.addEventListener("click", () => {
-      if (bouquetStage) {
-        bouquetStage.classList.add("bouquet-hidden");
-        bouquetStage.classList.remove("bouquet-visible");
-      }
-      if (restOfSurprises) {
-        restOfSurprises.classList.remove("hidden-stage");
-        restOfSurprises.classList.add("stage-visible");
-      }
-      setupContinuousScrollReveals();
-      launchConfetti(vw / 2, vh * 0.28, 60);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      if (bouquetTransitioning) return;
+      bouquetTransitioning = true;
+
+      const curtain = document.getElementById("bouquetTransitionCurtain");
+      if (bouquetStage) bouquetStage.classList.add("bouquet-exiting");
+      spawnRosePetals(22);
+
+      // Step 1: Soft luminous curtain fades in over the exiting bouquet
+      if (curtain) curtain.classList.add("curtain-in");
+
+      // Step 2: Swap stages invisibly behind the silky curtain (zero snap/flash!)
+      setTimeout(() => {
+        if (bouquetStage) {
+          bouquetStage.classList.add("bouquet-hidden");
+          bouquetStage.classList.remove("bouquet-visible", "bouquet-exiting");
+        }
+        if (restOfSurprises) {
+          restOfSurprises.classList.remove("hidden-stage");
+          restOfSurprises.classList.add("stage-visible");
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+        setupContinuousScrollReveals();
+        // Notify scene3d.js to boot Three.js & run the coordinated GSAP cinema entrance
+        window.dispatchEvent(new CustomEvent("amina:enterCelebration3D"));
+      }, 680);
+
+      // Step 3: Curtain dissolves upward smoothly into the glowing 3D birthday celebration
+      setTimeout(() => {
+        if (curtain) {
+          curtain.classList.remove("curtain-in");
+          curtain.classList.add("curtain-out");
+        }
+        launchConfetti(vw / 2, vh * 0.28, 48);
+      }, 1180);
+
+      setTimeout(() => {
+        if (curtain) curtain.classList.remove("curtain-out");
+        bouquetTransitioning = false;
+      }, 2050);
     });
   }
 

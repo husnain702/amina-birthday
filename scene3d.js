@@ -799,12 +799,13 @@ function initGsapChoreography() {
 
   if (prefersReducedMotion) return;
 
-  // Hero 3D Cinematic Entrance Timeline
+  // Hero 3D Cinematic Entrance Timeline (Unhurried, Choreographed Reveal)
   const heroTl = gsap.timeline();
   heroTl
-    .fromTo(".hero-cover-card", { opacity: 0, y: 44, rotateX: 14, scale: 0.92 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 1.0, ease: "power3.out" })
-    .fromTo(".hero-ornamental-frame", { opacity: 0, scale: 0.88, rotateX: -12 }, { opacity: 1, scale: 1, rotateX: 0, duration: 0.85, ease: "back.out(1.4)" }, "-=0.6")
-    .fromTo(".hero-nicknames-handwritten, .hero-calligraphy-sig", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.14, ease: "power2.out" }, "-=0.45");
+    .fromTo(".hero-cover-card", { opacity: 0, y: 32, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" })
+    .fromTo(".hero-3d-stage", { opacity: 0, scale: 0.84, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "power2.out" }, "-=0.55")
+    .fromTo(".hero-ornamental-frame", { opacity: 0, y: 24, rotateX: -10, scale: 0.94 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.9, ease: "power3.out" }, "-=0.45")
+    .fromTo(".hero-nicknames-handwritten, .hero-calligraphy-sig, .hero-seal-wrap, #heroScrollCue", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.45");
 
   // Smooth 3D ScrollTrigger Section Transitions
   document.querySelectorAll("#restOfSurprises .story-section:not(#hero)").forEach((sec) => {
@@ -889,7 +890,7 @@ function initGsapChoreography() {
 }
 
 // ==========================================================================
-// BOOT ENTIRE 3D EXPERIENCE RIGHT AFTER RED ROSES BOUQUET
+// BOOT ENTIRE 3D EXPERIENCE IN SYNC WITH CINEMATIC CURTAIN DISSOLVE
 // ==========================================================================
 function boot3DExperience() {
   if (initialized) return;
@@ -902,13 +903,12 @@ function boot3DExperience() {
   initThreePhotoGallery();
   initFinaleThree();
 
+  // Wait until the rose-gold curtain starts dissolving so the GSAP cinema reveal
+  // plays smoothly into view with zero abrupt pop or double-flash!
   setTimeout(() => {
     initGsapChoreography();
     ScrollTrigger.refresh();
-  }, 140);
+  }, 460);
 }
 
-const bouquetNextBtn = document.getElementById("bouquetNextStepBtn");
-if (bouquetNextBtn) {
-  bouquetNextBtn.addEventListener("click", boot3DExperience);
-}
+window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: true });

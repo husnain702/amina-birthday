@@ -4892,3 +4892,165 @@ body.world-3d-active .main-experience {
   0% { opacity: 0; transform: translateY(12px) scale(0.92); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* ==========================================================================
+   CINEMATIC BOUQUET -> CELEBRATION TRANSITION & LUXURY EDITORIAL FLOW
+   ========================================================================== */
+
+.section-bouquet.bouquet-exiting {
+  opacity: 0;
+  transform: scale(0.96) translateY(-14px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bouquet-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 246, 232, 0.96) 0%, rgba(252, 224, 234, 0.96) 52%, rgba(244, 198, 214, 0.97) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bouquet-transition-curtain.curtain-in {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.bouquet-transition-curtain.curtain-out {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.curtain-inner {
+  text-align: center;
+  padding: 24px;
+  transform: translateY(12px) scale(0.96);
+  opacity: 0;
+  transition: opacity 0.55s ease 0.12s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.bouquet-transition-curtain.curtain-in .curtain-inner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.curtain-ornament {
+  display: inline-block;
+  font-size: 1.2rem;
+  color: #cf9642;
+  margin-bottom: 10px;
+}
+
+.curtain-script {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 8vw, 3rem);
+  color: #961e40;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 16px rgba(235, 190, 120, 0.5);
+}
+
+.curtain-sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(128, 52, 74, 0.82);
+  margin: 0;
+}
+
+/* Refined, Balanced Hero Typography & Spacing (Never Overwhelming!) */
+.rest-of-surprises.stage-visible .section-hero {
+  padding: calc(44px + var(--safe-top)) 16px 36px;
+}
+
+.hero-cover-card {
+  max-width: 520px;
+  padding: 24px 20px 22px;
+  background: linear-gradient(160deg, rgba(255, 252, 253, 0.78) 0%, rgba(255, 238, 245, 0.68) 54%, rgba(255, 247, 236, 0.78) 100%);
+  box-shadow: 0 24px 56px rgba(146, 52, 82, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.hero-ornamental-frame {
+  padding: 14px 18px;
+  margin: 6px 0 10px;
+  background: rgba(255, 252, 249, 0.65);
+}
+
+.hero-gold-glow {
+  font-size: clamp(1.75rem, 6.2vw, 2.45rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em;
+}
+
+.hero-three-canvas {
+  width: min(290px, 80vw);
+  height: 210px;
+}
+
+/* Seamless Hairline Editorial Section Dividers (Replaces Harsh Text Dividers) */
+.rest-of-surprises.stage-visible .story-section {
+  padding: 46px 16px;
+}
+
+.rest-of-surprises.stage-visible .story-section + .story-section::before {
+  content: "";
+  display: block;
+  width: min(180px, 46vw);
+  height: 1px;
+  margin: 0 auto 38px;
+  background: linear-gradient(90deg, transparent, rgba(212, 166, 98, 0.65), rgba(224, 122, 152, 0.55), transparent);
+  letter-spacing: normal;
+}
+
+/* Museum-Grade 3D Photo Gallery Stage (#photo) */
+.memory-album-frame {
+  background: linear-gradient(165deg, rgba(255, 252, 253, 0.82), rgba(255, 240, 246, 0.72));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 14px 12px 18px;
+  max-width: 540px;
+  width: 100%;
+}
+
+/* Curated Luxury Editorial Photo Gallery for "Our Little Love Story ❤️" */
+.scrapbook-grid {
+  gap: 24px;
+}
+
+.scrapbook-card {
+  padding: 14px 14px 18px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 253, 250, 0.94), rgba(255, 242, 247, 0.88));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 22px 44px rgba(138, 46, 74, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.memory-index-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a86b32;
+  background: rgba(255, 244, 224, 0.85);
+  border: 1px solid rgba(222, 180, 114, 0.52);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.scrapbook-photo-box {
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(120, 36, 62, 0.14);
+}
