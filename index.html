@@ -198,7 +198,7 @@
         <span class="title-sparkle ts-2" aria-hidden="true">✧</span>
         <span class="title-sparkle ts-3" aria-hidden="true">✦</span>
         <h2 class="dark-room-title" id="darkRoomTitle">The Room Is Waiting For You</h2>
-        <p class="greeting-tap-hint" id="greetingTapHint">Tap the greeting for a little magic ✨</p>
+        
       </div>
 
       <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
@@ -208,7 +208,7 @@
 
       <button type="button" id="enterCakeBtn" class="btn-luxury btn-glow hidden">
         <span class="btn-shimmer" aria-hidden="true"></span>
-        <span>Next →</span>
+        <span>Open Your Surprise ✨</span>
       </button>
     </div>
   </section>
@@ -243,14 +243,65 @@
   <!-- =========================================================
        MAIN BIRTHDAY EXPERIENCE (NORMAL VERTICAL SCROLL + SWIPE)
        ========================================================= -->
+  
+  <!-- =========================================================
+       STEP 3: REALISTIC 3D BIRTHDAY CARD-OPENING EXPERIENCE
+       ========================================================= -->
+  <section id="surpriseCardOverlay" class="surprise-card-overlay" role="dialog" aria-modal="true" aria-label="Birthday Card Surprise" hidden>
+    <div class="card-3d-ambient-glow" aria-hidden="true"></div>
+    <div class="card-3d-particles" aria-hidden="true">
+      <span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+    </div>
+
+    <div class="card-3d-stage">
+      <div class="card-3d-book" id="surpriseCardBook">
+        <!-- Inside Right Page (Revealed As Front Cover Unfolds) -->
+        <div class="card-3d-inside">
+          <div class="card-inside-border">
+            <span class="card-inside-date">✦ 30 DECEMBER ❤️ ✦</span>
+            <h2 class="card-inside-title">For My Favourite Soul</h2>
+            <div class="card-inside-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+            <p class="card-inside-message">
+              Close your eyes, make the sweetest wish, and step into the little celebration made just for you…
+            </p>
+            <p class="card-inside-sign">Always Yours ❤️</p>
+          </div>
+        </div>
+
+        <!-- Hinged 3D Front Cover (Opens Smoothly Like A Real Luxury Card) -->
+        <div class="card-3d-cover">
+          <div class="card-cover-front">
+            <div class="card-cover-frame">
+              <span class="card-cover-ornament">✦</span>
+              <span class="card-cover-kicker">30 DECEMBER</span>
+              <span class="card-cover-script">For Meri Jaan</span>
+              <div class="card-cover-seal" aria-hidden="true">A ♥</div>
+              <span class="card-cover-sub">A Little Surprise Inside</span>
+            </div>
+          </div>
+          <div class="card-cover-back" aria-hidden="true">
+            <div class="card-cover-back-pattern">
+              <span>♥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="cardToCakeBtn" class="btn-luxury btn-glow card-continue-btn hidden">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span>Make A Wish →</span>
+      </button>
+    </div>
+  </section>
+
   <main id="mainExperience" class="main-experience">
 
         <!-- SECTION 1: REALISTIC INTERACTIVE CAKE CUTTING & BLOWABLE CANDLES -->
     <section class="story-section section-cake cake-hidden" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
         <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
-        <h2 class="section-heading reveal-up">Make A Wish, My Princess! ❤️</h2>
-        <p class="section-lead reveal-up" id="cakeInstruction">Blow out the candles (mic or tap), then swipe your finger across the cake to cut it ✨</p>
+        <h2 class="section-heading reveal-up">Make a wish, my princess… ❤️</h2>
+        
 
         <!-- Compact Ceremony Progress Pills -->
         <div class="ceremony-steps reveal-up" aria-label="Cake ceremony steps">
@@ -704,7 +755,7 @@
       <section class="story-section section-hero section-short-wish" id="hero" data-title="Happy Birthday">
         <div class="short-wish-aura" aria-hidden="true"></div>
         <div class="section-inner hero-inner short-wish-card">
-          <div class="date-badge reveal-up">
+          <div class="date-badge wish-date-ornate reveal-up">
             <span class="badge-ornament" aria-hidden="true">✦</span>
             <span>30 DECEMBER ❤️</span>
             <span class="badge-ornament" aria-hidden="true">✦</span>
@@ -736,7 +787,7 @@
         <div class="section-inner photo-inner">
           <span class="section-tag reveal-up">The Most Beautiful Soul</span>
           <h2 class="section-heading reveal-up">My Forever Favourite Person ❤️</h2>
-          <p class="section-lead reveal-up gallery-lead">Alhamdulillah, I found my happiness in you. Tap any photograph to view full screen ✨</p>
+          <p class="section-lead reveal-up gallery-lead">Alhamdulillah, I found my happiness in you.</p>
 
           <div class="editorial-gallery" id="aminaGalleryGrid" aria-label="Amina's Romantic Photo Gallery">
             <figure class="gallery-card gallery-card-featured reveal-up" data-gallery-idx="0" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
@@ -781,115 +832,44 @@
           </div>
 
           <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#loveStory">
-              <span>Our Little Love Story →</span>
+            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#usInEveryLifetime">
+              <span>Us, In Every Lifetime →</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3 (NEW): OUR LITTLE LOVE STORY ❤️ — ROMANTIC SCRAPBOOK -->
-      <section class="story-section section-love-story" id="loveStory" data-title="Our Little Love Story">
-        <div class="scrapbook-float-hearts" aria-hidden="true">
-          <span class="sb-heart sbh-1">♥</span>
-          <span class="sb-heart sbh-2">♥</span>
-          <span class="sb-heart sbh-3">♥</span>
-          <span class="sb-heart sbh-4">♥</span>
-        </div>
-        <div class="section-inner love-story-inner">
+            <!-- SECTION 8: US, IN EVERY LIFETIME (3 FEATURED COUPLE PHOTOGRAPHS) -->
+      <section class="story-section section-lifetime" id="usInEveryLifetime" data-title="Us, In Every Lifetime">
+        <div class="lifetime-ambient-glow" aria-hidden="true"></div>
+        <div class="section-inner lifetime-inner">
           <span class="section-tag reveal-up">You &amp; Me • Forever</span>
-          <h2 class="section-heading reveal-up">Our Little Love Story ❤️</h2>
-          <p class="section-lead reveal-up scrapbook-intro">Little moments with you that my heart holds onto forever ✨</p>
+          <h2 class="section-heading lifetime-heading reveal-up">Us, In Every Lifetime</h2>
+          <p class="section-lead reveal-up lifetime-subtitle">Every picture holds a little piece of our forever. ❤️</p>
 
-          <div class="love-timeline-wrap">
-            <div class="timeline-track" aria-hidden="true">
-              <div class="timeline-progress" id="timelineProgressLine"></div>
+          <div class="lifetime-editorial-grid" id="lifetimeGalleryGrid" aria-label="Couple Memories Gallery">
+            <figure class="lifetime-card lifetime-card-featured reveal-up" role="button" tabindex="0" aria-label="View featured couple photograph">
+              <div class="lifetime-photo-wrap">
+                <img src="memory-1.jpg" alt="Us together in the rain" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="lifetime-caption">In the rain, right beside you — my favourite place in the whole world ❤️</figcaption>
+            </figure>
+
+            <div class="lifetime-supporting-row">
+              <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 2">
+                <div class="lifetime-photo-wrap">
+                  <img src="memory-2.jpg" alt="Mirror selfie together" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="lifetime-caption">Every quiet moment feels brighter with you by my side ✨</figcaption>
+              </figure>
+
+              <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 3">
+                <div class="lifetime-photo-wrap">
+                  <img src="memory-4.jpg" alt="Warm embrace together" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="lifetime-caption">Safe in my arms — my home, my peace, my forever ❤️</figcaption>
+              </figure>
             </div>
-            <div class="scrapbook-grid timeline-grid">
-            <figure class="scrapbook-card reveal-up" style="--tilt: -1.3deg; --delay: 0.05s">
-              <span class="scrapbook-tape" aria-hidden="true"></span>
-              <span class="memory-index-badge">Memory 01</span>
-              <div class="scrapbook-photo-box" data-lightbox-src="couple-1.jpg" data-lightbox-caption="In every moment, my favourite place is right beside you ❤️">
-                <img src="couple-1.jpg" alt="Us together in the rain" loading="lazy" />
-              </div>
-              <figcaption class="scrapbook-caption">In every moment, my favourite place is right beside you ❤️</figcaption>
-            </figure>
-
-            <figure class="scrapbook-card reveal-up" style="--tilt: 1.2deg; --delay: 0.14s">
-              <span class="scrapbook-tape" aria-hidden="true"></span>
-              <span class="memory-index-badge">Memory 02</span>
-              <div class="scrapbook-photo-box" data-lightbox-src="couple-2.jpg" data-lightbox-caption="Every glance reminds me how blessed I am to call you mine ✨">
-                <img src="couple-2.jpg" alt="Holding hands together" loading="lazy" />
-              </div>
-              <figcaption class="scrapbook-caption">Every glance reminds me how blessed I am to call you mine ✨</figcaption>
-            </figure>
-
-            <figure class="scrapbook-card reveal-up" style="--tilt: -1.1deg; --delay: 0.22s">
-              <span class="scrapbook-tape" aria-hidden="true"></span>
-              <span class="memory-index-badge">Memory 03</span>
-              <div class="scrapbook-photo-box" data-lightbox-src="couple-3.jpg" data-lightbox-caption="My wife, my best friend, my forever favourite person 👑">
-                <img src="couple-3.jpg" alt="Twirling together under the chandelier" loading="lazy" />
-              </div>
-              <figcaption class="scrapbook-caption">My wife, my best friend, my forever favourite person 👑</figcaption>
-            </figure>
-
-            <figure class="scrapbook-card reveal-up" style="--tilt: 1.3deg; --delay: 0.3s">
-              <span class="scrapbook-tape" aria-hidden="true"></span>
-              <span class="memory-index-badge">Memory 04</span>
-              <div class="scrapbook-photo-box" data-lightbox-src="couple-4.jpg" data-lightbox-caption="My home, my peace, my whole heart — Meri Jaan Amina ❤️">
-                <img src="couple-4.jpg" alt="Warm hug together" loading="lazy" />
-              </div>
-              <figcaption class="scrapbook-caption">My home, my peace, my whole heart — Meri Jaan Amina ❤️</figcaption>
-            </figure>
-            </div>
-          </div>
-
-          <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#ourMemories">
-              <span>Our Memories →</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      
-      <!-- SECTION 8: OUR MEMORIES (NEW COUPLE PHOTOGRAPHS) -->
-      <section class="story-section section-memories" id="ourMemories" data-title="Our Memories">
-        <div class="section-inner memories-inner">
-          <span class="section-tag reveal-up">You &amp; Me Together</span>
-          <h2 class="section-heading reveal-up">Our Memories ❤️</h2>
-          <p class="section-lead reveal-up memories-lead">
-            Every laugh, every quiet moment, every memory we share together — tap any photo to relive it up close.
-          </p>
-
-          <div class="memories-grid" id="ourMemoriesGrid">
-                        <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 1 full screen">
-              <div class="memory-photo-wrap">
-                <img src="memory-1.jpg" alt="Our favourite rain memory together" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="memory-caption">You &amp; me in the rain — my favourite memory forever ❤️</figcaption>
-            </figure>
-
-            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 2 full screen">
-              <div class="memory-photo-wrap">
-                <img src="memory-2.jpg" alt="Mirror selfie together" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="memory-caption">Every mirror selfie feels sweeter with you beside me ✨</figcaption>
-            </figure>
-
-            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 3 full screen">
-              <div class="memory-photo-wrap">
-                <img src="memory-3.jpg" alt="Quiet cozy moment together" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="memory-caption">Simple moments together that mean the whole world to me 💕</figcaption>
-            </figure>
-
-            <figure class="memory-card" role="button" tabindex="0" aria-label="View memory 4 full screen">
-              <div class="memory-photo-wrap">
-                <img src="memory-4.jpg" alt="Warm embrace together" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="memory-caption">Safe in my arms — where you always belong, Meri Jaan ❤️</figcaption>
-            </figure>
           </div>
 
           <div class="stage-action-wrap reveal-up">

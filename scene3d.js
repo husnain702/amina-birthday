@@ -447,7 +447,7 @@ function attachSubtle3DTilt(el, maxDeg = 5) {
 function initGsapChoreography() {
   document.querySelectorAll(".gallery-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".scrapbook-card").forEach((c) => attachSubtle3DTilt(c, 5));
-  document.querySelectorAll(".memory-card").forEach((c) => attachSubtle3DTilt(c, 5));
+  document.querySelectorAll(".lifetime-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".reason-card").forEach((c) => attachSubtle3DTilt(c, 4));
 
   if (prefersReducedMotion) return;
@@ -533,18 +533,33 @@ function initGsapChoreography() {
     );
   });
 
-  // 3B. Our Memories — Elegant Romantic Depth Reveal
-  document.querySelectorAll(".memory-card").forEach((card, i) => {
+  // 3. Us, In Every Lifetime — Luxury Editorial 3-Photo Couple Reveal
+  const ltHead = document.querySelectorAll("#usInEveryLifetime .section-tag, #usInEveryLifetime .lifetime-heading, #usInEveryLifetime .lifetime-subtitle");
+  if (ltHead.length) {
+    gsap.fromTo(
+      ltHead,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#usInEveryLifetime", start: "top 84%", once: true }
+      }
+    );
+  }
+  document.querySelectorAll(".lifetime-card").forEach((card, i) => {
     gsap.fromTo(
       card,
-      { opacity: 0, y: 46, rotateX: 9, scale: 0.94 },
+      { opacity: 0, y: 46, rotateX: 8, scale: 0.95 },
       {
         opacity: 1,
         y: 0,
         rotateX: 0,
         scale: 1,
-        duration: 0.85,
-        delay: (i % 2) * 0.1,
+        duration: 0.9,
+        delay: i * 0.12,
         ease: "power3.out",
         scrollTrigger: { trigger: card, start: "top 88%", once: true }
       }

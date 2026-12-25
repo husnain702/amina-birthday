@@ -518,7 +518,7 @@
     turnOnLightsBtn.addEventListener("click", () => {
       turnOnLightsBtn.classList.add("hidden");
       darkRoomOverlay.classList.add("lights-on");
-      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday Meri Jaan Amina ❤️";
+      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday, Meri Jaan Amina ❤️";
       launchConfetti(vw / 2, vh * 0.42, 85);
       burstBalloons(8);
 
@@ -565,7 +565,7 @@
       });
     }
     if (greetingTapHint) {
-      greetingTapHint.textContent = "Happy Birthday Meri Jaan Amina ❤️ Tap again anytime ✨";
+      if (greetingTapHint) greetingTapHint.textContent = "Happy Birthday Meri Jaan Amina ❤️ Tap again anytime ✨";
     }
   }
 
@@ -582,17 +582,54 @@
   }
 
     // Lit Room "Next →" -> Birthday Cake & Candle Ceremony
+  const surpriseCardOverlay = document.getElementById("surpriseCardOverlay");
+  const surpriseCardBook = document.getElementById("surpriseCardBook");
+  const cardToCakeBtn = document.getElementById("cardToCakeBtn");
+
+  function enterCakeCeremonyStage() {
+    if (surpriseCardOverlay) {
+      surpriseCardOverlay.classList.add("dismissed");
+      surpriseCardOverlay.classList.remove("active");
+      setTimeout(() => {
+        surpriseCardOverlay.hidden = true;
+      }, 650);
+    }
+    document.body.classList.remove("locked");
+    if (cakeSection) {
+      cakeSection.classList.remove("cake-hidden");
+      cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   if (enterCakeBtn && darkRoomOverlay) {
     enterCakeBtn.addEventListener("click", () => {
       darkRoomOverlay.classList.add("dismissed");
       darkRoomOverlay.classList.remove("active");
-      document.body.classList.remove("locked");
-      if (cakeSection) {
-        cakeSection.classList.remove("cake-hidden");
-        cakeSection.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+
+      if (surpriseCardOverlay && surpriseCardBook) {
+        surpriseCardOverlay.hidden = false;
+        void surpriseCardOverlay.offsetWidth;
+        surpriseCardOverlay.classList.add("active");
+
+        // Let Amina see the closed gold-foil card, then smoothly unfold it in 3D
+        setTimeout(() => {
+          surpriseCardBook.classList.add("card-opened");
+          launchConfetti(vw / 2, vh * 0.44, 55);
+        }, 650);
+
+        // Keep the open card visible to savor, then reveal the smooth continue button
+        setTimeout(() => {
+          if (cardToCakeBtn) cardToCakeBtn.classList.remove("hidden");
+        }, 2400);
+      } else {
+        enterCakeCeremonyStage();
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
     });
+  }
+
+  if (cardToCakeBtn) {
+    cardToCakeBtn.addEventListener("click", enterCakeCeremonyStage);
   }
 
   // ========================================================================
@@ -680,7 +717,7 @@
     if (cakeHasBeenCut && candlesBlownOut) {
       stopMicBlow();
       if (cakeInstruction) {
-        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
+        if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
       }
       setTimeout(showCakeNextControls, 280);
     }
@@ -1479,6 +1516,34 @@
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           activate();
+        }
+      });
+    });
+  }
+
+
+  // Wire "Us, In Every Lifetime" (3 couple photos) to full-screen swipeable lightbox
+  const lifetimeCards = Array.from(document.querySelectorAll("#lifetimeGalleryGrid .lifetime-card"));
+  if (lifetimeCards.length) {
+    const lifetimePhotos = lifetimeCards.map((card) => {
+      const img = card.querySelector("img");
+      const cap = card.querySelector("figcaption");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        caption: cap ? cap.textContent.trim() : "Us, In Every Lifetime ❤️"
+      };
+    });
+    lifetimeCards.forEach((card, idx) => {
+      const openCard = () => {
+        if (typeof openLightboxList === "function") {
+          openLightboxList(lifetimePhotos, idx);
+        }
+      };
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
         }
       });
     });
