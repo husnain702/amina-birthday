@@ -787,9 +787,10 @@ function initGsapChoreography() {
   if (shortWishCard) attachSubtle3DTilt(shortWishCard, 4);
   const wishTl = gsap.timeline();
   wishTl
-    .fromTo(".short-wish-card", { opacity: 0, y: 28, rotateX: 8, scale: 0.96 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.85, ease: "power3.out" })
-    .fromTo(".short-wish-heading", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, "-=0.45")
-    .fromTo(".short-wish-body, .short-wish-sign, #heroScrollCue", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.14, ease: "power2.out" }, "-=0.35");
+    .fromTo(".short-wish-card", { opacity: 0, y: 30, rotateX: 7, scale: 0.96 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.9, ease: "power3.out" })
+    .fromTo(".wifey-dedication-heading", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, "-=0.45")
+    .fromTo(".wifey-portrait-frame", { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "back.out(1.25)" }, "-=0.4")
+    .fromTo(".wifey-wish-sub, .short-wish-body, .short-wish-sign, #heroScrollCue", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.13, ease: "power2.out" }, "-=0.35");
 
   // 2. Romantic Photo Gallery Cards — Smooth Depth Reveal While Scrolling
   document.querySelectorAll(".gallery-card").forEach((card, i) => {

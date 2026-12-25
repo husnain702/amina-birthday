@@ -6423,3 +6423,127 @@ body.world-3d-active .main-experience {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
+
+
+/* ==========================================================================
+   FLOATING RED ROSE PETALS (BOUQUET + DEDICATION) & WIFEY GOLDEN PORTRAIT
+   ========================================================================== */
+.bouquet-ambient-petals,
+.hero-floating-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.b-petal,
+.h-petal {
+  position: absolute;
+  width: 15px;
+  height: 20px;
+  border-radius: 75% 15% 70% 25%;
+  background: radial-gradient(circle at 30% 30%, #ff6b8b 0%, #c81d47 62%, #7d0b28 100%);
+  box-shadow: 0 4px 12px rgba(152, 18, 52, 0.25);
+  opacity: 0;
+}
+
+.b-petal {
+  animation: bouquetPetalDrift 7.5s ease-in-out infinite;
+}
+
+.bp-1 { left: 6%; top: 14%; animation-delay: 0s; width: 14px; height: 18px; }
+.bp-2 { right: 8%; top: 18%; animation-delay: 1.3s; width: 16px; height: 21px; }
+.bp-3 { left: 12%; top: 52%; animation-delay: 2.5s; width: 13px; height: 17px; }
+.bp-4 { right: 10%; top: 58%; animation-delay: 3.7s; width: 15px; height: 19px; }
+.bp-5 { left: 22%; top: 8%; animation-delay: 4.8s; width: 12px; height: 16px; }
+.bp-6 { right: 20%; top: 76%; animation-delay: 1.9s; width: 14px; height: 18px; }
+.bp-7 { left: 8%; top: 78%; animation-delay: 5.4s; width: 13px; height: 17px; }
+
+@keyframes bouquetPetalDrift {
+  0% { transform: translate(0, -14px) rotate(0deg) scale(0.85); opacity: 0; }
+  18% { opacity: 0.78; }
+  55% { transform: translate(14px, 28px) rotate(125deg) scale(1); opacity: 0.72; }
+  85% { opacity: 0.4; }
+  100% { transform: translate(-8px, 68px) rotate(240deg) scale(0.85); opacity: 0; }
+}
+
+.h-petal {
+  animation: heroPetalFall 10.5s ease-in-out infinite;
+}
+
+.hp-1 { left: 8%; top: -5%; animation-delay: 0s; }
+.hp-2 { left: 24%; top: -8%; animation-delay: 2.1s; width: 13px; height: 17px; }
+.hp-3 { left: 48%; top: -6%; animation-delay: 4.2s; width: 16px; height: 20px; }
+.hp-4 { right: 26%; top: -7%; animation-delay: 1.4s; width: 14px; height: 18px; }
+.hp-5 { right: 10%; top: -5%; animation-delay: 3.3s; width: 15px; height: 19px; }
+.hp-6 { left: 68%; top: -9%; animation-delay: 5.5s; width: 12px; height: 16px; }
+
+@keyframes heroPetalFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.68; }
+  50% { transform: translate(24px, 42vh) rotate(160deg); opacity: 0.58; }
+  85% { opacity: 0.35; }
+  100% { transform: translate(-16px, 84vh) rotate(320deg); opacity: 0; }
+}
+
+.section-wifey-dedication {
+  position: relative;
+  overflow: hidden;
+}
+
+.wifey-dedication-card {
+  position: relative;
+  z-index: 2;
+}
+
+.wifey-portrait-frame {
+  position: relative;
+  width: min(268px, 74vw);
+  margin: 18px auto 18px;
+  padding: 9px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #fff5d9 0%, #e7ba66 48%, #f7d996 100%);
+  box-shadow:
+    0 20px 54px rgba(138, 46, 78, 0.22),
+    0 0 38px rgba(245, 201, 123, 0.45);
+}
+
+.wifey-portrait-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 34px;
+  background: radial-gradient(circle, rgba(247, 206, 124, 0.45) 0%, rgba(255, 178, 206, 0.22) 52%, transparent 74%);
+  filter: blur(14px);
+  z-index: -1;
+  animation: wifeyGoldenBreath 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wifeyGoldenBreath {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.wifey-portrait-inner {
+  border-radius: 19px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 252, 245, 0.92);
+  background: #fdf2f6;
+}
+
+.wifey-portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.wifey-wish-sub {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.22rem, 3.8vw, 1.52rem);
+  font-weight: 600;
+  color: #8f2249;
+  margin: 10px 0 8px;
+}
