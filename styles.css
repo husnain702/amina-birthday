@@ -7353,3 +7353,280 @@ body.world-3d-active .main-experience {
 .gift-env-seal {
   z-index: 7 !important;
 }
+
+
+/* ==========================================================================
+   NEW SECTION: A LITTLE MESSAGE FROM YOUR HUSBAND (ROMANTIC VOICE PLAYER)
+   ========================================================================== */
+.section-husband-voice {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(62px, 9vh, 96px) 18px;
+  overflow: hidden;
+}
+
+.voice-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(247, 206, 124, 0.22), transparent 58%),
+    radial-gradient(ellipse at 50% 65%, rgba(186, 46, 94, 0.16), transparent 62%);
+  pointer-events: none;
+}
+
+.voice-inner {
+  position: relative;
+  width: 100%;
+  max-width: 540px !important;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.voice-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(125deg, #6b1838 0%, #b53462 52%, #c9923a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.voice-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.22rem, 3.8vw, 1.5rem);
+  color: #6b2a42;
+  margin: 6px auto 26px;
+}
+
+.voice-player-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(26px, 5vw, 38px) clamp(20px, 5vw, 32px);
+  border-radius: 28px;
+  background: linear-gradient(155deg, #681333 0%, #440a21 56%, #2e0616 100%);
+  border: 1.5px solid rgba(246, 207, 132, 0.65);
+  box-shadow:
+    0 26px 64px rgba(72, 12, 36, 0.34),
+    0 0 42px rgba(246, 207, 132, 0.16),
+    inset 0 1px 0 rgba(255, 240, 204, 0.28);
+  color: #fff8f2;
+  margin: 0 auto 30px;
+}
+
+.voice-card-ornament {
+  font-size: 0.85rem;
+  letter-spacing: 0.26em;
+  color: #f6cf84;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+.voice-heart-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.voice-heart-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 132px;
+  height: 132px;
+  transform: translate(-50%, -62%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 207, 132, 0.36) 0%, rgba(218, 68, 120, 0.24) 48%, transparent 74%);
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.voice-player-card.is-playing .voice-heart-halo {
+  animation: voiceHaloPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes voiceHaloPulse {
+  0%, 100% { transform: translate(-50%, -62%) scale(0.96); opacity: 0.75; }
+  50% { transform: translate(-50%, -62%) scale(1.22); opacity: 1; }
+}
+
+.voice-heart-btn {
+  position: relative;
+  width: 98px;
+  height: 90px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-heart-btn:hover {
+  transform: scale(1.06);
+}
+
+.voice-heart-btn:active {
+  transform: scale(0.95);
+}
+
+.voice-player-card.is-playing .voice-heart-btn {
+  animation: voiceHeartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes voiceHeartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.07); }
+  45% { transform: scale(1.01); }
+  65% { transform: scale(1.05); }
+}
+
+.voice-heart-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.42));
+}
+
+.voice-play-icon {
+  position: relative;
+  z-index: 2;
+  color: #fff8ea;
+  font-size: 1.55rem;
+  margin-top: -6px;
+  margin-left: 3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.voice-player-card.is-playing .voice-play-icon {
+  margin-left: 0;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+}
+
+.voice-status-label {
+  margin: 12px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #ffe9c2;
+}
+
+/* Smooth Animated Waveform */
+.voice-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 52px;
+  margin: 8px auto 18px;
+  padding: 0 6px;
+}
+
+.vw-bar {
+  display: block;
+  width: 4px;
+  height: calc(var(--h) * 0.42);
+  min-height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffeab8 0%, #e5a858 52%, #e66a97 100%);
+  opacity: 0.55;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.voice-player-card.is-playing .vw-bar {
+  opacity: 0.96;
+  animation: voiceWaveBounce 1.15s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.055s);
+}
+
+@keyframes voiceWaveBounce {
+  0%, 100% { height: calc(var(--h) * 0.34); }
+  50% { height: var(--h); }
+}
+
+/* Progress Bar & Time */
+.voice-progress-wrap {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.voice-progress-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 240, 220, 0.18);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.voice-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e56494 0%, #f5c97b 100%);
+  box-shadow: 0 0 12px rgba(245, 201, 123, 0.55);
+}
+
+.voice-progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff5d9;
+  border: 2px solid #d4963b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+.voice-time-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 236, 210, 0.82);
+}
+
+/* Play/Pause & Replay Controls */
+.voice-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.voice-ctrl-btn {
+  appearance: none;
+  border: 1px solid rgba(245, 201, 123, 0.55);
+  background: rgba(255, 244, 228, 0.12);
+  color: #fff6e6;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 40px;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.voice-ctrl-btn:hover,
+.voice-ctrl-btn:active {
+  background: rgba(245, 201, 123, 0.26);
+  border-color: #ffe6b3;
+  transform: translateY(-1px);
+}

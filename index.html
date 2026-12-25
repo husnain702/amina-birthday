@@ -970,7 +970,7 @@
           </div>
 
           <div class="stage-action-wrap reveal-up">
-            <button type="button" id="finalSurpriseBtn" class="btn-luxury btn-glow final-surprise-locked" data-scroll-to="#finale" disabled aria-disabled="true">
+            <button type="button" id="finalSurpriseBtn" class="btn-luxury btn-glow final-surprise-locked" data-scroll-to="#husbandVoice" disabled aria-disabled="true">
               <span class="btn-shimmer" aria-hidden="true"></span>
               <span id="finalSurpriseBtnLabel">Open All 5 Envelopes To Unlock Final Surprise (0/5) 🔒</span>
             </button>
@@ -979,7 +979,103 @@
       </section>
 
       <!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
-            <!-- SECTION 11: OUTSTANDING CINEMATIC FINAL SURPRISE -->
+            
+      <!-- SECTION 10B: A LITTLE MESSAGE FROM YOUR HUSBAND (ORIGINAL VOICE RECORDING) -->
+      <section class="story-section section-husband-voice" id="husbandVoice" data-title="Voice Message">
+        <div class="voice-ambient-glow" aria-hidden="true"></div>
+        <div class="section-inner voice-inner">
+          <span class="section-tag reveal-up">Recorded Just For You</span>
+          <h2 class="section-heading voice-heading reveal-up">A Little Message From Your Husband ❤️</h2>
+          <p class="section-lead reveal-up voice-subtitle">There’s something I want you to hear…</p>
+
+          <div class="voice-player-card reveal-up" id="voicePlayerCard">
+            <div class="voice-card-ornament" aria-hidden="true">✦ ♥ ✦</div>
+
+            <!-- Native Audio Element (No Autoplay — User Taps Play Herself) -->
+            <audio id="husbandAudio" preload="metadata" playsinline>
+              <source src="husband-message.m4a" type="audio/mp4" />
+            </audio>
+
+            <!-- Heart-Shaped Play / Pause Button -->
+            <div class="voice-heart-stage">
+              <div class="voice-heart-halo" aria-hidden="true"></div>
+              <button type="button" id="voiceHeartPlayBtn" class="voice-heart-btn" aria-label="Play voice message from your husband" aria-pressed="false">
+                <svg class="voice-heart-bg" viewBox="0 0 120 110" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="voiceHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#d43f70"/>
+                      <stop offset="52%" stop-color="#8c1842"/>
+                      <stop offset="100%" stop-color="#580c28"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 102 C56 98 10 68 10 34 C10 15 25 4 41 4 C51 4 57 10 60 17 C63 10 69 4 79 4 C95 4 110 15 110 34 C110 68 64 98 60 102 Z" fill="url(#voiceHeartGrad)" stroke="#f6cf84" stroke-width="2.6"/>
+                </svg>
+                <span class="voice-play-icon" id="voicePlayIcon" aria-hidden="true">▶</span>
+              </button>
+              <p class="voice-status-label" id="voiceStatusLabel">Tap the heart to listen ❤️</p>
+            </div>
+
+            <!-- Smooth Animated Waveform -->
+            <div class="voice-waveform" id="voiceWaveform" aria-hidden="true">
+                <span class="vw-bar" style="--i:0; --h:28%"></span>
+                <span class="vw-bar" style="--i:1; --h:46%"></span>
+                <span class="vw-bar" style="--i:2; --h:72%"></span>
+                <span class="vw-bar" style="--i:3; --h:54%"></span>
+                <span class="vw-bar" style="--i:4; --h:88%"></span>
+                <span class="vw-bar" style="--i:5; --h:64%"></span>
+                <span class="vw-bar" style="--i:6; --h:96%"></span>
+                <span class="vw-bar" style="--i:7; --h:76%"></span>
+                <span class="vw-bar" style="--i:8; --h:48%"></span>
+                <span class="vw-bar" style="--i:9; --h:82%"></span>
+                <span class="vw-bar" style="--i:10; --h:92%"></span>
+                <span class="vw-bar" style="--i:11; --h:60%"></span>
+                <span class="vw-bar" style="--i:12; --h:78%"></span>
+                <span class="vw-bar" style="--i:13; --h:98%"></span>
+                <span class="vw-bar" style="--i:14; --h:66%"></span>
+                <span class="vw-bar" style="--i:15; --h:84%"></span>
+                <span class="vw-bar" style="--i:16; --h:52%"></span>
+                <span class="vw-bar" style="--i:17; --h:74%"></span>
+                <span class="vw-bar" style="--i:18; --h:90%"></span>
+                <span class="vw-bar" style="--i:19; --h:58%"></span>
+                <span class="vw-bar" style="--i:20; --h:68%"></span>
+                <span class="vw-bar" style="--i:21; --h:44%"></span>
+                <span class="vw-bar" style="--i:22; --h:62%"></span>
+                <span class="vw-bar" style="--i:23; --h:34%"></span>
+            </div>
+
+            <!-- Interactive Progress Bar & Duration -->
+            <div class="voice-progress-wrap">
+              <div class="voice-progress-track" id="voiceProgressTrack" role="slider" tabindex="0" aria-label="Voice message playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="voice-progress-fill" id="voiceProgressFill"></div>
+                <div class="voice-progress-thumb" id="voiceProgressThumb"></div>
+              </div>
+              <div class="voice-time-row">
+                <span id="voiceCurrentTime">0:00</span>
+                <span id="voiceTotalTime">0:15</span>
+              </div>
+            </div>
+
+            <!-- Play / Pause & Replay Controls -->
+            <div class="voice-controls-row">
+              <button type="button" id="voiceToggleTextBtn" class="voice-ctrl-btn">
+                <span id="voiceToggleTextLabel">▶ Play</span>
+              </button>
+              <button type="button" id="voiceReplayBtn" class="voice-ctrl-btn voice-ctrl-replay" aria-label="Replay voice message">
+                <span>↻ Replay</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-action-wrap reveal-up">
+            <button type="button" class="btn-luxury btn-glow smooth-next-btn" data-scroll-to="#finale">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span>Final Surprise → 🎆</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11: OUTSTANDING CINEMATIC FINAL SURPRISE -->
       <section class="story-section section-finale section-finale-cinematic" id="finale" data-title="Forever Yours">
         <canvas id="threeFinaleCanvas" class="three-finale-canvas" aria-hidden="true"></canvas>
         <div class="finale-night-veil" aria-hidden="true"></div>

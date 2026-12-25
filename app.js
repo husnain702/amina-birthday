@@ -1493,7 +1493,7 @@
           finalSurpriseBtn.setAttribute("aria-disabled", "false");
           finalSurpriseBtn.classList.remove("final-surprise-locked");
           finalSurpriseBtn.classList.add("final-surprise-unlocked");
-          finalSurpriseBtnLabel.textContent = "Final Surprise → ✨";
+          finalSurpriseBtnLabel.textContent = "A Little Message From Me → ❤️";
           if (wasLocked) {
             const r = finalSurpriseBtn.getBoundingClientRect();
             launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 70);
@@ -1583,6 +1583,127 @@
         }
       });
     });
+  }
+
+  // ========================================================================
+  // A LITTLE MESSAGE FROM YOUR HUSBAND (ORIGINAL VOICE RECORDING PLAYER)
+  // ========================================================================
+  const husbandAudio = document.getElementById("husbandAudio");
+  const voicePlayerCard = document.getElementById("voicePlayerCard");
+  const voiceHeartPlayBtn = document.getElementById("voiceHeartPlayBtn");
+  const voicePlayIcon = document.getElementById("voicePlayIcon");
+  const voiceStatusLabel = document.getElementById("voiceStatusLabel");
+  const voiceToggleTextBtn = document.getElementById("voiceToggleTextBtn");
+  const voiceToggleTextLabel = document.getElementById("voiceToggleTextLabel");
+  const voiceReplayBtn = document.getElementById("voiceReplayBtn");
+  const voiceProgressTrack = document.getElementById("voiceProgressTrack");
+  const voiceProgressFill = document.getElementById("voiceProgressFill");
+  const voiceProgressThumb = document.getElementById("voiceProgressThumb");
+  const voiceCurrentTimeEl = document.getElementById("voiceCurrentTime");
+  const voiceTotalTimeEl = document.getElementById("voiceTotalTime");
+
+  if (husbandAudio && voiceHeartPlayBtn) {
+    let bgMusicWasPlaying = false;
+
+    const fmtTime = (secs) => {
+      if (!isFinite(secs) || secs < 0) return "0:00";
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    };
+
+    const pauseBgForVoice = () => {
+      try {
+        if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.getPlayerState === "function" && ytPlayer.getPlayerState() === 1) {
+          bgMusicWasPlaying = true;
+          ytPlayer.pauseVideo();
+        } else if (typeof localAudio !== "undefined" && localAudio && !localAudio.paused) {
+          bgMusicWasPlaying = true;
+          localAudio.pause();
+        }
+      } catch (_) {}
+    };
+
+    const resumeBgAfterVoice = () => {
+      if (!bgMusicWasPlaying) return;
+      bgMusicWasPlaying = false;
+      try {
+        if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.playVideo === "function") {
+          ytPlayer.playVideo();
+        } else if (typeof localAudio !== "undefined" && localAudio) {
+          localAudio.play().catch(() => {});
+        }
+      } catch (_) {}
+    };
+
+    const syncVoiceUI = (playing) => {
+      if (voicePlayerCard) voicePlayerCard.classList.toggle("is-playing", playing);
+      voiceHeartPlayBtn.setAttribute("aria-pressed", String(playing));
+      if (voicePlayIcon) voicePlayIcon.textContent = playing ? "❚❚" : "▶";
+      if (voiceToggleTextLabel) voiceToggleTextLabel.textContent = playing ? "❚❚ Pause" : "▶ Play";
+      if (voiceStatusLabel) {
+        voiceStatusLabel.textContent = playing
+          ? "Listening to your husband… ❤️"
+          : (husbandAudio.currentTime > 0 && husbandAudio.currentTime < (husbandAudio.duration || 15) - 0.2
+              ? "Paused — tap heart to continue"
+              : "Tap the heart to listen ❤️");
+      }
+    };
+
+    const updateVoiceProgress = () => {
+      const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.91;
+      const cur = husbandAudio.currentTime || 0;
+      const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+      if (voiceProgressFill) voiceProgressFill.style.width = `${pct}%`;
+      if (voiceProgressThumb) voiceProgressThumb.style.left = `${pct}%`;
+      if (voiceProgressTrack) voiceProgressTrack.setAttribute("aria-valuenow", String(Math.round(pct)));
+      if (voiceCurrentTimeEl) voiceCurrentTimeEl.textContent = fmtTime(cur);
+      if (voiceTotalTimeEl) voiceTotalTimeEl.textContent = fmtTime(dur);
+    };
+
+    const toggleVoicePlayback = () => {
+      if (husbandAudio.paused) {
+        pauseBgForVoice();
+        husbandAudio.play().then(() => syncVoiceUI(true)).catch(() => {});
+      } else {
+        husbandAudio.pause();
+        syncVoiceUI(false);
+        resumeBgAfterVoice();
+      }
+    };
+
+    const replayVoice = () => {
+      pauseBgForVoice();
+      husbandAudio.currentTime = 0;
+      updateVoiceProgress();
+      husbandAudio.play().then(() => syncVoiceUI(true)).catch(() => {});
+    };
+
+    voiceHeartPlayBtn.addEventListener("click", toggleVoicePlayback);
+    if (voiceToggleTextBtn) voiceToggleTextBtn.addEventListener("click", toggleVoicePlayback);
+    if (voiceReplayBtn) voiceReplayBtn.addEventListener("click", replayVoice);
+
+    husbandAudio.addEventListener("loadedmetadata", updateVoiceProgress);
+    husbandAudio.addEventListener("timeupdate", updateVoiceProgress);
+    husbandAudio.addEventListener("ended", () => {
+      syncVoiceUI(false);
+      if (voiceStatusLabel) voiceStatusLabel.textContent = "With all my love — tap Replay to hear again ❤️";
+      resumeBgAfterVoice();
+    });
+
+    if (voiceProgressTrack) {
+      const seekAtClientX = (clientX) => {
+        const rect = voiceProgressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(rect.width, 1)));
+        const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.91;
+        husbandAudio.currentTime = ratio * dur;
+        updateVoiceProgress();
+      };
+      voiceProgressTrack.addEventListener("click", (e) => seekAtClientX(e.clientX));
+      voiceProgressTrack.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) seekAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+    }
   }
 
   initFairyLights();
