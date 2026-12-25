@@ -927,18 +927,18 @@ function initGsapChoreography() {
     }, { once: true });
   }
 
-  // 5. Five Reasons — Staggered Interactive Reveal
+  // 5. Five Luxury Gift Envelopes — Staggered 3D Entrance Reveal
   gsap.fromTo(
-    ".reason-card",
-    { opacity: 0, y: 40, rotateX: 12 },
+    ".gift-env-card",
+    { opacity: 0, y: 42, scale: 0.94 },
     {
       opacity: 1,
       y: 0,
-      rotateX: 0,
-      duration: 0.78,
-      stagger: 0.11,
-      ease: "power2.out",
-      scrollTrigger: { trigger: ".reasons-grid", start: "top 86%", once: true }
+      scale: 1,
+      duration: 0.82,
+      stagger: 0.12,
+      ease: "power3.out",
+      scrollTrigger: { trigger: "#giftEnvelopesGrid", start: "top 86%", once: true }
     }
   );
 

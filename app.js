@@ -1444,61 +1444,116 @@
 
   // Initialize decorative fairy lights
   // ========================================================================
-  // INTERACTIVE FIVE REASONS 3D FLIP CARDS (INDEPENDENT CLICK/TAP TO OPEN)
+  // FIVE LUXURY GIFT ENVELOPE SURPRISE CARDS (3D OPENING + 5/5 UNLOCK)
   // ========================================================================
-  const reasonCardsInteractive = Array.from(document.querySelectorAll("#reasons .reason-card"));
+  const giftEnvCards = Array.from(document.querySelectorAll("#giftEnvelopesGrid .gift-env-card"));
   const reasonsCounterText = document.getElementById("reasonsCounterText");
   const reasonsCounterPill = document.getElementById("reasonsCounterPill");
-  if (reasonCardsInteractive.length) {
-    const unlockedSet = new Set();
-    const burstReasonHearts = (card) => {
-      const rect = card.getBoundingClientRect();
+  const finalSurpriseBtn = document.getElementById("finalSurpriseBtn");
+  const finalSurpriseBtnLabel = document.getElementById("finalSurpriseBtnLabel");
+
+  if (giftEnvCards.length) {
+    const openedSet = new Set();
+    const animatingMap = new WeakMap();
+    const totalEnvelopes = giftEnvCards.length;
+
+    const burstEnvelopeHearts = (card) => {
+      const seal = card.querySelector(".gift-env-seal") || card;
+      const rect = seal.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
       const glyphs = ["❤️", "✨", "💛", "💖", "✦"];
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 12; i++) {
         const span = document.createElement("span");
         span.className = "reason-burst-spark";
         span.textContent = glyphs[i % glyphs.length];
-        span.style.left = `${rect.left + rect.width * (0.2 + Math.random() * 0.6)}px`;
-        span.style.top = `${rect.top + rect.height * (0.25 + Math.random() * 0.4)}px`;
-        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 110}px`);
-        span.style.setProperty("--dy", `${-55 - Math.random() * 75}px`);
+        span.style.left = `${cx + (Math.random() - 0.5) * 28}px`;
+        span.style.top = `${cy + (Math.random() - 0.5) * 18}px`;
+        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 130}px`);
+        span.style.setProperty("--dy", `${-65 - Math.random() * 85}px`);
         document.body.appendChild(span);
-        setTimeout(() => span.remove(), 950);
+        setTimeout(() => span.remove(), 980);
       }
     };
 
-    reasonCardsInteractive.forEach((card, idx) => {
-      const toggleFlip = (e) => {
-        if (e) e.stopPropagation();
-        const isNowFlipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-expanded", String(isNowFlipped));
-
-        if (isNowFlipped) {
-          unlockedSet.add(idx);
-          card.classList.add("reason-unlocked");
-          const heartBadge = card.querySelector(".reason-heart-badge");
-          if (heartBadge) heartBadge.textContent = "♥";
-          burstReasonHearts(card);
-
-          if (reasonsCounterText) {
-            if (unlockedSet.size >= reasonCardsInteractive.length) {
-              reasonsCounterText.textContent = "All 5 reasons unlocked — and a million more ❤️";
-              if (reasonsCounterPill) reasonsCounterPill.classList.add("all-unlocked");
-            } else {
-              reasonsCounterText.textContent = `${unlockedSet.size} of ${reasonCardsInteractive.length} reasons unlocked ♥`;
-            }
-          }
+    const updateProgressUI = () => {
+      const count = openedSet.size;
+      if (reasonsCounterText) {
+        if (count >= totalEnvelopes) {
+          reasonsCounterText.textContent = "5 / 5 — Final Surprise Unlocked ✨";
+          if (reasonsCounterPill) reasonsCounterPill.classList.add("all-unlocked");
+        } else {
+          reasonsCounterText.textContent = `${count} / ${totalEnvelopes} Envelopes Opened`;
         }
+      }
+      if (finalSurpriseBtn && finalSurpriseBtnLabel) {
+        if (count >= totalEnvelopes) {
+          const wasLocked = finalSurpriseBtn.disabled;
+          finalSurpriseBtn.disabled = false;
+          finalSurpriseBtn.setAttribute("aria-disabled", "false");
+          finalSurpriseBtn.classList.remove("final-surprise-locked");
+          finalSurpriseBtn.classList.add("final-surprise-unlocked");
+          finalSurpriseBtnLabel.textContent = "Final Surprise → ✨";
+          if (wasLocked) {
+            const r = finalSurpriseBtn.getBoundingClientRect();
+            launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+          }
+        } else {
+          finalSurpriseBtnLabel.textContent = `Open All 5 Envelopes To Unlock Final Surprise (${count}/${totalEnvelopes}) 🔒`;
+        }
+      }
+    };
+
+    giftEnvCards.forEach((card, idx) => {
+      const letterEl = card.querySelector(".gift-env-letter");
+      const closeBtn = card.querySelector(".gift-letter-close");
+
+      const setCardOpen = (shouldOpen) => {
+        if (animatingMap.get(card)) return;
+        const currentlyOpen = card.classList.contains("is-open");
+        if (currentlyOpen === shouldOpen) return;
+
+        animatingMap.set(card, true);
+        if (shouldOpen) {
+          card.classList.add("is-open", "has-opened");
+          card.setAttribute("aria-expanded", "true");
+          if (letterEl) letterEl.setAttribute("aria-hidden", "false");
+          openedSet.add(idx);
+          burstEnvelopeHearts(card);
+          updateProgressUI();
+        } else {
+          card.classList.remove("is-open");
+          card.setAttribute("aria-expanded", "false");
+          if (letterEl) letterEl.setAttribute("aria-hidden", "true");
+        }
+        setTimeout(() => animatingMap.set(card, false), 620);
       };
 
-      card.addEventListener("click", toggleFlip);
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".gift-letter-close")) return;
+        if (!card.classList.contains("is-open")) {
+          setCardOpen(true);
+        }
+      });
+
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          toggleFlip(e);
+          setCardOpen(!card.classList.contains("is-open"));
+        } else if (e.key === "Escape" && card.classList.contains("is-open")) {
+          setCardOpen(false);
         }
       });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setCardOpen(false);
+        });
+      }
     });
+
+    updateProgressUI();
   }
 
   // ========================================================================
