@@ -701,6 +701,12 @@
 
           <p class="hero-eyebrow reveal-up">Celebrating The Queen Of My Heart</p>
 
+          <!-- Real-Time Interactive Three.js 3D Heart & Golden Halo Rings (Drag to Spin 360°) -->
+          <div class="hero-3d-stage reveal-up">
+            <canvas id="heroThreeCanvas" class="hero-three-canvas" aria-label="Interactive 3D spinning heart with golden rings"></canvas>
+            <span class="hero-3d-hint">Drag to spin in 3D ✨</span>
+          </div>
+
           <!-- Elegant Golden Ornamental Frame Around Main Birthday Heading -->
           <div class="hero-ornamental-frame reveal-up">
             <span class="orn-corner oc-tl" aria-hidden="true">✦</span>
@@ -764,18 +770,31 @@
               <span class="corner-ornament br" aria-hidden="true"></span>
               <span class="album-counter-pill" id="albumCounterPill">1 / 5</span>
 
-              <div class="portrait-viewport">
-                <img
-                  id="featuredPhoto"
-                  src="amina.jpg"
-                  alt="Amina — My Forever Favourite Person"
-                  class="portrait-img"
-                  loading="eager"
-                />
-                <button type="button" id="zoomPhotoBtn" class="photo-zoom-btn" aria-label="View Full Photo" title="View Full Screen">
-                  ⤢
-                </button>
+              <div class="album3d-wrap">
+                <button type="button" id="album3DPrev" class="album3d-nav prev" aria-label="Previous 3D photo">‹</button>
+                <div class="album3d-stage" id="album3DStage" aria-label="Interactive 3D Memory Album">
+                  <div class="album3d-card is-center" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
+                    <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
+                  </div>
+                  <div class="album3d-card" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
+                    <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
+                  </div>
+                  <div class="album3d-card" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
+                    <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
+                  </div>
+                  <div class="album3d-card" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨">
+                    <img src="amina-4.jpg" alt="Amina — Grace, Elegance and Pure Beauty" loading="lazy" />
+                  </div>
+                  <div class="album3d-card" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
+                    <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
+                  </div>
+                </div>
+                <button type="button" id="album3DNext" class="album3d-nav next" aria-label="Next 3D photo">›</button>
+                <!-- Hidden compatibility mirror for legacy lightbox ref -->
+                <img id="featuredPhoto" src="amina.jpg" alt="Amina" class="sr-only-img" aria-hidden="true" />
+                <button type="button" id="zoomPhotoBtn" class="sr-only-img" aria-hidden="true" tabindex="-1"></button>
               </div>
+              <p class="album3d-hint">Swipe or tap a photo to rotate the 3D album • Tap centre to zoom ✨</p>
 
               <!-- In-Frame Photo Controls for All 5 Real Photographs -->
               <div class="photo-switcher" aria-label="Switch Amina's Photos">
@@ -970,6 +989,7 @@
 
       <!-- SECTION 6: FINAL CINEMATIC BIRTHDAY SURPRISE -->
       <section class="story-section section-finale" id="finale" data-title="Forever Yours">
+        <canvas id="threeFinaleCanvas" class="three-finale-canvas" aria-hidden="true"></canvas>
         <div class="finale-glow" aria-hidden="true"></div>
         <div class="section-inner finale-inner">
           <span class="finale-crown reveal-up" aria-hidden="true">👑</span>

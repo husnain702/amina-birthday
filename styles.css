@@ -4677,3 +4677,162 @@ body.world-3d-active .main-experience {
     display: none !important;
   }
 }
+
+
+/* ==========================================================================
+   REAL 3D SHOWCASE STYLES: HERO 3D STAGE, 3D COVERFLOW ALBUM & 3D FINALE SKY
+   ========================================================================== */
+
+/* Interactive Three.js 3D Hero Heart & Gold Rings Stage */
+.hero-3d-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px auto 4px;
+  transform: translateZ(32px);
+}
+
+.hero-three-canvas {
+  width: min(260px, 72vw);
+  height: 175px;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-three-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-3d-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(154, 72, 96, 0.78);
+  margin-top: -6px;
+}
+
+/* Real 3D Coverflow Memory Album (#album3DStage) */
+.sr-only-img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.album3d-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 56vh, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  perspective: 1400px;
+}
+
+.album3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  perspective: 1400px;
+}
+
+.album3d-card {
+  position: absolute;
+  width: min(230px, 60vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff9fb;
+  border: 2px solid rgba(232, 192, 122, 0.85);
+  box-shadow: 0 22px 44px rgba(122, 34, 62, 0.26), 0 0 0 4px rgba(255, 250, 252, 0.55);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.album3d-card.is-center {
+  border-color: #e6ba6b;
+  box-shadow:
+    0 28px 56px rgba(128, 32, 64, 0.34),
+    0 0 28px rgba(242, 202, 126, 0.42),
+    0 0 0 4px rgba(255, 250, 252, 0.72);
+}
+
+.album3d-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.album3d-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 184, 114, 0.75);
+  background: rgba(255, 248, 250, 0.88);
+  color: #8f1d3e;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(132, 38, 68, 0.2);
+}
+
+.album3d-nav.prev { left: 4px; }
+.album3d-nav.next { right: 4px; }
+
+.album3d-hint {
+  font-size: 0.74rem;
+  color: rgba(136, 54, 78, 0.82);
+  text-align: center;
+  margin: 6px 0 10px;
+}
+
+/* Dedicated Three.js 3D Fireworks Sky INSIDE #finale (Above dark bg, below text!) */
+.section-finale {
+  position: relative;
+  overflow: hidden;
+}
+
+.three-finale-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section-finale .finale-glow {
+  z-index: 2;
+}
+
+.section-finale .finale-inner {
+  position: relative;
+  z-index: 4;
+}
+
+@media (max-width: 480px) {
+  .album3d-wrap {
+    height: 330px;
+  }
+  .album3d-card {
+    width: min(204px, 58vw);
+  }
+}
