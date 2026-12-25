@@ -7630,3 +7630,185 @@ body.world-3d-active .main-experience {
   border-color: #ffe6b3;
   transform: translateY(-1px);
 }
+
+
+/* ==========================================================================
+   LIVE BIRTHDAY COUNTDOWN SECTION (SOFT PINK, CHAMPAGNE GOLD & WARM GLOW)
+   ========================================================================== */
+.section-countdown {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(54px, 8vh, 86px) 16px;
+  overflow: hidden;
+}
+
+.countdown-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 206, 224, 0.44), transparent 58%),
+    radial-gradient(ellipse at 50% 72%, rgba(246, 205, 132, 0.24), transparent 62%);
+  pointer-events: none;
+}
+
+.countdown-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.countdown-sparkles span {
+  position: absolute;
+  font-size: 0.95rem;
+  color: rgba(206, 152, 68, 0.56);
+  animation: cdSparkleFloat 6.2s ease-in-out infinite;
+}
+
+.countdown-sparkles span:nth-child(1) { top: 14%; left: 10%; animation-delay: 0s; }
+.countdown-sparkles span:nth-child(2) { top: 22%; right: 12%; animation-delay: 1.4s; color: rgba(214, 74, 122, 0.48); }
+.countdown-sparkles span:nth-child(3) { bottom: 24%; left: 9%; animation-delay: 2.8s; }
+.countdown-sparkles span:nth-child(4) { bottom: 18%; right: 11%; animation-delay: 0.9s; color: rgba(214, 74, 122, 0.48); }
+.countdown-sparkles span:nth-child(5) { top: 48%; right: 6%; animation-delay: 3.6s; }
+
+@keyframes cdSparkleFloat {
+  0%, 100% { transform: translateY(0) scale(0.88); opacity: 0.32; }
+  50% { transform: translateY(-14px) scale(1.18); opacity: 0.88; }
+}
+
+.countdown-inner {
+  position: relative;
+  width: 100% !important;
+  max-width: 680px !important;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.countdown-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(125deg, #741a3d 0%, #bd3b68 50%, #c8913a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.countdown-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 3.6vw, 1.46rem);
+  color: #6b2d44;
+  margin: 6px auto 26px;
+}
+
+.countdown-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(22px, 4.5vw, 34px) clamp(14px, 3.5vw, 28px);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(255, 253, 250, 0.95), rgba(255, 238, 244, 0.9));
+  border: 1.5px solid rgba(217, 173, 108, 0.56);
+  box-shadow:
+    0 22px 58px rgba(138, 52, 86, 0.14),
+    0 0 36px rgba(246, 205, 132, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  margin: 0 auto 28px;
+}
+
+.countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 18px);
+}
+
+.countdown-grid[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 350px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3.2vw, 22px) 6px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fffdf9 0%, #fff0f5 100%);
+  border: 1px solid rgba(217, 173, 108, 0.5);
+  box-shadow:
+    0 10px 26px rgba(138, 52, 86, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.cd-unit-seconds {
+  border-color: rgba(214, 152, 68, 0.72);
+  box-shadow:
+    0 10px 28px rgba(180, 62, 102, 0.14),
+    0 0 18px rgba(246, 205, 132, 0.28);
+}
+
+.cd-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.7rem, 6.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(140deg, #741a3d 0%, #b53462 56%, #c68c34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cd-label {
+  margin-top: 7px;
+  font-size: clamp(0.68rem, 2.2vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c4860;
+}
+
+/* Zero-reach Birthday Celebration Reveal */
+.countdown-celebration[hidden] {
+  display: none !important;
+}
+
+.countdown-celebration {
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.countdown-celebration.cd-celeb-active {
+  animation: cdCelebReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cdCelebReveal {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cd-celeb-ornament {
+  display: block;
+  font-size: 0.95rem;
+  letter-spacing: 0.28em;
+  color: #c8913a;
+  margin-bottom: 10px;
+}
+
+.cd-celeb-msg {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 5.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  background: linear-gradient(125deg, #741a3d 0%, #c1396a 48%, #cf9538 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

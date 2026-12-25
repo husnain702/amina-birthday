@@ -1706,5 +1706,66 @@
     }
   }
 
+  // ========================================================================
+  // LIVE BIRTHDAY COUNTDOWN -> 30 DECEMBER 2026, 12:00 AM (EUROPE/BRUSSELS)
+  // ========================================================================
+  const countdownGrid = document.getElementById("countdownGrid");
+  const countdownCelebration = document.getElementById("countdownCelebration");
+  const cdDaysEl = document.getElementById("cdDays");
+  const cdHoursEl = document.getElementById("cdHours");
+  const cdMinutesEl = document.getElementById("cdMinutes");
+  const cdSecondsEl = document.getElementById("cdSeconds");
+
+  if (countdownGrid && cdDaysEl && cdHoursEl && cdMinutesEl && cdSecondsEl) {
+    // 30 December 2026 00:00:00 CET (Europe/Brussels = UTC+1 in December) == 2026-12-29T23:00:00Z
+    const TARGET_BRUSSELS_MS = Date.UTC(2026, 11, 29, 23, 0, 0);
+    let countdownReached = false;
+    let countdownTimer = null;
+
+    const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
+
+    const renderCountdown = () => {
+      const diffMs = TARGET_BRUSSELS_MS - Date.now();
+      if (diffMs <= 0) {
+        countdownGrid.hidden = true;
+        if (countdownCelebration) {
+          countdownCelebration.hidden = false;
+          countdownCelebration.classList.add("cd-celeb-active");
+        }
+        if (!countdownReached) {
+          countdownReached = true;
+          if (countdownTimer) {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+          }
+          const cardEl = document.getElementById("countdownCard");
+          if (cardEl) {
+            const r = cardEl.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+              launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+            }
+          }
+        }
+        return;
+      }
+
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+
+      cdDaysEl.textContent = pad2(days);
+      cdHoursEl.textContent = pad2(hours);
+      cdMinutesEl.textContent = pad2(minutes);
+      cdSecondsEl.textContent = pad2(seconds);
+    };
+
+    renderCountdown();
+    if (!countdownReached) {
+      countdownTimer = setInterval(renderCountdown, 1000);
+    }
+  }
+
   initFairyLights();
 })();
