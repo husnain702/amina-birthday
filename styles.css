@@ -5693,3 +5693,229 @@ body.world-3d-active .main-experience {
   color: rgba(255, 230, 184, 0.78);
   margin-top: 4px;
 }
+
+
+/* ==========================================================================
+   FINAL CINEMATIC POLISH: CURTAIN GUARD, LOVE STORY, 5 REASONS & FINALE
+   ========================================================================== */
+
+/* 1. Strict hidden guard so transition curtain NEVER shows at the ending */
+.bouquet-transition-curtain[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 2. Love Story Cinematic Typography & Editorial Framing (#loveStory) */
+.section-love-story {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 224, 234, 0.38), transparent 62%),
+    radial-gradient(ellipse at 50% 85%, rgba(246, 205, 132, 0.16), transparent 60%);
+}
+
+.section-love-story .section-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: 0.01em;
+  background: linear-gradient(125deg, #681c38 0%, #b43862 50%, #c68e38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-love-story .scrapbook-intro {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 3.6vw, 1.45rem);
+  color: #6b2f45;
+  letter-spacing: 0.01em;
+}
+
+.section-love-story .scrapbook-card {
+  border: 1.5px solid rgba(217, 173, 108, 0.45);
+  box-shadow: 0 22px 52px rgba(122, 42, 74, 0.13);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.section-love-story .scrapbook-card:hover {
+  box-shadow: 0 28px 64px rgba(122, 42, 74, 0.2);
+}
+
+.section-love-story .memory-index-badge {
+  background: linear-gradient(135deg, #fff6e0, #f5d38e);
+  color: #70341c;
+  border: 1px solid rgba(201, 147, 68, 0.5);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.section-love-story .scrapbook-caption {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3.2vw, 1.28rem);
+  color: #5c2238;
+  line-height: 1.45;
+}
+
+/* 3. Five Reasons Interactive Keepsake Cards (#reasons) */
+.reasons-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  margin: 4px auto 26px;
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.9);
+  border: 1px solid rgba(214, 168, 98, 0.55);
+  color: #7e2849;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(138, 56, 86, 0.1);
+  transition: all 0.4s ease;
+}
+
+.reasons-counter-pill.all-unlocked {
+  background: linear-gradient(135deg, #9d244f, #c88d3a);
+  color: #fff9f2;
+  border-color: rgba(255, 236, 184, 0.75);
+  box-shadow: 0 12px 32px rgba(180, 62, 102, 0.3);
+}
+
+.reasons-counter-dot {
+  color: #d14875;
+}
+
+.reasons-counter-pill.all-unlocked .reasons-counter-dot {
+  color: #ffe8a8;
+}
+
+#reasons .reason-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1.5px solid rgba(217, 173, 108, 0.42);
+  background: linear-gradient(160deg, rgba(255, 253, 250, 0.96), rgba(255, 244, 248, 0.92));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+#reasons .reason-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 224, 152, 0.34) 50%, transparent 75%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+#reasons .reason-card.reason-pulse::after {
+  animation: reasonGoldenSweep 0.85s ease forwards;
+}
+
+@keyframes reasonGoldenSweep {
+  to { transform: translateX(120%); }
+}
+
+#reasons .reason-card.reason-unlocked {
+  border-color: rgba(212, 154, 68, 0.82);
+  background: linear-gradient(155deg, #fffdf7 0%, #fff1f5 100%);
+  box-shadow:
+    0 20px 48px rgba(154, 52, 90, 0.18),
+    0 0 0 3px rgba(245, 201, 123, 0.25);
+}
+
+.reason-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#reasons .reason-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff3d6, #ecc275);
+  color: #6b2b18;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(201, 147, 68, 0.28);
+}
+
+.reason-heart-badge {
+  font-size: 1.25rem;
+  color: rgba(186, 68, 108, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+#reasons .reason-card.reason-unlocked .reason-heart-badge {
+  color: #d6336c;
+  transform: scale(1.22);
+  text-shadow: 0 0 12px rgba(214, 51, 108, 0.45);
+}
+
+.reason-burst-spark {
+  position: fixed;
+  z-index: 120;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: reasonSparkFly 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reasonSparkFly {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
+}
+
+/* 4. Finale Cinematic Golden Lighting & Starlight Shimmer (#finale) */
+.finale-starlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 14% 22%, rgba(255, 240, 194, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 32% 14%, rgba(255, 214, 230, 0.75), transparent),
+    radial-gradient(2px 2px at 64% 18%, rgba(255, 236, 180, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 84% 28%, rgba(255, 245, 210, 0.8), transparent),
+    radial-gradient(2px 2px at 22% 68%, rgba(255, 224, 162, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 78% 72%, rgba(255, 200, 220, 0.75), transparent),
+    radial-gradient(2px 2px at 48% 86%, rgba(255, 238, 186, 0.7), transparent);
+  animation: finaleStarTwinkle 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes finaleStarTwinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+.finale-golden-rays {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: min(760px, 140vw);
+  height: 520px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(248, 204, 114, 0.24) 0%, rgba(235, 118, 162, 0.12) 42%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 1;
+  animation: finaleGoldenBreath 6.5s ease-in-out infinite;
+}
+
+@keyframes finaleGoldenBreath {
+  0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
+.section-finale-cinematic .finale-personal-card {
+  border-color: rgba(248, 208, 128, 0.48);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.5),
+    0 0 42px rgba(245, 201, 123, 0.12),
+    inset 0 1px 0 rgba(255, 242, 204, 0.25);
+}

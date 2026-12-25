@@ -965,35 +965,39 @@
         <div class="section-inner reasons-inner">
           <span class="section-tag reveal-up">Five Reasons Out Of Infinite</span>
           <h2 class="section-heading reveal-up">Why You Are So Special To Me ❤️</h2>
-          <p class="section-lead reveal-up reasons-tap-hint">Tap any card to feel a little sparkle ✨</p>
+          <p class="section-lead reveal-up reasons-tap-hint">Tap each keepsake card to unlock its sparkle ✨</p>
+          <div class="reasons-counter-pill reveal-up" id="reasonsCounterPill" aria-live="polite">
+            <span class="reasons-counter-dot" aria-hidden="true">♥</span>
+            <span id="reasonsCounterText">0 of 5 reasons unlocked</span>
+          </div>
 
           <div class="reasons-grid">
             <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.05s">
-              <span class="reason-num">01</span>
+              <div class="reason-card-top"><span class="reason-num">01</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
               <h3 class="reason-title">My Beautiful Pookie ❤️</h3>
               <p class="reason-desc">Your smile alone turns my ordinary days into my favourite memories.</p>
             </article>
 
             <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.14s">
-              <span class="reason-num">02</span>
+              <div class="reason-card-top"><span class="reason-num">02</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
               <h3 class="reason-title">My Happiness 😘</h3>
               <p class="reason-desc">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
             </article>
 
             <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.23s">
-              <span class="reason-num">03</span>
+              <div class="reason-card-top"><span class="reason-num">03</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
               <h3 class="reason-title">My Favourite Person 👑</h3>
               <p class="reason-desc">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
             </article>
 
             <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.32s">
-              <span class="reason-num">04</span>
+              <div class="reason-card-top"><span class="reason-num">04</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
               <h3 class="reason-title">My Forever Love ❤️</h3>
               <p class="reason-desc">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
             </article>
 
             <article class="reason-card ribbon-accent-card glass-card reason-card-wide reveal-up" style="--delay: 0.41s">
-              <span class="reason-num">05</span>
+              <div class="reason-card-top"><span class="reason-num">05</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
               <h3 class="reason-title">My Life Partner 💍</h3>
               <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
             </article>
@@ -1012,6 +1016,8 @@
       <section class="story-section section-finale section-finale-cinematic" id="finale" data-title="Forever Yours">
         <canvas id="threeFinaleCanvas" class="three-finale-canvas" aria-hidden="true"></canvas>
         <div class="finale-night-veil" aria-hidden="true"></div>
+        <div class="finale-starlight-layer" aria-hidden="true"></div>
+        <div class="finale-golden-rays" aria-hidden="true"></div>
         <div class="finale-glow" aria-hidden="true"></div>
         <div class="finale-floating-hearts" aria-hidden="true">
           <span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>♥</span>
@@ -1075,7 +1081,7 @@
   </main>
 
   <!-- Cinematic Rose-Gold Transition Curtain (Red Roses -> Main 3D Celebration) -->
-  <div id="bouquetTransitionCurtain" class="bouquet-transition-curtain" aria-hidden="true">
+  <div id="bouquetTransitionCurtain" class="bouquet-transition-curtain" aria-hidden="true" hidden>
     <div class="curtain-inner">
       <span class="curtain-ornament">✦</span>
       <p class="curtain-script">A Little World Made Just For You, Amina ❤️</p>

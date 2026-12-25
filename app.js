@@ -1296,7 +1296,11 @@
       spawnRosePetals(22);
 
       // Step 1: Soft luminous curtain fades in over the exiting bouquet
-      if (curtain) curtain.classList.add("curtain-in");
+      if (curtain) {
+        curtain.hidden = false;
+        void curtain.offsetWidth;
+        curtain.classList.add("curtain-in");
+      }
 
       // Step 2: Swap stages invisibly behind the silky curtain (zero snap/flash!)
       setTimeout(() => {
@@ -1324,7 +1328,10 @@
       }, 1180);
 
       setTimeout(() => {
-        if (curtain) curtain.classList.remove("curtain-out");
+        if (curtain) {
+          curtain.classList.remove("curtain-out");
+          curtain.hidden = true;
+        }
         bouquetTransitioning = false;
       }, 2050);
     });
@@ -1420,5 +1427,62 @@
           openLightboxList(memoriesPhotos, idx);
         }
       });
+    
+  // ========================================================================
+  // INTERACTIVE FIVE REASONS KEEPSAKE CARDS (TAP TO UNLOCK & SPARKLE)
+  // ========================================================================
+  const reasonCardsInteractive = Array.from(document.querySelectorAll("#reasons .reason-card"));
+  const reasonsCounterText = document.getElementById("reasonsCounterText");
+  const reasonsCounterPill = document.getElementById("reasonsCounterPill");
+  if (reasonCardsInteractive.length) {
+    const unlockedSet = new Set();
+    const burstReasonHearts = (card) => {
+      const rect = card.getBoundingClientRect();
+      const glyphs = ["❤️", "✨", "💛", "💖", "✦"];
+      for (let i = 0; i < 10; i++) {
+        const span = document.createElement("span");
+        span.className = "reason-burst-spark";
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = `${rect.left + rect.width * (0.2 + Math.random() * 0.6)}px`;
+        span.style.top = `${rect.top + rect.height * (0.25 + Math.random() * 0.4)}px`;
+        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 110}px`);
+        span.style.setProperty("--dy", `${-55 - Math.random() * 75}px`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 950);
+      }
+    };
+
+    reasonCardsInteractive.forEach((card, idx) => {
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      const activate = () => {
+        unlockedSet.add(idx);
+        card.classList.add("reason-unlocked");
+        const heartBadge = card.querySelector(".reason-heart-badge");
+        if (heartBadge) heartBadge.textContent = "♥";
+        card.classList.remove("reason-pulse");
+        void card.offsetWidth;
+        card.classList.add("reason-pulse");
+        burstReasonHearts(card);
+
+        if (reasonsCounterText) {
+          if (unlockedSet.size >= reasonCardsInteractive.length) {
+            reasonsCounterText.textContent = "All 5 reasons unlocked — and a million more ❤️";
+            if (reasonsCounterPill) reasonsCounterPill.classList.add("all-unlocked");
+          } else {
+            reasonsCounterText.textContent = `${unlockedSet.size} of ${reasonCardsInteractive.length} reasons unlocked ♥`;
+          }
+        }
+      };
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
     });
+  }
+
+});
   }

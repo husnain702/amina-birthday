@@ -331,6 +331,28 @@ function initFinaleThree() {
       setTimeout(() => spawn3DBurst(0, 3.8, 2.8), 360);
     };
 
+    let finaleAutoTimer = null;
+    window.addEventListener("amina:finaleFireworksSalvo", () => {
+      for (let k = 0; k < 7; k++) {
+        setTimeout(() => spawn3DBurst(), k * 320);
+      }
+      if (!finaleAutoTimer) {
+        finaleAutoTimer = setInterval(() => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            spawn3DBurst();
+          }
+        }, 2600);
+      }
+    });
+    section.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      const rect = section.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 12;
+      const ny = (0.5 - (e.clientY - rect.top) / Math.max(rect.height, 1)) * 6 + 1.2;
+      spawn3DBurst(nx, ny, -1.5);
+    });
+
     const fwBtn = document.getElementById("moreFireworksBtn");
     if (fwBtn) fwBtn.addEventListener("click", triggerVolley);
 
@@ -476,20 +498,37 @@ function initGsapChoreography() {
     );
   }
 
-  document.querySelectorAll(".scrapbook-card").forEach((card, i) => {
-    const fromRotY = i % 2 === 0 ? -12 : 12;
+  const lsHead = document.querySelectorAll("#loveStory .section-tag, #loveStory .section-heading, #loveStory .scrapbook-intro");
+  if (lsHead.length) {
     gsap.fromTo(
-      card,
-      { opacity: 0, y: 54, rotateY: fromRotY, rotateX: 10, scale: 0.93 },
+      lsHead,
+      { opacity: 0, y: 26 },
       {
         opacity: 1,
         y: 0,
-        rotateY: 0,
-        rotateX: 0,
-        scale: 1,
-        duration: 0.88,
+        duration: 0.85,
+        stagger: 0.14,
         ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true }
+        scrollTrigger: { trigger: "#loveStory", start: "top 82%", once: true }
+      }
+    );
+  }
+
+  document.querySelectorAll(".scrapbook-card").forEach((card, i) => {
+    const fromX = i % 2 === 0 ? -24 : 24;
+    const fromRotY = i % 2 === 0 ? -8 : 8;
+    gsap.fromTo(
+      card,
+      { opacity: 0, x: fromX, y: 48, rotateY: fromRotY, scale: 0.94 },
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 0.95,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 86%", once: true }
       }
     );
   });
