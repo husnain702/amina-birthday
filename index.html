@@ -24,6 +24,7 @@
 <body class="locked">
   <!-- Ambient Background Layers -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="threeBgCanvas" aria-hidden="true"></canvas>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div id="balloonLayer" class="balloon-layer" aria-hidden="true"></div>
 
@@ -1008,5 +1009,10 @@
   <!-- Official YouTube IFrame API (loads asynchronously for Ishqa playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="app.js"></script>
+  <!-- Real-Time 3D Engine (Three.js WebGL + GSAP ScrollTrigger) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="scene3d.js" defer></script>
 </body>
 </html>

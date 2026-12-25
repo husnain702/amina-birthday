@@ -4511,3 +4511,169 @@ button.scroll-cue {
     padding: 14px 12px;
   }
 }
+
+
+/* ==========================================================================
+   TRUE 3D DEPTH, PERSPECTIVE, SPECULAR SHEEN & WEBGL LAYER (POST-BOUQUET)
+   ========================================================================== */
+
+#threeBgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+#threeBgCanvas.active-3d {
+  opacity: 1;
+}
+
+body.world-3d-active .main-experience {
+  position: relative;
+  z-index: 2;
+}
+
+/* Perspective Stages for Real 3D Depth */
+.rest-of-surprises .section-hero,
+.rest-of-surprises .section-photo,
+.rest-of-surprises .section-love-story,
+.rest-of-surprises .section-wish,
+.rest-of-surprises .section-reasons {
+  perspective: 1200px;
+}
+
+/* Interactive 3D Tilt Surfaces (GPU-accelerated, passive scroll-safe) */
+.tilt-3d-surface {
+  --rx: 0deg;
+  --ry: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* Dynamic 3D Specular Light Reflection Across Floating Frames */
+.memory-album-frame::before,
+.scrapbook-card::before,
+.hero-cover-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 250, 236, 0.38) 0%,
+    rgba(255, 224, 178, 0.12) 32%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.72;
+}
+
+/* True Z-Depth Layering Inside 3D Birthday Cover */
+.hero-cover-card {
+  position: relative;
+  transform-style: preserve-3d;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-ornamental-frame {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
+.hero-gold-glow {
+  transform: translateZ(16px);
+}
+
+.hero-nicknames-handwritten,
+.hero-calligraphy-sig {
+  transform: translateZ(20px);
+}
+
+.hero-seal-wrap {
+  transform: translateZ(34px);
+}
+
+/* 3D Floating Photo Album & Scrapbook Depth Layers */
+.memory-album-frame {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 28px 54px rgba(128, 42, 70, 0.22),
+    0 10px 22px rgba(188, 134, 72, 0.14),
+    inset 0 0 0 5px rgba(246, 224, 190, 0.3);
+}
+
+.memory-album-frame .portrait-viewport {
+  transform: translateZ(18px);
+}
+
+.memory-album-frame .album-counter-pill {
+  transform: translateZ(30px);
+}
+
+.scrapbook-card {
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--tilt, 0deg));
+  box-shadow:
+    0 24px 46px rgba(132, 42, 72, 0.2),
+    0 8px 18px rgba(186, 136, 76, 0.12);
+}
+
+.scrapbook-photo-box {
+  transform: translateZ(16px);
+}
+
+.scrapbook-tape {
+  transform: translateX(-50%) rotate(-2deg) translateZ(28px);
+}
+
+.scrapbook-caption {
+  transform: translateZ(14px);
+}
+
+/* Enhanced Realistic 3D Depth & Lighting for Love Letter Envelope */
+.love-envelope {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 24px 28px rgba(134, 40, 70, 0.26));
+}
+
+.love-env-flap {
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+}
+
+.love-wax-seal {
+  transform: translateX(-50%) translateZ(18px);
+}
+
+.love-envelope.opening .love-env-sheet-peek {
+  transform: translateY(-58px) translateZ(14px);
+}
+
+/* Smooth 3D Lightbox Perspective */
+.lightbox {
+  perspective: 1100px;
+}
+
+.lightbox-img {
+  transform-style: preserve-3d;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d-surface {
+    transform: none !important;
+  }
+  #threeBgCanvas {
+    display: none !important;
+  }
+}
