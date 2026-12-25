@@ -4863,3 +4863,32 @@ body.world-3d-active .main-experience {
   cursor: pointer;
   touch-action: pan-y;
 }
+
+
+/* ==========================================================================
+   CAKE CEREMONY "NEXT →" BUTTON VISIBILITY & IPHONE CLEARANCE FIX
+   ========================================================================== */
+
+.section-cake {
+  padding-bottom: calc(96px + var(--safe-bottom)) !important;
+}
+
+.cake-actions {
+  position: relative;
+  z-index: 25;
+  margin-top: 16px;
+  padding-bottom: 8px;
+}
+
+#continueAfterCakeBtn:not(.hidden) {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 190px;
+  animation: cakeNextPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cakeNextPopIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

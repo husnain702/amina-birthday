@@ -654,6 +654,27 @@
     }
   }
 
+  function showCakeNextControls() {
+    if (cakeCelebrationMsg) cakeCelebrationMsg.classList.add("show");
+    if (continueAfterCakeBtn) {
+      continueAfterCakeBtn.classList.remove("hidden");
+      continueAfterCakeBtn.hidden = false;
+      continueAfterCakeBtn.style.display = "inline-flex";
+      continueAfterCakeBtn.style.visibility = "visible";
+      continueAfterCakeBtn.style.opacity = "1";
+    }
+    if (relightCakeBtn) {
+      relightCakeBtn.classList.remove("hidden");
+      relightCakeBtn.hidden = false;
+      relightCakeBtn.style.display = "inline-flex";
+    }
+    setTimeout(() => {
+      if (continueAfterCakeBtn && typeof continueAfterCakeBtn.scrollIntoView === "function") {
+        continueAfterCakeBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 180);
+  }
+
   function checkCeremonyComplete() {
     updateCakeStatusUI();
     if (cakeHasBeenCut && candlesBlownOut) {
@@ -661,11 +682,7 @@
       if (cakeInstruction) {
         cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
       }
-      setTimeout(() => {
-        cakeCelebrationMsg.classList.add("show");
-        if (continueAfterCakeBtn) continueAfterCakeBtn.classList.remove("hidden");
-        if (relightCakeBtn) relightCakeBtn.classList.remove("hidden");
-      }, 380);
+      setTimeout(showCakeNextControls, 280);
     }
   }
 
@@ -713,6 +730,28 @@
       extinguishSingleCandle(idx);
     });
   });
+
+  // Fallback on #candlesRow container: tapping gaps between candles still blows out next lit candle
+  if (candlesRow) {
+    let rowTouched = false;
+    const blowNextLitCandle = (e) => {
+      if (e.target.closest(".candle-btn")) return;
+      const nextIdx = candleBtns.findIndex((_, i) => !blownSet.has(i));
+      if (nextIdx !== -1) extinguishSingleCandle(nextIdx);
+    };
+    candlesRow.addEventListener("touchend", (e) => {
+      if (e.target.closest(".candle-btn")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      rowTouched = true;
+      blowNextLitCandle(e);
+      setTimeout(() => { rowTouched = false; }, 350);
+    }, { passive: false });
+    candlesRow.addEventListener("click", (e) => {
+      if (rowTouched) return;
+      blowNextLitCandle(e);
+    });
+  }
 
   // Microphone Blow Detection (with automatic graceful fallback to tap)
   async function startMicBlow() {
@@ -886,7 +925,11 @@
       cakeStage.classList.remove("dragging", "cut", "candles-out");
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
-      if (continueAfterCakeBtn) continueAfterCakeBtn.classList.add("hidden");
+      relightCakeBtn.style.display = "";
+      if (continueAfterCakeBtn) {
+        continueAfterCakeBtn.classList.add("hidden");
+        continueAfterCakeBtn.style.display = "";
+      }
       if (sliceTrail) sliceTrail.style.width = "0px";
       if (cutGuidePill) cutGuidePill.textContent = "Swipe your finger across the cake ✨";
       if (cakeInstruction) cakeInstruction.textContent = "Blow out the candles (mic or tap), then swipe your finger across the cake to cut it ✨";
@@ -1197,9 +1240,12 @@
     }
   }
 
-  // After Cake & Candles, clicking "Next →" opens Red Rose Bouquet
+  // After Cake & Candles, clicking "Next →" smoothly opens Red Rose Bouquet
   if (continueAfterCakeBtn) {
-    continueAfterCakeBtn.addEventListener("click", () => {
+    let cakeNextLock = false;
+    const goToRedRoses = () => {
+      if (cakeNextLock) return;
+      cakeNextLock = true;
       stopMicBlow();
       if (cakeSection) cakeSection.classList.add("cake-hidden");
       if (bouquetStage) {
@@ -1208,8 +1254,14 @@
         bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
       }
       launchConfetti(vw / 2, vh * 0.36, 55);
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => { cakeNextLock = false; }, 500);
+    };
+    continueAfterCakeBtn.addEventListener("click", goToRedRoses);
+    continueAfterCakeBtn.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      goToRedRoses();
+    }, { passive: false });
   }
 
   // Clicking "Next →" below the Bouquet reveals ALL remaining surprises on ONE continuous scrolling page
