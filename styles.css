@@ -3705,3 +3705,310 @@ body.locked {
     font-size: 1.7rem;
   }
 }
+
+
+/* ==========================================================================
+   ROMANTIC GLOWING LIT-ROOM BIRTHDAY GREETING FRAME (ONLY AFTER LIGHTS ON)
+   ========================================================================== */
+
+.dark-room-inner {
+  position: relative;
+  overflow: visible;
+}
+
+/* Replace plain white box with translucent, softly glowing champagne-blush frame */
+.dark-room-overlay.lights-on .dark-room-inner {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 244, 248, 0.72) 0%,
+    rgba(255, 228, 238, 0.56) 52%,
+    rgba(255, 243, 222, 0.68) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(235, 196, 128, 0.72);
+  border-radius: 30px;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 0 38px rgba(255, 214, 146, 0.44),
+    0 18px 46px rgba(138, 34, 68, 0.22),
+    inset 0 0 0 5px rgba(255, 250, 252, 0.42),
+    inset 0 0 24px rgba(255, 226, 178, 0.34);
+  animation: greetingFrameGlow 4.2s ease-in-out infinite alternate;
+}
+
+.dark-room-overlay.lights-on .dark-room-inner.greeting-pulse {
+  animation: greetingTapPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1), greetingFrameGlow 4.2s ease-in-out 0.65s infinite alternate;
+}
+
+@keyframes greetingFrameGlow {
+  0% {
+    box-shadow:
+      0 0 34px rgba(255, 214, 146, 0.38),
+      0 18px 44px rgba(138, 34, 68, 0.2),
+      inset 0 0 0 5px rgba(255, 250, 252, 0.4),
+      inset 0 0 20px rgba(255, 226, 178, 0.28);
+  }
+  100% {
+    box-shadow:
+      0 0 52px rgba(255, 218, 152, 0.62),
+      0 20px 52px rgba(164, 42, 82, 0.26),
+      inset 0 0 0 5px rgba(255, 252, 254, 0.56),
+      inset 0 0 30px rgba(255, 232, 188, 0.45);
+  }
+}
+
+@keyframes greetingTapPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+/* Ornate Golden Corner Sparkles */
+.greeting-corner {
+  position: absolute;
+  font-size: 0.9rem;
+  color: #d9a44e;
+  text-shadow: 0 0 10px rgba(255, 222, 142, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease 0.35s;
+}
+
+.gc-tl { top: 10px; left: 14px; }
+.gc-tr { top: 10px; right: 14px; }
+.gc-bl { bottom: 10px; left: 14px; }
+.gc-br { bottom: 10px; right: 14px; }
+
+.dark-room-overlay.lights-on .greeting-corner {
+  opacity: 0.92;
+  animation: cornerTwinkle 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes cornerTwinkle {
+  0% { opacity: 0.55; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Floating Glossy Pink & Red Balloons Framing the Greeting */
+.greeting-balloons {
+  position: absolute;
+  inset: -26px -18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease 0.4s;
+  z-index: 2;
+}
+
+.dark-room-overlay.lights-on .greeting-balloons {
+  opacity: 1;
+}
+
+.g-balloon {
+  position: absolute;
+  display: block;
+  width: 28px;
+  height: 35px;
+  border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  box-shadow: inset -4px -6px 10px rgba(102, 12, 34, 0.25), 0 6px 14px rgba(140, 26, 56, 0.2);
+  animation: greetingBalloonFloat 4.6s ease-in-out infinite alternate;
+}
+
+.g-balloon::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 7px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(-22deg);
+}
+
+.g-balloon i {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(224, 178, 108, 0.8), rgba(224, 178, 108, 0.1));
+  transform: translateX(-50%);
+}
+
+.gb-pink-1 {
+  top: -8px;
+  left: -4px;
+  background: radial-gradient(circle at 35% 30%, #fff0f5 0%, #f79ab8 55%, #d65a84 100%);
+  animation-delay: 0s;
+}
+
+.gb-red-1 {
+  top: -12px;
+  right: -2px;
+  width: 30px;
+  height: 37px;
+  background: radial-gradient(circle at 35% 30%, #ff8ea2 0%, #dc2448 55%, #8f0b25 100%);
+  animation-delay: 0.7s;
+}
+
+.gb-pink-2 {
+  bottom: 18px;
+  right: -10px;
+  width: 24px;
+  height: 30px;
+  background: radial-gradient(circle at 35% 30%, #fff2f6 0%, #f5a6c0 55%, #ce6288 100%);
+  animation-delay: 1.3s;
+}
+
+.gb-red-2 {
+  bottom: 24px;
+  left: -10px;
+  width: 24px;
+  height: 30px;
+  background: radial-gradient(circle at 35% 30%, #ff9eb0 0%, #cf2244 55%, #860a22 100%);
+  animation-delay: 0.4s;
+}
+
+@keyframes greetingBalloonFloat {
+  0% { transform: translateY(0px) rotate(-3deg); }
+  100% { transform: translateY(-10px) rotate(3deg); }
+}
+
+/* Subtle Floating Hearts & Rose Petals Around the Greeting Frame */
+.greeting-floaters {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+
+.dark-room-overlay.lights-on .greeting-floaters {
+  opacity: 1;
+}
+
+.g-petal {
+  position: absolute;
+  width: 11px;
+  height: 15px;
+  border-radius: 65% 35% 65% 35% / 60% 40% 60% 40%;
+  background: radial-gradient(circle at 35% 30%, #ff6b8b 0%, #c81436 68%, #7a071e 100%);
+  opacity: 0.78;
+  animation: greetingPetalDrift 5.2s ease-in-out infinite alternate;
+}
+
+.gp-1 { top: 18%; left: 6%; animation-delay: 0s; }
+.gp-2 { top: 14%; right: 8%; animation-delay: 1.1s; }
+.gp-3 { bottom: 26%; left: 10%; width: 9px; height: 13px; animation-delay: 2s; }
+.gp-4 { bottom: 20%; right: 11%; width: 10px; height: 14px; animation-delay: 0.6s; }
+
+@keyframes greetingPetalDrift {
+  0% { transform: translate(0, 0) rotate(-14deg); opacity: 0.55; }
+  100% { transform: translate(6px, -11px) rotate(20deg); opacity: 0.92; }
+}
+
+.g-heart {
+  position: absolute;
+  font-size: 0.85rem;
+  color: #e03c62;
+  text-shadow: 0 0 8px rgba(255, 175, 198, 0.75);
+  animation: greetingHeartFloat 3.8s ease-in-out infinite alternate;
+}
+
+.gh-1 { top: -4px; left: 26%; animation-delay: 0.2s; }
+.gh-2 { top: 4px; right: 24%; font-size: 0.74rem; color: #d89b44; animation-delay: 1.2s; }
+.gh-3 { bottom: 8px; right: 22%; font-size: 0.76rem; animation-delay: 0.8s; }
+
+@keyframes greetingHeartFloat {
+  0% { transform: translateY(0) scale(0.92); opacity: 0.6; }
+  100% { transform: translateY(-8px) scale(1.12); opacity: 0.96; }
+}
+
+/* Golden Sparkle Shimmer Effect on "Happy Birthday Meri Jaan Amina ❤️" */
+.greeting-title-wrap {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  padding: 4px 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title-sparkle {
+  position: absolute;
+  font-size: 0.85rem;
+  color: #f3c46b;
+  text-shadow: 0 0 10px rgba(255, 224, 138, 0.95), 0 0 18px rgba(255, 200, 96, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ts-1 { top: -4px; left: 4%; }
+.ts-2 { top: -8px; right: 8%; font-size: 1rem; }
+.ts-3 { bottom: 16px; right: 2%; font-size: 0.78rem; }
+
+.dark-room-overlay.lights-on .title-sparkle {
+  animation: goldSparklePop 2.2s ease-in-out infinite;
+}
+
+.dark-room-overlay.lights-on .ts-2 { animation-delay: 0.7s; }
+.dark-room-overlay.lights-on .ts-3 { animation-delay: 1.3s; }
+
+@keyframes goldSparklePop {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(22deg); }
+}
+
+.dark-room-overlay.lights-on .dark-room-title {
+  background: linear-gradient(
+    110deg,
+    #8f183a 0%,
+    #c94b72 28%,
+    #e5b45c 48%,
+    #fff0c2 52%,
+    #c94b72 72%,
+    #8f183a 100%
+  );
+  background-size: 230% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255, 214, 138, 0.55));
+  animation: goldenTitleShimmer 4.2s linear infinite;
+}
+
+@keyframes goldenTitleShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 230% center; }
+}
+
+.greeting-tap-hint {
+  margin: 6px 0 10px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(136, 48, 72, 0.82);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.8s ease 0.9s, max-height 0.6s ease 0.9s;
+}
+
+.dark-room-overlay.lights-on .greeting-tap-hint {
+  opacity: 0.9;
+  max-height: 28px;
+}
+
+@media (max-width: 480px) {
+  .dark-room-overlay.lights-on .dark-room-inner {
+    padding: 24px 18px 20px;
+  }
+  .g-balloon {
+    width: 22px;
+    height: 28px;
+  }
+  .gb-red-1 {
+    width: 24px;
+    height: 30px;
+  }
+}

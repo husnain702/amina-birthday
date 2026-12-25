@@ -528,7 +528,60 @@
     });
   }
 
-  // Lit Room "Next →" -> Birthday Cake & Candle Ceremony
+  // Interactive Tap on Lit-Room Greeting -> Lovely Heart & Confetti Burst + Glow Pulse
+  const darkRoomCard = document.getElementById("darkRoomCard");
+  const greetingTapArea = document.getElementById("greetingTapArea");
+  const greetingTapHint = document.getElementById("greetingTapHint");
+
+  function celebrateGreetingTap(clientX, clientY) {
+    if (!darkRoomOverlay || !darkRoomOverlay.classList.contains("lights-on")) return;
+    const rect = darkRoomCard ? darkRoomCard.getBoundingClientRect() : { left: vw / 2, top: vh / 2, width: 0, height: 0 };
+    const cx = typeof clientX === "number" ? clientX : rect.left + rect.width / 2;
+    const cy = typeof clientY === "number" ? clientY : rect.top + rect.height * 0.42;
+
+    if (darkRoomCard) {
+      darkRoomCard.classList.remove("greeting-pulse");
+      void darkRoomCard.offsetWidth;
+      darkRoomCard.classList.add("greeting-pulse");
+    }
+
+    // Heart & confetti mini-burst right around the greeting
+    launchConfetti(cx, cy, 48);
+    for (let i = 0; i < 14; i++) {
+      const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+      const speed = 2.0 + Math.random() * 4.4;
+      fxParticles.push({
+        type: "heart",
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.2,
+        gravity: 0.08,
+        drag: 0.98,
+        size: 5 + Math.random() * 4,
+        color: i % 3 === 0 ? "#e5b45c" : (i % 2 === 0 ? "#e63963" : "#f79ab8"),
+        life: 1,
+        decay: 0.011 + Math.random() * 0.008
+      });
+    }
+    if (greetingTapHint) {
+      greetingTapHint.textContent = "Happy Birthday Meri Jaan Amina ❤️ Tap again anytime ✨";
+    }
+  }
+
+  if (greetingTapArea) {
+    greetingTapArea.addEventListener("click", (e) => {
+      celebrateGreetingTap(e.clientX, e.clientY);
+    });
+    greetingTapArea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        celebrateGreetingTap();
+      }
+    });
+  }
+
+    // Lit Room "Next →" -> Birthday Cake & Candle Ceremony
   if (enterCakeBtn && darkRoomOverlay) {
     enterCakeBtn.addEventListener("click", () => {
       darkRoomOverlay.classList.add("dismissed");
