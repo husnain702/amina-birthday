@@ -4012,3 +4012,502 @@ body.locked {
     height: 30px;
   }
 }
+
+
+/* ==========================================================================
+   POST-BOUQUET UPGRADES: LUXURY BIRTHDAY COVER, MEMORY ALBUM,
+   OUR LITTLE LOVE STORY SCRAPBOOK & 3D ENVELOPE HANDWRITTEN LOVE LETTER
+   ========================================================================== */
+
+/* 1. Luxury Romantic Birthday Cover (#hero) — Compact & Ornamental */
+.rest-of-surprises.stage-visible .section-hero {
+  min-height: auto;
+  padding: calc(56px + var(--safe-top)) 16px 34px;
+}
+
+.hero-cover-card {
+  max-width: 560px;
+  width: 100%;
+  padding: 26px 20px 22px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgba(255, 250, 252, 0.88) 0%, rgba(255, 236, 243, 0.78) 52%, rgba(255, 246, 232, 0.86) 100%);
+  border: 1.5px solid rgba(226, 184, 114, 0.56);
+  box-shadow: 0 20px 46px rgba(154, 62, 88, 0.14), inset 0 0 0 6px rgba(255, 252, 254, 0.6);
+}
+
+.hero-ornamental-frame {
+  position: relative;
+  margin: 10px 0 8px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(214, 168, 94, 0.72);
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.78), rgba(255, 242, 246, 0.65));
+  box-shadow: 0 0 28px rgba(242, 202, 130, 0.32), inset 0 0 0 4px rgba(232, 192, 122, 0.24);
+}
+
+.orn-corner {
+  position: absolute;
+  font-size: 0.82rem;
+  color: #cf9642;
+  text-shadow: 0 0 8px rgba(255, 224, 148, 0.9);
+}
+
+.oc-tl { top: 6px; left: 10px; }
+.oc-tr { top: 6px; right: 10px; }
+.oc-bl { bottom: 6px; left: 10px; }
+.oc-br { bottom: 6px; right: 10px; }
+
+.hero-gold-glow {
+  margin: 0;
+  background: linear-gradient(115deg, #8b1c3c 0%, #c84b72 34%, #d89b44 50%, #c84b72 68%, #8b1c3c 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(240, 198, 126, 0.45));
+  animation: goldenTitleShimmer 5s linear infinite;
+}
+
+.hero-nicknames-handwritten {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.32rem, 4.8vw, 1.68rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #8f2d4b;
+  background: rgba(255, 250, 252, 0.72);
+  padding: 10px 16px;
+  border-radius: 18px;
+  border: 1px dashed rgba(214, 166, 102, 0.55);
+  margin: 6px auto 10px;
+}
+
+.hero-calligraphy-sig {
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 7.6vw, 2.8rem);
+  color: #a42346;
+  text-shadow: 0 2px 12px rgba(234, 174, 122, 0.48);
+  margin: 2px 0 12px;
+  position: relative;
+}
+
+.hero-calligraphy-sig::after {
+  content: "";
+  display: block;
+  width: 118px;
+  height: 2px;
+  margin: 4px auto 0;
+  background: linear-gradient(90deg, transparent, #dfb46a, #e27d9b, transparent);
+}
+
+/* Interactive Golden Heart Seal */
+.hero-seal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+
+.hero-gold-seal {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #f9e6bc;
+  background: radial-gradient(circle at 32% 28%, #fff4cf 0%, #e4b45c 45%, #b37828 100%);
+  color: #821432;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(179, 120, 40, 0.36), inset 0 0 8px rgba(255, 250, 232, 0.72);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-gold-seal:active,
+.hero-gold-seal.seal-pop {
+  transform: scale(1.14);
+  box-shadow: 0 0 26px rgba(242, 198, 112, 0.75), 0 10px 22px rgba(179, 120, 40, 0.4);
+}
+
+.seal-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 182, 104, 0.55);
+  animation: sealRingPulse 2.4s ease-out infinite;
+}
+
+@keyframes sealRingPulse {
+  0% { transform: scale(0.94); opacity: 0.85; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.hero-seal-label {
+  font-size: 0.74rem;
+  color: var(--rose-gold-deep);
+  letter-spacing: 0.04em;
+}
+
+/* Improved Smooth Scroll-Down Button */
+button.scroll-cue {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+}
+
+.scroll-cue-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff5f8, #fce0ea);
+  border: 1px solid rgba(214, 164, 98, 0.6);
+  box-shadow: 0 6px 14px rgba(164, 62, 92, 0.16);
+}
+
+/* 2. Luxury Romantic Memory Album (#photo) */
+.memory-album-frame {
+  position: relative;
+  background: linear-gradient(160deg, #fffdf9 0%, #fff4f7 100%);
+  padding: 14px 14px 16px;
+  border: 1.5px solid rgba(216, 174, 112, 0.62);
+  box-shadow: 0 20px 44px rgba(140, 56, 80, 0.16), inset 0 0 0 5px rgba(246, 224, 190, 0.25);
+}
+
+.album-counter-pill {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 6;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fffdf9;
+  background: rgba(114, 24, 52, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 224, 172, 0.55);
+}
+
+/* 3. NEW "Our Little Love Story ❤️" Romantic Scrapbook Section */
+.section-love-story {
+  position: relative;
+  overflow: hidden;
+}
+
+.scrapbook-float-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sb-heart {
+  position: absolute;
+  color: rgba(220, 88, 126, 0.28);
+  font-size: 1.1rem;
+  animation: greetingHeartFloat 4.8s ease-in-out infinite alternate;
+}
+
+.sbh-1 { top: 8%; left: 7%; }
+.sbh-2 { top: 24%; right: 8%; color: rgba(212, 162, 86, 0.34); animation-delay: 1s; }
+.sbh-3 { bottom: 26%; left: 6%; animation-delay: 0.5s; }
+.sbh-4 { bottom: 10%; right: 9%; animation-delay: 1.6s; }
+
+.love-story-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.scrapbook-intro {
+  margin-bottom: 22px;
+}
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.scrapbook-card {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #fffdf9 0%, #fff2f6 100%);
+  border: 1.5px solid rgba(222, 180, 118, 0.58);
+  box-shadow: 0 14px 32px rgba(146, 54, 82, 0.14);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.scrapbook-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 20px 38px rgba(146, 54, 82, 0.2);
+}
+
+.scrapbook-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: linear-gradient(90deg, rgba(244, 212, 152, 0.72), rgba(255, 236, 200, 0.88), rgba(244, 212, 152, 0.72));
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(146, 98, 42, 0.18);
+  z-index: 3;
+}
+
+.scrapbook-photo-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fdf2f5;
+  border: 1px solid rgba(216, 174, 118, 0.35);
+  cursor: pointer;
+}
+
+/* Preserve 100% original proportions & quality — zero distortion or forced crop */
+.scrapbook-photo-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scrapbook-caption {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #822240;
+  text-align: center;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+/* 4. 3D Romantic Envelope + Wax Heart Seal for Birthday Love Letter (#wish) */
+.love-envelope-stage {
+  width: 100%;
+  max-width: 340px;
+  margin: 8px auto 14px;
+  perspective: 1100px;
+  transition: max-height 0.7s ease, opacity 0.6s ease, margin 0.6s ease;
+}
+
+.love-envelope-stage.envelope-done {
+  opacity: 0;
+  max-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.love-envelope {
+  position: relative;
+  width: 100%;
+  height: 214px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s ease;
+}
+
+.love-envelope:active {
+  transform: scale(0.98);
+}
+
+.love-env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #f9d5e0 0%, #f0b2c5 100%);
+  border: 1.5px solid rgba(212, 168, 102, 0.7);
+  box-shadow: 0 18px 38px rgba(152, 56, 84, 0.22);
+}
+
+.love-env-sheet-peek {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 16px;
+  height: 165px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff4f6 100%);
+  border: 1px solid rgba(218, 178, 120, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 24px;
+  transform: translateY(10px);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+  z-index: 2;
+}
+
+.peek-script {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  color: #a62447;
+}
+
+.love-env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(175deg, #fce2ea 0%, #f4bed0 100%);
+  clip-path: polygon(0 28%, 50% 66%, 100% 28%, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.love-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128px;
+  background: linear-gradient(180deg, #f6c2d3 0%, #fce2ea 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(138, 46, 74, 0.16));
+}
+
+.love-wax-seal {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e43c5c 0%, #a8102e 58%, #6d061a 100%);
+  border: 2px solid #f5dca4;
+  box-shadow: 0 6px 16px rgba(109, 6, 26, 0.42), inset 0 0 8px rgba(255, 210, 180, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.wax-heart-glyph {
+  color: #fff2d4;
+  font-size: 1.35rem;
+  text-shadow: 0 1px 4px rgba(80, 4, 18, 0.55);
+}
+
+.love-env-prompt {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #822240;
+  z-index: 6;
+}
+
+.love-envelope.opening .love-env-flap {
+  transform: rotateX(-180deg);
+}
+
+.love-envelope.opening .love-wax-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.35);
+}
+
+.love-envelope.opening .love-env-sheet-peek {
+  transform: translateY(-48px);
+}
+
+/* Handwritten-Style Lined Stationery for the Complete Birthday Letter */
+.handwritten-letter-card {
+  display: none;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(218, 174, 118, 0.14) 36px
+    ),
+    linear-gradient(165deg, #fffdf9 0%, #fff5f8 100%);
+  border: 1.5px solid rgba(216, 174, 114, 0.62);
+  box-shadow: 0 20px 46px rgba(146, 52, 82, 0.16), inset 0 0 0 6px rgba(255, 250, 252, 0.72);
+}
+
+.handwritten-letter-card.card-opened {
+  display: block;
+  animation: letterUnfoldReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterUnfoldReveal {
+  0% { opacity: 0; transform: translateY(28px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.handwritten-letter-card .wish-lead {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.55rem, 5.5vw, 1.95rem);
+  color: #9e1c40;
+}
+
+.handwritten-letter-card .wish-nicknames {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.22rem, 4.4vw, 1.44rem);
+  color: #8f2d4b;
+}
+
+.handwritten-letter-card .wish-para {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 3.6vw, 1.18rem);
+  line-height: 1.78;
+}
+
+.handwritten-letter-card .wish-love-line {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.5rem, 5.2vw, 1.85rem);
+  color: #a81c42;
+}
+
+.handwritten-letter-card .wish-signature {
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 5.6vw, 2.15rem);
+  color: #9e2144;
+}
+
+.smooth-next-btn {
+  min-width: 170px;
+}
+
+@media (max-width: 680px) {
+  .scrapbook-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .scrapbook-card {
+    max-width: 390px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-cover-card {
+    padding: 20px 14px 18px;
+  }
+  .hero-ornamental-frame {
+    padding: 14px 12px;
+  }
+}

@@ -958,6 +958,8 @@
     const newCaption = thumb.dataset.caption;
 
     photoThumbs.forEach((t, i) => t.classList.toggle("active", i === activePhotoIdx));
+    const counterPill = document.getElementById("albumCounterPill");
+    if (counterPill) counterPill.textContent = `${activePhotoIdx + 1} / ${photoThumbs.length}`;
 
     featuredPhoto.classList.add("fading");
     setTimeout(() => {
@@ -1017,10 +1019,71 @@
   });
 
   // ========================================================================
-  // 8. INTERACTIVE RIBBON BIRTHDAY LETTER CARD (SMOOTH OPEN, ZERO AUTO-SKIP)
+  // 8. HERO GOLDEN HEART SEAL, SCRAPBOOK LIGHTBOX, 3D LOVE ENVELOPE & SMOOTH SCROLL
   // ========================================================================
+
+  // 8A. Hero Interactive Golden Heart Seal (Releases Tiny Hearts on Tap)
+  const heroHeartSeal = document.getElementById("heroHeartSeal");
+  const heroSealLabel = document.getElementById("heroSealLabel");
+
+  function burstHeroSealHearts() {
+    if (!heroHeartSeal) return;
+    heroHeartSeal.classList.remove("seal-pop");
+    void heroHeartSeal.offsetWidth;
+    heroHeartSeal.classList.add("seal-pop");
+    setTimeout(() => heroHeartSeal.classList.remove("seal-pop"), 320);
+
+    const r = heroHeartSeal.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    for (let i = 0; i < 16; i++) {
+      const angle = -Math.PI * 0.95 + Math.random() * Math.PI * 0.9;
+      const speed = 1.6 + Math.random() * 3.8;
+      fxParticles.push({
+        type: "heart",
+        x: cx + (Math.random() - 0.5) * 14,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.2,
+        gravity: 0.06,
+        drag: 0.982,
+        size: 4.5 + Math.random() * 4.5,
+        color: i % 2 === 0 ? "#e4b45c" : "#e6426c",
+        life: 1,
+        decay: 0.011 + Math.random() * 0.008
+      });
+    }
+    if (heroSealLabel) heroSealLabel.textContent = "Love sent to Meri Jaan Amina ❤️";
+  }
+
+  if (heroHeartSeal) {
+    heroHeartSeal.addEventListener("click", burstHeroSealHearts);
+  }
+
+  // 8B. Scrapbook Couple Photos -> Open Full-Screen Lightbox Preserving Proportions
+  document.querySelectorAll("[data-lightbox-src]").forEach((box) => {
+    box.addEventListener("click", () => {
+      lightboxImg.src = box.dataset.lightboxSrc;
+      lightboxCaption.textContent = box.dataset.lightboxCaption || "";
+      photoLightbox.hidden = false;
+    });
+  });
+
+  // 8C. Smooth-Scrolling Next Buttons Across ONE Continuous Vertical Page
+  document.querySelectorAll("[data-scroll-to]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.querySelector(btn.dataset.scrollTo);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  // 8D. 3D Romantic Envelope + Wax Heart Seal -> Smoothly Unfolds Complete Handwritten Letter
   const wishCard = document.getElementById("wishCard");
-  const letterCover = document.getElementById("letterCover");
+  const loveEnvelopeStage = document.getElementById("loveEnvelopeStage");
+  const loveLetterEnvelope = document.getElementById("loveLetterEnvelope");
+  let letterEnvelopeOpened = false;
 
   function animateWishLetter() {
     if (wishAnimated) return;
@@ -1032,28 +1095,57 @@
     lines.forEach((line, idx) => {
       setTimeout(() => {
         line.classList.add("shown");
-      }, idx * 380);
+      }, idx * 360);
     });
 
     setTimeout(() => {
       if (signature) signature.classList.add("shown");
-    }, lines.length * 380 + 180);
+    }, lines.length * 360 + 180);
   }
 
-  function openWishCard() {
-    if (!wishCard || wishCard.classList.contains("card-opened")) return;
-    wishCard.classList.add("card-opened");
-    const r = wishCard.getBoundingClientRect();
-    launchConfetti(r.left + r.width / 2, Math.max(80, r.top + 60), 42);
-    animateWishLetter();
+  function openLoveLetterEnvelope() {
+    if (letterEnvelopeOpened || !loveLetterEnvelope) return;
+    letterEnvelopeOpened = true;
+    loveLetterEnvelope.classList.add("opening");
+
+    const r = loveLetterEnvelope.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height * 0.45;
+    launchConfetti(cx, cy, 46);
+    for (let i = 0; i < 12; i++) {
+      const angle = -Math.PI + Math.random() * Math.PI;
+      const speed = 1.8 + Math.random() * 3.6;
+      fxParticles.push({
+        type: "heart",
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.4,
+        gravity: 0.06,
+        drag: 0.98,
+        size: 5 + Math.random() * 4,
+        color: i % 2 === 0 ? "#e5b45c" : "#e23d66",
+        life: 1,
+        decay: 0.011 + Math.random() * 0.008
+      });
+    }
+
+    setTimeout(() => {
+      if (loveEnvelopeStage) loveEnvelopeStage.classList.add("envelope-done");
+      if (wishCard) {
+        wishCard.classList.add("card-opened");
+        wishCard.classList.add("in-view");
+      }
+      animateWishLetter();
+    }, 920);
   }
 
-  if (letterCover) {
-    letterCover.addEventListener("click", openWishCard);
-    letterCover.addEventListener("keydown", (e) => {
+  if (loveLetterEnvelope) {
+    loveLetterEnvelope.addEventListener("click", openLoveLetterEnvelope);
+    loveLetterEnvelope.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openWishCard();
+        openLoveLetterEnvelope();
       }
     });
   }
