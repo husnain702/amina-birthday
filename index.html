@@ -700,56 +700,41 @@
         <!-- ALL REMAINING SURPRISES ON ONE CONTINUOUS SCROLLING PAGE -->
     <div id="restOfSurprises" class="rest-of-surprises hidden-stage">
 
-      <!-- SECTION 1: LUXURY ROMANTIC BIRTHDAY COVER -->
-      <section class="story-section section-hero" id="hero" data-title="Welcome">
-        <div class="section-inner hero-inner hero-cover-card">
+            <!-- SECTION 1: MAIN HAPPY BIRTHDAY WISH -->
+      <section class="story-section section-hero" id="hero" data-title="Happy Birthday">
+        <div class="section-inner hero-inner main-wish-cover">
           <div class="date-badge reveal-up">
             <span class="badge-ornament" aria-hidden="true">✦</span>
             <span>30 DECEMBER ❤️</span>
             <span class="badge-ornament" aria-hidden="true">✦</span>
           </div>
 
-          <p class="hero-eyebrow reveal-up">Celebrating The Queen Of My Heart</p>
-
-          <!-- Real-Time Interactive Three.js 3D Heart & Golden Halo Rings (Drag to Spin 360°) -->
-          <div class="hero-3d-stage reveal-up">
-            <canvas id="heroThreeCanvas" class="hero-three-canvas" aria-label="Interactive 3D spinning heart with golden rings"></canvas>
-            <span class="hero-3d-hint">Drag to spin in 3D ✨</span>
+          <!-- Refined Golden Birthday Crown & Candle Emblem (No Awkward Spinning!) -->
+          <div class="wish-emblem reveal-up" aria-hidden="true">
+            <span class="wish-emblem-glow"></span>
+            <span class="wish-emblem-icon">🎂</span>
           </div>
 
-          <!-- Elegant Golden Ornamental Frame Around Main Birthday Heading -->
-          <div class="hero-ornamental-frame reveal-up">
-            <span class="orn-corner oc-tl" aria-hidden="true">✦</span>
-            <span class="orn-corner oc-tr" aria-hidden="true">✦</span>
-            <span class="orn-corner oc-bl" aria-hidden="true">✦</span>
-            <span class="orn-corner oc-br" aria-hidden="true">✦</span>
-            <h1 class="hero-heading hero-gold-glow">A Little World Made Just For You, Amina ❤️</h1>
-          </div>
+          <h1 class="hero-heading main-wish-title reveal-up">Happy Birthday Meri Jaan Amina ❤️</h1>
 
           <div class="rose-divider reveal-up" aria-hidden="true">
             <span></span><i>♥</i><span></span>
           </div>
 
-          <!-- Cute Nicknames in Attractive Handwritten-Style Design -->
           <p class="hero-subtitle hero-nicknames-handwritten reveal-up">
             Meri Pookie, Meri Bindi 🤣❤️, Meri Shahzadi 👑, Meri Jaan Da Toota 😘
           </p>
 
-          <!-- Romantic Calligraphy Signature -->
-          <p class="romantic-tagline hero-calligraphy-sig reveal-up">Meri Jaan Amina ❤️</p>
-
-          <!-- Small Interactive Golden Heart Seal (Releases Tiny Hearts on Tap) -->
-          <div class="hero-seal-wrap reveal-up">
-            <button type="button" id="heroHeartSeal" class="hero-gold-seal" aria-label="Tap golden heart seal to release tiny hearts">
-              <span class="seal-ring" aria-hidden="true"></span>
-              <span class="seal-icon" aria-hidden="true">♥</span>
-            </button>
-            <span class="hero-seal-label" id="heroSealLabel">Tap the golden heart seal ✨</span>
+          <!-- Immediate Heartfelt Birthday Dedication -->
+          <div class="main-wish-quote reveal-up">
+            <p>Allah hamesha meri jaan ko khush rakhay, tumhari zindagi ko dher sari khushiyon, mohabbat aur kamyabiyon se bhar de. Tum sirf meri wife nahi, meri best friend, meri happiness aur meri duniya ka sab se khoobsurat hissa ho. Ameen! 🤲❤️</p>
           </div>
 
-          <!-- Smooth Animated Scroll-Down Indicator -->
-          <button type="button" class="scroll-cue reveal-up" id="heroScrollCue" data-scroll-to="#photo" aria-label="Scroll down for your birthday wishes">
-            <span class="scroll-cue-text">Scroll Down For Your Birthday Wishes</span>
+          <p class="romantic-tagline hero-calligraphy-sig reveal-up">Meri Jaan Amina ❤️</p>
+
+          <!-- Smooth Scroll Cue to Photo Gallery -->
+          <button type="button" class="scroll-cue reveal-up" id="heroScrollCue" data-scroll-to="#photo" aria-label="Scroll down to your romantic photo gallery">
+            <span class="scroll-cue-text">Explore Your Memories</span>
             <span class="scroll-cue-pill" aria-hidden="true">
               <span class="scroll-cue-arrow">↓</span>
             </span>
@@ -757,63 +742,53 @@
         </div>
       </section>
 
-      <!-- SECTION 2: MY FOREVER FAVOURITE PERSON — LUXURY ROMANTIC MEMORY ALBUM -->
+            <!-- SECTION 2: PREMIUM ROMANTIC PHOTO GALLERY (ALL 5 ORIGINAL AMINA PHOTOS) -->
       <section class="story-section section-photo" id="photo" data-title="My Queen">
         <div class="section-inner photo-inner">
           <span class="section-tag reveal-up">The Most Beautiful Soul</span>
           <h2 class="section-heading reveal-up">My Forever Favourite Person ❤️</h2>
+          <p class="section-lead reveal-up gallery-lead">Alhamdulillah, I found my happiness in you. Tap any photograph to view full screen ✨</p>
 
-          <div class="photo-showcase memory-album-showcase reveal-up" id="photoShowcase">
-            <!-- Floating Romantic Hearts Around Album -->
-            <div class="frame-hearts" aria-hidden="true">
-              <span class="f-heart fh-1">♥</span>
-              <span class="f-heart fh-2">♥</span>
-              <span class="f-heart fh-3">♥</span>
-              <span class="f-heart fh-4">♥</span>
-            </div>
-
-            <!-- Luxury Rose-Gold Memory Album Frame -->
-            <div class="portrait-frame memory-album-frame" id="portraitFrame">
-              <span class="corner-ornament tl" aria-hidden="true"></span>
-              <span class="corner-ornament tr" aria-hidden="true"></span>
-              <span class="corner-ornament bl" aria-hidden="true"></span>
-              <span class="corner-ornament br" aria-hidden="true"></span>
-              <span class="album-counter-pill" id="albumCounterPill">1 / 5</span>
-
-              <div class="gallery3d-wrap" id="gallery3DWrap">
-                <button type="button" id="album3DPrev" class="album3d-nav prev" aria-label="Previous 3D photo">‹</button>
-                <canvas id="galleryThreeCanvas" class="gallery-three-canvas" aria-label="Interactive Three.js 3D Photo Carousel of Amina"></canvas>
-                <button type="button" id="album3DNext" class="album3d-nav next" aria-label="Next 3D photo">›</button>
-                <!-- Hidden compatibility mirror for legacy lightbox ref -->
-                <img id="featuredPhoto" src="amina.jpg" alt="Amina" class="sr-only-img" aria-hidden="true" />
-                <button type="button" id="zoomPhotoBtn" class="sr-only-img" aria-hidden="true" tabindex="-1"></button>
+          <div class="editorial-gallery" id="aminaGalleryGrid" aria-label="Amina's Romantic Photo Gallery">
+            <figure class="gallery-card gallery-card-featured reveal-up" data-gallery-idx="0" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
+              <div class="gallery-img-wrap">
+                <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
+                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
               </div>
-              <p class="album3d-hint">Swipe or tap arrows to spin the 3D WebGL gallery • Tap photo to zoom ✨</p>
+              <figcaption class="gallery-caption">My Forever Favourite Person ❤️</figcaption>
+            </figure>
 
-              <!-- In-Frame Photo Controls for All 5 Real Photographs -->
-              <div class="photo-switcher" aria-label="Switch Amina's Photos">
-                <button type="button" class="photo-thumb active" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️" aria-label="Photo 1">
-                  <img src="amina.jpg" alt="Amina portrait 1" loading="lazy" />
-                </button>
-                <button type="button" class="photo-thumb" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑" aria-label="Photo 2">
-                  <img src="amina-2.jpg" alt="Amina portrait 2" loading="lazy" />
-                </button>
-                <button type="button" class="photo-thumb" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️" aria-label="Photo 3">
-                  <img src="amina-3.jpg" alt="Amina portrait 3" loading="lazy" />
-                </button>
-                <button type="button" class="photo-thumb" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨" aria-label="Photo 4">
-                  <img src="amina-4.jpg" alt="Amina portrait 4" loading="lazy" />
-                </button>
-                <button type="button" class="photo-thumb" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍" aria-label="Photo 5">
-                  <img src="amina-5.jpg" alt="Amina portrait 5" loading="lazy" />
-                </button>
+            <figure class="gallery-card reveal-up" data-gallery-idx="1" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
+              <div class="gallery-img-wrap">
+                <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
+                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
               </div>
-            </div>
+              <figcaption class="gallery-caption">Meri Pookie, Meri Shahzadi 👑</figcaption>
+            </figure>
 
-            <div class="photo-caption-box">
-              <p class="photo-caption-main" id="photoCaptionMain">My Forever Favourite Person ❤️</p>
-              <p class="photo-caption-sub">Alhamdulillah, I Found My Happiness In You.</p>
-            </div>
+            <figure class="gallery-card reveal-up" data-gallery-idx="2" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
+              <div class="gallery-img-wrap">
+                <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
+                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+              </div>
+              <figcaption class="gallery-caption">My Queen Flying High ❤️</figcaption>
+            </figure>
+
+            <figure class="gallery-card reveal-up" data-gallery-idx="3" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨">
+              <div class="gallery-img-wrap">
+                <img src="amina-4.jpg" alt="Amina — Grace, Elegance and Pure Beauty" loading="lazy" />
+                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+              </div>
+              <figcaption class="gallery-caption">Grace, Elegance &amp; Pure Beauty ✨</figcaption>
+            </figure>
+
+            <figure class="gallery-card reveal-up" data-gallery-idx="4" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
+              <div class="gallery-img-wrap">
+                <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
+                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+              </div>
+              <figcaption class="gallery-caption">My Forever Bride &amp; Best Friend 💍</figcaption>
+            </figure>
           </div>
 
           <div class="stage-action-wrap reveal-up">
@@ -1027,16 +1002,19 @@
   <div id="bouquetTransitionCurtain" class="bouquet-transition-curtain" aria-hidden="true">
     <div class="curtain-inner">
       <span class="curtain-ornament">✦</span>
-      <p class="curtain-script">And now, a little world made just for you, Amina…</p>
+      <p class="curtain-script">A Little World Made Just For You, Amina ❤️</p>
       <p class="curtain-sub">30 December • With All My Heart ❤️</p>
     </div>
   </div>
 
-  <!-- Full-Screen Photo Lightbox -->
+  <!-- Full-Screen Romantic Gallery Lightbox (With Prev/Next & Swipe) -->
   <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full Screen Photograph" hidden>
     <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close Photo">✕</button>
+    <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous Photo">‹</button>
     <img id="lightboxImg" src="" alt="Amina" class="lightbox-img" />
+    <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Next Photo">›</button>
     <p id="lightboxCaption" class="lightbox-caption"></p>
+    <span id="lightboxCounter" class="lightbox-counter"></span>
   </div>
 
   <!-- Official YouTube IFrame API (loads asynchronously for Ishqa playback) -->

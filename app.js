@@ -990,63 +990,42 @@
   }
 
   // ========================================================================
-  // 7. PHOTO REVEAL GALLERY & FULL-SCREEN LIGHTBOX
+  // 7. PREMIUM ROMANTIC PHOTO GALLERY & FULL-SCREEN SWIPEABLE LIGHTBOX
   // ========================================================================
-  let activePhotoIdx = 0;
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxCounter = document.getElementById("lightboxCounter");
 
-  function showPhoto(index) {
-    activePhotoIdx = (index + photoThumbs.length) % photoThumbs.length;
-    const thumb = photoThumbs[activePhotoIdx];
-    const newSrc = thumb.dataset.src;
-    const newCaption = thumb.dataset.caption;
+  let activeLightboxList = [];
+  let activeLightboxIndex = 0;
 
-    photoThumbs.forEach((t, i) => t.classList.toggle("active", i === activePhotoIdx));
-    const counterPill = document.getElementById("albumCounterPill");
-    if (counterPill) counterPill.textContent = `${activePhotoIdx + 1} / ${photoThumbs.length}`;
-
-    featuredPhoto.classList.add("fading");
+  function renderLightboxSlide(idx) {
+    if (!activeLightboxList.length) return;
+    activeLightboxIndex = (idx + activeLightboxList.length) % activeLightboxList.length;
+    const item = activeLightboxList[activeLightboxIndex];
+    lightboxImg.classList.add("lb-switching");
     setTimeout(() => {
-      featuredPhoto.src = newSrc;
-      photoCaptionMain.textContent = newCaption;
-      featuredPhoto.classList.remove("fading");
-    }, 180);
+      lightboxImg.src = item.src;
+      lightboxCaption.textContent = item.caption || "";
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+      }
+      lightboxImg.classList.remove("lb-switching");
+    }, 120);
   }
 
-  photoThumbs.forEach((thumb, idx) => {
-    thumb.addEventListener("click", () => showPhoto(idx));
-  });
-
-  // Swipe inside portrait frame switches between Amina's 5 photos
-  let photoTouchX = 0;
-  let photoTouchY = 0;
-
-  portraitFrame.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches.length !== 1) return;
-      photoTouchX = e.touches[0].clientX;
-      photoTouchY = e.touches[0].clientY;
-    },
-    { passive: true }
-  );
-
-  portraitFrame.addEventListener(
-    "touchend",
-    (e) => {
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - photoTouchX;
-      const dy = e.changedTouches[0].clientY - photoTouchY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        e.stopPropagation();
-        showPhoto(dx < 0 ? activePhotoIdx + 1 : activePhotoIdx - 1);
-      }
-    },
-    { passive: true }
-  );
-
-  function openLightbox() {
-    lightboxImg.src = featuredPhoto.src;
-    lightboxCaption.textContent = photoCaptionMain.textContent;
+  function openGalleryLightbox(list, startIndex) {
+    activeLightboxList = list;
+    activeLightboxIndex = startIndex;
+    const item = activeLightboxList[activeLightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxCaption.textContent = item.caption || "";
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+    }
+    const showNav = activeLightboxList.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = showNav ? "flex" : "none";
+    if (lightboxNext) lightboxNext.style.display = showNav ? "flex" : "none";
     photoLightbox.hidden = false;
   }
 
@@ -1054,11 +1033,51 @@
     photoLightbox.hidden = true;
   }
 
-  zoomPhotoBtn.addEventListener("click", openLightbox);
-  featuredPhoto.addEventListener("click", openLightbox);
-  lightboxClose.addEventListener("click", closeLightbox);
-  photoLightbox.addEventListener("click", (e) => {
-    if (e.target === photoLightbox) closeLightbox();
+  // Bind all 5 Amina gallery cards
+  const aminaGalleryCards = Array.from(document.querySelectorAll("#aminaGalleryGrid .gallery-card"));
+  const aminaGalleryItems = aminaGalleryCards.map((c) => ({
+    src: c.dataset.src,
+    caption: c.dataset.caption || ""
+  }));
+  aminaGalleryCards.forEach((card, idx) => {
+    card.addEventListener("click", () => openGalleryLightbox(aminaGalleryItems, idx));
+  });
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderLightboxSlide(activeLightboxIndex - 1);
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderLightboxSlide(activeLightboxIndex + 1);
+    });
+  }
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (photoLightbox) {
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox) closeLightbox();
+    });
+    // Swipe left/right inside full-screen lightbox
+    let lbStartX = 0;
+    photoLightbox.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) lbStartX = e.touches[0].clientX;
+    }, { passive: true });
+    photoLightbox.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1 || activeLightboxList.length < 2) return;
+      const dx = e.changedTouches[0].clientX - lbStartX;
+      if (Math.abs(dx) > 42) {
+        renderLightboxSlide(dx < 0 ? activeLightboxIndex + 1 : activeLightboxIndex - 1);
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (photoLightbox.hidden) return;
+    if (e.key === "ArrowRight") renderLightboxSlide(activeLightboxIndex + 1);
+    if (e.key === "ArrowLeft") renderLightboxSlide(activeLightboxIndex - 1);
   });
 
   // ========================================================================
@@ -1103,13 +1122,14 @@
     heroHeartSeal.addEventListener("click", burstHeroSealHearts);
   }
 
-  // 8B. Scrapbook Couple Photos -> Open Full-Screen Lightbox Preserving Proportions
-  document.querySelectorAll("[data-lightbox-src]").forEach((box) => {
-    box.addEventListener("click", () => {
-      lightboxImg.src = box.dataset.lightboxSrc;
-      lightboxCaption.textContent = box.dataset.lightboxCaption || "";
-      photoLightbox.hidden = false;
-    });
+  // 8B. Our Little Love Story Couple Photos -> Full-Screen Swipeable Gallery Lightbox
+  const coupleBoxes = Array.from(document.querySelectorAll("[data-lightbox-src]"));
+  const coupleItems = coupleBoxes.map((b) => ({
+    src: b.dataset.lightboxSrc,
+    caption: b.dataset.lightboxCaption || ""
+  }));
+  coupleBoxes.forEach((box, idx) => {
+    box.addEventListener("click", () => openGalleryLightbox(coupleItems, idx));
   });
 
   // 8C. Smooth-Scrolling Next Buttons Across ONE Continuous Vertical Page

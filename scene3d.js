@@ -1,13 +1,13 @@
 /* ==========================================================================
-   AMINA'S REAL 3D INTERACTIVE BIRTHDAY EXPERIENCE
-   Actual ES Module Imports: Three.js (WebGL) + GSAP + ScrollTrigger
-   Four Live Three.js WebGL Scenes + GSAP ScrollTrigger 3D Choreography:
-     1. #threeBgCanvas      - Full-viewport 3D hearts, curved petals & golden stardust
-     2. #heroThreeCanvas    - Interactive 3D ruby-rose heart + gold rings (360° touch spin)
-     3. #galleryThreeCanvas - REAL Three.js 3D Photo Carousel mounting Amina's 5 real photos
-     4. #threeFinaleCanvas  - Dedicated Three.js 3D spherical fireworks & starry depth sky
-   Plus GSAP + ScrollTrigger 3D scrubbed parallax for Our Little Love Story,
-   3D Envelope Timeline for the Birthday Letter, and passive 3D card tilt.
+   AMINA'S LUXURY CINEMATIC 3D ENGINE
+   Libraries: Three.js (r160 WebGL) + GSAP (3.12.5) + ScrollTrigger
+   Purposeful 3D only where it genuinely elevates the romantic experience:
+     1. #threeBgCanvas     - Soft floating 3D hearts, rose petals & golden stardust
+     2. #threeFinaleCanvas - Emotional 3D starry sky & spherical fireworks climax
+     3. GSAP + ScrollTrigger - Smooth cinematic entrances for Main Birthday Wish,
+        Editorial Photo Gallery, Animated Love Story Timeline, 3D Wax-Sealed
+        Envelope, Interactive 5 Reasons, and Final Climax.
+   Optimized for iPhone 60fps with graceful 2D fallback.
    ========================================================================== */
 
 import * as THREE from "three";
@@ -57,24 +57,24 @@ function makeBeveledHeartGeometry(scale = 1) {
   s.bezierCurveTo(0.58 * scale, 0.78 * scale, 0, 0.72 * scale, 0, 0.35 * scale);
 
   const geo = new THREE.ExtrudeGeometry(s, {
-    depth: 0.24 * scale,
+    depth: 0.22 * scale,
     bevelEnabled: true,
-    bevelSegments: 4,
+    bevelSegments: 3,
     steps: 1,
-    bevelSize: 0.09 * scale,
-    bevelThickness: 0.09 * scale
+    bevelSize: 0.08 * scale,
+    bevelThickness: 0.08 * scale
   });
   geo.center();
   return geo;
 }
 
 function makeCurvedPetalGeometry() {
-  const geo = new THREE.PlaneGeometry(0.54, 0.7, 4, 4);
+  const geo = new THREE.PlaneGeometry(0.5, 0.66, 4, 4);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    const curveZ = -0.16 * (x * x * 3.4 + y * y * 1.8);
+    const curveZ = -0.15 * (x * x * 3.4 + y * y * 1.8);
     const pinch = y < 0 ? 1 - Math.abs(y) * 0.65 : 1 - y * 0.25;
     pos.setX(i, x * Math.max(0.25, pinch));
     pos.setZ(i, curveZ);
@@ -84,7 +84,7 @@ function makeCurvedPetalGeometry() {
 }
 
 // ==========================================================================
-// SCENE 1: FULL-VIEWPORT THREE.JS ROMANTIC 3D WORLD (#threeBgCanvas)
+// 1. SUBTLE THREE.JS AMBIENT 3D ATMOSPHERE (#threeBgCanvas)
 // ==========================================================================
 function initWorldThree() {
   const canvas = document.getElementById("threeBgCanvas");
@@ -96,37 +96,34 @@ function initWorldThree() {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 14);
 
     scene.add(new THREE.AmbientLight(0xfff1f5, 0.95));
-    const goldKey = new THREE.DirectionalLight(0xffdfb0, 1.5);
+    const goldKey = new THREE.DirectionalLight(0xffdfb0, 1.4);
     goldKey.position.set(6, 9, 10);
     scene.add(goldKey);
-    const roseRim = new THREE.DirectionalLight(0xff7ca6, 0.95);
+    const roseRim = new THREE.DirectionalLight(0xff84aa, 0.85);
     roseRim.position.set(-8, -4, 6);
     scene.add(roseRim);
-    const orbitLight = new THREE.PointLight(0xffd27a, 1.6, 36);
-    orbitLight.position.set(0, 4, 8);
-    scene.add(orbitLight);
 
     const heartsGroup = new THREE.Group();
-    const heartGeo = makeBeveledHeartGeometry(1);
+    const heartGeo = makeBeveledHeartGeometry(0.9);
     const heartMats = [
-      new THREE.MeshStandardMaterial({ color: 0xe63963, roughness: 0.2, metalness: 0.4, emissive: 0x3a0716, emissiveIntensity: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0xf4a2bc, roughness: 0.24, metalness: 0.3, emissive: 0x3b1220, emissiveIntensity: 0.18 }),
-      new THREE.MeshStandardMaterial({ color: 0xe6bc72, roughness: 0.18, metalness: 0.8, emissive: 0x3d2808, emissiveIntensity: 0.24 })
+      new THREE.MeshStandardMaterial({ color: 0xe64974, roughness: 0.24, metalness: 0.35, emissive: 0x3a0716, emissiveIntensity: 0.2 }),
+      new THREE.MeshStandardMaterial({ color: 0xf4a8c0, roughness: 0.26, metalness: 0.25, emissive: 0x3b1220, emissiveIntensity: 0.15 }),
+      new THREE.MeshStandardMaterial({ color: 0xe6bc72, roughness: 0.2, metalness: 0.75, emissive: 0x3d2808, emissiveIntensity: 0.2 })
     ];
-    const heartCount = isMobile ? 16 : 24;
+    const heartCount = isMobile ? 12 : 18;
     for (let i = 0; i < heartCount; i++) {
       const m = new THREE.Mesh(heartGeo, heartMats[i % heartMats.length]);
       const side = i % 2 === 0 ? -1 : 1;
-      const xSpread = isMobile ? 3.2 + Math.random() * 4.5 : 4.5 + Math.random() * 6.5;
-      m.position.set(side * xSpread, (Math.random() - 0.5) * 18, -10 + Math.random() * 13);
-      const sc = 0.46 + Math.random() * 0.54;
+      const xSpread = isMobile ? 3.4 + Math.random() * 4.2 : 4.8 + Math.random() * 6.2;
+      m.position.set(side * xSpread, (Math.random() - 0.5) * 18, -11 + Math.random() * 12);
+      const sc = 0.4 + Math.random() * 0.45;
       m.scale.set(sc, sc, sc);
-      m.rotation.set((Math.random() - 0.5) * 0.4, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.4);
-      m.userData = { speedY: 0.2 + Math.random() * 0.28, rotSpeedY: (Math.random() - 0.5) * 0.9, phase: Math.random() * Math.PI * 2 };
+      m.rotation.set((Math.random() - 0.5) * 0.3, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.3);
+      m.userData = { speedY: 0.16 + Math.random() * 0.22, rotSpeedY: (Math.random() - 0.5) * 0.65, phase: Math.random() * Math.PI * 2 };
       heartsGroup.add(m);
     }
     scene.add(heartsGroup);
@@ -134,21 +131,21 @@ function initWorldThree() {
     const petalsGroup = new THREE.Group();
     const petalGeo = makeCurvedPetalGeometry();
     const petalMats = [
-      new THREE.MeshStandardMaterial({ color: 0xd61e44, roughness: 0.42, metalness: 0.12, side: THREE.DoubleSide }),
-      new THREE.MeshStandardMaterial({ color: 0xf27b9d, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide })
+      new THREE.MeshStandardMaterial({ color: 0xd61e44, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({ color: 0xf285a4, roughness: 0.48, metalness: 0.08, side: THREE.DoubleSide })
     ];
-    const petalCount = isMobile ? 18 : 28;
+    const petalCount = isMobile ? 14 : 22;
     for (let i = 0; i < petalCount; i++) {
       const p = new THREE.Mesh(petalGeo, petalMats[i % petalMats.length]);
-      p.position.set((Math.random() - 0.5) * (isMobile ? 14 : 22), (Math.random() - 0.5) * 18, -9 + Math.random() * 12);
-      const sc = 0.72 + Math.random() * 0.62;
+      p.position.set((Math.random() - 0.5) * (isMobile ? 14 : 22), (Math.random() - 0.5) * 18, -9 + Math.random() * 11);
+      const sc = 0.62 + Math.random() * 0.55;
       p.scale.set(sc, sc, sc);
-      p.userData = { fallSpeed: 0.3 + Math.random() * 0.4, swayAmp: 0.45 + Math.random() * 0.55, rotX: 0.45 + Math.random() * 0.85, rotZ: (Math.random() - 0.5) * 0.9, phase: Math.random() * Math.PI * 2 };
+      p.userData = { fallSpeed: 0.24 + Math.random() * 0.32, swayAmp: 0.38 + Math.random() * 0.48, rotX: 0.35 + Math.random() * 0.65, rotZ: (Math.random() - 0.5) * 0.7, phase: Math.random() * Math.PI * 2 };
       petalsGroup.add(p);
     }
     scene.add(petalsGroup);
 
-    const dustCount = isMobile ? 180 : 300;
+    const dustCount = isMobile ? 160 : 260;
     const dustGeo = new THREE.BufferGeometry();
     const posArr = new Float32Array(dustCount * 3);
     const colArr = new Float32Array(dustCount * 3);
@@ -156,7 +153,7 @@ function initWorldThree() {
     for (let i = 0; i < dustCount; i++) {
       posArr[i * 3] = (Math.random() - 0.5) * 26;
       posArr[i * 3 + 1] = (Math.random() - 0.5) * 22;
-      posArr[i * 3 + 2] = -13 + Math.random() * 17;
+      posArr[i * 3 + 2] = -13 + Math.random() * 16;
       const c = cols[i % cols.length];
       colArr[i * 3] = c.r;
       colArr[i * 3 + 1] = c.g;
@@ -167,19 +164,17 @@ function initWorldThree() {
     const dustPoints = new THREE.Points(
       dustGeo,
       new THREE.PointsMaterial({
-        size: isMobile ? 0.36 : 0.4,
-        map: makeGlowTexture("rgba(255,252,235,1)", "rgba(255,212,148,0.48)"),
+        size: isMobile ? 0.34 : 0.38,
+        map: makeGlowTexture("rgba(255,252,235,1)", "rgba(255,212,148,0.46)"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.86,
+        opacity: 0.82,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       })
     );
     scene.add(dustPoints);
 
-    const camTarget = { x: 0, y: 0 };
-    const camCur = { x: 0, y: 0 };
     let scrollProg = 0;
     const clock = new THREE.Clock();
 
@@ -195,11 +190,6 @@ function initWorldThree() {
       scrollProg = Math.min(1, Math.max(0, window.scrollY / maxS));
     }, { passive: true });
 
-    window.addEventListener("mousemove", (e) => {
-      camTarget.x = ((e.clientX / window.innerWidth) - 0.5) * 1.6;
-      camTarget.y = -((e.clientY / window.innerHeight) - 0.5) * 1.0;
-    }, { passive: true });
-
     canvas.classList.add("active-3d");
 
     function tick() {
@@ -208,34 +198,29 @@ function initWorldThree() {
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
-      camCur.x += (camTarget.x - camCur.x) * 0.045;
-      camCur.y += (camTarget.y - camCur.y) * 0.045;
-      camera.position.x = camCur.x + Math.sin(t * 0.28) * 0.7;
-      camera.position.y = camCur.y + Math.cos(t * 0.22) * 0.4 - scrollProg * 3.2;
-      camera.position.z = 14 - Math.sin(scrollProg * Math.PI) * 2.0;
-      camera.lookAt(0, -scrollProg * 2.6, -2);
-
-      orbitLight.position.x = Math.sin(t * 0.55) * 9;
-      orbitLight.position.y = 3 + Math.cos(t * 0.38) * 3.5;
+      camera.position.x = Math.sin(t * 0.22) * 0.55;
+      camera.position.y = Math.cos(t * 0.18) * 0.35 - scrollProg * 2.8;
+      camera.position.z = 14 - Math.sin(scrollProg * Math.PI) * 1.4;
+      camera.lookAt(0, -scrollProg * 2.2, -2);
 
       for (const h of heartsGroup.children) {
         const d = h.userData;
         h.position.y += d.speedY * dt;
         h.rotation.y += d.rotSpeedY * dt;
-        h.rotation.z = Math.sin(t * 0.8 + d.phase) * 0.24;
+        h.rotation.z = Math.sin(t * 0.7 + d.phase) * 0.2;
         if (h.position.y > 10.5) h.position.y = -10.5;
       }
 
       for (const p of petalsGroup.children) {
         const d = p.userData;
         p.position.y -= d.fallSpeed * dt;
-        p.position.x += Math.sin(t * 0.9 + d.phase) * d.swayAmp * dt;
+        p.position.x += Math.sin(t * 0.8 + d.phase) * d.swayAmp * dt;
         p.rotation.x += d.rotX * dt;
         p.rotation.z += d.rotZ * dt;
         if (p.position.y < -10.5) p.position.y = 10.5;
       }
 
-      dustPoints.rotation.y = t * 0.035;
+      dustPoints.rotation.y = t * 0.025;
       renderer.render(scene, camera);
     }
     tick();
@@ -243,362 +228,7 @@ function initWorldThree() {
 }
 
 // ==========================================================================
-// SCENE 2: INTERACTIVE THREE.JS 3D HERO CENTERPIECE (#heroThreeCanvas)
-// Sculpted Ruby-Rose 3D Heart + Rotating Champagne-Gold Rings + Orbiting Gems
-// ==========================================================================
-function initHeroCenterpieceThree() {
-  const canvas = document.getElementById("heroThreeCanvas");
-  if (!canvas || !webglOK) return;
-
-  try {
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
-    camera.position.set(0, 0.1, 5.2);
-
-    function resizeHero() {
-      const w = canvas.clientWidth || 300;
-      const h = canvas.clientHeight || 240;
-      if (w > 0 && h > 0) {
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-      }
-    }
-    resizeHero();
-    setTimeout(resizeHero, 180);
-    window.addEventListener("resize", resizeHero, { passive: true });
-
-    scene.add(new THREE.AmbientLight(0xfff2f6, 0.9));
-    const keyLight = new THREE.DirectionalLight(0xffe6b8, 2.0);
-    keyLight.position.set(4, 5, 6);
-    scene.add(keyLight);
-    const pinkFill = new THREE.PointLight(0xff5c8a, 1.8, 16);
-    pinkFill.position.set(-4, -2, 4);
-    scene.add(pinkFill);
-    const goldBack = new THREE.PointLight(0xffd27a, 1.6, 16);
-    goldBack.position.set(3, -3, -3);
-    scene.add(goldBack);
-
-    const pivot = new THREE.Group();
-    scene.add(pivot);
-
-    const heroHeart = new THREE.Mesh(
-      makeBeveledHeartGeometry(1.24),
-      new THREE.MeshStandardMaterial({
-        color: 0xd91c48,
-        roughness: 0.15,
-        metalness: 0.45,
-        emissive: 0x4d0618,
-        emissiveIntensity: 0.4
-      })
-    );
-    pivot.add(heroHeart);
-
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xf2c97d,
-      roughness: 0.16,
-      metalness: 0.9,
-      emissive: 0x452c08,
-      emissiveIntensity: 0.28
-    });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.048, 16, 72), goldMat);
-    ring1.rotation.set(1.15, 0.35, 0);
-    pivot.add(ring1);
-
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.032, 14, 72), goldMat);
-    ring2.rotation.set(-0.95, -0.45, 0);
-    pivot.add(ring2);
-
-    const gemGroup = new THREE.Group();
-    const gemGeo = new THREE.OctahedronGeometry(0.12, 0);
-    const gemMat = new THREE.MeshStandardMaterial({
-      color: 0xfff0c4,
-      roughness: 0.12,
-      metalness: 0.85,
-      emissive: 0xc98a2e,
-      emissiveIntensity: 0.6
-    });
-    for (let i = 0; i < 12; i++) {
-      const g = new THREE.Mesh(gemGeo, gemMat);
-      const a = (Math.PI * 2 * i) / 12;
-      const r = 1.66 + (i % 2) * 0.34;
-      g.position.set(Math.cos(a) * r, Math.sin(a * 2) * 0.68, Math.sin(a) * r);
-      gemGroup.add(g);
-    }
-    pivot.add(gemGroup);
-
-    let dragging = false;
-    let prevX = 0;
-    let velY = 0.013;
-    let inView = true;
-
-    canvas.addEventListener("mousedown", (e) => { dragging = true; prevX = e.clientX; });
-    window.addEventListener("mousemove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - prevX;
-      prevX = e.clientX;
-      velY = dx * 0.012;
-      pivot.rotation.y += dx * 0.015;
-    }, { passive: true });
-    window.addEventListener("mouseup", () => { dragging = false; });
-
-    canvas.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) { dragging = true; prevX = e.touches[0].clientX; }
-    }, { passive: true });
-    canvas.addEventListener("touchmove", (e) => {
-      if (!dragging || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - prevX;
-      prevX = e.touches[0].clientX;
-      velY = dx * 0.014;
-      pivot.rotation.y += dx * 0.017;
-    }, { passive: true });
-    canvas.addEventListener("touchend", () => { dragging = false; }, { passive: true });
-
-    const heroSeal = document.getElementById("heroHeartSeal");
-    if (heroSeal) heroSeal.addEventListener("click", () => { velY = 0.25; });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        inView = entries[0].isIntersecting;
-        if (inView) resizeHero();
-      }, { threshold: 0.05 }).observe(canvas);
-    }
-
-    const clock = new THREE.Clock();
-    function tickHero() {
-      requestAnimationFrame(tickHero);
-      if (!inView || document.visibilityState !== "visible") return;
-      const t = clock.elapsedTime;
-      if (!dragging) {
-        velY += (0.012 - velY) * 0.04;
-        pivot.rotation.y += velY;
-      }
-      pivot.rotation.x = Math.sin(t * 0.9) * 0.15;
-      heroHeart.scale.setScalar(1 + Math.sin(t * 2.4) * 0.05);
-      ring1.rotation.z = t * 0.5;
-      ring2.rotation.z = -t * 0.38;
-      gemGroup.rotation.y = -t * 0.54;
-      renderer.render(scene, camera);
-    }
-    tickHero();
-  } catch (_) {}
-}
-
-// ==========================================================================
-// SCENE 3: REAL THREE.JS WEBGL 3D PHOTO GALLERY CAROUSEL (#galleryThreeCanvas)
-// Mounts Amina's 5 real uploaded photos onto real 3D champagne-gold frames
-// arranged in a 3D ring with real lighting, GSAP 3D rotation & touch swipe!
-// ==========================================================================
-function initThreePhotoGallery() {
-  const canvas = document.getElementById("galleryThreeCanvas");
-  const wrap = document.getElementById("gallery3DWrap");
-  const prevBtn = document.getElementById("album3DPrev");
-  const nextBtn = document.getElementById("album3DNext");
-  const counterPill = document.getElementById("albumCounterPill");
-  const captionMain = document.getElementById("photoCaptionMain");
-  const thumbs = Array.from(document.querySelectorAll(".photo-thumb"));
-  const lightbox = document.getElementById("photoLightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-
-  const photos = [
-    { src: "amina.jpg", caption: "My Forever Favourite Person ❤️" },
-    { src: "amina-2.jpg", caption: "Meri Pookie, Meri Shahzadi 👑" },
-    { src: "amina-3.jpg", caption: "My Queen Flying High ❤️" },
-    { src: "amina-4.jpg", caption: "Grace, Elegance & Pure Beauty ✨" },
-    { src: "amina-5.jpg", caption: "My Forever Bride & Best Friend 💍" }
-  ];
-
-  if (!canvas || !webglOK) return;
-
-  try {
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
-    camera.position.set(0, 0.35, isMobile ? 6.6 : 6.1);
-    camera.lookAt(0, 0, 0);
-
-    function resizeGallery() {
-      const w = (wrap && wrap.clientWidth) || 340;
-      const h = canvas.clientHeight || 360;
-      if (w > 0 && h > 0) {
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-      }
-    }
-    resizeGallery();
-    setTimeout(resizeGallery, 200);
-    window.addEventListener("resize", resizeGallery, { passive: true });
-
-    // Gallery Studio Lighting
-    scene.add(new THREE.AmbientLight(0xfff5f8, 1.15));
-    const spot = new THREE.DirectionalLight(0xffe9c4, 1.45);
-    spot.position.set(3, 6, 8);
-    scene.add(spot);
-    const roseAccent = new THREE.PointLight(0xff84aa, 1.1, 18);
-    roseAccent.position.set(-4, 1, 5);
-    scene.add(roseAccent);
-
-    // Subtle Champagne-Gold Reflective Stage Pedestal Ring
-    const pedestalRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.65, 0.025, 12, 80),
-      new THREE.MeshStandardMaterial({ color: 0xe6bc72, roughness: 0.2, metalness: 0.88 })
-    );
-    pedestalRing.rotation.x = Math.PI / 2;
-    pedestalRing.position.y = -1.68;
-    scene.add(pedestalRing);
-
-    const carouselGroup = new THREE.Group();
-    scene.add(carouselGroup);
-
-    const loader = new THREE.TextureLoader();
-    const radius = 2.55;
-    const frameMat = new THREE.MeshStandardMaterial({
-      color: 0xe6be74,
-      roughness: 0.22,
-      metalness: 0.85
-    });
-    const backMat = new THREE.MeshStandardMaterial({
-      color: 0xf9dfe7,
-      roughness: 0.4,
-      metalness: 0.2
-    });
-
-    const frameGroups = [];
-
-    photos.forEach((item, i) => {
-      const angle = (i / photos.length) * Math.PI * 2;
-      const frameHolder = new THREE.Group();
-      frameHolder.position.set(Math.sin(angle) * radius, 0, Math.cos(angle) * radius);
-      frameHolder.rotation.y = angle;
-
-      // Default 3:4 portrait size; updated dynamically to match exact image proportions!
-      const frameW = 2.02;
-      const frameH = 2.7;
-
-      const bezel = new THREE.Mesh(new THREE.BoxGeometry(frameW + 0.16, frameH + 0.16, 0.1), frameMat);
-      frameHolder.add(bezel);
-
-      const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), backMat);
-      backPlate.position.z = -0.055;
-      backPlate.rotation.y = Math.PI;
-      frameHolder.add(backPlate);
-
-      const photoMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const photoMesh = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), photoMat);
-      photoMesh.position.z = 0.056;
-      frameHolder.add(photoMesh);
-
-      loader.load(item.src, (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-        photoMat.map = tex;
-        photoMat.needsUpdate = true;
-        if (tex.image && tex.image.width && tex.image.height) {
-          const aspect = tex.image.width / tex.image.height;
-          const adjH = 2.72;
-          const adjW = Math.min(2.35, Math.max(1.55, adjH * aspect));
-          photoMesh.geometry.dispose();
-          photoMesh.geometry = new THREE.PlaneGeometry(adjW, adjH);
-          bezel.geometry.dispose();
-          bezel.geometry = new THREE.BoxGeometry(adjW + 0.16, adjH + 0.16, 0.1);
-        }
-      });
-
-      carouselGroup.add(frameHolder);
-      frameGroups.push(frameHolder);
-    });
-
-    let activeIdx = 0;
-    let targetRotY = 0;
-
-    function rotateToPhoto(newIdx) {
-      const total = photos.length;
-      const wrapped = ((newIdx % total) + total) % total;
-      let diff = wrapped - activeIdx;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-
-      activeIdx = wrapped;
-      targetRotY -= (diff / total) * Math.PI * 2;
-
-      gsap.to(carouselGroup.rotation, {
-        y: targetRotY,
-        duration: 0.82,
-        ease: "power3.out",
-        overwrite: true
-      });
-
-      thumbs.forEach((t, i) => t.classList.toggle("active", i === activeIdx));
-      if (counterPill) counterPill.textContent = `${activeIdx + 1} / ${total}`;
-      if (captionMain) captionMain.textContent = photos[activeIdx].caption;
-    }
-
-    thumbs.forEach((t, i) => t.addEventListener("click", () => rotateToPhoto(i)));
-    if (prevBtn) prevBtn.addEventListener("click", () => rotateToPhoto(activeIdx - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => rotateToPhoto(activeIdx + 1));
-
-    // Touch swipe rotates the 3D carousel; clean tap zooms the active photo in Lightbox!
-    let sx = 0, sy = 0, moved = false;
-    canvas.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; }
-    }, { passive: true });
-    canvas.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 1 && Math.abs(e.touches[0].clientX - sx) > 12) moved = true;
-    }, { passive: true });
-    canvas.addEventListener("touchend", (e) => {
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
-        rotateToPhoto(dx < 0 ? activeIdx + 1 : activeIdx - 1);
-      } else if (!moved && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-        openActiveLightbox();
-      }
-    }, { passive: true });
-
-    canvas.addEventListener("click", () => openActiveLightbox());
-
-    function openActiveLightbox() {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = photos[activeIdx].src;
-      if (lightboxCaption) lightboxCaption.textContent = photos[activeIdx].caption;
-      lightbox.hidden = false;
-      gsap.fromTo(lightboxImg, { opacity: 0, scale: 0.72, rotateX: 16 }, { opacity: 1, scale: 1, rotateX: 0, duration: 0.52, ease: "back.out(1.4)" });
-    }
-
-    let inView = false;
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        inView = entries[0].isIntersecting;
-        if (inView) resizeGallery();
-      }, { threshold: 0.05 }).observe(canvas);
-    }
-
-    const clock = new THREE.Clock();
-    function tickGallery() {
-      requestAnimationFrame(tickGallery);
-      if (!inView || document.visibilityState !== "visible") return;
-      const t = clock.elapsedTime;
-      frameGroups.forEach((fg, i) => {
-        fg.position.y = Math.sin(t * 1.3 + i * 1.2) * 0.08;
-      });
-      pedestalRing.rotation.z = t * 0.25;
-      renderer.render(scene, camera);
-    }
-    tickGallery();
-  } catch (_) {}
-}
-
-// ==========================================================================
-// SCENE 4: DEDICATED THREE.JS 3D FINALE FIREWORKS SKY (#threeFinaleCanvas)
+// 2. THREE.JS 3D FINALE STARRY SKY & SPHERICAL FIREWORKS (#threeFinaleCanvas)
 // ==========================================================================
 function initFinaleThree() {
   const canvas = document.getElementById("threeFinaleCanvas");
@@ -667,7 +297,7 @@ function initFinaleThree() {
         pos[i * 3 + 2] = z;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        const speed = 2.8 + Math.random() * 5.6;
+        const speed = 2.8 + Math.random() * 5.5;
         vels[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
         vels[i * 3 + 1] = Math.cos(phi) * speed;
         vels[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * speed;
@@ -715,7 +345,7 @@ function initFinaleThree() {
             triggerVolley();
             autoTimer = setInterval(() => {
               if (document.visibilityState === "visible") spawn3DBurst();
-            }, 1400);
+            }, 1450);
           }
         } else if (autoTimer) {
           clearInterval(autoTimer);
@@ -730,8 +360,8 @@ function initFinaleThree() {
       if (!inView || document.visibilityState !== "visible") return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
-      camera.position.x = Math.sin(t * 0.35) * 1.0;
-      camera.position.y = Math.cos(t * 0.28) * 0.5;
+      camera.position.x = Math.sin(t * 0.35) * 0.9;
+      camera.position.y = Math.cos(t * 0.28) * 0.45;
       camera.lookAt(0, 0.5, 0);
       stars.rotation.y = t * 0.04;
 
@@ -765,9 +395,9 @@ function initFinaleThree() {
 }
 
 // ==========================================================================
-// SCENE 5: GSAP + SCROLLTRIGGER CINEMATIC 3D STORYTELLING & ENVELOPE TIMELINE
+// 3. GSAP + SCROLLTRIGGER CINEMATIC CHOREOGRAPHY (ALL SECTIONS)
 // ==========================================================================
-function attachPassive3DTilt(el, maxDeg = 7) {
+function attachSubtle3DTilt(el, maxDeg = 5) {
   if (!el || prefersReducedMotion) return;
   el.classList.add("tilt-3d-surface");
   const setTilt = (cx, cy) => {
@@ -793,90 +423,41 @@ function attachPassive3DTilt(el, maxDeg = 7) {
 }
 
 function initGsapChoreography() {
-  attachPassive3DTilt(document.querySelector(".hero-cover-card"), 5);
-  document.querySelectorAll(".scrapbook-card").forEach((c) => attachPassive3DTilt(c, 7));
-  document.querySelectorAll(".reason-card").forEach((c) => attachPassive3DTilt(c, 5));
+  document.querySelectorAll(".gallery-card").forEach((c) => attachSubtle3DTilt(c, 5));
+  document.querySelectorAll(".scrapbook-card").forEach((c) => attachSubtle3DTilt(c, 5));
+  document.querySelectorAll(".reason-card").forEach((c) => attachSubtle3DTilt(c, 4));
 
   if (prefersReducedMotion) return;
 
-  // Hero 3D Cinematic Entrance Timeline (Unhurried, Choreographed Reveal)
-  const heroTl = gsap.timeline();
-  heroTl
-    .fromTo(".hero-cover-card", { opacity: 0, y: 32, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" })
-    .fromTo(".hero-3d-stage", { opacity: 0, scale: 0.84, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "power2.out" }, "-=0.55")
-    .fromTo(".hero-ornamental-frame", { opacity: 0, y: 24, rotateX: -10, scale: 0.94 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.9, ease: "power3.out" }, "-=0.45")
-    .fromTo(".hero-nicknames-handwritten, .hero-calligraphy-sig, .hero-seal-wrap, #heroScrollCue", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.45");
+  // 1. Main Happy Birthday Wish — Graceful Cinematic Entrance Timeline
+  const wishTl = gsap.timeline();
+  wishTl
+    .fromTo(".main-wish-cover", { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" })
+    .fromTo(".wish-emblem", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, "-=0.5")
+    .fromTo(".main-wish-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.4")
+    .fromTo(".hero-nicknames-handwritten, .main-wish-quote, .hero-calligraphy-sig, #heroScrollCue", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.35");
 
-  // Smooth 3D ScrollTrigger Section Transitions
-  document.querySelectorAll("#restOfSurprises .story-section:not(#hero)").forEach((sec) => {
-    const inner = sec.querySelector(".section-inner");
-    if (!inner) return;
-    gsap.fromTo(
-      inner,
-      { opacity: 0.2, y: 54, rotateX: 10, transformPerspective: 1200 },
-      {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.95,
-        ease: "power3.out",
-        scrollTrigger: { trigger: sec, start: "top 86%", once: true }
-      }
-    );
-  });
-
-  // Our Little Love Story — Scrubbed 3D Scrapbook Parallax + Depth Flip Reveal
-  document.querySelectorAll(".scrapbook-card").forEach((card, i) => {
-    const fromRotY = i % 2 === 0 ? -18 : 18;
+  // 2. Romantic Photo Gallery Cards — Smooth Depth Reveal While Scrolling
+  document.querySelectorAll(".gallery-card").forEach((card, i) => {
     gsap.fromTo(
       card,
-      { opacity: 0, y: 64, rotateY: fromRotY, rotateX: 14, scale: 0.9 },
+      { opacity: 0, y: 48, rotateX: 10, scale: 0.94 },
       {
         opacity: 1,
         y: 0,
-        rotateY: 0,
         rotateX: 0,
         scale: 1,
-        duration: 0.92,
+        duration: 0.85,
+        delay: (i % 2) * 0.1,
         ease: "power3.out",
         scrollTrigger: { trigger: card, start: "top 88%", once: true }
       }
     );
   });
 
-  // 3D Love Envelope Stage Entrance & GSAP Opening Timeline
-  const envStage = document.getElementById("loveEnvelopeStage");
-  if (envStage) {
-    gsap.fromTo(
-      envStage,
-      { opacity: 0, y: 50, rotateX: 22, scale: 0.88 },
-      {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        scale: 1,
-        duration: 0.95,
-        ease: "back.out(1.25)",
-        scrollTrigger: { trigger: envStage, start: "top 86%", once: true }
-      }
-    );
-  }
-
-  const loveEnv = document.getElementById("loveLetterEnvelope");
-  if (loveEnv) {
-    loveEnv.addEventListener("click", () => {
-      const tl = gsap.timeline();
-      tl.to(loveEnv, { rotateX: 14, scale: 1.04, duration: 0.25, ease: "power2.out" })
-        .to(".love-wax-seal", { scale: 1.5, opacity: 0, duration: 0.35, ease: "back.in(2)" }, "<")
-        .to(".love-env-flap", { rotateX: -180, duration: 0.65, ease: "power2.inOut" }, "-=0.15")
-        .to(".love-env-sheet-peek", { y: -66, scale: 1.06, duration: 0.55, ease: "power3.out" }, "-=0.25");
-    }, { once: true });
-  }
-
-  // Animated Golden Timeline Spine Progress (Scrubbed with ScrollTrigger!)
+  // 3. Our Little Love Story — Scrubbed Golden Timeline Spine + 3D Depth Cards
   const timelineLine = document.getElementById("timelineProgressLine");
-  const loveStorySec = document.getElementById("loveStory");
-  if (timelineLine && loveStorySec) {
+  if (timelineLine) {
     gsap.fromTo(
       timelineLine,
       { scaleY: 0 },
@@ -893,7 +474,69 @@ function initGsapChoreography() {
     );
   }
 
-  // Final Surprise Emotional Climax — Choreographed GSAP ScrollTrigger Reveal
+  document.querySelectorAll(".scrapbook-card").forEach((card, i) => {
+    const fromRotY = i % 2 === 0 ? -12 : 12;
+    gsap.fromTo(
+      card,
+      { opacity: 0, y: 54, rotateY: fromRotY, rotateX: 10, scale: 0.93 },
+      {
+        opacity: 1,
+        y: 0,
+        rotateY: 0,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.88,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 88%", once: true }
+      }
+    );
+  });
+
+  // 4. Birthday Letter — 3D Wax-Sealed Envelope Entrance & GSAP Opening Timeline
+  const envStage = document.getElementById("loveEnvelopeStage");
+  if (envStage) {
+    gsap.fromTo(
+      envStage,
+      { opacity: 0, y: 44, rotateX: 18, scale: 0.9 },
+      {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.9,
+        ease: "back.out(1.25)",
+        scrollTrigger: { trigger: envStage, start: "top 86%", once: true }
+      }
+    );
+  }
+
+  const loveEnv = document.getElementById("loveLetterEnvelope");
+  if (loveEnv) {
+    loveEnv.addEventListener("click", () => {
+      const tl = gsap.timeline();
+      tl.to(loveEnv, { rotateX: 12, scale: 1.03, duration: 0.25, ease: "power2.out" })
+        .to(".love-wax-seal", { scale: 1.45, opacity: 0, duration: 0.35, ease: "back.in(2)" }, "<")
+        .to(".love-env-flap", { rotateX: -180, duration: 0.65, ease: "power2.inOut" }, "-=0.15")
+        .to(".love-env-sheet-peek", { y: -64, scale: 1.05, duration: 0.55, ease: "power3.out" }, "-=0.25");
+    }, { once: true });
+  }
+
+  // 5. Five Reasons — Staggered Interactive Reveal
+  gsap.fromTo(
+    ".reason-card",
+    { opacity: 0, y: 40, rotateX: 12 },
+    {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      duration: 0.78,
+      stagger: 0.11,
+      ease: "power2.out",
+      scrollTrigger: { trigger: ".reasons-grid", start: "top 86%", once: true }
+    }
+  );
+
+  // 6. Final Surprise — Emotional Climax Choreographed Reveal
   const finaleInner = document.querySelector(".finale-inner");
   if (finaleInner) {
     const climaxTl = gsap.timeline({
@@ -905,25 +548,10 @@ function initGsapChoreography() {
       .fromTo(".finale-heading", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" }, "-=0.25")
       .fromTo(".finale-date-line, .finale-promise, .finale-divider, .finale-signature, .finale-actions", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.14, ease: "power2.out" }, "-=0.35");
   }
-
-  // Reasons Love Cards Staggered 3D Entrance
-  gsap.fromTo(
-    ".reason-card",
-    { opacity: 0, y: 44, rotateX: 14 },
-    {
-      opacity: 1,
-      y: 0,
-      rotateX: 0,
-      duration: 0.78,
-      stagger: 0.11,
-      ease: "power2.out",
-      scrollTrigger: { trigger: ".reasons-grid", start: "top 86%", once: true }
-    }
-  );
 }
 
 // ==========================================================================
-// BOOT ENTIRE 3D EXPERIENCE IN SYNC WITH CINEMATIC CURTAIN DISSOLVE
+// BOOT IN SYNC WITH THE "A Little World Made Just For You, Amina ❤️" CURTAIN
 // ==========================================================================
 function boot3DExperience() {
   if (initialized) return;
@@ -932,12 +560,8 @@ function boot3DExperience() {
 
   document.body.classList.add("world-3d-active");
   initWorldThree();
-  initHeroCenterpieceThree();
-  initThreePhotoGallery();
   initFinaleThree();
 
-  // Wait until the rose-gold curtain starts dissolving so the GSAP cinema reveal
-  // plays smoothly into view with zero abrupt pop or double-flash!
   setTimeout(() => {
     initGsapChoreography();
     ScrollTrigger.refresh();
