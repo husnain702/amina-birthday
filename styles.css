@@ -7292,3 +7292,64 @@ body.world-3d-active .main-experience {
   font-size: clamp(1.04rem, 3.2vw, 1.14rem) !important;
   line-height: 1.5 !important;
 }
+
+
+/* ==========================================================================
+   SURGICAL FIX: ENVELOPE TOP FLAP FOLDS BACKWARDS BEHIND LETTER ON OPEN
+   (Strict stacking order + 3D perspective so flap NEVER covers message text!)
+   ========================================================================== */
+.gift-env-body {
+  perspective: 1200px !important;
+  transform-style: flat !important;
+  isolation: isolate !important;
+}
+
+.gift-env-liner {
+  z-index: 1 !important;
+}
+
+.gift-env-letter {
+  z-index: 2 !important;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.38s ease 0.16s,
+    z-index 0s linear 0.14s !important;
+}
+
+.gift-env-card.is-open .gift-env-letter {
+  z-index: 12 !important;
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.gift-env-pocket {
+  z-index: 4 !important;
+}
+
+.gift-env-flap {
+  z-index: 6 !important;
+  transform-origin: top center !important;
+  transform: rotateX(0deg) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease 0.18s,
+    z-index 0s linear 0.18s !important;
+}
+
+/* On Open: flap folds smoothly upward & backwards behind the envelope (z-index: 0) */
+.gift-env-card.is-open .gift-env-flap {
+  transform: rotateX(180deg) !important;
+  z-index: 0 !important;
+  opacity: 0.48 !important;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease 0.16s,
+    z-index 0s linear 0.16s !important;
+}
+
+.gift-env-seal {
+  z-index: 7 !important;
+}
