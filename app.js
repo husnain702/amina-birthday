@@ -1348,6 +1348,36 @@
     burstBalloons(8);
   });
 
+  // Interactive Tap Sparkle on Each of the 5 Reasons Cards
+  document.querySelectorAll(".reason-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      card.classList.add("reason-loved");
+      card.classList.remove("reason-pulse");
+      void card.offsetWidth;
+      card.classList.add("reason-pulse");
+      const r = card.getBoundingClientRect();
+      const cx = e.clientX || (r.left + r.width / 2);
+      const cy = e.clientY || (r.top + r.height / 2);
+      for (let i = 0; i < 10; i++) {
+        const angle = -Math.PI + Math.random() * Math.PI;
+        const speed = 1.5 + Math.random() * 3.2;
+        fxParticles.push({
+          type: "heart",
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          gravity: 0.06,
+          drag: 0.98,
+          size: 4.5 + Math.random() * 3.5,
+          color: i % 2 === 0 ? "#e4b45c" : "#e23d66",
+          life: 1,
+          decay: 0.012 + Math.random() * 0.008
+        });
+      }
+    });
+  });
+
   // Initialize decorative fairy lights
   initFairyLights();
 })();

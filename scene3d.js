@@ -873,6 +873,39 @@ function initGsapChoreography() {
     }, { once: true });
   }
 
+  // Animated Golden Timeline Spine Progress (Scrubbed with ScrollTrigger!)
+  const timelineLine = document.getElementById("timelineProgressLine");
+  const loveStorySec = document.getElementById("loveStory");
+  if (timelineLine && loveStorySec) {
+    gsap.fromTo(
+      timelineLine,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".love-timeline-wrap",
+          start: "top 78%",
+          end: "bottom 72%",
+          scrub: 0.6
+        }
+      }
+    );
+  }
+
+  // Final Surprise Emotional Climax — Choreographed GSAP ScrollTrigger Reveal
+  const finaleInner = document.querySelector(".finale-inner");
+  if (finaleInner) {
+    const climaxTl = gsap.timeline({
+      scrollTrigger: { trigger: "#finale", start: "top 72%", once: true }
+    });
+    climaxTl
+      .fromTo(".finale-crown", { opacity: 0, scale: 0.4, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "back.out(1.7)" })
+      .fromTo(".finale-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, "-=0.35")
+      .fromTo(".finale-heading", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" }, "-=0.25")
+      .fromTo(".finale-date-line, .finale-promise, .finale-divider, .finale-signature, .finale-actions", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.14, ease: "power2.out" }, "-=0.35");
+  }
+
   // Reasons Love Cards Staggered 3D Entrance
   gsap.fromTo(
     ".reason-card",
