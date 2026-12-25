@@ -612,16 +612,16 @@
         void surpriseCardOverlay.offsetWidth;
         surpriseCardOverlay.classList.add("active");
 
-        // Keep the closed "For Meri Jaan" card visible for 4.5 seconds so Amina can admire the cover
+        // Keep the closed "For Meri Jaan" card visible for 4 seconds so Amina can admire the cover
         setTimeout(() => {
           surpriseCardBook.classList.add("card-opened");
           setTimeout(() => launchConfetti(vw / 2, vh * 0.44, 55), 700);
-        }, 4500);
+        }, 4000);
 
-        // Keep the opened inside message visible long enough to read before showing the continue button
+        // Reveal the "Next →" button after the inside message finishes appearing; card stays open until clicked!
         setTimeout(() => {
           if (cardToCakeBtn) cardToCakeBtn.classList.remove("hidden");
-        }, 7600);
+        }, 6800);
       } else {
         enterCakeCeremonyStage();
       }
