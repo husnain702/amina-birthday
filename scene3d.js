@@ -778,7 +778,7 @@ function initGsapChoreography() {
   document.querySelectorAll(".gallery-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".scrapbook-card").forEach((c) => attachSubtle3DTilt(c, 5));
   document.querySelectorAll(".lifetime-card").forEach((c) => attachSubtle3DTilt(c, 5));
-  document.querySelectorAll(".reason-card").forEach((c) => attachSubtle3DTilt(c, 4));
+  // 5 Reason cards use native 3D flip (.reason-flip-inner) for crisp iOS Safari rendering
 
   if (prefersReducedMotion) return;
 

@@ -1443,30 +1443,8 @@
   });
 
   // Initialize decorative fairy lights
-  initFairyLights();
-})();
-
-
-  // Wire "Our Memories" couple gallery cards to the same full-screen swipeable lightbox
-  const memoriesCards = Array.from(document.querySelectorAll("#ourMemoriesGrid .memory-card"));
-  if (memoriesCards.length) {
-    const memoriesPhotos = memoriesCards.map((card) => {
-      const img = card.querySelector("img");
-      const cap = card.querySelector("figcaption");
-      return {
-        src: img ? img.getAttribute("src") : "",
-        caption: cap ? cap.textContent.trim() : "Our Memories ❤️"
-      };
-    });
-    memoriesCards.forEach((card, idx) => {
-      card.addEventListener("click", () => {
-        if (typeof openLightboxList === "function") {
-          openLightboxList(memoriesPhotos, idx);
-        }
-      });
-    
   // ========================================================================
-  // INTERACTIVE FIVE REASONS KEEPSAKE CARDS (TAP TO UNLOCK & SPARKLE)
+  // INTERACTIVE FIVE REASONS 3D FLIP CARDS (INDEPENDENT CLICK/TAP TO OPEN)
   // ========================================================================
   const reasonCardsInteractive = Array.from(document.querySelectorAll("#reasons .reason-card"));
   const reasonsCounterText = document.getElementById("reasonsCounterText");
@@ -1490,39 +1468,42 @@
     };
 
     reasonCardsInteractive.forEach((card, idx) => {
-      card.setAttribute("role", "button");
-      card.setAttribute("tabindex", "0");
-      const activate = () => {
-        unlockedSet.add(idx);
-        card.classList.add("reason-unlocked");
-        const heartBadge = card.querySelector(".reason-heart-badge");
-        if (heartBadge) heartBadge.textContent = "♥";
-        card.classList.remove("reason-pulse");
-        void card.offsetWidth;
-        card.classList.add("reason-pulse");
-        burstReasonHearts(card);
+      const toggleFlip = (e) => {
+        if (e) e.stopPropagation();
+        const isNowFlipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-expanded", String(isNowFlipped));
 
-        if (reasonsCounterText) {
-          if (unlockedSet.size >= reasonCardsInteractive.length) {
-            reasonsCounterText.textContent = "All 5 reasons unlocked — and a million more ❤️";
-            if (reasonsCounterPill) reasonsCounterPill.classList.add("all-unlocked");
-          } else {
-            reasonsCounterText.textContent = `${unlockedSet.size} of ${reasonCardsInteractive.length} reasons unlocked ♥`;
+        if (isNowFlipped) {
+          unlockedSet.add(idx);
+          card.classList.add("reason-unlocked");
+          const heartBadge = card.querySelector(".reason-heart-badge");
+          if (heartBadge) heartBadge.textContent = "♥";
+          burstReasonHearts(card);
+
+          if (reasonsCounterText) {
+            if (unlockedSet.size >= reasonCardsInteractive.length) {
+              reasonsCounterText.textContent = "All 5 reasons unlocked — and a million more ❤️";
+              if (reasonsCounterPill) reasonsCounterPill.classList.add("all-unlocked");
+            } else {
+              reasonsCounterText.textContent = `${unlockedSet.size} of ${reasonCardsInteractive.length} reasons unlocked ♥`;
+            }
           }
         }
       };
-      card.addEventListener("click", activate);
+
+      card.addEventListener("click", toggleFlip);
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          activate();
+          toggleFlip(e);
         }
       });
     });
   }
 
-
-  // Wire "Us, In Every Lifetime" (3 couple photos) to full-screen swipeable lightbox
+  // ========================================================================
+  // "US, IN EVERY LIFETIME" (3 COUPLE PHOTOS) -> FULL-SCREEN SWIPE LIGHTBOX
+  // ========================================================================
   const lifetimeCards = Array.from(document.querySelectorAll("#lifetimeGalleryGrid .lifetime-card"));
   if (lifetimeCards.length) {
     const lifetimePhotos = lifetimeCards.map((card) => {
@@ -1549,5 +1530,5 @@
     });
   }
 
-});
-  }
+  initFairyLights();
+})();

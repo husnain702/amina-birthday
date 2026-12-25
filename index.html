@@ -332,6 +332,9 @@
 
             <!-- Ambient Warm Candlelight Glow Behind Cake -->
             <div class="cake-candle-aura" id="cakeCandleAura" aria-hidden="true"></div>
+            <div class="cake-ambient-sparkles" aria-hidden="true">
+              <span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+            </div>
 
             <!-- Realistic Luxury 3-Tier Couture Cake + Interactive Individual Candles -->
             <div class="luxury-cake realistic-cake" id="luxuryCake">
@@ -718,14 +721,14 @@
             <div class="lifetime-supporting-row">
               <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 2">
                 <div class="lifetime-photo-wrap">
-                  <img src="memory-2.jpg" alt="Mirror selfie together" loading="lazy" decoding="async" />
+                  <img src="memory-2.jpg" alt="Mirror selfie together" class="lifetime-img-mirror-blue" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="lifetime-caption">Every quiet moment feels brighter with you by my side ✨</figcaption>
               </figure>
 
               <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 3">
                 <div class="lifetime-photo-wrap">
-                  <img src="memory-4.jpg" alt="Warm embrace together" loading="lazy" decoding="async" />
+                  <img src="memory-4.jpg" alt="Warm embrace together" class="lifetime-img-mirror-hug" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="lifetime-caption">Safe in my arms — my home, my peace, my forever ❤️</figcaption>
               </figure>
@@ -811,35 +814,95 @@
             <span id="reasonsCounterText">0 of 5 reasons unlocked</span>
           </div>
 
-          <div class="reasons-grid">
-            <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.05s">
-              <div class="reason-card-top"><span class="reason-num">01</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
-              <h3 class="reason-title">My Beautiful Pookie ❤️</h3>
-              <p class="reason-desc">Your smile alone turns my ordinary days into my favourite memories.</p>
+                    <div class="reasons-grid">
+            <article class="reason-card reason-flip-card reveal-up" style="--delay: 0.05s" role="button" tabindex="0" aria-expanded="false">
+              <div class="reason-flip-inner">
+                <div class="reason-face reason-front glass-card">
+                  <div class="reason-card-top">
+                    <span class="reason-num">01</span>
+                    <span class="reason-heart-badge" aria-hidden="true">♡</span>
+                  </div>
+                  <h3 class="reason-title">My Beautiful Pookie ❤️</h3>
+                  <span class="reason-flip-cue">Tap to reveal 💌</span>
+                </div>
+                <div class="reason-face reason-back">
+                  <span class="reason-back-num">01 • ♥</span>
+                  <h3 class="reason-back-title">My Beautiful Pookie ❤️</h3>
+                  <p class="reason-desc">Your smile alone turns my ordinary days into my favourite memories.</p>
+                </div>
+              </div>
             </article>
 
-            <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.14s">
-              <div class="reason-card-top"><span class="reason-num">02</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
-              <h3 class="reason-title">My Happiness 😘</h3>
-              <p class="reason-desc">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
+            <article class="reason-card reason-flip-card reveal-up" style="--delay: 0.14s" role="button" tabindex="0" aria-expanded="false">
+              <div class="reason-flip-inner">
+                <div class="reason-face reason-front glass-card">
+                  <div class="reason-card-top">
+                    <span class="reason-num">02</span>
+                    <span class="reason-heart-badge" aria-hidden="true">♡</span>
+                  </div>
+                  <h3 class="reason-title">My Happiness 😘</h3>
+                  <span class="reason-flip-cue">Tap to reveal 💌</span>
+                </div>
+                <div class="reason-face reason-back">
+                  <span class="reason-back-num">02 • ♥</span>
+                  <h3 class="reason-back-title">My Happiness 😘</h3>
+                  <p class="reason-desc">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
+                </div>
+              </div>
             </article>
 
-            <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.23s">
-              <div class="reason-card-top"><span class="reason-num">03</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
-              <h3 class="reason-title">My Favourite Person 👑</h3>
-              <p class="reason-desc">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
+            <article class="reason-card reason-flip-card reveal-up" style="--delay: 0.23s" role="button" tabindex="0" aria-expanded="false">
+              <div class="reason-flip-inner">
+                <div class="reason-face reason-front glass-card">
+                  <div class="reason-card-top">
+                    <span class="reason-num">03</span>
+                    <span class="reason-heart-badge" aria-hidden="true">♡</span>
+                  </div>
+                  <h3 class="reason-title">My Favourite Person 👑</h3>
+                  <span class="reason-flip-cue">Tap to reveal 💌</span>
+                </div>
+                <div class="reason-face reason-back">
+                  <span class="reason-back-num">03 • ♥</span>
+                  <h3 class="reason-back-title">My Favourite Person 👑</h3>
+                  <p class="reason-desc">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
+                </div>
+              </div>
             </article>
 
-            <article class="reason-card ribbon-accent-card glass-card reveal-up" style="--delay: 0.32s">
-              <div class="reason-card-top"><span class="reason-num">04</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
-              <h3 class="reason-title">My Forever Love ❤️</h3>
-              <p class="reason-desc">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
+            <article class="reason-card reason-flip-card reveal-up" style="--delay: 0.32s" role="button" tabindex="0" aria-expanded="false">
+              <div class="reason-flip-inner">
+                <div class="reason-face reason-front glass-card">
+                  <div class="reason-card-top">
+                    <span class="reason-num">04</span>
+                    <span class="reason-heart-badge" aria-hidden="true">♡</span>
+                  </div>
+                  <h3 class="reason-title">My Forever Love ❤️</h3>
+                  <span class="reason-flip-cue">Tap to reveal 💌</span>
+                </div>
+                <div class="reason-face reason-back">
+                  <span class="reason-back-num">04 • ♥</span>
+                  <h3 class="reason-back-title">My Forever Love ❤️</h3>
+                  <p class="reason-desc">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
+                </div>
+              </div>
             </article>
 
-            <article class="reason-card ribbon-accent-card glass-card reason-card-wide reveal-up" style="--delay: 0.41s">
-              <div class="reason-card-top"><span class="reason-num">05</span><span class="reason-heart-badge" aria-hidden="true">♡</span></div>
-              <h3 class="reason-title">My Life Partner 💍</h3>
-              <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
+            <article class="reason-card reason-flip-card reason-card-wide reveal-up" style="--delay: 0.41s" role="button" tabindex="0" aria-expanded="false">
+              <div class="reason-flip-inner">
+                <div class="reason-face reason-front glass-card">
+                  <div class="reason-card-top">
+                    <span class="reason-num">05</span>
+                    <span class="reason-heart-badge" aria-hidden="true">♡</span>
+                  </div>
+                  <h3 class="reason-title">My Life Partner 💍</h3>
+                  <span class="reason-flip-cue">Tap to reveal 💌</span>
+                </div>
+                <div class="reason-face reason-back">
+                  <span class="reason-back-num">05 • ♥</span>
+                  <h3 class="reason-back-title">My Life Partner 💍</h3>
+                  <p class="reason-desc">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
+                </div>
+              </div>
             </article>
           </div>
 
