@@ -1121,26 +1121,6 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     const roomVertexShader = `
       varying vec2 vUv;
-      // Warm golden-yellow vertical hanging light curtain along a side wall with gentle downward flow
-      float sideWallLightCurtain(vec2 p, float xStart, float xEnd, float reveal, float t) {
-        // Horizontal mask confined to the side wall
-        float wallX = smoothstep(xStart - 0.04, xStart + 0.03, p.x) * smoothstep(xEnd + 0.04, xEnd - 0.03, p.x);
-        // Vertical span extending from upper wall (0.88) down towards floor (0.14), revealing top-to-bottom
-        float bottomEdge = mix(0.86, 0.14, reveal);
-        float wallY = smoothstep(0.92, 0.80, p.y) * smoothstep(bottomEdge - 0.08, bottomEdge + 0.08, p.y);
-
-        // Multiple fine vertical hanging light strands
-        float localX = (p.x - xStart) / max(xEnd - xStart, 0.001);
-        float strandWave = pow(0.5 + 0.5 * cos(localX * 3.14159 * 10.0), 4.0);
-
-        // Soft glowing fairy-light beads along each vertical strand with gentle downward flowing shimmer
-        float beads = pow(0.5 + 0.5 * sin(p.y * 58.0 + localX * 7.0), 6.0);
-        float downwardFlow = 0.55 + 0.45 * sin(p.y * 12.0 + t * 2.1 + localX * 4.0);
-        float softSheetGlow = 0.32 + 0.68 * strandWave * (0.45 + 0.55 * downwardFlow);
-
-        return wallX * wallY * (softSheetGlow * 0.45 + strandWave * beads * downwardFlow * 1.15);
-      }
-
       void main() {
         vUv = uv;
         gl_Position = vec4(position.xy, 0.999, 1.0);
@@ -1183,6 +1163,26 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float haze = 0.88 + 0.12 * sin(uTime * (swaySpeed * 1.4) + phase + dist * 4.5);
 
         return shape * tipFade * sourceFade * downMask * haze;
+      }
+
+      // Warm golden-yellow vertical hanging light curtain along a side wall with gentle downward flow
+      float sideWallLightCurtain(vec2 p, float xStart, float xEnd, float reveal, float t) {
+        // Horizontal mask confined to the side wall (strict GLSL ES ascending smoothstep edges)
+        float wallX = smoothstep(xStart - 0.03, xStart + 0.03, p.x) * (1.0 - smoothstep(xEnd - 0.03, xEnd + 0.03, p.x));
+        // Vertical span extending from upper wall down towards floor, revealing top-to-bottom
+        float bottomEdge = mix(0.88, 0.12, reveal);
+        float wallY = (1.0 - smoothstep(0.82, 0.95, p.y)) * smoothstep(bottomEdge - 0.08, bottomEdge + 0.08, p.y);
+
+        // Multiple fine vertical hanging light strands
+        float localX = (p.x - xStart) / max(xEnd - xStart, 0.001);
+        float strandWave = pow(max(0.0001, 0.5 + 0.5 * cos(localX * 3.14159 * 10.0)), 4.0);
+
+        // Soft glowing fairy-light beads along each vertical strand with gentle downward flowing shimmer
+        float beads = pow(max(0.0001, 0.5 + 0.5 * sin(p.y * 58.0 + localX * 7.0)), 6.0);
+        float downwardFlow = 0.55 + 0.45 * sin(p.y * 12.0 + t * 2.1 + localX * 4.0);
+        float softSheetGlow = 0.32 + 0.68 * strandWave * (0.45 + 0.55 * downwardFlow);
+
+        return wallX * wallY * (softSheetGlow * 0.45 + strandWave * beads * downwardFlow * 1.15);
       }
 
       void main() {
@@ -1275,8 +1275,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         // Warm golden-yellow vertical hanging light curtains along BOTH left & right side walls
         // (Strictly warm golden-yellow — no blue, red or multicolored side-wall wash!)
-        float leftCurtain  = sideWallLightCurtain(p, 0.01, 0.21, uSideCurtain, uTime);
-        float rightCurtain = sideWallLightCurtain(p, 0.79, 0.99, uSideCurtain, uTime);
+        float leftCurtain  = sideWallLightCurtain(p, 0.03, 0.23, uSideCurtain, uTime);
+        float rightCurtain = sideWallLightCurtain(p, 0.77, 0.97, uSideCurtain, uTime);
         float bothCurtains = (leftCurtain + rightCurtain) * smoothstep(0.0, 0.15, uSideCurtain);
         vec3 warmCurtainColor = mix(vec3(1.00, 0.86, 0.48), vec3(1.00, 0.95, 0.76), 0.35);
 
