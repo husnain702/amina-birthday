@@ -8038,13 +8038,13 @@ body.world-3d-active .main-experience {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(16px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
-  background: #090407;
+  padding: calc(16px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
+  background: #080407;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on {
-  background: #160c10;
+  background: #140c10;
 }
 
 #darkRoomOverlay.luxury-room-scene.dismissed {
@@ -8053,31 +8053,30 @@ body.world-3d-active .main-experience {
   pointer-events: none;
 }
 
-/* Fallback Room Photo (Hidden automatically when WebGL shader mounts) */
+/* Fallback Dual Room Images (Used Only If WebGL Is Unavailable) */
 #darkRoomOverlay.luxury-room-scene .room-photo-bg {
   position: absolute;
   inset: 0;
-  background: url("room-bg.jpg") center 42% / cover no-repeat;
-  filter: brightness(0.12) saturate(0.65);
-  transition: filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background-position: center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
   z-index: 0;
 }
 
-#darkRoomOverlay.luxury-room-scene.lights-on .room-photo-bg {
-  filter: brightness(1.06) contrast(1.04) saturate(1.06);
+#darkRoomOverlay.luxury-room-scene .room-photo-dark {
+  background-image: url("room-bg-dark.jpg");
+  filter: brightness(0.68);
+  opacity: 1;
 }
 
-#darkRoomOverlay.luxury-room-scene .room-dark-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: rgba(8, 3, 6, 0.84);
-  transition: opacity 1.3s ease;
-}
-
-#darkRoomOverlay.luxury-room-scene.lights-on .room-dark-veil {
+#darkRoomOverlay.luxury-room-scene .room-photo-lit {
+  background-image: url("room-bg.jpg");
   opacity: 0;
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#darkRoomOverlay.luxury-room-scene.lights-on .room-photo-lit {
+  opacity: 1;
 }
 
 /* Genuine Three.js 3D WebGL Layer */
@@ -8089,15 +8088,14 @@ body.world-3d-active .main-experience {
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.45s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-three-canvas {
   opacity: 1 !important;
 }
 
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-photo-bg,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-dark-veil {
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-photo-bg {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -8106,21 +8104,21 @@ body.world-3d-active .main-experience {
 #darkRoomOverlay.luxury-room-scene .dark-room-inner {
   position: relative;
   z-index: 6;
-  width: min(90vw, 400px);
+  width: min(88vw, 390px);
   padding: 24px 22px;
   border-radius: 22px;
-  background: rgba(18, 8, 14, 0.56);
+  background: rgba(16, 8, 13, 0.56);
   border: 1px solid rgba(246, 215, 160, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 18px 46px rgba(6, 2, 5, 0.52);
+  box-shadow: 0 18px 46px rgba(6, 2, 5, 0.54);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   opacity: 1 !important;
   animation: none !important;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene .room-dark-intro {
@@ -8128,15 +8126,12 @@ body.world-3d-active .main-experience {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  max-height: 140px;
-  overflow: hidden;
-  transition: opacity 0.45s ease, max-height 0.55s ease;
 }
 
-/* LIT STATE: 100% REMOVE ALL BOXES, BORDERS, SHADOWS & OLD ANIMATIONS BEHIND FRAME + BUTTON! */
+/* LIT STATE: 100% CLEAN, ZERO BOX, ZERO BORDER, ZERO SHADOW BEHIND BUTTON! */
 #darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner {
-  width: 100% !important;
-  max-width: 340px !important;
+  width: auto !important;
+  max-width: none !important;
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
@@ -8147,9 +8142,8 @@ body.world-3d-active .main-experience {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   animation: none !important;
-  gap: 14px !important;
-  /* Positioned cleanly in the lower half directly below "Happy Birthday Amina" */
-  transform: translateY(15.5vh) scale(1) !important;
+  gap: 0 !important;
+  transform: translateY(34vh) scale(1) !important;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner::before,
@@ -8162,229 +8156,7 @@ body.world-3d-active .main-experience {
   display: none !important;
 }
 
-/* =========================================================================
-   REALISTIC GLOWING LED BIRTHDAY PHOTO FRAME (BELOW "Happy Birthday Amina")
-   ========================================================================= */
-#darkRoomOverlay .room-led-frame {
-  position: relative;
-  width: min(78vw, 276px);
-  padding: 8px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #fbf8f4 0%, #e7dfd6 55%, #f5efe8 100%);
-  box-shadow:
-    0 18px 40px rgba(18, 7, 10, 0.55),
-    0 0 28px rgba(255, 214, 138, 0.42),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  opacity: 0;
-  transform: translateY(18px) scale(0.92) perspective(800px) rotateX(4deg);
-  pointer-events: none;
-  display: none;
-  overflow: hidden;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-}
-
-#darkRoomOverlay.lights-on .room-led-frame {
-  display: block;
-  pointer-events: auto;
-}
-
-#darkRoomOverlay .room-led-frame:active {
-  transform: scale(0.985) perspective(800px) rotateX(2deg);
-}
-
-/* Subtle Real Glass Reflection Across Frame */
-#darkRoomOverlay .led-frame-glass {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 36%,
-    transparent 52%,
-    rgba(255, 232, 190, 0.08) 100%
-  );
-}
-
-/* Dark Velvet Inner Backing */
-#darkRoomOverlay .led-frame-inner {
-  position: relative;
-  z-index: 2;
-  background: radial-gradient(circle at 50% 42%, #241517 0%, #12090b 78%, #0a0506 100%);
-  border-radius: 4px;
-  padding: 13px 12px 10px;
-  box-shadow:
-    inset 0 0 22px rgba(255, 206, 126, 0.36),
-    inset 0 0 6px rgba(255, 240, 200, 0.48);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Warm Golden LED Fairy-Light Strips Along All 4 Inner Edges */
-#darkRoomOverlay .led-strip {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-}
-
-#darkRoomOverlay .led-top    { top: 10px;    left: 14px; right: 14px; flex-direction: row; }
-#darkRoomOverlay .led-bottom { bottom: 10px; left: 14px; right: 14px; flex-direction: row; }
-#darkRoomOverlay .led-left   { left: 10px;   top: 16px;  bottom: 16px; flex-direction: column; }
-#darkRoomOverlay .led-right  { right: 10px;  top: 16px;  bottom: 16px; flex-direction: column; }
-
-#darkRoomOverlay .led-dot {
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 50%;
-  background: #fff9e6;
-  box-shadow:
-    0 0 5px 1.5px rgba(255, 242, 198, 0.96),
-    0 0 11px 3px rgba(255, 196, 108, 0.72);
-  animation: ledBulbTwinkle 2.6s ease-in-out infinite alternate;
-}
-
-#darkRoomOverlay .led-dot:nth-child(2n) { animation-delay: 0.65s; }
-#darkRoomOverlay .led-dot:nth-child(3n) { animation-delay: 1.25s; }
-
-@keyframes ledBulbTwinkle {
-  0%   { opacity: 0.65; transform: scale(0.88); }
-  100% { opacity: 1;    transform: scale(1.16); }
-}
-
-/* Top Row: December 30 ❤️ Badge + Urdu Poetry */
-#darkRoomOverlay .led-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 3px 0;
-}
-
-#darkRoomOverlay .led-cal-badge {
-  flex-shrink: 0;
-  padding: 5px 7px;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 202, 130, 0.68);
-  background: radial-gradient(circle, rgba(242, 202, 130, 0.14) 0%, rgba(16, 8, 10, 0.6) 100%);
-  text-align: center;
-  box-shadow: 0 0 10px rgba(242, 202, 130, 0.24);
-}
-
-#darkRoomOverlay .led-cal-month {
-  display: block;
-  font-size: 0.46rem;
-  letter-spacing: 0.14em;
-  color: #f6d799;
-  font-weight: 700;
-}
-
-#darkRoomOverlay .led-cal-grid {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 2px;
-  font-size: 0.52rem;
-  color: rgba(255, 242, 224, 0.72);
-}
-
-#darkRoomOverlay .led-cal-day-30 {
-  position: relative;
-  color: #fff;
-  font-weight: 700;
-  padding: 1px 4px;
-  border-radius: 99px;
-  background: rgba(218, 46, 82, 0.88);
-  box-shadow: 0 0 8px rgba(236, 66, 102, 0.72);
-}
-
-#darkRoomOverlay .led-cal-day-30 em {
-  font-style: normal;
-  font-size: 0.45rem;
-  margin-left: 1px;
-}
-
-#darkRoomOverlay .led-urdu-wrap {
-  position: relative;
-  flex: 1;
-  text-align: right;
-}
-
-#darkRoomOverlay .led-butterfly-top {
-  position: absolute;
-  top: -8px;
-  right: -2px;
-  font-size: 0.72rem;
-  filter: drop-shadow(0 0 6px rgba(255, 186, 110, 0.7));
-}
-
-#darkRoomOverlay .led-urdu-line {
-  margin: 4px 0 0;
-  font-size: 0.66rem;
-  line-height: 1.45;
-  color: #fbe6ba;
-  text-shadow: 0 0 8px rgba(255, 202, 120, 0.55);
-  font-weight: 500;
-}
-
-/* Real Printed-Style Photo Collage Inside LED Frame */
-#darkRoomOverlay .led-photo-collage {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  padding: 0 2px;
-}
-
-#darkRoomOverlay .led-pic {
-  margin: 0;
-  aspect-ratio: 3 / 3.6;
-  border-radius: 3px;
-  overflow: hidden;
-  border: 1.5px solid rgba(255, 244, 222, 0.85);
-  background: #1a1012;
-  box-shadow:
-    0 3px 8px rgba(0, 0, 0, 0.55),
-    0 0 8px rgba(255, 214, 146, 0.22);
-}
-
-#darkRoomOverlay .led-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-}
-
-/* Bottom Golden Signature Inside Frame */
-#darkRoomOverlay .led-frame-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding-top: 1px;
-}
-
-#darkRoomOverlay .led-footer-script {
-  font-family: var(--font-serif, "Cormorant Garamond", serif);
-  font-size: 0.82rem;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #fce2aa;
-  text-shadow: 0 0 10px rgba(255, 206, 126, 0.68);
-}
-
-#darkRoomOverlay .led-mini-bf {
-  font-size: 0.68rem;
-  filter: drop-shadow(0 0 6px rgba(255, 182, 108, 0.65));
-}
-
-/* COMPACT, CLEAN ROSE-PINK & CHAMPAGNE-GOLD BUTTON (ZERO BOX OR BORDER BEHIND IT!) */
+/* COMPACT, ELEGANT ROSE-PINK & CHAMPAGNE-GOLD BUTTON ("Let the Magic Begin ✨") */
 #darkRoomOverlay.luxury-room-scene #enterCakeBtn.room-magic-btn {
   position: relative;
   display: inline-flex;
@@ -8392,19 +8164,19 @@ body.world-3d-active .main-experience {
   justify-content: center;
   gap: 8px;
   margin: 0;
-  padding: 12px 24px !important;
+  padding: 13px 26px !important;
   border-radius: 999px;
   border: 1px solid rgba(255, 238, 202, 0.72) !important;
   background: linear-gradient(135deg, #c63e6a 0%, #de6a8c 48%, #e4b572 100%) !important;
   color: #fffdf9;
   font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
-  font-size: clamp(0.86rem, 3.3vw, 0.96rem);
+  font-size: clamp(0.88rem, 3.4vw, 0.98rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-shadow: 0 1px 4px rgba(84, 18, 40, 0.34);
   box-shadow:
-    0 10px 26px rgba(56, 14, 28, 0.36),
-    0 0 22px rgba(250, 214, 150, 0.45),
+    0 10px 26px rgba(56, 14, 28, 0.34),
+    0 0 22px rgba(250, 214, 150, 0.46),
     inset 0 1px 1px rgba(255, 252, 244, 0.58) !important;
   animation: none !important;
   cursor: pointer;
@@ -8416,14 +8188,254 @@ body.world-3d-active .main-experience {
   transform: scale(0.95);
 }
 
-@media (max-height: 700px) {
-  #darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner {
-    transform: translateY(12vh) scale(0.94) !important;
-  }
+/* =========================================================================
+   DEDICATED GLOWING LED BIRTHDAY PHOTO FRAME SECTION (#ledGiftFrame)
+   ========================================================================= */
+.section-led-frame {
+  padding: clamp(56px, 9vw, 96px) 16px;
+  position: relative;
+}
+
+.section-led-frame .led-section-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 30px;
+}
+
+.gift-led-frame-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 8px;
+}
+
+.gift-led-wall-glow {
+  position: absolute;
+  width: min(92vw, 440px);
+  height: min(110vw, 520px);
+  border-radius: 36px;
+  background: radial-gradient(circle, rgba(255, 210, 134, 0.32) 0%, rgba(226, 126, 154, 0.14) 50%, transparent 76%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gift-led-frame {
+  position: relative;
+  z-index: 1;
+  width: min(90vw, 372px);
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fdfbf8 0%, #eae2d8 52%, #f7f2eb 100%);
+  box-shadow:
+    0 24px 56px rgba(24, 8, 14, 0.42),
+    0 0 36px rgba(255, 214, 142, 0.42),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+}
+
+.gift-led-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 34%,
+    transparent 52%,
+    rgba(255, 234, 192, 0.08) 100%
+  );
+}
+
+.gift-led-inner {
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 42%, #241417 0%, #12090b 78%, #090406 100%);
+  border-radius: 6px;
+  padding: 20px 18px 16px;
+  box-shadow:
+    inset 0 0 28px rgba(255, 206, 124, 0.36),
+    inset 0 0 8px rgba(255, 240, 200, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Warm Golden LED Fairy-Light Perimeter */
+.gift-led-strip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.gift-led-strip.strip-top    { top: 15px;    left: 20px; right: 20px; flex-direction: row; }
+.gift-led-strip.strip-bottom { bottom: 15px; left: 20px; right: 20px; flex-direction: row; }
+.gift-led-strip.strip-left   { left: 15px;   top: 22px;  bottom: 22px; flex-direction: column; }
+.gift-led-strip.strip-right  { right: 15px;  top: 22px;  bottom: 22px; flex-direction: column; }
+
+.gift-led-strip .led-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: #fff9e6;
+  box-shadow:
+    0 0 6px 2px rgba(255, 242, 198, 0.96),
+    0 0 14px 4px rgba(255, 196, 108, 0.72);
+  animation: giftLedTwinkle 2.6s ease-in-out infinite alternate;
+}
+
+.gift-led-strip .led-dot:nth-child(2n) { animation-delay: 0.65s; }
+.gift-led-strip .led-dot:nth-child(3n) { animation-delay: 1.3s; }
+
+@keyframes giftLedTwinkle {
+  0%   { opacity: 0.62; transform: scale(0.86); }
+  100% { opacity: 1;    transform: scale(1.18); }
+}
+
+.gift-led-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 0;
+}
+
+.gift-led-cal {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(242, 202, 130, 0.72);
+  background: radial-gradient(circle, rgba(242, 202, 130, 0.16) 0%, rgba(16, 8, 10, 0.68) 100%);
+  text-align: center;
+  box-shadow: 0 0 14px rgba(242, 202, 130, 0.26);
+}
+
+.gift-cal-month {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: #f6d799;
+  font-weight: 700;
+}
+
+.gift-cal-days {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 0.64rem;
+  color: rgba(255, 242, 224, 0.76);
+}
+
+.gift-cal-30 {
+  color: #fff;
+  font-weight: 700;
+  padding: 1.5px 5.5px;
+  border-radius: 99px;
+  background: rgba(218, 46, 82, 0.9);
+  box-shadow: 0 0 10px rgba(236, 66, 102, 0.75);
+}
+
+.gift-cal-30 em {
+  font-style: normal;
+  font-size: 0.52rem;
+  margin-left: 1px;
+}
+
+.gift-led-urdu {
+  position: relative;
+  flex: 1;
+  text-align: right;
+}
+
+.gift-led-bf-top {
+  position: absolute;
+  top: -10px;
+  right: -2px;
+  font-size: 0.95rem;
+  filter: drop-shadow(0 0 8px rgba(255, 186, 110, 0.75));
+}
+
+.gift-urdu-text {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: #fce8bf;
+  text-shadow: 0 0 10px rgba(255, 202, 120, 0.56);
+  font-weight: 500;
+}
+
+.gift-led-collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 2px;
+}
+
+.gift-led-photo {
+  margin: 0;
+  aspect-ratio: 3 / 3.85;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 246, 226, 0.88);
+  background: #1a1012;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    0 0 10px rgba(255, 214, 146, 0.24);
+}
+
+.gift-led-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.gift-led-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 0;
+}
+
+.gift-led-sign {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.gift-sign-top {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(252, 232, 190, 0.85);
+}
+
+.gift-sign-name {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #fce2aa;
+  text-shadow: 0 0 12px rgba(255, 206, 126, 0.72);
+}
+
+.gift-led-bf {
+  font-size: 0.95rem;
+  filter: drop-shadow(0 0 8px rgba(255, 182, 108, 0.68));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #darkRoomOverlay .led-dot {
+  .gift-led-strip .led-dot {
     animation: none !important;
   }
 }

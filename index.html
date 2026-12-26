@@ -110,14 +110,14 @@
        STAGE 3: ROMANTIC BIRTHDAY ROOM WITH WEDDING-STAGE TOP LIGHTS
        ========================================================= -->
   <section id="darkRoomOverlay" class="dark-room-overlay luxury-room-scene" role="dialog" aria-modal="true" aria-label="Birthday Room">
-    <!-- Photorealistic Luxury Pink, White & Warm-Gold Birthday Suite Backdrop (Fallback) -->
-    <div class="room-photo-bg" aria-hidden="true"></div>
-    <div class="room-dark-veil" aria-hidden="true"></div>
+    <!-- Fallback Dual Room Layers (Hidden Automatically When Three.js WebGL Mounts) -->
+    <div class="room-photo-bg room-photo-dark" aria-hidden="true"></div>
+    <div class="room-photo-bg room-photo-lit" aria-hidden="true"></div>
 
-    <!-- Genuine Three.js 3D Real-Time Dynamic Lighting Layer -->
+    <!-- Genuine Three.js 3D Real-Time Dual-Texture Dynamic Lighting Layer -->
     <canvas id="roomThreeCanvas" class="room-three-canvas" aria-hidden="true"></canvas>
 
-    <!-- Clean Interaction & Glowing LED Birthday Photo Frame Container -->
+    <!-- Clean Unobstructed Interaction Controls -->
     <div class="dark-room-inner" id="darkRoomCard">
       <div class="room-dark-intro" id="roomDarkIntro">
         <p class="dark-room-kicker">30 DECEMBER ❤️</p>
@@ -128,49 +128,6 @@
         <span class="btn-shimmer" aria-hidden="true"></span>
         <span>Turn On The Lights</span>
       </button>
-
-      <!-- Realistic Glowing LED Birthday Photo Frame (Appears Below "Happy Birthday Amina" When Lights Turn On) -->
-      <div class="room-led-frame" id="roomLedFrame" aria-label="Glowing LED Birthday Photo Frame for Amina">
-        <div class="led-frame-glass" aria-hidden="true"></div>
-        <!-- Glowing Warm-Gold LED Fairy-Light Perimeter -->
-        <div class="led-strip led-top" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
-        <div class="led-strip led-bottom" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
-        <div class="led-strip led-left" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
-        <div class="led-strip led-right" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
-
-        <div class="led-frame-inner">
-          <!-- Top Row: December 30 ❤️ Calendar Wreath + Urdu Love Line & Golden Butterfly -->
-          <div class="led-top-row">
-            <div class="led-cal-badge">
-              <span class="led-cal-month">DECEMBER</span>
-              <div class="led-cal-grid">
-                <span>28</span><span>29</span><span class="led-cal-day-30">30<em>❤️</em></span><span>31</span>
-              </div>
-            </div>
-            <div class="led-urdu-wrap">
-              <span class="led-butterfly-top" aria-hidden="true">🦋</span>
-              <p class="led-urdu-line" dir="rtl" lang="ur">تم تو دل ہو، ❤️<br/>تم سے تھوڑی نہ دل بھر سکتا ہے</p>
-            </div>
-          </div>
-
-          <!-- Real Printed-Style Glowing Photos Collage (Amina & Couple Memories) -->
-          <div class="led-photo-collage">
-            <figure class="led-pic pic-1"><img src="amina.jpg" alt="Amina" loading="eager" /></figure>
-            <figure class="led-pic pic-2"><img src="memory-1.jpg" alt="Our Memory" loading="eager" /></figure>
-            <figure class="led-pic pic-3"><img src="amina-2.jpg" alt="Amina" loading="eager" /></figure>
-            <figure class="led-pic pic-4"><img src="amina-3.jpg" alt="Amina" loading="eager" /></figure>
-            <figure class="led-pic pic-5"><img src="memory-4.jpg" alt="Together Forever" loading="eager" /></figure>
-            <figure class="led-pic pic-6"><img src="amina-4.jpg" alt="Amina" loading="eager" /></figure>
-          </div>
-
-          <!-- Bottom Signature Line Inside Frame -->
-          <div class="led-frame-footer">
-            <span class="led-mini-bf" aria-hidden="true">🦋</span>
-            <span class="led-footer-script">Happy Birthday Amina ❤️</span>
-            <span class="led-mini-bf" aria-hidden="true">🦋</span>
-          </div>
-        </div>
-      </div>
 
       <button type="button" id="enterCakeBtn" class="btn-luxury btn-glow btn-gift-glow room-magic-btn hidden">
         <span class="btn-shimmer" aria-hidden="true"></span>
@@ -753,6 +710,66 @@
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#wish">
               <span>Read My Birthday Letter →</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEDICATED GLOWING LED BIRTHDAY PHOTO FRAME SECTION -->
+      <section class="story-section section-led-frame" id="ledGiftFrame" data-title="LED Frame">
+        <div class="section-inner">
+          <div class="led-section-head reveal-up">
+            <span class="section-tag">A Glowing Keepsake ✨</span>
+            <h2 class="section-title">A Glowing Memory Frame For You ❤️</h2>
+            <p class="section-sub">Every picture holds a moment I never want to lose.</p>
+          </div>
+
+          <div class="gift-led-frame-stage reveal-up">
+            <div class="gift-led-wall-glow" aria-hidden="true"></div>
+            <div class="gift-led-frame" aria-label="Glowing LED Birthday Photo Frame for Amina">
+              <div class="gift-led-glass" aria-hidden="true"></div>
+
+              <!-- Warm Golden LED Fairy-Light Perimeter -->
+              <div class="gift-led-strip strip-top" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+              <div class="gift-led-strip strip-bottom" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+              <div class="gift-led-strip strip-left" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+              <div class="gift-led-strip strip-right" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+
+              <div class="gift-led-inner">
+                <!-- Top Row: December 30 ❤️ Floral Calendar + Urdu Love Line & Butterfly -->
+                <div class="gift-led-top">
+                  <div class="gift-led-cal">
+                    <span class="gift-cal-month">DECEMBER 2026</span>
+                    <div class="gift-cal-days">
+                      <span>28</span><span>29</span><span class="gift-cal-30">30<em>❤️</em></span><span>31</span>
+                    </div>
+                  </div>
+                  <div class="gift-led-urdu">
+                    <span class="gift-led-bf-top" aria-hidden="true">🦋</span>
+                    <p class="gift-urdu-text" dir="rtl" lang="ur">تم تو دل ہو، ❤️<br/>تم سے تھوڑی نہ دل بھر سکتا ہے</p>
+                  </div>
+                </div>
+
+                <!-- Printed-Style Real Photographs Glowing Inside The LED Frame -->
+                <div class="gift-led-collage">
+                  <figure class="gift-led-photo"><img src="amina.jpg" alt="Amina" loading="lazy" /></figure>
+                  <figure class="gift-led-photo"><img src="memory-1.jpg" alt="Our Memory" loading="lazy" /></figure>
+                  <figure class="gift-led-photo"><img src="amina-2.jpg" alt="Amina" loading="lazy" /></figure>
+                  <figure class="gift-led-photo"><img src="amina-3.jpg" alt="Amina" loading="lazy" /></figure>
+                  <figure class="gift-led-photo"><img src="memory-4.jpg" alt="Together Forever" loading="lazy" /></figure>
+                  <figure class="gift-led-photo"><img src="amina-4.jpg" alt="Amina" loading="lazy" /></figure>
+                </div>
+
+                <!-- Bottom Golden Signature Line -->
+                <div class="gift-led-footer">
+                  <span class="gift-led-bf" aria-hidden="true">🦋</span>
+                  <div class="gift-led-sign">
+                    <span class="gift-sign-top">Happy Birthday</span>
+                    <span class="gift-sign-name">Amina ❤️</span>
+                  </div>
+                  <span class="gift-led-bf" aria-hidden="true">🦋</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
