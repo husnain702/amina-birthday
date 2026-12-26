@@ -857,6 +857,7 @@
     isSlicingCake = false;
     cakeStage.classList.remove("dragging");
     cakeStage.classList.add("cut");
+    cakeStage.style.setProperty("--cut-progress", "1");
 
     const rect = cakeStage.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
@@ -896,6 +897,8 @@
     const totalDist = Math.hypot(clientX - sliceStartX, clientY - sliceStartY);
     const progressSpan = Math.max(horizSpan, totalDist * 0.88);
 
+    const cutRatio = Math.min(1, Math.max(0, progressSpan / 55));
+    cakeStage.style.setProperty("--cut-progress", cutRatio.toFixed(3));
     if (sliceTrail) {
       sliceTrail.style.width = `${Math.min(240, progressSpan * 2.6)}px`;
     }
@@ -916,8 +919,9 @@
     if (!isSlicingCake) return;
     isSlicingCake = false;
     cakeStage.classList.remove("dragging");
-    if (!cakeHasBeenCut && sliceTrail) {
-      sliceTrail.style.width = "0px";
+    if (!cakeHasBeenCut) {
+      cakeStage.style.setProperty("--cut-progress", "0");
+      if (sliceTrail) sliceTrail.style.width = "0px";
     }
   }
 
@@ -960,6 +964,7 @@
       stopMicBlow();
       candleBtns.forEach((btn) => btn.classList.remove("blown-out", "blowing"));
       cakeStage.classList.remove("dragging", "cut", "candles-out");
+      cakeStage.style.setProperty("--cut-progress", "0");
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
       relightCakeBtn.style.display = "";

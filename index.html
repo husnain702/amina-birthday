@@ -243,212 +243,51 @@
             <span class="candle-counter" id="candleCounter">5 candles lit</span>
           </div>
 
-          <div class="cake-stage" id="cakeStage">
-
-
+          <div class="cake-stage amina-photo-cake-stage" id="cakeStage">
             <!-- Live Golden Shimmer Slice Trail Following Finger -->
             <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
 
-            <!-- Ambient Warm Candlelight Glow Behind Cake -->
-            <div class="cake-candle-aura" id="cakeCandleAura" aria-hidden="true"></div>
-            <div class="cake-ambient-sparkles" aria-hidden="true">
-              <span>✦</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+            <!-- Photorealistic Interactive Amina Cake-Cutting Scene -->
+            <div class="amina-cake-scene" id="aminaCakeScene">
+              <img
+                src="amina-cake-ready.jpg"
+                alt="Amina standing beside her birthday cake holding the cake knife"
+                class="cake-scene-img cake-scene-ready"
+                draggable="false"
+              />
+              <img
+                src="amina-cake-cut.jpg"
+                alt="Amina gently cutting her birthday cake with a smile"
+                class="cake-scene-img cake-scene-cut"
+                id="cakeSceneCutImg"
+                draggable="false"
+              />
+              <div class="cake-photo-candle-glow" id="cakeCandleAura" aria-hidden="true"></div>
+              <div class="cake-photo-cut-flash" aria-hidden="true"></div>
             </div>
 
-            <!-- Realistic Luxury 3-Tier Couture Cake + Interactive Individual Candles -->
-            <div class="luxury-cake realistic-cake" id="luxuryCake">
-              <!-- Interactive Individually Blowable Candles -->
-              <div class="candles-row" id="candlesRow" aria-label="Tap or blow on candles to extinguish them">
-                <button type="button" class="candle-btn" data-candle="0" aria-label="Blow out candle 1">
-                  <span class="flame"><span class="flame-core"></span></span>
-                  <span class="smoke"></span>
-                  <span class="candle-wick"></span>
-                  <span class="candle-body"></span>
-                </button>
-                <button type="button" class="candle-btn" data-candle="1" aria-label="Blow out candle 2">
-                  <span class="flame"><span class="flame-core"></span></span>
-                  <span class="smoke"></span>
-                  <span class="candle-wick"></span>
-                  <span class="candle-body candle-med"></span>
-                </button>
-                <button type="button" class="candle-btn" data-candle="2" aria-label="Blow out candle 3">
-                  <span class="flame"><span class="flame-core"></span></span>
-                  <span class="smoke"></span>
-                  <span class="candle-wick"></span>
-                  <span class="candle-body candle-tall"></span>
-                </button>
-                <button type="button" class="candle-btn" data-candle="3" aria-label="Blow out candle 4">
-                  <span class="flame"><span class="flame-core"></span></span>
-                  <span class="smoke"></span>
-                  <span class="candle-wick"></span>
-                  <span class="candle-body candle-med"></span>
-                </button>
-                <button type="button" class="candle-btn" data-candle="4" aria-label="Blow out candle 5">
-                  <span class="flame"><span class="flame-core"></span></span>
-                  <span class="smoke"></span>
-                  <span class="candle-wick"></span>
-                  <span class="candle-body"></span>
-                </button>
-              </div>
-
-              <!-- Realistic Split-able Couture Birthday Cake SVG -->
-              <svg class="cake-svg" viewBox="0 0 340 255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury 3-tier birthday cake for Amina">
-                <defs>
-                  <!-- Creamy Blush & Ivory Frosting Gradients -->
-                  <linearGradient id="tierTopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f6ccd7" />
-                    <stop offset="28%" stop-color="#fff8fa" />
-                    <stop offset="68%" stop-color="#fde4ec" />
-                    <stop offset="100%" stop-color="#e9a9bc" />
-                  </linearGradient>
-                  <linearGradient id="tierMidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#e39bb1" />
-                    <stop offset="25%" stop-color="#fad5e0" />
-                    <stop offset="65%" stop-color="#f4bacb" />
-                    <stop offset="100%" stop-color="#cf7b96" />
-                  </linearGradient>
-                  <linearGradient id="tierBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f5cbd7" />
-                    <stop offset="24%" stop-color="#fff9fb" />
-                    <stop offset="68%" stop-color="#fce5ec" />
-                    <stop offset="100%" stop-color="#e2a0b4" />
-                  </linearGradient>
-                  <!-- Glossy Champagne Gold Ganache Drip -->
-                  <linearGradient id="goldDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#fff3cf" />
-                    <stop offset="45%" stop-color="#e6be74" />
-                    <stop offset="100%" stop-color="#b8843b" />
-                  </linearGradient>
-                  <!-- Rose-Gold Stand -->
-                  <linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#b37c3b" />
-                    <stop offset="30%" stop-color="#fbe6bd" />
-                    <stop offset="62%" stop-color="#d7a45c" />
-                    <stop offset="100%" stop-color="#9e692c" />
-                  </linearGradient>
-                  <!-- Berry / Rose Garnish -->
-                  <radialGradient id="berryGrad" cx="35%" cy="30%" r="65%">
-                    <stop offset="0%" stop-color="#ff6b8b" />
-                    <stop offset="55%" stop-color="#c4193b" />
-                    <stop offset="100%" stop-color="#6b081b" />
-                  </radialGradient>
-                  <!-- Sponge Interior (Revealed on Cut!) -->
-                  <linearGradient id="spongeFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#fff0d8" />
-                    <stop offset="22%" stop-color="#f7cfa0" />
-                    <stop offset="32%" stop-color="#fff9f5" />
-                    <stop offset="44%" stop-color="#e65c7b" />
-                    <stop offset="56%" stop-color="#f7cfa0" />
-                    <stop offset="72%" stop-color="#fff9f5" />
-                    <stop offset="84%" stop-color="#e65c7b" />
-                    <stop offset="100%" stop-color="#edc08d" />
-                  </linearGradient>
-                  <filter id="cakeSoftShadow" x="-10%" y="-10%" width="120%" height="125%">
-                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#7a2c44" flood-opacity="0.22" />
-                  </filter>
-                  <!-- Left & Right Clip Paths for Realistic Clean Separation -->
-                  <clipPath id="clipCakeLeft">
-                    <rect x="0" y="0" width="170" height="220" />
-                  </clipPath>
-                  <clipPath id="clipCakeRight">
-                    <rect x="170" y="0" width="170" height="220" />
-                  </clipPath>
-                </defs>
-
-                <!-- Ornate Rose-Gold Pedestal Stand (Stays Grounded) -->
-                <g class="cake-stand-svg">
-                  <ellipse cx="170" cy="242" rx="74" ry="8" fill="rgba(140, 74, 92, 0.18)" />
-                  <path d="M116,238 Q170,228 224,238 L216,245 Q170,250 124,245 Z" fill="url(#standGold)" />
-                  <path d="M153,210 L187,210 L181,236 L159,236 Z" fill="url(#standGold)" />
-                  <ellipse cx="170" cy="211" rx="136" ry="12" fill="url(#standGold)" stroke="#fff3d4" stroke-width="1.2" />
-                  <ellipse cx="170" cy="209" rx="124" ry="7.5" fill="rgba(255, 250, 240, 0.55)" />
-                </g>
-
-                <!-- REVEALED LAYERED SPONGE & STRAWBERRY CREAM INTERIOR (Shows when cake separates!) -->
-                <g class="cake-interior-reveal" id="cakeInteriorReveal">
-                  <!-- Interior cross-section wedge -->
-                  <rect x="148" y="34" width="44" height="44" rx="4" fill="url(#spongeFill)" stroke="#e9a9bc" stroke-width="1" />
-                  <rect x="144" y="78" width="52" height="58" rx="4" fill="url(#spongeFill)" stroke="#e39bb1" stroke-width="1" />
-                  <rect x="140" y="136" width="60" height="68" rx="4" fill="url(#spongeFill)" stroke="#e9a9bc" stroke-width="1" />
-                  <!-- Cream & strawberry jam shine lines -->
-                  <line x1="145" y1="98" x2="195" y2="98" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
-                  <line x1="145" y1="115" x2="195" y2="115" stroke="#d93b5e" stroke-width="2.5" opacity="0.85" />
-                  <line x1="141" y1="158" x2="199" y2="158" stroke="#ffffff" stroke-width="3" opacity="0.9" />
-                  <line x1="141" y1="178" x2="199" y2="178" stroke="#d93b5e" stroke-width="3" opacity="0.85" />
-                </g>
-
-                <!-- Reusable Full Cake Body (Rendered twice: Left Half & Right Half for real separation!) -->
-                <defs>
-                  <g id="fullCakeBody" filter="url(#cakeSoftShadow)">
-                    <!-- BOTTOM TIER -->
-                    <path d="M52,140 L288,140 L288,198 Q170,214 52,198 Z" fill="url(#tierBaseGrad)" />
-                    <ellipse cx="170" cy="140" rx="118" ry="12" fill="#fff7fa" stroke="#f0c3d1" stroke-width="1" />
-                    <!-- Champagne Gold Drips on Bottom Tier -->
-                    <path d="M54,142 Q64,166 72,150 Q84,174 96,152 Q112,168 124,150 Q140,176 154,152 Q170,170 184,150 Q200,176 216,152 Q232,168 246,150 Q262,172 274,150 Q282,162 286,142 Z" fill="url(#goldDripGrad)" opacity="0.88" />
-                    <!-- Gold Foil Band & Emblem -->
-                    <path d="M52,184 Q170,198 288,184 L288,191 Q170,205 52,191 Z" fill="url(#goldDripGrad)" opacity="0.85" />
-                    <text x="170" y="177" text-anchor="middle" class="cake-svg-emblem">30 DEC ♥</text>
-                    <!-- Bottom Pearl Trim -->
-                    <g fill="#fffdf9" stroke="#e4c3cc" stroke-width="0.6">
-                      <circle cx="62" cy="197" r="4" /><circle cx="78" cy="199" r="4" /><circle cx="94" cy="201" r="4" />
-                      <circle cx="110" cy="203" r="4" /><circle cx="126" cy="204" r="4" /><circle cx="142" cy="205" r="4" />
-                      <circle cx="158" cy="205.5" r="4" /><circle cx="174" cy="205.5" r="4" /><circle cx="190" cy="205" r="4" />
-                      <circle cx="206" cy="204" r="4" /><circle cx="222" cy="203" r="4" /><circle cx="238" cy="201" r="4" />
-                      <circle cx="254" cy="199" r="4" /><circle cx="270" cy="197" r="4" /><circle cx="282" cy="195" r="3.6" />
-                    </g>
-
-                    <!-- MIDDLE TIER -->
-                    <path d="M82,82 L258,82 L258,136 Q170,150 82,136 Z" fill="url(#tierMidGrad)" />
-                    <ellipse cx="170" cy="82" rx="88" ry="10" fill="#fce1ea" stroke="#e6a7ba" stroke-width="1" />
-                    <!-- White Buttercream Swags on Middle Tier -->
-                    <path d="M82,102 Q104,122 126,104 Q148,124 170,105 Q192,124 214,104 Q236,122 258,102" fill="none" stroke="#fff8fb" stroke-width="2.4" stroke-linecap="round" opacity="0.92" />
-                    <g fill="#ffe8b8">
-                      <circle cx="104" cy="113" r="2.6" /><circle cx="148" cy="115" r="2.6" /><circle cx="192" cy="115" r="2.6" /><circle cx="236" cy="113" r="2.6" />
-                    </g>
-                    <!-- Middle Tier Ribbon & Pearls -->
-                    <path d="M82,126 Q170,138 258,126 L258,133 Q170,145 82,133 Z" fill="url(#goldDripGrad)" />
-                    <g fill="#fffdf9" stroke="#d89fb0" stroke-width="0.5">
-                      <circle cx="92" cy="136" r="3.4" /><circle cx="108" cy="138" r="3.4" /><circle cx="124" cy="139.5" r="3.4" />
-                      <circle cx="140" cy="140.5" r="3.4" /><circle cx="156" cy="141" r="3.4" /><circle cx="172" cy="141" r="3.4" />
-                      <circle cx="188" cy="140.5" r="3.4" /><circle cx="204" cy="139.5" r="3.4" /><circle cx="220" cy="138" r="3.4" />
-                      <circle cx="236" cy="136" r="3.4" /><circle cx="250" cy="134" r="3.2" />
-                    </g>
-
-                    <!-- TOP TIER -->
-                    <path d="M112,34 L228,34 L228,78 Q170,89 112,78 Z" fill="url(#tierTopGrad)" />
-                    <ellipse cx="170" cy="34" rx="58" ry="8" fill="#ffffff" stroke="#f0c3d1" stroke-width="1" />
-                    <!-- Top Tier Gold Ganache Drip -->
-                    <path d="M113,36 Q122,56 130,44 Q142,60 152,44 Q164,58 174,43 Q186,60 198,44 Q210,56 218,44 Q224,52 227,36 Z" fill="url(#goldDripGrad)" opacity="0.92" />
-                    <!-- Script Name "Amina" on Top Tier -->
-                    <text x="170" y="72" text-anchor="middle" class="cake-svg-name">Amina</text>
-
-                    <!-- Piped Rosettes & Fresh Red Berries Garnish -->
-                    <g>
-                      <circle cx="72" cy="135" r="7.5" fill="url(#berryGrad)" />
-                      <circle cx="70" cy="132.5" r="2" fill="rgba(255,255,255,0.45)" />
-                      <circle cx="268" cy="135" r="7.5" fill="url(#berryGrad)" />
-                      <circle cx="266" cy="132.5" r="2" fill="rgba(255,255,255,0.45)" />
-                      <circle cx="100" cy="78" r="6.5" fill="url(#berryGrad)" />
-                      <circle cx="240" cy="78" r="6.5" fill="url(#berryGrad)" />
-                      <circle cx="130" cy="30" r="5.5" fill="url(#berryGrad)" />
-                      <circle cx="210" cy="30" r="5.5" fill="url(#berryGrad)" />
-                    </g>
-                  </g>
-                </defs>
-
-                <!-- Left Cake Half (Separates Left on Swipe) -->
-                <g class="cake-half cake-half-left" clip-path="url(#clipCakeLeft)">
-                  <use href="#fullCakeBody" />
-                </g>
-
-                <!-- Right Cake Half (Separates Right on Swipe) -->
-                <g class="cake-half cake-half-right" clip-path="url(#clipCakeRight)">
-                  <use href="#fullCakeBody" />
-                </g>
-
-                <!-- Glowing Cut Line Flash -->
-                <line class="cake-svg-cut-line" x1="170" y1="22" x2="170" y2="210" stroke="#fff4cf" stroke-width="3.5" stroke-linecap="round" />
-              </svg>
+            <!-- Interactive Individually Blowable Candle Flames Aligned Over The 5 Golden Candles -->
+            <div class="candles-row photo-candles-row" id="candlesRow" aria-label="Tap or blow on candles to extinguish them">
+              <button type="button" class="candle-btn photo-candle-btn" data-candle="0" aria-label="Blow out candle 1">
+                <span class="flame"><span class="flame-core"></span></span>
+                <span class="smoke"></span>
+              </button>
+              <button type="button" class="candle-btn photo-candle-btn" data-candle="1" aria-label="Blow out candle 2">
+                <span class="flame"><span class="flame-core"></span></span>
+                <span class="smoke"></span>
+              </button>
+              <button type="button" class="candle-btn photo-candle-btn" data-candle="2" aria-label="Blow out candle 3">
+                <span class="flame"><span class="flame-core"></span></span>
+                <span class="smoke"></span>
+              </button>
+              <button type="button" class="candle-btn photo-candle-btn" data-candle="3" aria-label="Blow out candle 4">
+                <span class="flame"><span class="flame-core"></span></span>
+                <span class="smoke"></span>
+              </button>
+              <button type="button" class="candle-btn photo-candle-btn" data-candle="4" aria-label="Blow out candle 5">
+                <span class="flame"><span class="flame-core"></span></span>
+                <span class="smoke"></span>
+              </button>
             </div>
           </div>
 
