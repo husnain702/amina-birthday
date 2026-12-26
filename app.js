@@ -513,111 +513,16 @@
     }, 1500);
   });
 
-  // === SUBTLE FLOATING DUST PARTICLES IN OVERHEAD LIGHT BEAMS ===
-  const roomAtmosphereCanvas = document.getElementById("roomAtmosphereCanvas");
-  let roomAtmoRaf = null;
-  let roomAtmoRunning = false;
-
-  function stopRomanticRoomAtmosphere() {
-    roomAtmoRunning = false;
-    if (roomAtmoRaf) {
-      cancelAnimationFrame(roomAtmoRaf);
-      roomAtmoRaf = null;
-    }
-  }
-
-  function startRomanticRoomAtmosphere() {
-    if (!roomAtmosphereCanvas || !darkRoomOverlay || roomAtmoRunning) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rCtx = roomAtmosphereCanvas.getContext("2d");
-    if (!rCtx) return;
-
-    roomAtmoRunning = true;
-    let rw = window.innerWidth;
-    let rh = window.innerHeight;
-    const isMobileRoom = rw <= 768;
-
-    function resizeRoomCanvas() {
-      rw = window.innerWidth;
-      rh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      roomAtmosphereCanvas.width = Math.round(rw * dpr);
-      roomAtmosphereCanvas.height = Math.round(rh * dpr);
-      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeRoomCanvas();
-
-    // Subtle, sparse dust particles catching the warm golden overhead light beams
-    const dustCount = isMobileRoom ? 26 : 38;
-    const dustMotes = Array.from({ length: dustCount }, () => ({
-      x: Math.random() * rw,
-      y: Math.random() * (rh * 0.85),
-      r: 0.65 + Math.random() * 1.45,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: -0.08 - Math.random() * 0.18,
-      phase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.01 + Math.random() * 0.016,
-      baseAlpha: 0.18 + Math.random() * 0.42
-    }));
-
-    function stepRoomDust() {
-      if (!roomAtmoRunning || !darkRoomOverlay || darkRoomOverlay.classList.contains("dismissed")) {
-        stopRomanticRoomAtmosphere();
-        return;
-      }
-
-      rCtx.clearRect(0, 0, rw, rh);
-
-      for (let i = 0; i < dustMotes.length; i++) {
-        const m = dustMotes[i];
-        m.phase += m.twinkleSpeed;
-        m.x += m.vx + Math.sin(m.phase * 0.65) * 0.12;
-        m.y += m.vy;
-
-        if (m.y < -8) { m.y = rh * 0.88; m.x = Math.random() * rw; }
-        if (m.x < -8) m.x = rw + 8;
-        if (m.x > rw + 8) m.x = -8;
-
-        // Dust motes catch the light strongest inside the upper/central overhead beams
-        const heightFade = Math.max(0.08, 1 - (m.y / (rh * 0.88)));
-        const centerFocus = Math.max(0.25, 1.1 - Math.abs((m.x / rw) - 0.5) * 1.25);
-        const twinkle = 0.5 + 0.5 * Math.sin(m.phase);
-        const alpha = Math.min(0.82, m.baseAlpha * twinkle * heightFade * centerFocus);
-
-        if (alpha < 0.04) continue;
-
-        rCtx.beginPath();
-        rCtx.arc(m.x, m.y, m.r * 2.1, 0, Math.PI * 2);
-        rCtx.fillStyle = `rgba(255, 228, 170, ${alpha * 0.24})`;
-        rCtx.fill();
-
-        rCtx.beginPath();
-        rCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        rCtx.fillStyle = `rgba(255, 248, 228, ${alpha})`;
-        rCtx.fill();
-      }
-
-      roomAtmoRaf = requestAnimationFrame(stepRoomDust);
-    }
-
-    window.addEventListener("resize", resizeRoomCanvas, { passive: true });
-    roomAtmoRaf = requestAnimationFrame(stepRoomDust);
-  }
-
   // Dark Room "Turn On The Lights" -> Golden hanging lights from top + teddy bears + Next button
   if (turnOnLightsBtn && darkRoomOverlay) {
     turnOnLightsBtn.addEventListener("click", () => {
       turnOnLightsBtn.classList.add("hidden");
       darkRoomOverlay.classList.add("lights-on");
-      startRomanticRoomAtmosphere();
-      if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday, Meri Jaan Amina ❤️";
-      launchConfetti(vw / 2, vh * 0.42, 85);
-      burstBalloons(8);
+      window.dispatchEvent(new CustomEvent("amina:roomLightsOn"));
 
       setTimeout(() => {
         if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
-      }, 1300);
+      }, 1450);
     });
   }
 
@@ -697,7 +602,7 @@
 
   if (enterCakeBtn && darkRoomOverlay) {
     enterCakeBtn.addEventListener("click", () => {
-      stopRomanticRoomAtmosphere();
+      window.dispatchEvent(new CustomEvent("amina:roomDismissed"));
       darkRoomOverlay.classList.add("dismissed");
       darkRoomOverlay.classList.remove("active");
 

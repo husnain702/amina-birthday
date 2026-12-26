@@ -987,3 +987,262 @@ function boot3DExperience() {
 }
 
 window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: true });
+
+
+// ==========================================================================
+// LUXURY ROMANTIC ROOM 3D ENGINE (Three.js + GSAP)
+// Runs ONLY while #darkRoomOverlay is lit; pauses cleanly on Open Your Surprise.
+// ==========================================================================
+(function initLuxuryRomanticRoom3D() {
+  const roomOverlay = document.getElementById("darkRoomOverlay");
+  const roomCanvas = document.getElementById("roomThreeCanvas");
+  if (!roomOverlay || !roomCanvas) return;
+
+  let roomRenderer = null;
+  let roomScene = null;
+  let roomCamera = null;
+  let roomRaf = null;
+  let roomActive = false;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  function createCurvedPetalGeometry() {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, -0.11);
+    shape.bezierCurveTo(0.11, -0.09, 0.13, 0.06, 0, 0.12);
+    shape.bezierCurveTo(-0.13, 0.06, -0.11, -0.09, 0, -0.11);
+
+    const geom = new THREE.ShapeGeometry(shape, 10);
+    const pos = geom.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      // Natural cupped rose-petal curvature in 3D Z-axis
+      const z = (x * x * 1.9) + (y * y * 0.9) - 0.025;
+      pos.setZ(i, z);
+    }
+    geom.computeVertexNormals();
+    return geom;
+  }
+
+  function stopRoom3D() {
+    roomActive = false;
+    if (roomRaf) {
+      cancelAnimationFrame(roomRaf);
+      roomRaf = null;
+    }
+  }
+
+  function startRoom3D() {
+    if (roomActive || prefersReducedMotion) return;
+    const canWebGL = checkWebGL();
+
+    // Subtle GSAP cinematic camera push-in on the luxury room backdrop
+    const camState = { scale: 1.075 };
+    gsap.to(camState, {
+      scale: 1.015,
+      duration: 2.8,
+      ease: "power2.out",
+      onUpdate: () => {
+        roomOverlay.style.setProperty("--room-cam-scale", camState.scale.toFixed(4));
+      }
+    });
+
+    const enterBtn = document.getElementById("enterCakeBtn");
+    if (enterBtn) {
+      gsap.fromTo(
+        enterBtn,
+        { opacity: 0, y: 16, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.95, delay: 1.45, ease: "power3.out" }
+      );
+    }
+
+    if (!canWebGL) return;
+
+    roomActive = true;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    roomScene = new THREE.Scene();
+    roomCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 40);
+    roomCamera.position.set(0, 0.15, 8.4);
+
+    roomRenderer = new THREE.WebGLRenderer({
+      canvas: roomCanvas,
+      alpha: true,
+      antialias: !isMobile,
+      powerPreference: "high-performance"
+    });
+    roomRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    roomRenderer.setSize(width, height, false);
+    roomRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    roomRenderer.toneMappingExposure = 1.15;
+
+    // Warm Realistic Overhead Chandelier & Ambient Room Lighting
+    const ambientLight = new THREE.AmbientLight(0xfff1dc, 0.35);
+    roomScene.add(ambientLight);
+
+    const overheadWarmLight = new THREE.PointLight(0xffdca0, 0.0, 22, 1.5);
+    overheadWarmLight.position.set(0, 5.2, 2.5);
+    roomScene.add(overheadWarmLight);
+
+    const blushFillLight = new THREE.PointLight(0xffc6d4, 0.0, 18, 1.8);
+    blushFillLight.position.set(-3.2, 1.2, 3.2);
+    roomScene.add(blushFillLight);
+
+    const goldRimLight = new THREE.DirectionalLight(0xffe7ba, 0.0);
+    goldRimLight.position.set(2.2, 6.0, 4.0);
+    roomScene.add(goldRimLight);
+
+    // GSAP smooth illumination ramp & gentle 3D camera push-in
+    gsap.to(overheadWarmLight, { intensity: 2.6, duration: 2.0, ease: "power2.out" });
+    gsap.to(blushFillLight, { intensity: 1.0, duration: 2.2, delay: 0.2, ease: "power2.out" });
+    gsap.to(goldRimLight, { intensity: 1.35, duration: 2.0, delay: 0.1, ease: "power2.out" });
+    gsap.to(ambientLight, { intensity: 0.85, duration: 2.1, ease: "power2.out" });
+    gsap.to(roomCamera.position, { z: 7.25, duration: 2.8, ease: "power2.out" });
+
+    // 1. Genuine 3D Gently Floating Rose Petals
+    const petalGeom = createCurvedPetalGeometry();
+    const petalPalette = [0xf2b5c4, 0xf8e5de, 0xd8748e, 0xe8a4b4];
+    const petalMats = petalPalette.map((hex) => new THREE.MeshStandardMaterial({
+      color: hex,
+      roughness: 0.52,
+      metalness: 0.06,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.88
+    }));
+
+    const petalCount = isMobile ? 14 : 22;
+    const petals = [];
+    for (let i = 0; i < petalCount; i++) {
+      const mesh = new THREE.Mesh(petalGeom, petalMats[i % petalMats.length]);
+      const sc = 0.72 + Math.random() * 0.65;
+      mesh.scale.set(sc, sc, sc);
+      mesh.position.set(
+        (Math.random() - 0.5) * 7.6,
+        -3.6 + Math.random() * 7.8,
+        (Math.random() - 0.5) * 5.2
+      );
+      mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      roomScene.add(mesh);
+      petals.push({
+        mesh,
+        vy: 0.0045 + Math.random() * 0.0055,
+        swayAmp: 0.004 + Math.random() * 0.005,
+        swaySpeed: 0.55 + Math.random() * 0.65,
+        rx: (Math.random() - 0.5) * 0.014,
+        ry: (Math.random() - 0.5) * 0.018,
+        rz: (Math.random() - 0.5) * 0.012,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 2. 3D Warm Golden Fairy-Light Bokeh & Light-Catching Dust Particles
+    const sparkleCount = isMobile ? 65 : 110;
+    const sparklePositions = new Float32Array(sparkleCount * 3);
+    const sparkleBaseY = new Float32Array(sparkleCount);
+    const sparklePhases = new Float32Array(sparkleCount);
+
+    for (let i = 0; i < sparkleCount; i++) {
+      const i3 = i * 3;
+      sparklePositions[i3] = (Math.random() - 0.5) * 8.4;
+      const y = -3.4 + Math.random() * 7.2;
+      sparklePositions[i3 + 1] = y;
+      sparklePositions[i3 + 2] = -3.2 + Math.random() * 6.4;
+      sparkleBaseY[i] = y;
+      sparklePhases[i] = Math.random() * Math.PI * 2;
+    }
+
+    const sparkleGeom = new THREE.BufferGeometry();
+    sparkleGeom.setAttribute("position", new THREE.BufferAttribute(sparklePositions, 3));
+    const sparkleTex = makeGlowTexture("rgba(255,248,226,0.95)", "rgba(255,212,138,0.42)");
+    const sparkleMat = new THREE.PointsMaterial({
+      size: isMobile ? 0.24 : 0.28,
+      map: sparkleTex,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const sparklePoints = new THREE.Points(sparkleGeom, sparkleMat);
+    roomScene.add(sparklePoints);
+    gsap.to(sparkleMat, { opacity: 0.78, duration: 2.2, delay: 0.3, ease: "power2.out" });
+
+    function onRoomResize() {
+      if (!roomRenderer || !roomCamera) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      roomCamera.aspect = w / h;
+      roomCamera.updateProjectionMatrix();
+      roomRenderer.setSize(w, h, false);
+    }
+    window.addEventListener("resize", onRoomResize, { passive: true });
+
+    roomOverlay.addEventListener("pointermove", (e) => {
+      if (!roomActive) return;
+      pointerX = ((e.clientX / Math.max(window.innerWidth, 1)) - 0.5) * 2;
+      pointerY = ((e.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 2;
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+
+    function animateRoom() {
+      if (!roomActive || roomOverlay.classList.contains("dismissed")) {
+        stopRoom3D();
+        return;
+      }
+
+      const t = clock.getElapsedTime();
+
+      // Subtle immersive camera breathing + soft pointer perspective
+      const targetCamX = Math.sin(t * 0.28) * 0.22 + pointerX * 0.18;
+      const targetCamY = 0.15 + Math.cos(t * 0.22) * 0.12 - pointerY * 0.12;
+      roomCamera.position.x += (targetCamX - roomCamera.position.x) * 0.035;
+      roomCamera.position.y += (targetCamY - roomCamera.position.y) * 0.035;
+      roomCamera.lookAt(0, 0.1, 0);
+
+      // Synchronize subtle depth shift on room photo backdrop (±5px max)
+      roomOverlay.style.setProperty("--room-cam-x", `${(-roomCamera.position.x * 14).toFixed(2)}px`);
+      roomOverlay.style.setProperty("--room-cam-y", `${((roomCamera.position.y - 0.15) * 12).toFixed(2)}px`);
+
+      // Gently animate 3D rose petals falling & tumbling
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.mesh.position.y -= p.vy;
+        p.mesh.position.x += Math.sin(t * p.swaySpeed + p.phase) * p.swayAmp;
+        p.mesh.rotation.x += p.rx;
+        p.mesh.rotation.y += p.ry;
+        p.mesh.rotation.z += p.rz;
+
+        if (p.mesh.position.y < -3.9) {
+          p.mesh.position.y = 4.1 + Math.random() * 0.8;
+          p.mesh.position.x = (Math.random() - 0.5) * 7.6;
+        }
+      }
+
+      // Gently drift warm 3D fairy-light bokeh & golden dust motes
+      const posAttr = sparkleGeom.attributes.position;
+      for (let i = 0; i < sparkleCount; i++) {
+        const i3 = i * 3;
+        const ph = sparklePhases[i];
+        let y = posAttr.array[i3 + 1] + 0.0022;
+        if (y > 4.0) y = -3.4;
+        posAttr.array[i3 + 1] = y;
+        posAttr.array[i3] += Math.sin(t * 0.45 + ph) * 0.0012;
+      }
+      posAttr.needsUpdate = true;
+
+      // Subtle warm flicker on chandelier point light
+      overheadWarmLight.intensity = 2.55 + Math.sin(t * 1.9) * 0.14;
+
+      roomRenderer.render(roomScene, roomCamera);
+      roomRaf = requestAnimationFrame(animateRoom);
+    }
+
+    roomRaf = requestAnimationFrame(animateRoom);
+  }
+
+  window.addEventListener("amina:roomLightsOn", startRoom3D, { once: true });
+  window.addEventListener("amina:roomDismissed", stopRoom3D);
+})();

@@ -109,17 +109,16 @@
   <!-- =========================================================
        STAGE 3: ROMANTIC BIRTHDAY ROOM WITH WEDDING-STAGE TOP LIGHTS
        ========================================================= -->
-  <section id="darkRoomOverlay" class="dark-room-overlay" role="dialog" aria-modal="true" aria-label="Birthday Room">
-    <!-- Romantic Decorated Birthday Room Background -->
+  <section id="darkRoomOverlay" class="dark-room-overlay luxury-room-scene" role="dialog" aria-modal="true" aria-label="Birthday Room">
+    <!-- Photorealistic Luxury Pink, White & Warm-Gold Birthday Suite Backdrop -->
     <div class="room-photo-bg" aria-hidden="true"></div>
     <div class="room-dark-veil" aria-hidden="true"></div>
 
-    <!-- Subtle Warm Golden Glow, Natural Shadows & Floating Dust In Light Beams -->
+    <!-- Soft Warm Golden Ambient Lighting & Natural Architectural Shadows -->
     <div class="room-ambient-wash" aria-hidden="true"></div>
     <div class="room-depth-vignette" aria-hidden="true"></div>
-    <canvas id="roomAtmosphereCanvas" class="room-atmosphere-canvas" aria-hidden="true"></canvas>
 
-    <!-- Realistic Volumetric Golden & Warm-White Light Rays Shining Down From Top -->
+    <!-- Realistic Warm Overhead Volumetric Light Rays -->
     <div class="room-light-rays" aria-hidden="true">
       <span class="light-ray ray-1"></span>
       <span class="light-ray ray-2"></span>
@@ -130,80 +129,14 @@
       <span class="light-ray ray-7"></span>
     </div>
 
-    <!-- 9 Vertical Wedding-Stage Hanging Fairy Light Strings From Top -->
-    <div class="room-hanging-strings" aria-hidden="true">
-      <div class="light-string s1"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s3"><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s4"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s5"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s6"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s7"><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s8"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="light-string s9"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
+    <!-- Genuine Three.js 3D Layer (Floating 3D Rose Petals, Warm Fairy-Light Bokeh & Light Dust) -->
+    <canvas id="roomThreeCanvas" class="room-three-canvas" aria-hidden="true"></canvas>
 
-    <!-- Subtle Cute Corner Teddy Bears (Top Corners — Clean Centre!) -->
-    <div class="room-top-teddy top-teddy-left" aria-hidden="true">
-      <img src="teddy.png" alt="" />
-    </div>
-    <div class="room-top-teddy top-teddy-right" aria-hidden="true">
-      <img src="teddy.png" alt="" class="room-teddy-mirror" />
-    </div>
-
-    <!-- Side Red Roses & Small Hearts -->
-    <div class="room-side-accents side-left" aria-hidden="true">
-      <span>🌹</span><span>❤️</span><span>🌹</span>
-    </div>
-    <div class="room-side-accents side-right" aria-hidden="true">
-      <span>🌹</span><span>❤️</span><span>🌹</span>
-    </div>
-
-    <!-- Bottom Left & Bottom Right Plush Teddy Bears + Red Roses -->
-    <div class="room-decor room-decor-left" aria-hidden="true">
-      <img src="teddy.png" alt="" class="room-teddy" />
-      <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
-    </div>
-    <div class="room-decor room-decor-right" aria-hidden="true">
-      <img src="teddy.png" alt="" class="room-teddy room-teddy-mirror" />
-      <div class="room-rose-cluster">🌹 ❤️ 🌹</div>
-    </div>
-
-    <!-- Clean Unobstructed Centre Content (Upgraded Romantic Lit-Room Greeting Frame) -->
+    <!-- Clean Unobstructed Interaction Controls (Centered in Dark State -> Lower-Center When Lit) -->
     <div class="dark-room-inner" id="darkRoomCard">
-      <!-- Ornate Filigree Corner Sparkles (Visible When Lights Turn On) -->
-      <span class="greeting-corner gc-tl" aria-hidden="true">✦</span>
-      <span class="greeting-corner gc-tr" aria-hidden="true">✦</span>
-      <span class="greeting-corner gc-bl" aria-hidden="true">✦</span>
-      <span class="greeting-corner gc-br" aria-hidden="true">✦</span>
-
-      <!-- Floating Glossy Pink & Red Balloons Around Greeting Frame -->
-      <div class="greeting-balloons" aria-hidden="true">
-        <span class="g-balloon gb-pink-1"><i></i></span>
-        <span class="g-balloon gb-red-1"><i></i></span>
-        <span class="g-balloon gb-pink-2"><i></i></span>
-        <span class="g-balloon gb-red-2"><i></i></span>
-      </div>
-
-      <!-- Subtle Floating Hearts & Rose Petals Around Greeting Frame -->
-      <div class="greeting-floaters" aria-hidden="true">
-        <span class="g-petal gp-1"></span>
-        <span class="g-petal gp-2"></span>
-        <span class="g-petal gp-3"></span>
-        <span class="g-petal gp-4"></span>
-        <span class="g-heart gh-1">♥</span>
-        <span class="g-heart gh-2">♥</span>
-        <span class="g-heart gh-3">♥</span>
-      </div>
-
-      <p class="dark-room-kicker">30 DECEMBER ❤️</p>
-
-      <div class="greeting-title-wrap" id="greetingTapArea" role="button" tabindex="0" aria-label="Tap birthday greeting for hearts and confetti">
-        <span class="title-sparkle ts-1" aria-hidden="true">✦</span>
-        <span class="title-sparkle ts-2" aria-hidden="true">✧</span>
-        <span class="title-sparkle ts-3" aria-hidden="true">✦</span>
+      <div class="room-dark-intro" id="roomDarkIntro">
+        <p class="dark-room-kicker">30 DECEMBER ❤️</p>
         <h2 class="dark-room-title" id="darkRoomTitle">The Room Is Waiting For You</h2>
-        
       </div>
 
       <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
