@@ -1532,6 +1532,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   const waxCrackFlash = document.getElementById("waxCrackFlash");
   const headingEl = document.getElementById("cinematicEnvHeading");
   const openBtn = document.getElementById("openCinematicEnvBtn");
+  const continueBtn = document.getElementById("continueFromEnvelopeBtn");
   const btnRipple = document.getElementById("cinematicEnvBtnRipple");
   const veilEl = document.getElementById("cinematicEnvVeil");
   const raysEl = document.getElementById("cinematicEnvRays");
@@ -1771,9 +1772,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     let flapDroppedBehind = false;
 
-    const tl = gsap.timeline({
-      onComplete: finishIntroOnce
-    });
+    const tl = gsap.timeline();
 
     // 1. Tactile luxury button response + subtle physical envelope response
     tl.to(openBtn, {
@@ -1867,12 +1866,12 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       }, 0.52);
     }
 
-    // 4. Top envelope flap smoothly rotates open in realistic 3D (z-index drops at exact 90deg edge!)
+    // 4. Top envelope flap slowly and realistically rotates open in 3D (z-index drops at exact 90deg edge!)
     const flapProxy = { deg: 0 };
     tl.to(flapProxy, {
       deg: 178,
-      duration: 1.02,
-      ease: "power3.inOut",
+      duration: 1.35,
+      ease: "power2.inOut",
       onUpdate: () => {
         if (!envFlap) return;
         envFlap.style.transform = `rotateX(${flapProxy.deg.toFixed(2)}deg)`;
@@ -1881,63 +1880,87 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
           envFlap.style.zIndex = "2";
         }
       }
-    }, 0.62);
+    }, 0.68);
 
-    // 5. Warm golden light blooms out + delicate sparkles & petals burst + glowing card rises smoothly
-    tl.call(spawnEnvelopeMagicBurst, [], 1.18)
+    // 5. Warm golden light blooms softly + delicate sparkles & petals rise + invitation card emerges slowly & stays FULLY OPEN
+    tl.call(spawnEnvelopeMagicBurst, [], 1.45)
       .to(envLight, {
-        opacity: 0.95,
-        scale: 1.16,
-        duration: 0.95,
+        opacity: 0.88,
+        scale: 1.15,
+        duration: 1.35,
         ease: "power2.out"
-      }, 1.10)
+      }, 1.35)
       .to(ambientGlow, {
         opacity: 1,
-        scale: 1.38,
-        duration: 1.0,
+        scale: 1.36,
+        duration: 1.35,
         ease: "power2.out"
-      }, 1.10);
+      }, 1.35);
 
     if (raysEl) {
       tl.to(raysEl, {
-        opacity: 0.62,
-        duration: 0.95,
+        opacity: 0.58,
+        duration: 1.35,
         ease: "power2.out"
-      }, 1.10);
+      }, 1.35);
     }
 
     if (envCard) {
       tl.to(envCard, {
-        y: -112,
-        scale: 1.04,
-        duration: 1.05,
-        ease: "power3.out"
-      }, 1.16);
+        y: -122,
+        scale: 1.06,
+        duration: 1.85,
+        ease: "power2.out"
+      }, 1.48);
     }
     if (envCardGlow) {
       tl.to(envCardGlow, {
         opacity: 1,
-        duration: 0.85,
+        duration: 1.25,
         ease: "power2.out"
-      }, 1.24);
+      }, 1.65);
     }
 
-    // 6. Seamless once-only golden transition DIRECTLY into the existing birthday surprise sequence (#darkRoomOverlay)
-    tl.to(veilEl, {
+    // 6. Card stays FULLY OPEN indefinitely for comfortable reading — reveal subtle "Continue ❤️" button when ready!
+    tl.call(() => {
+      openBtn.style.pointerEvents = "none";
+      if (continueBtn) {
+        continueBtn.hidden = false;
+        gsap.fromTo(
+          continueBtn,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }
+        );
+      }
+    }, [], 3.55);
+  }
+
+  // Only proceed to the birthday room when the user clicks "Continue ❤️" (no auto-skip!)
+  let continueTriggered = false;
+  function proceedFromOpenEnvelope() {
+    if (continueTriggered || transitionCompleted) return;
+    continueTriggered = true;
+    if (continueBtn) continueBtn.disabled = true;
+
+    const exitTl = gsap.timeline({
+      onComplete: finishIntroOnce
+    });
+    exitTl.to(veilEl, {
       opacity: 0.96,
-      duration: 0.52,
+      duration: 0.55,
       ease: "power2.inOut",
       onComplete: () => {
         window.dispatchEvent(new CustomEvent("amina:envelopeOpeningComplete"));
       }
-    }, 2.12)
+    }, 0.0)
       .to(introEl, {
         opacity: 0,
-        duration: 0.70,
+        duration: 0.72,
         ease: "power2.out"
-      }, 2.66);
+      }, 0.58);
   }
 
   openBtn.addEventListener("click", openCinematicEnvelope);
   if (heartSeal) heartSeal.addEventListener("click", openCinematicEnvelope);
+  if (continueBtn) continueBtn.addEventListener("click", proceedFromOpenEnvelope);
 })();
