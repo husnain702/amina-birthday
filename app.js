@@ -523,7 +523,7 @@
 
       setTimeout(() => {
         if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
-      }, 2550);
+      }, 1650);
     });
   }
 

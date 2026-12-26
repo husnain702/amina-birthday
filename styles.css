@@ -8033,20 +8033,18 @@ body.world-3d-active .main-experience {
 
 /* === CINEMATIC REALISTIC ROMANTIC ROOM UPGRADE (SCOPED TO #darkRoomOverlay) === */
 #darkRoomOverlay.luxury-room-scene {
-  --room-cam-x: 0px;
-  --room-cam-y: 0px;
-  --room-cam-scale: 1.07;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 24%, #1a0d13 0%, #0b0508 58%, #040103 100%);
-  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+  padding: calc(16px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
+  background: #090407;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on {
-  background: #140a0e;
+  background: #160c10;
 }
 
 #darkRoomOverlay.luxury-room-scene.dismissed {
@@ -8055,129 +8053,31 @@ body.world-3d-active .main-experience {
   pointer-events: none;
 }
 
-/* Photorealistic Luxury Birthday Suite Backdrop + Smooth Camera Depth */
+/* Fallback Room Photo (Hidden automatically when WebGL shader mounts) */
 #darkRoomOverlay.luxury-room-scene .room-photo-bg {
   position: absolute;
-  inset: -14px;
+  inset: 0;
   background: url("room-bg.jpg") center 42% / cover no-repeat;
-  filter: brightness(0.14) contrast(1.08) saturate(0.75);
-  transform: translate3d(var(--room-cam-x), var(--room-cam-y), 0) scale(var(--room-cam-scale));
-  transition: filter 2.1s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, filter;
+  filter: brightness(0.12) saturate(0.65);
+  transition: filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 0;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on .room-photo-bg {
-  filter: brightness(1.02) contrast(1.06) saturate(1.06);
+  filter: brightness(1.06) contrast(1.04) saturate(1.06);
 }
 
-/* Smooth Dark Twilight Veil That Lifts When Lights Turn On */
 #darkRoomOverlay.luxury-room-scene .room-dark-veil {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 84% 74% at 50% 34%,
-    rgba(18, 9, 13, 0.62) 0%,
-    rgba(9, 4, 7, 0.88) 58%,
-    rgba(4, 1, 3, 0.97) 100%
-  );
-  transition: opacity 2s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(8, 3, 6, 0.84);
+  transition: opacity 1.3s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on .room-dark-veil {
-  opacity: 0.05;
-}
-
-/* Warm Golden & Champagne Ambient Lighting Wash + Marble Floor Warmth */
-#darkRoomOverlay.luxury-room-scene .room-ambient-wash {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
   opacity: 0;
-  background:
-    radial-gradient(ellipse 88% 48% at 50% 14%, rgba(255, 236, 188, 0.34) 0%, rgba(248, 210, 146, 0.14) 46%, transparent 76%),
-    radial-gradient(ellipse 74% 52% at 50% 44%, rgba(255, 224, 178, 0.12) 0%, transparent 72%),
-    radial-gradient(ellipse 86% 32% at 50% 88%, rgba(255, 222, 168, 0.16) 0%, transparent 72%);
-  mix-blend-mode: screen;
-  transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-}
-
-#darkRoomOverlay.luxury-room-scene.lights-on .room-ambient-wash {
-  opacity: 1;
-}
-
-/* Soft Chandelier Radiance Bloom (Natural Overhead Glow — Zero Hard Stripes!) */
-#darkRoomOverlay.luxury-room-scene .room-chandelier-aura {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(circle at 50% 18%, rgba(255, 248, 224, 0.42) 0%, rgba(255, 224, 158, 0.18) 22%, rgba(255, 206, 142, 0.04) 48%, transparent 70%);
-  mix-blend-mode: screen;
-  transition: opacity 2s ease 0.18s;
-}
-
-#darkRoomOverlay.luxury-room-scene.lights-on .room-chandelier-aura {
-  opacity: 1;
-  animation: chandelierBreathe 5.2s ease-in-out infinite alternate;
-}
-
-@keyframes chandelierBreathe {
-  0%   { opacity: 0.78; transform: scale(0.98); }
-  100% { opacity: 1;    transform: scale(1.03); }
-}
-
-/* Ultra-Subtle Breathing Curtain Light Shimmer */
-#darkRoomOverlay.luxury-room-scene .room-curtain-shimmer {
-  position: absolute;
-  top: 24%;
-  left: -6%;
-  right: -6%;
-  height: 48%;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 20%,
-    rgba(255, 238, 204, 0.09) 46%,
-    rgba(255, 218, 198, 0.06) 54%,
-    transparent 80%
-  );
-  mix-blend-mode: screen;
-  transition: opacity 2.2s ease 0.35s;
-}
-
-#darkRoomOverlay.luxury-room-scene.lights-on .room-curtain-shimmer {
-  opacity: 1;
-  animation: curtainLightSway 7.5s ease-in-out infinite alternate;
-}
-
-@keyframes curtainLightSway {
-  0%   { transform: translateX(-3%) skewX(-1.2deg); opacity: 0.55; }
-  100% { transform: translateX(3%)  skewX(1.2deg);  opacity: 0.95; }
-}
-
-/* Subtle Natural Architectural Shadows & Cinematic Depth */
-#darkRoomOverlay.luxury-room-scene .room-depth-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0.76;
-  background:
-    radial-gradient(ellipse 80% 74% at 50% 44%, transparent 52%, rgba(22, 10, 14, 0.24) 84%, rgba(12, 5, 8, 0.5) 100%),
-    linear-gradient(180deg, rgba(16, 8, 12, 0.16) 0%, transparent 15%, transparent 78%, rgba(18, 8, 12, 0.42) 100%);
-  transition: opacity 2s ease 0.2s;
-}
-
-#darkRoomOverlay.luxury-room-scene.lights-on .room-depth-vignette {
-  opacity: 0.62;
 }
 
 /* Genuine Three.js 3D WebGL Layer */
@@ -8186,40 +8086,41 @@ body.world-3d-active .main-experience {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.8s ease 0.25s;
+  transition: opacity 0.6s ease;
 }
 
-#darkRoomOverlay.luxury-room-scene.lights-on .room-three-canvas {
-  opacity: 1;
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-three-canvas {
+  opacity: 1 !important;
+}
+
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-photo-bg,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-dark-veil {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Dark-State Container: Centered Before Lights */
 #darkRoomOverlay.luxury-room-scene .dark-room-inner {
   position: relative;
   z-index: 6;
-  width: min(90vw, 420px);
-  padding: 26px 24px;
-  border-radius: 24px;
-  background: rgba(20, 9, 15, 0.44);
-  border: 1px solid rgba(246, 215, 160, 0.24);
+  width: min(90vw, 400px);
+  padding: 24px 22px;
+  border-radius: 22px;
+  background: rgba(18, 8, 14, 0.56);
+  border: 1px solid rgba(246, 215, 160, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 18px 46px rgba(6, 2, 5, 0.48);
+  box-shadow: 0 18px 46px rgba(6, 2, 5, 0.52);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   opacity: 1 !important;
-  transform: translateY(0) scale(1);
-  transition:
-    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.75s ease,
-    border-color 0.75s ease,
-    box-shadow 0.75s ease,
-    padding 0.75s ease;
+  animation: none !important;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene .room-dark-intro {
@@ -8229,32 +8130,261 @@ body.world-3d-active .main-experience {
   gap: 8px;
   max-height: 140px;
   overflow: hidden;
-  transition: opacity 0.6s ease, max-height 0.8s ease, margin 0.8s ease;
+  transition: opacity 0.45s ease, max-height 0.55s ease;
 }
 
-/* LIT STATE: COMPLETELY REMOVE THE LARGE GREY RECTANGULAR CONTAINER BEHIND THE BUTTON! */
+/* LIT STATE: 100% REMOVE ALL BOXES, BORDERS, SHADOWS & OLD ANIMATIONS BEHIND FRAME + BUTTON! */
 #darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner {
-  width: auto !important;
-  max-width: none !important;
+  width: 100% !important;
+  max-width: 340px !important;
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
-  border: none !important;
+  border: 0 none transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
+  outline: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  gap: 0 !important;
-  transform: translateY(33vh) scale(1);
+  animation: none !important;
+  gap: 14px !important;
+  /* Positioned cleanly in the lower half directly below "Happy Birthday Amina" */
+  transform: translateY(15.5vh) scale(1) !important;
+}
+
+#darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner::before,
+#darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner::after {
+  display: none !important;
+  content: none !important;
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on .room-dark-intro {
+  display: none !important;
+}
+
+/* =========================================================================
+   REALISTIC GLOWING LED BIRTHDAY PHOTO FRAME (BELOW "Happy Birthday Amina")
+   ========================================================================= */
+#darkRoomOverlay .room-led-frame {
+  position: relative;
+  width: min(78vw, 276px);
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #fbf8f4 0%, #e7dfd6 55%, #f5efe8 100%);
+  box-shadow:
+    0 18px 40px rgba(18, 7, 10, 0.55),
+    0 0 28px rgba(255, 214, 138, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
   opacity: 0;
-  max-height: 0;
-  margin: 0;
+  transform: translateY(18px) scale(0.92) perspective(800px) rotateX(4deg);
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+#darkRoomOverlay.lights-on .room-led-frame {
+  display: block;
+  pointer-events: auto;
+}
+
+#darkRoomOverlay .room-led-frame:active {
+  transform: scale(0.985) perspective(800px) rotateX(2deg);
+}
+
+/* Subtle Real Glass Reflection Across Frame */
+#darkRoomOverlay .led-frame-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    transparent 52%,
+    rgba(255, 232, 190, 0.08) 100%
+  );
+}
+
+/* Dark Velvet Inner Backing */
+#darkRoomOverlay .led-frame-inner {
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 42%, #241517 0%, #12090b 78%, #0a0506 100%);
+  border-radius: 4px;
+  padding: 13px 12px 10px;
+  box-shadow:
+    inset 0 0 22px rgba(255, 206, 126, 0.36),
+    inset 0 0 6px rgba(255, 240, 200, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Warm Golden LED Fairy-Light Strips Along All 4 Inner Edges */
+#darkRoomOverlay .led-strip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   pointer-events: none;
 }
 
-/* PART 2: COMPACT, LUXURIOUS ROSE-PINK & CHAMPAGNE-GOLD GLASS BUTTON ("Let the Magic Begin ✨") */
+#darkRoomOverlay .led-top    { top: 10px;    left: 14px; right: 14px; flex-direction: row; }
+#darkRoomOverlay .led-bottom { bottom: 10px; left: 14px; right: 14px; flex-direction: row; }
+#darkRoomOverlay .led-left   { left: 10px;   top: 16px;  bottom: 16px; flex-direction: column; }
+#darkRoomOverlay .led-right  { right: 10px;  top: 16px;  bottom: 16px; flex-direction: column; }
+
+#darkRoomOverlay .led-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #fff9e6;
+  box-shadow:
+    0 0 5px 1.5px rgba(255, 242, 198, 0.96),
+    0 0 11px 3px rgba(255, 196, 108, 0.72);
+  animation: ledBulbTwinkle 2.6s ease-in-out infinite alternate;
+}
+
+#darkRoomOverlay .led-dot:nth-child(2n) { animation-delay: 0.65s; }
+#darkRoomOverlay .led-dot:nth-child(3n) { animation-delay: 1.25s; }
+
+@keyframes ledBulbTwinkle {
+  0%   { opacity: 0.65; transform: scale(0.88); }
+  100% { opacity: 1;    transform: scale(1.16); }
+}
+
+/* Top Row: December 30 ❤️ Badge + Urdu Poetry */
+#darkRoomOverlay .led-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 3px 0;
+}
+
+#darkRoomOverlay .led-cal-badge {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 202, 130, 0.68);
+  background: radial-gradient(circle, rgba(242, 202, 130, 0.14) 0%, rgba(16, 8, 10, 0.6) 100%);
+  text-align: center;
+  box-shadow: 0 0 10px rgba(242, 202, 130, 0.24);
+}
+
+#darkRoomOverlay .led-cal-month {
+  display: block;
+  font-size: 0.46rem;
+  letter-spacing: 0.14em;
+  color: #f6d799;
+  font-weight: 700;
+}
+
+#darkRoomOverlay .led-cal-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.52rem;
+  color: rgba(255, 242, 224, 0.72);
+}
+
+#darkRoomOverlay .led-cal-day-30 {
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 99px;
+  background: rgba(218, 46, 82, 0.88);
+  box-shadow: 0 0 8px rgba(236, 66, 102, 0.72);
+}
+
+#darkRoomOverlay .led-cal-day-30 em {
+  font-style: normal;
+  font-size: 0.45rem;
+  margin-left: 1px;
+}
+
+#darkRoomOverlay .led-urdu-wrap {
+  position: relative;
+  flex: 1;
+  text-align: right;
+}
+
+#darkRoomOverlay .led-butterfly-top {
+  position: absolute;
+  top: -8px;
+  right: -2px;
+  font-size: 0.72rem;
+  filter: drop-shadow(0 0 6px rgba(255, 186, 110, 0.7));
+}
+
+#darkRoomOverlay .led-urdu-line {
+  margin: 4px 0 0;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  color: #fbe6ba;
+  text-shadow: 0 0 8px rgba(255, 202, 120, 0.55);
+  font-weight: 500;
+}
+
+/* Real Printed-Style Photo Collage Inside LED Frame */
+#darkRoomOverlay .led-photo-collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0 2px;
+}
+
+#darkRoomOverlay .led-pic {
+  margin: 0;
+  aspect-ratio: 3 / 3.6;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 244, 222, 0.85);
+  background: #1a1012;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.55),
+    0 0 8px rgba(255, 214, 146, 0.22);
+}
+
+#darkRoomOverlay .led-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* Bottom Golden Signature Inside Frame */
+#darkRoomOverlay .led-frame-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 1px;
+}
+
+#darkRoomOverlay .led-footer-script {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fce2aa;
+  text-shadow: 0 0 10px rgba(255, 206, 126, 0.68);
+}
+
+#darkRoomOverlay .led-mini-bf {
+  font-size: 0.68rem;
+  filter: drop-shadow(0 0 6px rgba(255, 182, 108, 0.65));
+}
+
+/* COMPACT, CLEAN ROSE-PINK & CHAMPAGNE-GOLD BUTTON (ZERO BOX OR BORDER BEHIND IT!) */
 #darkRoomOverlay.luxury-room-scene #enterCakeBtn.room-magic-btn {
   position: relative;
   display: inline-flex;
@@ -8262,89 +8392,38 @@ body.world-3d-active .main-experience {
   justify-content: center;
   gap: 8px;
   margin: 0;
-  padding: 13px 26px;
+  padding: 12px 24px !important;
   border-radius: 999px;
-  border: 1px solid rgba(255, 236, 198, 0.65);
-  background: linear-gradient(135deg, rgba(196, 66, 108, 0.92) 0%, rgba(220, 108, 138, 0.92) 48%, rgba(230, 184, 118, 0.94) 100%);
+  border: 1px solid rgba(255, 238, 202, 0.72) !important;
+  background: linear-gradient(135deg, #c63e6a 0%, #de6a8c 48%, #e4b572 100%) !important;
   color: #fffdf9;
   font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
-  font-size: clamp(0.88rem, 3.4vw, 0.98rem);
+  font-size: clamp(0.86rem, 3.3vw, 0.96rem);
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-shadow: 0 1px 4px rgba(84, 18, 40, 0.36);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 4px rgba(84, 18, 40, 0.34);
   box-shadow:
-    0 10px 28px rgba(72, 18, 36, 0.34),
-    0 0 22px rgba(248, 212, 148, 0.44),
-    inset 0 1px 1px rgba(255, 252, 244, 0.56),
-    inset 0 -1px 2px rgba(132, 30, 62, 0.24);
+    0 10px 26px rgba(56, 14, 28, 0.36),
+    0 0 22px rgba(250, 214, 150, 0.45),
+    inset 0 1px 1px rgba(255, 252, 244, 0.58) !important;
+  animation: none !important;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.25s ease;
-}
-
-#darkRoomOverlay.luxury-room-scene #enterCakeBtn.room-magic-btn .gift-btn-icon {
-  font-size: 0.98em;
-  line-height: 1;
-  filter: drop-shadow(0 1px 3px rgba(64, 14, 30, 0.3));
-}
-
-#darkRoomOverlay.luxury-room-scene #enterCakeBtn.room-magic-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow:
-    0 14px 32px rgba(72, 18, 36, 0.4),
-    0 0 30px rgba(255, 222, 158, 0.62),
-    inset 0 1px 1px rgba(255, 252, 244, 0.68);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
 #darkRoomOverlay.luxury-room-scene #enterCakeBtn.room-magic-btn:active {
   transform: scale(0.95);
-  filter: brightness(1.05);
-  box-shadow:
-    0 5px 16px rgba(72, 18, 36, 0.34),
-    0 0 18px rgba(255, 222, 158, 0.55);
 }
 
-@media (min-width: 769px) {
-  #darkRoomOverlay.luxury-room-scene .room-photo-bg {
-    background-size: contain;
-    background-color: #160c10;
-  }
-  #darkRoomOverlay.luxury-room-scene::before {
-    content: "";
-    position: absolute;
-    inset: -24px;
-    background: url("room-bg.jpg") center center / cover no-repeat;
-    filter: blur(28px) brightness(0.18) saturate(0.8);
-    transform: scale(1.08);
-    z-index: 0;
-    transition: filter 2s ease;
-  }
-  #darkRoomOverlay.luxury-room-scene.lights-on::before {
-    filter: blur(28px) brightness(0.68) saturate(1.05);
+@media (max-height: 700px) {
+  #darkRoomOverlay.luxury-room-scene.lights-on .dark-room-inner {
+    transform: translateY(12vh) scale(0.94) !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #darkRoomOverlay.luxury-room-scene .room-chandelier-aura,
-  #darkRoomOverlay.luxury-room-scene .room-curtain-shimmer {
+  #darkRoomOverlay .led-dot {
     animation: none !important;
   }
-}
-
-
-/* WebGL Real-Time Dynamic Lighting Mode */
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-three-canvas {
-  opacity: 1 !important;
-}
-
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-photo-bg,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-dark-veil,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-ambient-wash,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-chandelier-aura,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-depth-vignette,
-#darkRoomOverlay.luxury-room-scene.room-webgl-ready::before {
-  opacity: 0 !important;
-  pointer-events: none !important;
 }

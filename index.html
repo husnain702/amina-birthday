@@ -110,22 +110,14 @@
        STAGE 3: ROMANTIC BIRTHDAY ROOM WITH WEDDING-STAGE TOP LIGHTS
        ========================================================= -->
   <section id="darkRoomOverlay" class="dark-room-overlay luxury-room-scene" role="dialog" aria-modal="true" aria-label="Birthday Room">
-    <!-- Photorealistic Luxury Pink, White & Warm-Gold Birthday Suite Backdrop -->
+    <!-- Photorealistic Luxury Pink, White & Warm-Gold Birthday Suite Backdrop (Fallback) -->
     <div class="room-photo-bg" aria-hidden="true"></div>
     <div class="room-dark-veil" aria-hidden="true"></div>
 
-    <!-- Soft Warm Golden Ambient Lighting & Natural Architectural Shadows -->
-    <div class="room-ambient-wash" aria-hidden="true"></div>
-    <div class="room-depth-vignette" aria-hidden="true"></div>
-
-    <!-- Soft Chandelier Radiance & Subtle Curtain Light Movement (Zero Hard Stripes) -->
-    <div class="room-chandelier-aura" aria-hidden="true"></div>
-    <div class="room-curtain-shimmer" aria-hidden="true"></div>
-
-    <!-- Genuine Three.js 3D Layer (Floating 3D Rose Petals, Warm Fairy-Light Bokeh & Light Dust) -->
+    <!-- Genuine Three.js 3D Real-Time Dynamic Lighting Layer -->
     <canvas id="roomThreeCanvas" class="room-three-canvas" aria-hidden="true"></canvas>
 
-    <!-- Clean Unobstructed Interaction Controls (Centered in Dark State -> Lower-Center When Lit) -->
+    <!-- Clean Interaction & Glowing LED Birthday Photo Frame Container -->
     <div class="dark-room-inner" id="darkRoomCard">
       <div class="room-dark-intro" id="roomDarkIntro">
         <p class="dark-room-kicker">30 DECEMBER ❤️</p>
@@ -136,6 +128,49 @@
         <span class="btn-shimmer" aria-hidden="true"></span>
         <span>Turn On The Lights</span>
       </button>
+
+      <!-- Realistic Glowing LED Birthday Photo Frame (Appears Below "Happy Birthday Amina" When Lights Turn On) -->
+      <div class="room-led-frame" id="roomLedFrame" aria-label="Glowing LED Birthday Photo Frame for Amina">
+        <div class="led-frame-glass" aria-hidden="true"></div>
+        <!-- Glowing Warm-Gold LED Fairy-Light Perimeter -->
+        <div class="led-strip led-top" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+        <div class="led-strip led-bottom" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+        <div class="led-strip led-left" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+        <div class="led-strip led-right" aria-hidden="true"><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span></div>
+
+        <div class="led-frame-inner">
+          <!-- Top Row: December 30 ❤️ Calendar Wreath + Urdu Love Line & Golden Butterfly -->
+          <div class="led-top-row">
+            <div class="led-cal-badge">
+              <span class="led-cal-month">DECEMBER</span>
+              <div class="led-cal-grid">
+                <span>28</span><span>29</span><span class="led-cal-day-30">30<em>❤️</em></span><span>31</span>
+              </div>
+            </div>
+            <div class="led-urdu-wrap">
+              <span class="led-butterfly-top" aria-hidden="true">🦋</span>
+              <p class="led-urdu-line" dir="rtl" lang="ur">تم تو دل ہو، ❤️<br/>تم سے تھوڑی نہ دل بھر سکتا ہے</p>
+            </div>
+          </div>
+
+          <!-- Real Printed-Style Glowing Photos Collage (Amina & Couple Memories) -->
+          <div class="led-photo-collage">
+            <figure class="led-pic pic-1"><img src="amina.jpg" alt="Amina" loading="eager" /></figure>
+            <figure class="led-pic pic-2"><img src="memory-1.jpg" alt="Our Memory" loading="eager" /></figure>
+            <figure class="led-pic pic-3"><img src="amina-2.jpg" alt="Amina" loading="eager" /></figure>
+            <figure class="led-pic pic-4"><img src="amina-3.jpg" alt="Amina" loading="eager" /></figure>
+            <figure class="led-pic pic-5"><img src="memory-4.jpg" alt="Together Forever" loading="eager" /></figure>
+            <figure class="led-pic pic-6"><img src="amina-4.jpg" alt="Amina" loading="eager" /></figure>
+          </div>
+
+          <!-- Bottom Signature Line Inside Frame -->
+          <div class="led-frame-footer">
+            <span class="led-mini-bf" aria-hidden="true">🦋</span>
+            <span class="led-footer-script">Happy Birthday Amina ❤️</span>
+            <span class="led-mini-bf" aria-hidden="true">🦋</span>
+          </div>
+        </div>
+      </div>
 
       <button type="button" id="enterCakeBtn" class="btn-luxury btn-glow btn-gift-glow room-magic-btn hidden">
         <span class="btn-shimmer" aria-hidden="true"></span>
