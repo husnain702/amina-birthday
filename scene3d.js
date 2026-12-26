@@ -991,7 +991,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
 // ==========================================================================
 // LUXURY ROMANTIC ROOM 3D ENGINE (Three.js + GSAP)
-// Runs ONLY while #darkRoomOverlay is lit; pauses cleanly on Open Your Surprise.
+// Runs ONLY while #darkRoomOverlay is lit; pauses cleanly on Let the Magic Begin.
 // ==========================================================================
 (function initLuxuryRomanticRoom3D() {
   const roomOverlay = document.getElementById("darkRoomOverlay");
@@ -1006,19 +1006,85 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   let pointerX = 0;
   let pointerY = 0;
 
-  function createCurvedPetalGeometry() {
-    const shape = new THREE.Shape();
-    shape.moveTo(0, -0.11);
-    shape.bezierCurveTo(0.11, -0.09, 0.13, 0.06, 0, 0.12);
-    shape.bezierCurveTo(-0.13, 0.06, -0.11, -0.09, 0, -0.11);
+  function makeVelvetPetalTexture(innerHex, midHex, edgeHex) {
+    const size = 128;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
 
-    const geom = new THREE.ShapeGeometry(shape, 10);
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(size / 2, size / 2);
+
+    // Organic heart-curved rose petal silhouette
+    ctx.beginPath();
+    ctx.moveTo(0, -size * 0.42);
+    ctx.bezierCurveTo(size * 0.36, -size * 0.44, size * 0.44, size * 0.06, 0, size * 0.44);
+    ctx.bezierCurveTo(-size * 0.44, size * 0.06, -size * 0.36, -size * 0.44, 0, -size * 0.42);
+    ctx.closePath();
+
+    const grad = ctx.createRadialGradient(-size * 0.08, -size * 0.14, size * 0.04, 0, 0, size * 0.48);
+    grad.addColorStop(0, innerHex);
+    grad.addColorStop(0.58, midHex);
+    grad.addColorStop(1, edgeHex);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Soft translucent silk highlight along upper petal curve
+    const sheen = ctx.createRadialGradient(-size * 0.1, -size * 0.16, 2, -size * 0.08, -size * 0.14, size * 0.24);
+    sheen.addColorStop(0, "rgba(255, 250, 246, 0.42)");
+    sheen.addColorStop(1, "rgba(255, 250, 246, 0)");
+    ctx.fillStyle = sheen;
+    ctx.fill();
+
+    ctx.restore();
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function makeStarGlintTexture() {
+    const size = 96;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    const cx = size / 2;
+    const cy = size / 2;
+
+    const halo = ctx.createRadialGradient(cx, cy, 1, cx, cy, size * 0.46);
+    halo.addColorStop(0, "rgba(255, 252, 238, 1)");
+    halo.addColorStop(0.24, "rgba(255, 228, 168, 0.72)");
+    halo.addColorStop(0.55, "rgba(255, 206, 138, 0.18)");
+    halo.addColorStop(1, "rgba(255, 206, 138, 0)");
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, size, size);
+
+    // Subtle 4-point crystal reflection glint
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = "rgba(255, 250, 232, 0.78)";
+    for (let r = 0; r < 2; r++) {
+      ctx.rotate(r * (Math.PI / 2));
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size * 0.36, 1.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function createCuppedPetalPlane() {
+    const geom = new THREE.PlaneGeometry(0.24, 0.24, 6, 6);
     const pos = geom.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const y = pos.getY(i);
-      // Natural cupped rose-petal curvature in 3D Z-axis
-      const z = (x * x * 1.9) + (y * y * 0.9) - 0.025;
+      const z = (x * x * 2.2) + (y * y * 1.1) - 0.018;
       pos.setZ(i, z);
     }
     geom.computeVertexNormals();
@@ -1038,7 +1104,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const canWebGL = checkWebGL();
 
     // Subtle GSAP cinematic camera push-in on the luxury room backdrop
-    const camState = { scale: 1.075 };
+    const camState = { scale: 1.072 };
     gsap.to(camState, {
       scale: 1.015,
       duration: 2.8,
@@ -1065,7 +1131,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     roomScene = new THREE.Scene();
     roomCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 40);
-    roomCamera.position.set(0, 0.15, 8.4);
+    roomCamera.position.set(0, 0.12, 8.4);
 
     roomRenderer = new THREE.WebGLRenderer({
       canvas: roomCanvas,
@@ -1076,98 +1142,146 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     roomRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     roomRenderer.setSize(width, height, false);
     roomRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-    roomRenderer.toneMappingExposure = 1.15;
+    roomRenderer.toneMappingExposure = 1.12;
 
-    // Warm Realistic Overhead Chandelier & Ambient Room Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff1dc, 0.35);
+    // Warm Realistic Chandelier & Ambient Room Lighting
+    const ambientLight = new THREE.AmbientLight(0xfff3e0, 0.45);
     roomScene.add(ambientLight);
 
-    const overheadWarmLight = new THREE.PointLight(0xffdca0, 0.0, 22, 1.5);
-    overheadWarmLight.position.set(0, 5.2, 2.5);
+    const overheadWarmLight = new THREE.PointLight(0xffdfa6, 0.0, 22, 1.5);
+    overheadWarmLight.position.set(0, 5.0, 2.5);
     roomScene.add(overheadWarmLight);
 
-    const blushFillLight = new THREE.PointLight(0xffc6d4, 0.0, 18, 1.8);
-    blushFillLight.position.set(-3.2, 1.2, 3.2);
+    const blushFillLight = new THREE.PointLight(0xffcad6, 0.0, 18, 1.8);
+    blushFillLight.position.set(-3.0, 1.2, 3.0);
     roomScene.add(blushFillLight);
 
-    const goldRimLight = new THREE.DirectionalLight(0xffe7ba, 0.0);
-    goldRimLight.position.set(2.2, 6.0, 4.0);
+    const goldRimLight = new THREE.DirectionalLight(0xffe9be, 0.0);
+    goldRimLight.position.set(2.0, 6.0, 4.0);
     roomScene.add(goldRimLight);
 
     // GSAP smooth illumination ramp & gentle 3D camera push-in
-    gsap.to(overheadWarmLight, { intensity: 2.6, duration: 2.0, ease: "power2.out" });
-    gsap.to(blushFillLight, { intensity: 1.0, duration: 2.2, delay: 0.2, ease: "power2.out" });
-    gsap.to(goldRimLight, { intensity: 1.35, duration: 2.0, delay: 0.1, ease: "power2.out" });
-    gsap.to(ambientLight, { intensity: 0.85, duration: 2.1, ease: "power2.out" });
-    gsap.to(roomCamera.position, { z: 7.25, duration: 2.8, ease: "power2.out" });
+    gsap.to(overheadWarmLight, { intensity: 2.5, duration: 2.0, ease: "power2.out" });
+    gsap.to(blushFillLight, { intensity: 0.95, duration: 2.2, delay: 0.2, ease: "power2.out" });
+    gsap.to(goldRimLight, { intensity: 1.3, duration: 2.0, delay: 0.1, ease: "power2.out" });
+    gsap.to(ambientLight, { intensity: 0.95, duration: 2.1, ease: "power2.out" });
+    gsap.to(roomCamera.position, { z: 7.3, duration: 2.8, ease: "power2.out" });
 
-    // 1. Genuine 3D Gently Floating Rose Petals
-    const petalGeom = createCurvedPetalGeometry();
-    const petalPalette = [0xf2b5c4, 0xf8e5de, 0xd8748e, 0xe8a4b4];
-    const petalMats = petalPalette.map((hex) => new THREE.MeshStandardMaterial({
-      color: hex,
-      roughness: 0.52,
-      metalness: 0.06,
+    // 1. Delicate Velvety 3D Falling Rose Petals (Painted Translucent Texture)
+    const petalGeom = createCuppedPetalPlane();
+    const petalTextures = [
+      makeVelvetPetalTexture("#fff0f3", "#f4b8c8", "rgba(218, 134, 158, 0.85)"),
+      makeVelvetPetalTexture("#fff7f2", "#f6dfd6", "rgba(232, 192, 178, 0.82)"),
+      makeVelvetPetalTexture("#ffe4ec", "#e28ea6", "rgba(186, 86, 114, 0.84)")
+    ];
+    const petalMats = petalTextures.map((tex) => new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.58,
+      metalness: 0.04,
       side: THREE.DoubleSide,
       transparent: true,
+      alphaTest: 0.05,
       opacity: 0.88
     }));
 
-    const petalCount = isMobile ? 14 : 22;
+    const petalCount = isMobile ? 11 : 17;
     const petals = [];
     for (let i = 0; i < petalCount; i++) {
       const mesh = new THREE.Mesh(petalGeom, petalMats[i % petalMats.length]);
-      const sc = 0.72 + Math.random() * 0.65;
+      const sc = 0.62 + Math.random() * 0.45;
       mesh.scale.set(sc, sc, sc);
+      // Keep petals softly distributed so they gracefully frame rather than block the chandelier/text
+      const xPos = (Math.random() - 0.5) * 6.8;
       mesh.position.set(
-        (Math.random() - 0.5) * 7.6,
-        -3.6 + Math.random() * 7.8,
-        (Math.random() - 0.5) * 5.2
+        xPos,
+        -3.2 + Math.random() * 7.2,
+        -1.2 + Math.random() * 3.0
       );
       mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
       roomScene.add(mesh);
       petals.push({
         mesh,
-        vy: 0.0045 + Math.random() * 0.0055,
-        swayAmp: 0.004 + Math.random() * 0.005,
-        swaySpeed: 0.55 + Math.random() * 0.65,
-        rx: (Math.random() - 0.5) * 0.014,
-        ry: (Math.random() - 0.5) * 0.018,
-        rz: (Math.random() - 0.5) * 0.012,
+        vy: 0.004 + Math.random() * 0.0045,
+        swayAmp: 0.0038 + Math.random() * 0.0045,
+        swaySpeed: 0.5 + Math.random() * 0.6,
+        rx: (Math.random() - 0.5) * 0.012,
+        ry: (Math.random() - 0.5) * 0.016,
+        rz: (Math.random() - 0.5) * 0.01,
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // 2. 3D Warm Golden Fairy-Light Bokeh & Light-Catching Dust Particles
-    const sparkleCount = isMobile ? 65 : 110;
-    const sparklePositions = new Float32Array(sparkleCount * 3);
-    const sparkleBaseY = new Float32Array(sparkleCount);
-    const sparklePhases = new Float32Array(sparkleCount);
+    // 2. Twinkling 3D Chandelier Crystal Glints & Curtain Fairy Lights
+    const starTex = makeStarGlintTexture();
+    const glintSpecs = [
+      // Chandelier crown crystal sparkles
+      { x: 0.0,  y: 2.35, z: -0.6, s: 0.44 },
+      { x: -0.58, y: 2.15, z: -0.5, s: 0.36 },
+      { x: 0.58,  y: 2.18, z: -0.5, s: 0.38 },
+      { x: -0.28, y: 1.85, z: -0.4, s: 0.32 },
+      { x: 0.32,  y: 1.88, z: -0.4, s: 0.34 },
+      // Hanging fairy-light curtain twinkles (left, center & right)
+      { x: -1.85, y: 1.65, z: -1.4, s: 0.30 },
+      { x: -1.45, y: 0.45, z: -1.4, s: 0.28 },
+      { x: -0.75, y: -0.55, z: -1.4, s: 0.28 },
+      { x: 0.05,  y: -0.65, z: -1.4, s: 0.30 },
+      { x: 0.78,  y: -0.45, z: -1.4, s: 0.28 },
+      { x: 1.48,  y: 0.55, z: -1.4, s: 0.28 },
+      { x: 1.88,  y: 1.70, z: -1.4, s: 0.30 },
+      { x: -1.25, y: 2.05, z: -1.2, s: 0.26 },
+      { x: 1.25,  y: 2.02, z: -1.2, s: 0.26 }
+    ];
 
-    for (let i = 0; i < sparkleCount; i++) {
-      const i3 = i * 3;
-      sparklePositions[i3] = (Math.random() - 0.5) * 8.4;
-      const y = -3.4 + Math.random() * 7.2;
-      sparklePositions[i3 + 1] = y;
-      sparklePositions[i3 + 2] = -3.2 + Math.random() * 6.4;
-      sparkleBaseY[i] = y;
-      sparklePhases[i] = Math.random() * Math.PI * 2;
+    const glints = [];
+    for (let i = 0; i < glintSpecs.length; i++) {
+      const g = glintSpecs[i];
+      const mat = new THREE.SpriteMaterial({
+        map: starTex,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.set(g.x, g.y, g.z);
+      sprite.scale.set(g.s, g.s, 1);
+      roomScene.add(sprite);
+      glints.push({
+        sprite,
+        mat,
+        baseScale: g.s,
+        speed: 1.3 + Math.random() * 1.6,
+        phase: Math.random() * Math.PI * 2
+      });
     }
 
-    const sparkleGeom = new THREE.BufferGeometry();
-    sparkleGeom.setAttribute("position", new THREE.BufferAttribute(sparklePositions, 3));
-    const sparkleTex = makeGlowTexture("rgba(255,248,226,0.95)", "rgba(255,212,138,0.42)");
-    const sparkleMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.24 : 0.28,
-      map: sparkleTex,
+    // 3. Fine 3D Warm Golden Dust Particles Catching The Light
+    const dustCount = isMobile ? 42 : 70;
+    const dustPositions = new Float32Array(dustCount * 3);
+    const dustPhases = new Float32Array(dustCount);
+
+    for (let i = 0; i < dustCount; i++) {
+      const i3 = i * 3;
+      dustPositions[i3] = (Math.random() - 0.5) * 7.6;
+      dustPositions[i3 + 1] = -3.0 + Math.random() * 6.8;
+      dustPositions[i3 + 2] = -2.4 + Math.random() * 4.8;
+      dustPhases[i] = Math.random() * Math.PI * 2;
+    }
+
+    const dustGeom = new THREE.BufferGeometry();
+    dustGeom.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+    const dustTex = makeGlowTexture("rgba(255,248,226,0.92)", "rgba(255,216,148,0.34)");
+    const dustMat = new THREE.PointsMaterial({
+      size: isMobile ? 0.16 : 0.19,
+      map: dustTex,
       transparent: true,
       opacity: 0.0,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const sparklePoints = new THREE.Points(sparkleGeom, sparkleMat);
-    roomScene.add(sparklePoints);
-    gsap.to(sparkleMat, { opacity: 0.78, duration: 2.2, delay: 0.3, ease: "power2.out" });
+    const dustPoints = new THREE.Points(dustGeom, dustMat);
+    roomScene.add(dustPoints);
+    gsap.to(dustMat, { opacity: 0.68, duration: 2.2, delay: 0.35, ease: "power2.out" });
 
     function onRoomResize() {
       if (!roomRenderer || !roomCamera) return;
@@ -1194,19 +1308,20 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       }
 
       const t = clock.getElapsedTime();
+      const fadeIn = Math.min(1, t / 1.8);
 
       // Subtle immersive camera breathing + soft pointer perspective
-      const targetCamX = Math.sin(t * 0.28) * 0.22 + pointerX * 0.18;
-      const targetCamY = 0.15 + Math.cos(t * 0.22) * 0.12 - pointerY * 0.12;
-      roomCamera.position.x += (targetCamX - roomCamera.position.x) * 0.035;
-      roomCamera.position.y += (targetCamY - roomCamera.position.y) * 0.035;
-      roomCamera.lookAt(0, 0.1, 0);
+      const targetCamX = Math.sin(t * 0.26) * 0.18 + pointerX * 0.14;
+      const targetCamY = 0.12 + Math.cos(t * 0.2) * 0.1 - pointerY * 0.1;
+      roomCamera.position.x += (targetCamX - roomCamera.position.x) * 0.032;
+      roomCamera.position.y += (targetCamY - roomCamera.position.y) * 0.032;
+      roomCamera.lookAt(0, 0.08, 0);
 
-      // Synchronize subtle depth shift on room photo backdrop (±5px max)
-      roomOverlay.style.setProperty("--room-cam-x", `${(-roomCamera.position.x * 14).toFixed(2)}px`);
-      roomOverlay.style.setProperty("--room-cam-y", `${((roomCamera.position.y - 0.15) * 12).toFixed(2)}px`);
+      // Synchronize subtle depth shift on room photo backdrop (±4px max)
+      roomOverlay.style.setProperty("--room-cam-x", `${(-roomCamera.position.x * 12).toFixed(2)}px`);
+      roomOverlay.style.setProperty("--room-cam-y", `${((roomCamera.position.y - 0.12) * 10).toFixed(2)}px`);
 
-      // Gently animate 3D rose petals falling & tumbling
+      // Animate velvety 3D rose petals gently falling & tumbling
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
         p.mesh.position.y -= p.vy;
@@ -1215,26 +1330,35 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         p.mesh.rotation.y += p.ry;
         p.mesh.rotation.z += p.rz;
 
-        if (p.mesh.position.y < -3.9) {
-          p.mesh.position.y = 4.1 + Math.random() * 0.8;
-          p.mesh.position.x = (Math.random() - 0.5) * 7.6;
+        if (p.mesh.position.y < -3.6) {
+          p.mesh.position.y = 3.8 + Math.random() * 0.6;
+          p.mesh.position.x = (Math.random() - 0.5) * 6.8;
         }
       }
 
-      // Gently drift warm 3D fairy-light bokeh & golden dust motes
-      const posAttr = sparkleGeom.attributes.position;
-      for (let i = 0; i < sparkleCount; i++) {
+      // Twinkle chandelier crystal reflections & fairy-light glints
+      for (let i = 0; i < glints.length; i++) {
+        const g = glints[i];
+        const pulse = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * g.speed + g.phase));
+        g.mat.opacity = fadeIn * pulse * 0.78;
+        const sc = g.baseScale * (0.82 + 0.32 * pulse);
+        g.sprite.scale.set(sc, sc, 1);
+      }
+
+      // Gently drift warm 3D dust motes
+      const posAttr = dustGeom.attributes.position;
+      for (let i = 0; i < dustCount; i++) {
         const i3 = i * 3;
-        const ph = sparklePhases[i];
-        let y = posAttr.array[i3 + 1] + 0.0022;
-        if (y > 4.0) y = -3.4;
+        const ph = dustPhases[i];
+        let y = posAttr.array[i3 + 1] + 0.0018;
+        if (y > 3.8) y = -3.0;
         posAttr.array[i3 + 1] = y;
-        posAttr.array[i3] += Math.sin(t * 0.45 + ph) * 0.0012;
+        posAttr.array[i3] += Math.sin(t * 0.42 + ph) * 0.001;
       }
       posAttr.needsUpdate = true;
 
-      // Subtle warm flicker on chandelier point light
-      overheadWarmLight.intensity = 2.55 + Math.sin(t * 1.9) * 0.14;
+      // Subtle warm chandelier light shimmer
+      overheadWarmLight.intensity = 2.45 + Math.sin(t * 1.7) * 0.12;
 
       roomRenderer.render(roomScene, roomCamera);
       roomRaf = requestAnimationFrame(animateRoom);
