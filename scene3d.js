@@ -1203,7 +1203,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float baseLuma = dot(baseRoom, vec3(0.299, 0.587, 0.114));
 
         // 1. INITIAL DIM ATMOSPHERE (before Turn On The Lights)
-        vec3 dimState = baseRoom * vec3(0.28, 0.27, 0.34);
+        vec3 dimState = baseRoom * vec3(0.16, 0.15, 0.21);
 
         // 2. COLOR PALETTE (Warm Gold + Luxury Soft Yellow, Blue, Red, Pink)
         vec3 colGold   = vec3(1.00, 0.86, 0.52);
@@ -1254,9 +1254,11 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float dChand = length((p - vec2(0.50, 0.80)) * vec2(0.95, 1.15));
         float chandGlow = smoothstep(0.44, 0.02, dChand) * uChandelier;
 
-        // Center "Happy Birthday Amina" & floral arch warm illumination boost
-        float dSign = length((p - vec2(0.50, 0.52)) * vec2(1.4, 2.2));
-        float signLift = smoothstep(0.68, 0.12, dSign) * uRoomLift;
+        // Protect "Happy Birthday Amina" text from beam glare so lettering stays crisp & readable
+        float dSign = length((p - vec2(0.50, 0.51)) * vec2(1.45, 2.35));
+        float signZone = 1.0 - smoothstep(0.08, 0.34, dSign);
+        float signBeamSoften = 1.0 - signZone * 0.62;
+        float signLift = (1.0 - smoothstep(0.12, 0.62, dSign)) * uRoomLift;
 
         // Marble floor light pool reflections at the bottom where beams hit the floor!
         float floorZone = smoothstep(0.32, 0.02, p.y);
@@ -1264,12 +1266,12 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         // Physically illuminate the dim room surfaces with warm golden + colored spotlight diffuse light
         vec3 diffuseLight =
-          vec3(0.28, 0.27, 0.34) +
-          vec3(1.26, 1.15, 0.98) * uRoomLift +
+          vec3(0.16, 0.15, 0.21) +
+          vec3(1.38, 1.27, 1.11) * uRoomLift +
           colGold * chandGlow * 0.62 +
-          colGold * signLift * 0.32 +
-          goldLightField * 0.48 +
-          colorLightField * 0.42;
+          colGold * signLift * 0.08 +
+          goldLightField * (0.48 * signBeamSoften) +
+          colorLightField * (0.42 * signBeamSoften);
 
         vec3 litSurface = baseRoom * diffuseLight;
 
@@ -1283,16 +1285,16 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         // 5. COMPOSE FINAL CINEMATIC FRAME:
         //    Illuminated room + clearly visible downward ceiling beams + warm golden side-wall light curtains
         vec3 color = litSurface;
-        color += goldLightField * 0.26;             // Clearly visible warm golden downward shafts
-        color += colorLightField * 0.24;            // Existing ceiling spotlight shafts
-        color += colGold * chandGlow * 0.22;        // Radiant chandelier glow
-        color += floorBounce;                       // Subtle light reflections on marble floor
-        color += warmCurtainColor * bothCurtains * 0.42; // Warm golden-yellow hanging light curtains on both side walls
+        color += goldLightField * (0.26 * signBeamSoften);  // Warm golden downward shafts, softened over sign
+        color += colorLightField * (0.24 * signBeamSoften); // Ceiling spotlight shafts, softened over sign
+        color += colGold * chandGlow * 0.22;                // Radiant chandelier glow
+        color += floorBounce;                               // Subtle light reflections on marble floor
+        color += warmCurtainColor * bothCurtains * 0.42;    // Warm golden-yellow hanging light curtains on both side walls
 
-        // Subtle live sparkle on chandelier crystals & "Happy Birthday Amina" letters
+        // Subtle live sparkle on chandelier crystals (softened over "Happy Birthday Amina" so text stays sharp)
         float brightEdge = smoothstep(0.56, 0.90, baseLuma);
         float twinkle = 0.85 + 0.15 * sin(uTime * 3.0 + p.x * 28.0 + p.y * 22.0);
-        color += colGold * brightEdge * uRoomLift * twinkle * 0.14;
+        color += colGold * brightEdge * uRoomLift * twinkle * (0.14 * (1.0 - signZone * 0.65));
 
         // Soft filmic tone-curve so highlights glow warmly without harsh clipping
         color = color / (color + vec3(0.48)) * 1.48;
