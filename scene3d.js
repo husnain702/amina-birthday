@@ -1214,7 +1214,14 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float litLuma = dot(litRoom, vec3(0.299, 0.587, 0.114));
         float sparkleMask = smoothstep(0.76, 0.98, litLuma);
         float twinkle = 0.85 + 0.15 * sin(uTime * 3.1 + clampedUv.x * 32.0 + clampedUv.y * 24.0);
-        color += vec3(1.0, 0.90, 0.70) * sparkleMask * revealMix * twinkle * 0.07;
+        color += vec3(1.0, 0.90, 0.68) * sparkleMask * revealMix * twinkle * 0.075;
+
+        // Real-life warm golden-yellow candle flame flicker on lower left & right floor candles
+        float lowerZone = smoothstep(0.42, 0.22, clampedUv.y) * smoothstep(0.10, 0.20, clampedUv.y);
+        float sideCandles = smoothstep(0.38, 0.18, clampedUv.x) + smoothstep(0.62, 0.82, clampedUv.x);
+        float candleFlameMask = clamp(sideCandles, 0.0, 1.0) * lowerZone * smoothstep(0.70, 0.96, litLuma);
+        float flicker = 0.72 + 0.16 * sin(uTime * 7.4 + clampedUv.x * 19.0) + 0.12 * cos(uTime * 11.8 + clampedUv.y * 23.0);
+        color += vec3(1.0, 0.84, 0.48) * candleFlameMask * revealMix * flicker * 0.16;
 
         gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
       }
