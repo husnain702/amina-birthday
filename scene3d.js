@@ -1516,3 +1516,299 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   window.addEventListener("amina:roomLightsOn", triggerDynamicLightsSequence, { once: true });
   window.addEventListener("amina:roomDismissed", stopRoom3D);
 })();
+
+// === CINEMATIC 3D LUXURY ENVELOPE ENTRANCE (GSAP + PARTICLES) ===
+(function initCinematicEnvelopeEntrance() {
+  const introEl = document.getElementById("cinematicEnvelopeIntro");
+  const canvas = document.getElementById("cinematicEnvCanvas");
+  const env3D = document.getElementById("luxEnv3D");
+  const envFlap = document.getElementById("luxEnvFlap");
+  const envCard = document.getElementById("luxEnvCard");
+  const envLight = document.getElementById("luxEnvInnerLight");
+  const heartSeal = document.getElementById("luxHeartSeal");
+  const headingEl = document.getElementById("cinematicEnvHeading");
+  const openBtn = document.getElementById("openCinematicEnvBtn");
+  const veilEl = document.getElementById("cinematicEnvVeil");
+  const ambientGlow = document.getElementById("luxEnvAmbientGlow");
+  if (!introEl || !env3D || !openBtn) return;
+
+  let openingStarted = false;
+  let animRunning = true;
+  let rafId = null;
+
+  // Lightweight 60fps Canvas2D Golden Dust & Slowly Falling Rose Petals
+  const ctx = canvas ? canvas.getContext("2d", { alpha: true }) : null;
+  let W = 0;
+  let H = 0;
+  const dust = [];
+  const petals = [];
+  const burstParticles = [];
+
+  function resizeIntroCanvas() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function seedIntroParticles() {
+    dust.length = 0;
+    petals.length = 0;
+    const dustCount = isMobile ? 36 : 58;
+    for (let i = 0; i < dustCount; i++) {
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.9 + Math.random() * 2.1,
+        vy: -(0.14 + Math.random() * 0.28),
+        vx: (Math.random() - 0.5) * 0.16,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.8 + Math.random() * 1.4,
+        gold: Math.random() < 0.78
+      });
+    }
+    const petalCount = isMobile ? 12 : 18;
+    for (let i = 0; i < petalCount; i++) {
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 6.5 + Math.random() * 6.5,
+        vy: 0.35 + Math.random() * 0.48,
+        swayAmp: 0.45 + Math.random() * 0.65,
+        swayFreq: 0.45 + Math.random() * 0.55,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.018,
+        phase: Math.random() * Math.PI * 2,
+        color: i % 3 === 0 ? "rgba(242, 168, 190, 0.72)" : (i % 3 === 1 ? "rgba(196, 42, 82, 0.76)" : "rgba(154, 24, 58, 0.74)")
+      });
+    }
+  }
+
+  function spawnEnvelopeMagicBurst() {
+    if (!W || !H) return;
+    const cx = W * 0.5;
+    const cy = H * 0.49;
+    const sparkCount = isMobile ? 42 : 68;
+    for (let i = 0; i < sparkCount; i++) {
+      const ang = -Math.PI * 0.88 + Math.random() * (Math.PI * 0.76);
+      const spd = 1.2 + Math.random() * 3.6;
+      burstParticles.push({
+        kind: i % 5 === 0 ? "petal" : "gold",
+        x: cx + (Math.random() - 0.5) * 90,
+        y: cy + (Math.random() - 0.5) * 18,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.7,
+        size: i % 5 === 0 ? (6 + Math.random() * 5) : (1.5 + Math.random() * 2.8),
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.07,
+        life: 1.0,
+        decay: 0.008 + Math.random() * 0.010
+      });
+    }
+  }
+
+  function drawPetalShape(c, x, y, sz, rot, fillStyle) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot);
+    c.beginPath();
+    c.moveTo(0, -sz * 0.65);
+    c.bezierCurveTo(sz * 0.58, -sz * 0.55, sz * 0.62, sz * 0.28, 0, sz * 0.68);
+    c.bezierCurveTo(-sz * 0.62, sz * 0.28, -sz * 0.58, -sz * 0.55, 0, -sz * 0.65);
+    c.closePath();
+    c.fillStyle = fillStyle;
+    c.fill();
+    c.restore();
+  }
+
+  if (canvas && ctx) {
+    resizeIntroCanvas();
+    seedIntroParticles();
+    window.addEventListener("resize", resizeIntroCanvas, { passive: true });
+
+    let tSec = 0;
+    function tickIntroCanvas() {
+      if (!animRunning) return;
+      tSec += 0.016;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle floating golden dust
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        d.y += d.vy;
+        d.x += d.vx + Math.sin(tSec * 0.6 + d.phase) * 0.12;
+        if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
+        if (d.x < -10) d.x = W + 10;
+        if (d.x > W + 10) d.x = -10;
+        const alpha = 0.26 + 0.52 * (0.5 + 0.5 * Math.sin(tSec * d.speed + d.phase));
+        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3.2);
+        if (d.gold) {
+          g.addColorStop(0, `rgba(255, 244, 206, ${alpha.toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(242, 198, 114, ${(alpha * 0.45).toFixed(3)})`);
+        } else {
+          g.addColorStop(0, `rgba(255, 224, 232, ${alpha.toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(244, 162, 188, ${(alpha * 0.4).toFixed(3)})`);
+        }
+        g.addColorStop(1, "rgba(255, 220, 140, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Slowly falling velvet rose petals
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.y += p.vy;
+        p.x += Math.sin(tSec * p.swayFreq + p.phase) * p.swayAmp;
+        p.rot += p.rotSpeed;
+        if (p.y > H + 20) { p.y = -18; p.x = Math.random() * W; }
+        drawPetalShape(ctx, p.x, p.y, p.size, p.rot, p.color);
+      }
+
+      // Rising golden sparkles & petals emerging from the open envelope
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.022;
+        b.vx *= 0.992;
+        b.rot += b.rotSpeed;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        if (b.kind === "petal") {
+          drawPetalShape(ctx, b.x, b.y, b.size, b.rot, `rgba(232, 116, 152, ${(b.life * 0.85).toFixed(3)})`);
+        } else {
+          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size * 3.0);
+          g.addColorStop(0, `rgba(255, 250, 224, ${(b.life * 0.95).toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(248, 204, 112, ${(b.life * 0.55).toFixed(3)})`);
+          g.addColorStop(1, "rgba(248, 204, 112, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.size * 3.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(tickIntroCanvas);
+    }
+    rafId = requestAnimationFrame(tickIntroCanvas);
+  }
+
+  // Gentle GSAP luxury idle float on the 3D envelope
+  const idleFloat = !prefersReducedMotion
+    ? gsap.to(env3D, {
+        y: -7,
+        rotationX: 2.8,
+        rotationY: -2.2,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      })
+    : null;
+
+  // Entrance stagger when site first loads
+  if (!prefersReducedMotion) {
+    gsap.fromTo(headingEl, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.95, ease: "power3.out", delay: 0.12 });
+    gsap.fromTo(env3D, { opacity: 0, scale: 0.92, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.05, ease: "power3.out", delay: 0.24 });
+    gsap.fromTo(openBtn, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.42 });
+  }
+
+  function openCinematicEnvelope() {
+    if (openingStarted) return;
+    openingStarted = true;
+    openBtn.disabled = true;
+    if (idleFloat) idleFloat.kill();
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        animRunning = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        introEl.classList.add("is-done");
+      }
+    });
+
+    // 1. Gently fade button & heading so focus shifts to the 3D envelope
+    tl.to([openBtn, headingEl], {
+      opacity: 0,
+      y: 10,
+      duration: 0.45,
+      ease: "power2.inOut"
+    }, 0.0)
+      // 2. Heart-shaped golden wax seal glows, lifts & releases naturally
+      .to(heartSeal, {
+        scale: 1.16,
+        y: -12,
+        rotation: -8,
+        duration: 0.36,
+        ease: "back.out(2)"
+      }, 0.06)
+      .to(heartSeal, {
+        opacity: 0,
+        scale: 0.68,
+        y: -26,
+        duration: 0.34,
+        ease: "power2.in"
+      }, 0.38)
+      // 3. Smooth 3D top flap unfold + subtle luxury tilt
+      .to(env3D, {
+        rotationX: 7,
+        rotationY: 0,
+        y: 14,
+        duration: 0.95,
+        ease: "power2.inOut"
+      }, 0.42)
+      .to(envFlap, {
+        rotateX: -178,
+        duration: 1.02,
+        ease: "power3.inOut",
+        onStart: () => {
+          setTimeout(() => {
+            if (envFlap) envFlap.style.zIndex = "1";
+          }, 480);
+        }
+      }, 0.46)
+      // 4. Warm golden light emerges from inside + card rises + particles & petals burst!
+      .call(spawnEnvelopeMagicBurst, [], 0.92)
+      .to(envLight, {
+        opacity: 1,
+        scale: 1.18,
+        duration: 0.95,
+        ease: "power2.out"
+      }, 0.84)
+      .to(ambientGlow, {
+        opacity: 1,
+        scale: 1.35,
+        duration: 0.95,
+        ease: "power2.out"
+      }, 0.84)
+      .to(envCard, {
+        y: -74,
+        scale: 1.03,
+        duration: 0.92,
+        ease: "power3.out"
+      }, 0.92)
+      // 5. Soft warm champagne-rose light transition into existing birthday welcome screen
+      .to(veilEl, {
+        opacity: 0.62,
+        duration: 0.55,
+        ease: "power2.inOut"
+      }, 1.55)
+      .to(introEl, {
+        opacity: 0,
+        scale: 1.04,
+        duration: 0.85,
+        ease: "power2.inOut"
+      }, 1.82);
+  }
+
+  openBtn.addEventListener("click", openCinematicEnvelope);
+  if (heartSeal) heartSeal.addEventListener("click", openCinematicEnvelope);
+})();

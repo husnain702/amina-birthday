@@ -54,6 +54,92 @@
   <audio id="localAudio" preload="none" loop playsinline></audio>
 
   <!-- =========================================================
+       CINEMATIC 3D LUXURY ROMANTIC ENVELOPE ENTRANCE
+       ========================================================= -->
+  <section id="cinematicEnvelopeIntro" class="cinematic-env-intro" role="dialog" aria-modal="true" aria-label="Birthday Envelope Entrance">
+    <div class="cinematic-env-vignette" aria-hidden="true"></div>
+    <canvas id="cinematicEnvCanvas" class="cinematic-env-canvas" aria-hidden="true"></canvas>
+    <div class="cinematic-env-veil" id="cinematicEnvVeil" aria-hidden="true"></div>
+
+    <div class="cinematic-env-content" id="cinematicEnvContent">
+      <h1 class="cinematic-env-heading" id="cinematicEnvHeading">Something Special Is Waiting For You ❤️</h1>
+
+      <!-- Realistic 3D Luxury Envelope with Heart-Shaped Golden Wax Seal -->
+      <div class="lux-env-stage" id="luxEnvStage">
+        <div class="lux-env-ambient-glow" id="luxEnvAmbientGlow" aria-hidden="true"></div>
+
+        <div class="lux-env-3d" id="luxEnv3D">
+          <!-- Warm Golden Light Emerging From Inside -->
+          <div class="lux-env-inner-light" id="luxEnvInnerLight" aria-hidden="true"></div>
+
+          <!-- Back Panel & Champagne Silk Lining -->
+          <div class="lux-env-back">
+            <div class="lux-env-lining"></div>
+          </div>
+
+          <!-- Cream & Champagne Gold Keepsake Card Inside -->
+          <div class="lux-env-card" id="luxEnvCard" aria-hidden="true">
+            <div class="lux-env-card-frame">
+              <span class="lux-env-card-crest">✦</span>
+              <span class="lux-env-card-script">For You, My Love</span>
+              <span class="lux-env-card-heart">♥</span>
+            </div>
+          </div>
+
+          <!-- Realistic Folded Left, Right & Bottom Pocket Flaps -->
+          <div class="lux-env-pocket" aria-hidden="true">
+            <div class="lux-env-fold-left"></div>
+            <div class="lux-env-fold-right"></div>
+            <div class="lux-env-fold-bottom"></div>
+            <div class="lux-env-gold-trim"></div>
+          </div>
+
+          <!-- 3D Unfolding Top Flap -->
+          <div class="lux-env-flap-wrap" id="luxEnvFlap">
+            <div class="lux-env-flap-front"></div>
+            <div class="lux-env-flap-inner"></div>
+          </div>
+
+          <!-- Realistic 3D Heart-Shaped Golden Wax Seal -->
+          <button type="button" class="lux-heart-wax-seal" id="luxHeartSeal" aria-label="Open Envelope">
+            <svg viewBox="0 0 80 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="goldWaxOuter" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fff6d1" />
+                  <stop offset="30%" stop-color="#f0c874" />
+                  <stop offset="68%" stop-color="#c69138" />
+                  <stop offset="100%" stop-color="#7c5115" />
+                </radialGradient>
+                <radialGradient id="goldWaxInner" cx="42%" cy="34%" r="65%">
+                  <stop offset="0%" stop-color="#ffeaa8" />
+                  <stop offset="52%" stop-color="#d7a246" />
+                  <stop offset="100%" stop-color="#8f5f1c" />
+                </radialGradient>
+                <filter id="waxDrop" x="-20%" y="-20%" width="140%" height="145%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#2b0c15" flood-opacity="0.58" />
+                </filter>
+              </defs>
+              <!-- Organic Wax Rim -->
+              <path filter="url(#waxDrop)" d="M40 70 C36 67, 10 49, 7 29 C5 16, 15 6, 27 7 C33 7.5, 37.5 11.5, 40 16.5 C42.5 11.5, 47 7.5, 53 7 C65 6, 75 16, 73 29 C70 49, 44 67, 40 70 Z" fill="url(#goldWaxOuter)" stroke="#fff1be" stroke-width="1.1" />
+              <!-- Recessed Inner Heart Stamp -->
+              <path d="M40 61 C36.8 58.6, 16.5 44.5, 14.5 29.5 C13.2 20.5, 20.5 13.8, 28.6 14.6 C33.5 15.1, 37.6 18.4, 40 22.8 C42.4 18.4, 46.5 15.1, 51.4 14.6 C59.5 13.8, 66.8 20.5, 65.5 29.5 C63.5 44.5, 43.2 58.6, 40 61 Z" fill="url(#goldWaxInner)" stroke="#9e6c22" stroke-width="0.9" />
+              <!-- Specular Metallic Highlight -->
+              <path d="M21 22 C23 17, 29 15.5, 33 17.5" fill="none" stroke="rgba(255,253,238,0.78)" stroke-width="2.1" stroke-linecap="round" />
+              <!-- Raised Embossed Center Heart -->
+              <path d="M40 46.5 C38.5 45.2, 29.5 38.8, 28.8 32.5 C28.3 28.6, 31.4 25.8, 35 26.2 C37.2 26.5, 39 28, 40 29.8 C41 28, 42.8 26.5, 45 26.2 C48.6 25.8, 51.7 28.6, 51.2 32.5 C50.5 38.8, 41.5 45.2, 40 46.5 Z" fill="#fff2c2" opacity="0.92" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="openCinematicEnvBtn" class="cinematic-env-btn">
+        <span class="cinematic-env-btn-sheen" aria-hidden="true"></span>
+        <span>OPEN YOUR SURPRISE ❤️</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
        MAGICAL OPENING SURPRISE (3D PINK ENVELOPE + SATIN RIBBON)
        ========================================================= -->
   <section id="openingOverlay" class="opening-overlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise">
