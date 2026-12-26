@@ -991,14 +991,15 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
 // ==========================================================================
 // LUXURY ROMANTIC ROOM 3D ENGINE (Three.js + GSAP)
-// Clean, 100% natural real-life light switch-on:
+// Cinematic volumetric overhead light beams & gradual illumination:
 //   - Starts in genuine dark night-time room (room-bg-dark.jpg)
-//   - On "Turn On The Lights": Natural radial warm golden bloom from the
-//     chandelier expanding smoothly across the entire room -> 100% crisp
-//     full-bright room-bg.jpg (ZERO weird scanner bars, ZERO fake floating
-//     sprites misaligned over the photo!)
-//   - Live pixel-locked subtle twinkle on the actual fairy lights & candles
-//     in room-bg.jpg + a few tiny falling rose petals & fine golden dust.
+//   - On "Turn On The Lights":
+//       1. Warm golden glow ignites around the crystal chandelier
+//       2. Layered animated volumetric golden light beams visibly descend
+//          from the ceiling with smooth Gaussian feathering & gentle sway
+//       3. Warm light gradually illuminates the entire room to 100% clarity
+//       4. Subtle floating dust particles catch the light inside the beams
+//          + a few tiny falling velvet rose petals
 // ==========================================================================
 (function initLuxuryRomanticRoom3D() {
   const roomOverlay = document.getElementById("darkRoomOverlay");
@@ -1119,6 +1120,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       uTexSize: { value: new THREE.Vector2(756, 1344) },
       uTime: { value: 0.0 },
       uChandelier: { value: 0.0 },
+      uRayLength: { value: 0.0 },
+      uRayIntensity: { value: 0.0 },
       uSpread: { value: 0.0 },
       uFullLight: { value: 0.0 }
     };
@@ -1139,16 +1142,36 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       uniform vec2 uTexSize;
       uniform float uTime;
       uniform float uChandelier;
+      uniform float uRayLength;
+      uniform float uRayIntensity;
       uniform float uSpread;
       uniform float uFullLight;
       varying vec2 vUv;
+
+      // Smooth Gaussian volumetric light shaft descending from an overhead ceiling point
+      float volumetricBeam(vec2 uv, vec2 origin, float targetAngle, float angularWidth, float maxReach, float swaySpeed, float phase) {
+        vec2 d = uv - origin;
+        float dist = length(d);
+        // Only cast downward from the ceiling
+        float downMask = smoothstep(0.02, -0.08, d.y);
+        // Angle measured from straight down (0 = straight down, negative = left, positive = right)
+        float ang = atan(d.x, -d.y);
+        float liveAngle = targetAngle + sin(uTime * swaySpeed + phase) * 0.032;
+        float angDiff = ang - liveAngle;
+        // Soft Gaussian edge feathering — zero hard edges!
+        float cone = exp(-pow(angDiff / angularWidth, 2.0));
+        // Beam visibly descends downward as maxReach animates 0 -> 1
+        float reach = max(0.001, maxReach);
+        float lenFade = smoothstep(reach, reach * 0.14, dist) * smoothstep(0.0, 0.07, dist);
+        // Subtle organic atmospheric shimmer along the shaft
+        float breath = 0.86 + 0.14 * sin(uTime * (swaySpeed * 1.35) + phase + dist * 3.0);
+        return cone * lenFade * downMask * breath;
+      }
 
       void main() {
         float viewAspect = uResolution.x / max(uResolution.y, 1.0);
         float texAspect = uTexSize.x / max(uTexSize.y, 1.0);
 
-        // Clean zero-crop aspect fit: on narrow iPhone, slightly widen fit so
-        // floor roses, candles & red heart ceiling balloons stay clearly visible!
         vec2 uv = vUv - 0.5;
         if (viewAspect < texAspect) {
           float ratio = mix(viewAspect / texAspect, 1.0, 0.35);
@@ -1159,20 +1182,40 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         vec2 clampedUv = clamp(uv + 0.5, 0.001, 0.999);
 
         // 1. Genuine dark night-time room before Turn On The Lights
-        vec3 darkRoom = texture2D(uTexDark, clampedUv).rgb * vec3(0.32, 0.31, 0.38);
+        vec3 darkRoom = texture2D(uTexDark, clampedUv).rgb * vec3(0.30, 0.29, 0.36);
 
         // 2. Crisp, 100% natural full-bright lit room
         vec3 litRoom = clamp(texture2D(uTexLit, clampedUv).rgb * 1.03 + vec3(0.01, 0.008, 0.002), 0.0, 1.0);
 
-        // Natural radial light expansion originating from the chandelier (0.50, 0.80)
-        // — NO horizontal scanner bar, just real overhead light blooming outward!
-        float dChand = length((clampedUv - vec2(0.50, 0.80)) * vec2(0.88, 1.05));
-        float chandCore = smoothstep(0.42, 0.02, dChand) * uChandelier;
-        float spreadRadius = mix(-0.1, 1.55, uSpread);
-        float radialSpread = smoothstep(spreadRadius + 0.35, spreadRadius - 0.25, dChand) * smoothstep(0.0, 0.12, uSpread);
+        // 3. Layered Volumetric Overhead Light Beams Descending From The Ceiling
+        float reach = mix(0.02, 1.18, uRayLength);
+        float b1 = volumetricBeam(clampedUv, vec2(0.50, 1.04), -0.34, 0.16, reach * 0.96, 0.38, 0.2) * 0.72;
+        float b2 = volumetricBeam(clampedUv, vec2(0.50, 1.04), -0.14, 0.15, reach * 1.04, 0.44, 1.4) * 0.88;
+        float b3 = volumetricBeam(clampedUv, vec2(0.50, 1.04),  0.00, 0.19, reach * 1.08, 0.32, 2.5) * 1.00;
+        float b4 = volumetricBeam(clampedUv, vec2(0.50, 1.04),  0.15, 0.15, reach * 1.02, 0.41, 3.7) * 0.86;
+        float b5 = volumetricBeam(clampedUv, vec2(0.50, 1.04),  0.34, 0.16, reach * 0.95, 0.36, 4.9) * 0.72;
 
-        float revealMix = clamp(max(max(chandCore, radialSpread), uFullLight), 0.0, 1.0);
+        // Soft secondary side ceiling spotlights for layered atmospheric depth
+        float sL = volumetricBeam(clampedUv, vec2(0.24, 1.03),  0.12, 0.20, reach * 0.86, 0.30, 0.9) * 0.42;
+        float sR = volumetricBeam(clampedUv, vec2(0.76, 1.03), -0.12, 0.20, reach * 0.86, 0.33, 2.1) * 0.42;
+
+        float totalBeams = clamp((b1 + b2 + b3 + b4 + b5 + sL + sR) * 0.56, 0.0, 1.35) * uRayIntensity;
+
+        // 4. Warm Golden Chandelier Glow & Gradual Natural Illumination Spread
+        float dChand = length((clampedUv - vec2(0.50, 0.80)) * vec2(0.92, 1.12));
+        float chandHalo = smoothstep(0.42, 0.02, dChand) * uChandelier;
+        float spreadRadius = mix(-0.08, 1.58, uSpread);
+        float radialSpread = smoothstep(spreadRadius + 0.34, spreadRadius - 0.24, dChand) * smoothstep(0.0, 0.12, uSpread);
+
+        // Beams themselves naturally illuminate the dark room wherever they pass!
+        float revealMix = clamp(max(max(chandHalo, radialSpread), max(totalBeams * 0.9, uFullLight)), 0.0, 1.0);
         vec3 color = mix(darkRoom, litRoom, revealMix);
+
+        // Add warm volumetric golden light shafts + chandelier radiance glow
+        vec3 warmGold = vec3(1.0, 0.89, 0.62);
+        vec3 warmIvory = vec3(1.0, 0.95, 0.82);
+        color += mix(warmGold, warmIvory, 0.32) * totalBeams * 0.24;
+        color += warmGold * chandHalo * 0.14;
 
         // Pixel-locked subtle live twinkle on actual fairy lights & chandelier bulbs
         float litLuma = dot(litRoom, vec3(0.299, 0.587, 0.114));
@@ -1213,7 +1256,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const visHalfH = Math.tan(THREE.MathUtils.degToRad(21)) * 7.6;
     const visHalfW = visHalfH * aspect;
 
-    // A few delicate small falling rose petals (subtle & classy — zero clutter!)
+    // A few delicate small falling rose petals
     const petalGeom = createCuppedPetalPlane();
     const petalTextures = [
       makeVelvetPetalTexture("#ffd2dc", "#d6284c", "rgba(148, 16, 42, 0.85)"),
@@ -1254,24 +1297,24 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     }
 
-    // Fine warm golden dust motes floating softly in the lit air
-    const dustCount = isMobile ? 24 : 40;
+    // Subtle floating dust particles concentrated inside the upper & central golden light beams
+    const dustCount = isMobile ? 34 : 54;
     const dustPositions = new Float32Array(dustCount * 3);
     const dustPhases = new Float32Array(dustCount);
 
     for (let i = 0; i < dustCount; i++) {
       const i3 = i * 3;
-      dustPositions[i3] = (Math.random() - 0.5) * Math.max(visHalfW * 2.1, 3.6);
-      dustPositions[i3 + 1] = -2.6 + Math.random() * 5.6;
-      dustPositions[i3 + 2] = -1.2 + Math.random() * 2.4;
+      dustPositions[i3] = (Math.random() - 0.5) * Math.max(visHalfW * 1.85, 3.2);
+      dustPositions[i3 + 1] = -1.4 + Math.random() * 4.4;
+      dustPositions[i3 + 2] = -1.0 + Math.random() * 2.2;
       dustPhases[i] = Math.random() * Math.PI * 2;
     }
 
     const dustGeom = new THREE.BufferGeometry();
     dustGeom.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
-    const dustTex = makeGlowTexture("rgba(255,248,220,0.92)", "rgba(255,212,132,0.32)");
+    const dustTex = makeGlowTexture("rgba(255,250,226,0.96)", "rgba(255,216,138,0.42)");
     dustMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.12 : 0.15,
+      size: isMobile ? 0.13 : 0.16,
       map: dustTex,
       transparent: true,
       opacity: 0.0,
@@ -1323,10 +1366,10 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         for (let i = 0; i < dustCount; i++) {
           const i3 = i * 3;
           const ph = dustPhases[i];
-          let y = posAttr.array[i3 + 1] + 0.0016;
-          if (y > 3.0) y = -2.6;
+          let y = posAttr.array[i3 + 1] + 0.0017;
+          if (y > 3.0) y = -1.6;
           posAttr.array[i3 + 1] = y;
-          posAttr.array[i3] += Math.sin(t * 0.4 + ph) * 0.0009;
+          posAttr.array[i3] += Math.sin(t * 0.45 + ph) * 0.0012;
         }
         posAttr.needsUpdate = true;
       }
@@ -1350,12 +1393,17 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const tl = gsap.timeline();
 
     if (roomUniforms && !prefersReducedMotion) {
-      // Natural real-life chandelier switch-on -> smooth radial room illumination -> 100% full bright!
-      tl.to(roomUniforms.uChandelier, { value: 1.0, duration: 0.45, ease: "power2.out" }, 0.0)
-        .to(roomUniforms.uSpread, { value: 1.0, duration: 1.15, ease: "power2.out" }, 0.14)
-        .to(roomUniforms.uFullLight, { value: 1.0, duration: 0.85, ease: "power2.out" }, 0.60)
-        .to(lightRevealFactor, { value: 1.0, duration: 0.9, ease: "power2.out" }, 0.45)
-        .to(dustMat, { opacity: 0.55, duration: 1.0, ease: "power2.out" }, 0.6)
+      // 1. Chandelier warm glow ignites from above
+      tl.to(roomUniforms.uChandelier, { value: 1.0, duration: 0.55, ease: "power2.out" }, 0.0)
+        // 2. Layered warm golden volumetric light beams visibly descend from the ceiling
+        .to(roomUniforms.uRayIntensity, { value: 1.0, duration: 0.9, ease: "power2.out" }, 0.10)
+        .to(roomUniforms.uRayLength, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.12)
+        // 3. Warm light gradually spreads through the room to 100% natural full brightness
+        .to(roomUniforms.uSpread, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.24)
+        .to(roomUniforms.uFullLight, { value: 1.0, duration: 0.95, ease: "power2.out" }, 0.72)
+        // 4. Floating dust particles visibly catch the overhead light beams + delicate petals
+        .to(lightRevealFactor, { value: 1.0, duration: 0.95, ease: "power2.out" }, 0.45)
+        .to(dustMat, { opacity: 0.72, duration: 1.15, ease: "power2.out" }, 0.50)
         .to(petalMats, { opacity: 0.85, duration: 1.0, stagger: 0.1, ease: "power2.out" }, 0.65);
     }
 
@@ -1364,7 +1412,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         enterBtn,
         { opacity: 0, y: 16, scale: 0.94 },
         { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
-        1.55
+        1.65
       );
     }
   }
