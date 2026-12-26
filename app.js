@@ -513,11 +513,200 @@
     }, 1500);
   });
 
+  // === CINEMATIC ROMANTIC ROOM ATMOSPHERE (DUST MOTES, PETALS & SUBTLE DEPTH) ===
+  const roomAtmosphereCanvas = document.getElementById("roomAtmosphereCanvas");
+  let roomAtmoRaf = null;
+  let roomAtmoRunning = false;
+  let roomTargetPx = 0;
+  let roomTargetPy = 0;
+  let roomCurrPx = 0;
+  let roomCurrPy = 0;
+
+  function stopRomanticRoomAtmosphere() {
+    roomAtmoRunning = false;
+    if (roomAtmoRaf) {
+      cancelAnimationFrame(roomAtmoRaf);
+      roomAtmoRaf = null;
+    }
+  }
+
+  function startRomanticRoomAtmosphere() {
+    if (!roomAtmosphereCanvas || !darkRoomOverlay || roomAtmoRunning) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rCtx = roomAtmosphereCanvas.getContext("2d");
+    if (!rCtx) return;
+
+    roomAtmoRunning = true;
+    let rw = window.innerWidth;
+    let rh = window.innerHeight;
+    const isMobileRoom = rw <= 768;
+
+    function resizeRoomCanvas() {
+      rw = window.innerWidth;
+      rh = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      roomAtmosphereCanvas.width = Math.round(rw * dpr);
+      roomAtmosphereCanvas.height = Math.round(rh * dpr);
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeRoomCanvas();
+
+    const dustCount = isMobileRoom ? 34 : 52;
+    const petalCount = isMobileRoom ? 9 : 13;
+
+    const dustMotes = Array.from({ length: dustCount }, () => ({
+      x: Math.random() * rw,
+      y: Math.random() * rh,
+      r: 0.75 + Math.random() * 1.9,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: -0.14 - Math.random() * 0.28,
+      phase: Math.random() * Math.PI * 2,
+      twinkleSpeed: 0.012 + Math.random() * 0.02,
+      baseAlpha: 0.22 + Math.random() * 0.52,
+      warmPink: Math.random() < 0.28
+    }));
+
+    const roomPetals = Array.from({ length: petalCount }, (_, idx) => ({
+      x: Math.random() * rw,
+      y: -20 - Math.random() * rh * 0.95 - idx * 14,
+      size: 6 + Math.random() * 5.5,
+      vy: 0.42 + Math.random() * 0.48,
+      vx: (Math.random() - 0.5) * 0.35,
+      swayAmp: 0.35 + Math.random() * 0.55,
+      swaySpeed: 0.014 + Math.random() * 0.016,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.022,
+      tilt: Math.random() * Math.PI * 2,
+      tiltSpeed: 0.018 + Math.random() * 0.022,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.46 + Math.random() * 0.36,
+      hueShift: Math.random() < 0.4
+    }));
+
+    let frameTick = 0;
+
+    function drawRosePetal(p) {
+      rCtx.save();
+      rCtx.translate(p.x, p.y);
+      rCtx.rotate(p.rot);
+      const scaleY = 0.48 + Math.abs(Math.cos(p.tilt)) * 0.52;
+      rCtx.scale(1, scaleY);
+
+      const s = p.size;
+      const grad = rCtx.createRadialGradient(-s * 0.2, -s * 0.2, s * 0.1, 0, 0, s * 1.15);
+      if (p.hueShift) {
+        grad.addColorStop(0, `rgba(255, 198, 212, ${p.alpha})`);
+        grad.addColorStop(0.55, `rgba(224, 92, 128, ${p.alpha * 0.92})`);
+        grad.addColorStop(1, `rgba(148, 28, 62, ${p.alpha * 0.72})`);
+      } else {
+        grad.addColorStop(0, `rgba(255, 168, 186, ${p.alpha})`);
+        grad.addColorStop(0.52, `rgba(196, 38, 72, ${p.alpha * 0.94})`);
+        grad.addColorStop(1, `rgba(116, 14, 38, ${p.alpha * 0.76})`);
+      }
+
+      rCtx.fillStyle = grad;
+      rCtx.beginPath();
+      rCtx.moveTo(0, -s * 0.85);
+      rCtx.bezierCurveTo(s * 0.92, -s * 0.75, s * 1.05, s * 0.45, 0, s * 0.95);
+      rCtx.bezierCurveTo(-s * 1.05, s * 0.45, -s * 0.92, -s * 0.75, 0, -s * 0.85);
+      rCtx.closePath();
+      rCtx.fill();
+      rCtx.restore();
+    }
+
+    function stepRoomAtmosphere() {
+      if (!roomAtmoRunning || !darkRoomOverlay || darkRoomOverlay.classList.contains("dismissed")) {
+        stopRomanticRoomAtmosphere();
+        return;
+      }
+
+      frameTick += 1;
+      rCtx.clearRect(0, 0, rw, rh);
+
+      // Gentle breathing depth parallax + smooth pointer lerp
+      const driftX = Math.sin(frameTick * 0.008) * 3.5;
+      const driftY = Math.cos(frameTick * 0.006) * 2.5;
+      roomCurrPx += ((roomTargetPx + driftX) - roomCurrPx) * 0.05;
+      roomCurrPy += ((roomTargetPy + driftY) - roomCurrPy) * 0.05;
+      darkRoomOverlay.style.setProperty("--room-px", `${roomCurrPx.toFixed(2)}px`);
+      darkRoomOverlay.style.setProperty("--room-py", `${roomCurrPy.toFixed(2)}px`);
+
+      // 1. Floating golden dust particles catching overhead spotlight beams
+      for (let i = 0; i < dustMotes.length; i++) {
+        const m = dustMotes[i];
+        m.phase += m.twinkleSpeed;
+        m.x += m.vx + Math.sin(m.phase * 0.7) * 0.16;
+        m.y += m.vy;
+
+        if (m.y < -10) { m.y = rh + 10; m.x = Math.random() * rw; }
+        if (m.x < -10) m.x = rw + 10;
+        if (m.x > rw + 10) m.x = -10;
+
+        // Brighter when drifting inside upper/central golden spotlight cone
+        const centerDist = Math.abs((m.x / rw) - 0.5);
+        const heightFactor = Math.max(0.25, 1 - (m.y / rh) * 0.62);
+        const beamBoost = Math.max(0.35, 1.18 - centerDist * 1.3) * heightFactor;
+        const twinkle = 0.55 + 0.45 * Math.sin(m.phase);
+        const alpha = Math.min(0.95, m.baseAlpha * twinkle * beamBoost);
+
+        rCtx.beginPath();
+        rCtx.arc(m.x, m.y, m.r * 2.4, 0, Math.PI * 2);
+        rCtx.fillStyle = m.warmPink
+          ? `rgba(255, 206, 220, ${alpha * 0.24})`
+          : `rgba(255, 226, 166, ${alpha * 0.28})`;
+        rCtx.fill();
+
+        rCtx.beginPath();
+        rCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        rCtx.fillStyle = m.warmPink
+          ? `rgba(255, 236, 242, ${alpha})`
+          : `rgba(255, 247, 224, ${alpha})`;
+        rCtx.fill();
+      }
+
+      // 2. Delicate slowly falling rose petals
+      for (let i = 0; i < roomPetals.length; i++) {
+        const p = roomPetals[i];
+        p.phase += p.swaySpeed;
+        p.rot += p.rotSpeed;
+        p.tilt += p.tiltSpeed;
+        p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
+        p.y += p.vy;
+
+        if (p.y > rh + 24) {
+          p.y = -18 - Math.random() * 40;
+          p.x = Math.random() * rw;
+        }
+        if (p.x < -24) p.x = rw + 20;
+        if (p.x > rw + 24) p.x = -20;
+
+        drawRosePetal(p);
+      }
+
+      roomAtmoRaf = requestAnimationFrame(stepRoomAtmosphere);
+    }
+
+    window.addEventListener("resize", resizeRoomCanvas, { passive: true });
+    roomAtmoRaf = requestAnimationFrame(stepRoomAtmosphere);
+  }
+
+  if (darkRoomOverlay) {
+    darkRoomOverlay.addEventListener("pointermove", (e) => {
+      if (!darkRoomOverlay.classList.contains("lights-on")) return;
+      const nx = (e.clientX / Math.max(window.innerWidth, 1)) - 0.5;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1)) - 0.5;
+      roomTargetPx = nx * 16;
+      roomTargetPy = ny * 10;
+    }, { passive: true });
+  }
+
   // Dark Room "Turn On The Lights" -> Golden hanging lights from top + teddy bears + Next button
   if (turnOnLightsBtn && darkRoomOverlay) {
     turnOnLightsBtn.addEventListener("click", () => {
       turnOnLightsBtn.classList.add("hidden");
       darkRoomOverlay.classList.add("lights-on");
+      startRomanticRoomAtmosphere();
       if (darkRoomTitle) darkRoomTitle.textContent = "Happy Birthday, Meri Jaan Amina ❤️";
       launchConfetti(vw / 2, vh * 0.42, 85);
       burstBalloons(8);
@@ -604,6 +793,7 @@
 
   if (enterCakeBtn && darkRoomOverlay) {
     enterCakeBtn.addEventListener("click", () => {
+      stopRomanticRoomAtmosphere();
       darkRoomOverlay.classList.add("dismissed");
       darkRoomOverlay.classList.remove("active");
 

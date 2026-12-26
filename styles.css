@@ -8029,3 +8029,322 @@ body.world-3d-active .main-experience {
 .sr-next-btn {
   min-width: 170px;
 }
+
+
+/* === CINEMATIC REALISTIC ROMANTIC ROOM UPGRADE (SCOPED TO #darkRoomOverlay) === */
+#darkRoomOverlay {
+  --room-px: 0px;
+  --room-py: 0px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 24%, #1f0d16 0%, #0d0509 58%, #040103 100%);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#darkRoomOverlay.dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+/* Existing Room Photo: Gradual Realistic Illumination + Subtle Depth Parallax */
+#darkRoomOverlay .room-photo-bg {
+  inset: -14px;
+  filter: brightness(0.14) contrast(1.06) saturate(0.72);
+  transform: translate3d(calc(var(--room-px) * -0.45), calc(var(--room-py) * -0.45), 0) scale(1.055);
+  transition: filter 2.1s cubic-bezier(0.22, 1, 0.36, 1), transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, filter;
+}
+
+#darkRoomOverlay.lights-on .room-photo-bg {
+  filter: brightness(0.92) contrast(1.05) saturate(1.1) sepia(0.08);
+  transform: translate3d(calc(var(--room-px) * -0.45), calc(var(--room-py) * -0.45), 0) scale(1.015);
+}
+
+/* Dark Veil Gradually Lifts With Warm Candlelight Falloff */
+#darkRoomOverlay .room-dark-veil {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 34%,
+    rgba(22, 8, 15, 0.62) 0%,
+    rgba(10, 3, 7, 0.88) 58%,
+    rgba(4, 1, 3, 0.96) 100%
+  );
+  transition: opacity 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#darkRoomOverlay.lights-on .room-dark-veil {
+  opacity: 0.14;
+}
+
+/* Soft Pink & Champagne-Gold Ambient Lighting Wash */
+#darkRoomOverlay .room-ambient-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 224, 160, 0.42) 0%, rgba(246, 200, 128, 0.16) 48%, transparent 78%),
+    radial-gradient(ellipse 72% 58% at 22% 54%, rgba(255, 166, 196, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 58% at 78% 58%, rgba(245, 204, 146, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 95% 42% at 50% 100%, rgba(168, 62, 96, 0.22) 0%, transparent 75%);
+  mix-blend-mode: screen;
+  transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+#darkRoomOverlay.lights-on .room-ambient-wash {
+  opacity: 1;
+}
+
+/* Realistic Soft Shadows & Cinematic Depth Vignette */
+#darkRoomOverlay .room-depth-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.88;
+  background:
+    radial-gradient(ellipse 74% 64% at 50% 42%, transparent 40%, rgba(24, 7, 14, 0.42) 78%, rgba(12, 3, 7, 0.72) 100%),
+    linear-gradient(180deg, rgba(16, 6, 10, 0.42) 0%, transparent 18%, transparent 78%, rgba(18, 5, 10, 0.56) 100%);
+  transition: opacity 2s ease 0.2s;
+}
+
+#darkRoomOverlay.lights-on .room-depth-vignette {
+  opacity: 0.76;
+}
+
+/* Subtle Background Fairy-Light Bokeh (Out-of-Focus Warm Depth) */
+#darkRoomOverlay .room-bg-fairy-bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(calc(var(--room-px) * -0.7), calc(var(--room-py) * -0.7), 0);
+  transition: opacity 2.2s ease 0.45s;
+}
+
+#darkRoomOverlay.lights-on .room-bg-fairy-bokeh {
+  opacity: 1;
+}
+
+#darkRoomOverlay .bg-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 214, 0.88) 0%, rgba(255, 212, 144, 0.42) 45%, rgba(255, 182, 200, 0) 75%);
+  filter: blur(2.5px);
+  animation: roomBokehTwinkle 4.4s ease-in-out infinite alternate;
+}
+
+#darkRoomOverlay .bg-bokeh.b1  { top: 14%; left: 10%; width: 14px; height: 14px; animation-delay: 0.1s; }
+#darkRoomOverlay .bg-bokeh.b2  { top: 18%; left: 24%; width: 10px; height: 10px; animation-delay: 0.9s; }
+#darkRoomOverlay .bg-bokeh.b3  { top: 12%; left: 39%; width: 16px; height: 16px; animation-delay: 1.5s; }
+#darkRoomOverlay .bg-bokeh.b4  { top: 16%; left: 61%; width: 12px; height: 12px; animation-delay: 0.4s; }
+#darkRoomOverlay .bg-bokeh.b5  { top: 13%; left: 76%; width: 15px; height: 15px; animation-delay: 1.8s; }
+#darkRoomOverlay .bg-bokeh.b6  { top: 19%; left: 89%; width: 11px; height: 11px; animation-delay: 0.7s; }
+#darkRoomOverlay .bg-bokeh.b7  { top: 34%; left: 15%; width: 18px; height: 18px; opacity: 0.55; animation-delay: 2.1s; }
+#darkRoomOverlay .bg-bokeh.b8  { top: 38%; left: 84%; width: 16px; height: 16px; opacity: 0.55; animation-delay: 1.2s; }
+#darkRoomOverlay .bg-bokeh.b9  { top: 54%; left: 8%;  width: 12px; height: 12px; opacity: 0.48; animation-delay: 0.3s; }
+#darkRoomOverlay .bg-bokeh.b10 { top: 56%; left: 91%; width: 13px; height: 13px; opacity: 0.48; animation-delay: 1.6s; }
+#darkRoomOverlay .bg-bokeh.b11 { top: 26%; left: 48%; width: 9px;  height: 9px;  opacity: 0.5;  animation-delay: 2.4s; }
+#darkRoomOverlay .bg-bokeh.b12 { top: 28%; left: 68%; width: 11px; height: 11px; opacity: 0.52; animation-delay: 0.6s; }
+
+@keyframes roomBokehTwinkle {
+  0%   { opacity: 0.28; transform: scale(0.86); }
+  50%  { opacity: 0.85; transform: scale(1.12); }
+  100% { opacity: 0.42; transform: scale(0.95); }
+}
+
+/* Warm Golden Recessed Ceiling Spotlights + Conical Light Beams */
+#darkRoomOverlay .room-ceiling-spots {
+  position: absolute;
+  top: 0;
+  left: -4%;
+  right: -4%;
+  height: 84vh;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  transform: translate3d(calc(var(--room-px) * -0.85), 0, 0);
+}
+
+#darkRoomOverlay .ceiling-spot {
+  position: relative;
+  width: 18%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#darkRoomOverlay .spot-bulb {
+  position: relative;
+  top: -2px;
+  width: 34px;
+  height: 10px;
+  border-radius: 0 0 18px 18px;
+  background: radial-gradient(ellipse at 50% 10%, rgba(255, 250, 232, 0.22) 0%, rgba(255, 210, 140, 0.08) 70%, transparent 100%);
+  opacity: 0.25;
+  transform: scale(0.85);
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.4s ease;
+}
+
+#darkRoomOverlay.lights-on .spot-bulb {
+  opacity: 1;
+  transform: scale(1);
+  background: radial-gradient(ellipse at 50% 15%, #ffffff 0%, #fff2cc 46%, rgba(255, 210, 132, 0.45) 85%, transparent 100%);
+  box-shadow:
+    0 2px 14px 4px rgba(255, 240, 200, 0.88),
+    0 6px 34px 12px rgba(255, 204, 128, 0.56),
+    0 12px 64px 18px rgba(255, 178, 198, 0.24);
+}
+
+#darkRoomOverlay .spot-beam {
+  position: absolute;
+  top: 2px;
+  width: clamp(150px, 34vw, 360px);
+  height: 78vh;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 216, 0.34) 0%,
+    rgba(255, 222, 158, 0.16) 28%,
+    rgba(255, 192, 186, 0.06) 64%,
+    rgba(255, 192, 186, 0) 100%
+  );
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: scaleY(0.18) scaleX(0.7);
+  transition: opacity 1.85s cubic-bezier(0.22, 1, 0.36, 1), transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#darkRoomOverlay.lights-on .spot-beam {
+  opacity: 1;
+  transform: scaleY(1) scaleX(1);
+  animation: spotBeamBreathe 6.5s ease-in-out infinite alternate;
+}
+
+#darkRoomOverlay .spot-1 .spot-bulb, #darkRoomOverlay .spot-1 .spot-beam { transition-delay: 0.06s; }
+#darkRoomOverlay .spot-2 .spot-bulb, #darkRoomOverlay .spot-2 .spot-beam { transition-delay: 0.18s; }
+#darkRoomOverlay .spot-3 .spot-bulb, #darkRoomOverlay .spot-3 .spot-beam { transition-delay: 0.02s; }
+#darkRoomOverlay .spot-4 .spot-bulb, #darkRoomOverlay .spot-4 .spot-beam { transition-delay: 0.22s; }
+#darkRoomOverlay .spot-5 .spot-bulb, #darkRoomOverlay .spot-5 .spot-beam { transition-delay: 0.12s; }
+
+#darkRoomOverlay.lights-on .spot-1 .spot-beam { transform: rotate(-9deg); animation-delay: 0.2s; }
+#darkRoomOverlay.lights-on .spot-2 .spot-beam { transform: rotate(-4deg); animation-delay: 1.1s; }
+#darkRoomOverlay.lights-on .spot-3 .spot-beam { transform: rotate(0deg);  animation-delay: 0s;   opacity: 1; }
+#darkRoomOverlay.lights-on .spot-4 .spot-beam { transform: rotate(4deg);  animation-delay: 1.7s; }
+#darkRoomOverlay.lights-on .spot-5 .spot-beam { transform: rotate(9deg);  animation-delay: 0.8s; }
+
+@keyframes spotBeamBreathe {
+  0%   { opacity: 0.78; }
+  100% { opacity: 1; }
+}
+
+/* Refine Existing Light Rays To Blend Organically With Ceiling Spotlights */
+#darkRoomOverlay .room-light-rays {
+  z-index: 2;
+  mix-blend-mode: screen;
+  transform: translate3d(calc(var(--room-px) * -0.9), 0, 0);
+  transition: opacity 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+#darkRoomOverlay .light-ray {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 214, 0.34) 0%,
+    rgba(255, 218, 152, 0.14) 44%,
+    rgba(255, 184, 200, 0.04) 76%,
+    rgba(255, 184, 200, 0) 100%
+  );
+  filter: blur(16px);
+}
+
+/* Subtle Warm Fairy-Light Strings Enhancement */
+#darkRoomOverlay .room-hanging-strings {
+  z-index: 3;
+  transform: translate3d(calc(var(--room-px) * -0.55), 0, 0);
+}
+
+#darkRoomOverlay.lights-on .light-string i {
+  box-shadow:
+    0 0 8px 2px rgba(255, 246, 212, 0.92),
+    0 0 18px 5px rgba(255, 206, 134, 0.62),
+    0 0 28px 8px rgba(255, 178, 198, 0.25);
+}
+
+/* Canvas2D Atmosphere (Dust Particles Catching Light + Delicate Falling Rose Petals) */
+#darkRoomOverlay .room-atmosphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease 0.4s;
+}
+
+#darkRoomOverlay.lights-on .room-atmosphere-canvas {
+  opacity: 1;
+}
+
+/* Preserve Existing Teddy Bears & Give Them Realistic Warm Overhead Lighting + Depth */
+#darkRoomOverlay .room-top-teddy {
+  z-index: 5;
+  transform: translate3d(calc(var(--room-px) * 0.6), calc(var(--room-py) * 0.4), 0);
+  transition: opacity 1.8s ease 0.25s, filter 1.9s ease 0.25s;
+}
+
+#darkRoomOverlay.lights-on .room-top-teddy {
+  opacity: 0.96;
+  filter: brightness(1.03) saturate(1.05) drop-shadow(0 10px 18px rgba(26, 7, 13, 0.52)) drop-shadow(0 -2px 10px rgba(255, 224, 165, 0.34));
+}
+
+#darkRoomOverlay .room-decor {
+  z-index: 5;
+  transform: translate3d(calc(var(--room-px) * 1.15), calc(var(--room-py) * 0.75), 0);
+  transition: opacity 1.8s ease 0.28s, filter 1.9s ease 0.28s;
+}
+
+#darkRoomOverlay.lights-on .room-decor {
+  filter: brightness(1.03) saturate(1.06) drop-shadow(0 16px 26px rgba(20, 5, 10, 0.58)) drop-shadow(0 -3px 14px rgba(255, 224, 165, 0.32));
+}
+
+/* Keep Centre Greeting Frame Crisp & Warmly Illuminated Above Atmosphere Layer */
+#darkRoomOverlay .dark-room-inner {
+  z-index: 6;
+}
+
+#darkRoomOverlay.lights-on .dark-room-inner {
+  box-shadow:
+    0 20px 56px rgba(22, 5, 12, 0.42),
+    0 0 42px rgba(255, 214, 148, 0.22),
+    inset 0 1px 0 rgba(255, 244, 216, 0.42);
+}
+
+@media (max-width: 640px) {
+  #darkRoomOverlay .spot-1,
+  #darkRoomOverlay .spot-5 {
+    display: none;
+  }
+  #darkRoomOverlay .ceiling-spot {
+    width: 30%;
+  }
+  #darkRoomOverlay .spot-beam {
+    width: 56vw;
+    filter: blur(11px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #darkRoomOverlay .bg-bokeh,
+  #darkRoomOverlay .spot-beam,
+  #darkRoomOverlay .light-ray {
+    animation: none !important;
+  }
+}
