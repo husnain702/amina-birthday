@@ -1165,24 +1165,46 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         return shape * tipFade * sourceFade * downMask * haze;
       }
 
-      // Warm golden-yellow vertical hanging light curtain along a side wall with gentle downward flow
+      // Delicate vertical warm fairy-light string strands hanging down from the ceiling along a side edge
       float sideWallLightCurtain(vec2 p, float xStart, float xEnd, float reveal, float t) {
-        // Horizontal mask confined to the side wall (strict GLSL ES ascending smoothstep edges)
-        float wallX = smoothstep(xStart - 0.03, xStart + 0.03, p.x) * (1.0 - smoothstep(xEnd - 0.03, xEnd + 0.03, p.x));
-        // Vertical span extending from upper wall down towards floor, revealing top-to-bottom
-        float bottomEdge = mix(0.88, 0.12, reveal);
-        float wallY = (1.0 - smoothstep(0.82, 0.95, p.y)) * smoothstep(bottomEdge - 0.08, bottomEdge + 0.08, p.y);
+        if (p.x < xStart - 0.04 || p.x > xEnd + 0.04) return 0.0;
+        float accum = 0.0;
+        // 5 fine, staggered vertical fairy-light strands hanging from the ceiling
+        for (int i = 0; i < 5; i++) {
+          float fi = float(i);
+          float frac = (fi + 0.5) / 5.0;
+          float sx = mix(xStart, xEnd, frac);
+          // Gentle romantic sway near the bottom of each hanging strand
+          float drop = max(0.0, 0.98 - p.y);
+          float sway = sin(t * 0.85 + fi * 1.7 + p.y * 3.2) * 0.0028 * drop;
+          float dx = abs(p.x - (sx + sway));
 
-        // Multiple fine vertical hanging light strands
-        float localX = (p.x - xStart) / max(xEnd - xStart, 0.001);
-        float strandWave = pow(max(0.0001, 0.5 + 0.5 * cos(localX * 3.14159 * 10.0)), 4.0);
+          // Staggered natural curtain lengths (shorter toward center, longer near outer edge)
+          float outerBias = (xStart < 0.5) ? (1.0 - frac) : frac;
+          float strandLen = mix(0.46, 0.74, outerBias) + 0.06 * sin(fi * 2.3);
+          float targetBottom = 0.98 - strandLen;
+          float curBottom = mix(0.97, targetBottom, reveal);
 
-        // Soft glowing fairy-light beads along each vertical strand with gentle downward flowing shimmer
-        float beads = pow(max(0.0001, 0.5 + 0.5 * sin(p.y * 58.0 + localX * 7.0)), 6.0);
-        float downwardFlow = 0.55 + 0.45 * sin(p.y * 12.0 + t * 2.1 + localX * 4.0);
-        float softSheetGlow = 0.32 + 0.68 * strandWave * (0.45 + 0.55 * downwardFlow);
+          float yMask = smoothstep(curBottom - 0.02, curBottom + 0.03, p.y) * (1.0 - smoothstep(0.96, 1.00, p.y));
 
-        return wallX * wallY * (softSheetGlow * 0.45 + strandWave * beads * downwardFlow * 1.15);
+          // Whisper-thin vertical golden filament wire
+          float wire = exp(-pow(dx / 0.0022, 2.0)) * 0.14;
+
+          // Delicate glowing fairy-light bulbs spaced vertically along each strand
+          float spacing = 0.062;
+          float cellY = mod(p.y + fi * 0.019, spacing) - spacing * 0.5;
+          float bulbDist = length(vec2(dx * 1.35, cellY));
+          float bulbCore = exp(-pow(bulbDist / 0.0046, 2.0));
+          float bulbHalo = exp(-pow(bulbDist / 0.0155, 2.0)) * 0.34;
+
+          // Soft romantic twinkle + gentle downward shimmer
+          float bulbId = floor((p.y + fi * 0.019) / spacing);
+          float twinkle = 0.72 + 0.28 * sin(t * 2.4 + bulbId * 1.9 + fi * 2.7);
+          float gentleFlow = 0.82 + 0.18 * sin(p.y * 10.0 + t * 1.4 + fi * 1.3);
+
+          accum += yMask * (wire + (bulbCore * 1.25 + bulbHalo) * twinkle * gentleFlow);
+        }
+        return accum;
       }
 
       void main() {
@@ -1203,7 +1225,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float baseLuma = dot(baseRoom, vec3(0.299, 0.587, 0.114));
 
         // 1. INITIAL DIM ATMOSPHERE (before Turn On The Lights)
-        vec3 dimState = baseRoom * vec3(0.16, 0.15, 0.21);
+        vec3 dimState = baseRoom * vec3(0.10, 0.095, 0.14);
 
         // 2. COLOR PALETTE (Warm Gold + Luxury Soft Yellow, Blue, Red, Pink)
         vec3 colGold   = vec3(1.00, 0.86, 0.52);
@@ -1266,8 +1288,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         // Physically illuminate the dim room surfaces with warm golden + colored spotlight diffuse light
         vec3 diffuseLight =
-          vec3(0.16, 0.15, 0.21) +
-          vec3(1.38, 1.27, 1.11) * uRoomLift +
+          vec3(0.10, 0.095, 0.14) +
+          vec3(1.16, 1.07, 0.93) * uRoomLift +
           colGold * chandGlow * 0.62 +
           colGold * signLift * 0.08 +
           goldLightField * (0.48 * signBeamSoften) +
@@ -1277,10 +1299,10 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         // Warm golden-yellow vertical hanging light curtains along BOTH left & right side walls
         // (Strictly warm golden-yellow — no blue, red or multicolored side-wall wash!)
-        float leftCurtain  = sideWallLightCurtain(p, 0.03, 0.23, uSideCurtain, uTime);
-        float rightCurtain = sideWallLightCurtain(p, 0.77, 0.97, uSideCurtain, uTime);
+        float leftCurtain  = sideWallLightCurtain(p, 0.035, 0.215, uSideCurtain, uTime);
+        float rightCurtain = sideWallLightCurtain(p, 0.785, 0.965, uSideCurtain, uTime);
         float bothCurtains = (leftCurtain + rightCurtain) * smoothstep(0.0, 0.15, uSideCurtain);
-        vec3 warmCurtainColor = mix(vec3(1.00, 0.86, 0.48), vec3(1.00, 0.95, 0.76), 0.35);
+        vec3 warmCurtainColor = mix(vec3(1.00, 0.88, 0.56), vec3(1.00, 0.97, 0.84), clamp(bothCurtains * 0.55, 0.0, 1.0));
 
         // 5. COMPOSE FINAL CINEMATIC FRAME:
         //    Illuminated room + clearly visible downward ceiling beams + warm golden side-wall light curtains
@@ -1289,7 +1311,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         color += colorLightField * (0.24 * signBeamSoften); // Ceiling spotlight shafts, softened over sign
         color += colGold * chandGlow * 0.22;                // Radiant chandelier glow
         color += floorBounce;                               // Subtle light reflections on marble floor
-        color += warmCurtainColor * bothCurtains * 0.42;    // Warm golden-yellow hanging light curtains on both side walls
+        color += warmCurtainColor * bothCurtains * 0.78;    // Delicate warm fairy-light strands hanging from ceiling on both sides
 
         // Subtle live sparkle on chandelier crystals (softened over "Happy Birthday Amina" so text stays sharp)
         float brightEdge = smoothstep(0.56, 0.90, baseLuma);
