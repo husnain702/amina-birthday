@@ -1651,7 +1651,7 @@
     };
 
     const updateVoiceProgress = () => {
-      const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.91;
+      const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.47;
       const cur = husbandAudio.currentTime || 0;
       const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
       if (voiceProgressFill) voiceProgressFill.style.width = `${pct}%`;
@@ -1695,7 +1695,7 @@
       const seekAtClientX = (clientX) => {
         const rect = voiceProgressTrack.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(rect.width, 1)));
-        const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.91;
+        const dur = isFinite(husbandAudio.duration) && husbandAudio.duration > 0 ? husbandAudio.duration : 14.47;
         husbandAudio.currentTime = ratio * dur;
         updateVoiceProgress();
       };
