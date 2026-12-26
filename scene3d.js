@@ -1115,11 +1115,32 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       uBeamReach: { value: 0.0 },     // 0 -> 1: beams visibly travel downwards toward the floor!
       uBeamPower: { value: 0.0 },     // Volumetric beam visibility
       uRoomLift: { value: 0.0 },      // Gradual warm illumination of flowers, balloons & room
-      uColorPower: { value: 0.0 }     // Colored spotlights (yellow, blue, red, pink) & moving spot
+      uColorPower: { value: 0.0 },    // Colored spotlights (yellow, blue, red, pink) & moving spot
+      uSideCurtain: { value: 0.0 }    // Warm golden-yellow hanging light curtains on both side walls
     };
 
     const roomVertexShader = `
       varying vec2 vUv;
+      // Warm golden-yellow vertical hanging light curtain along a side wall with gentle downward flow
+      float sideWallLightCurtain(vec2 p, float xStart, float xEnd, float reveal, float t) {
+        // Horizontal mask confined to the side wall
+        float wallX = smoothstep(xStart - 0.04, xStart + 0.03, p.x) * smoothstep(xEnd + 0.04, xEnd - 0.03, p.x);
+        // Vertical span extending from upper wall (0.88) down towards floor (0.14), revealing top-to-bottom
+        float bottomEdge = mix(0.86, 0.14, reveal);
+        float wallY = smoothstep(0.92, 0.80, p.y) * smoothstep(bottomEdge - 0.08, bottomEdge + 0.08, p.y);
+
+        // Multiple fine vertical hanging light strands
+        float localX = (p.x - xStart) / max(xEnd - xStart, 0.001);
+        float strandWave = pow(0.5 + 0.5 * cos(localX * 3.14159 * 10.0), 4.0);
+
+        // Soft glowing fairy-light beads along each vertical strand with gentle downward flowing shimmer
+        float beads = pow(0.5 + 0.5 * sin(p.y * 58.0 + localX * 7.0), 6.0);
+        float downwardFlow = 0.55 + 0.45 * sin(p.y * 12.0 + t * 2.1 + localX * 4.0);
+        float softSheetGlow = 0.32 + 0.68 * strandWave * (0.45 + 0.55 * downwardFlow);
+
+        return wallX * wallY * (softSheetGlow * 0.45 + strandWave * beads * downwardFlow * 1.15);
+      }
+
       void main() {
         vUv = uv;
         gl_Position = vec4(position.xy, 0.999, 1.0);
@@ -1137,6 +1158,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       uniform float uBeamPower;
       uniform float uRoomLift;
       uniform float uColorPower;
+      uniform float uSideCurtain;
       varying vec2 vUv;
 
       // Realistic downward volumetric spotlight beam reaching from ceiling towards the floor
@@ -1181,7 +1203,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         float baseLuma = dot(baseRoom, vec3(0.299, 0.587, 0.114));
 
         // 1. INITIAL DIM ATMOSPHERE (before Turn On The Lights)
-        vec3 dimState = baseRoom * vec3(0.42, 0.41, 0.49);
+        vec3 dimState = baseRoom * vec3(0.28, 0.27, 0.34);
 
         // 2. COLOR PALETTE (Warm Gold + Luxury Soft Yellow, Blue, Red, Pink)
         vec3 colGold   = vec3(1.00, 0.86, 0.52);
@@ -1242,8 +1264,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         // Physically illuminate the dim room surfaces with warm golden + colored spotlight diffuse light
         vec3 diffuseLight =
-          vec3(0.42, 0.41, 0.49) +
-          vec3(1.12, 1.01, 0.84) * uRoomLift +
+          vec3(0.28, 0.27, 0.34) +
+          vec3(1.26, 1.15, 0.98) * uRoomLift +
           colGold * chandGlow * 0.62 +
           colGold * signLift * 0.32 +
           goldLightField * 0.48 +
@@ -1251,21 +1273,21 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
         vec3 litSurface = baseRoom * diffuseLight;
 
-        // Subtle blue & pink ambient lighting around left/right walls & floral arch
-        float leftWall  = smoothstep(0.42, 0.02, p.x) * smoothstep(0.15, 0.75, p.y);
-        float rightWall = smoothstep(0.58, 0.98, p.x) * smoothstep(0.15, 0.75, p.y);
-        vec3 wallWash =
-          mix(colBlue, colPink, phA) * leftWall * 0.10 +
-          mix(colPink, colBlue, phB) * rightWall * 0.10;
+        // Warm golden-yellow vertical hanging light curtains along BOTH left & right side walls
+        // (Strictly warm golden-yellow — no blue, red or multicolored side-wall wash!)
+        float leftCurtain  = sideWallLightCurtain(p, 0.01, 0.21, uSideCurtain, uTime);
+        float rightCurtain = sideWallLightCurtain(p, 0.79, 0.99, uSideCurtain, uTime);
+        float bothCurtains = (leftCurtain + rightCurtain) * smoothstep(0.0, 0.15, uSideCurtain);
+        vec3 warmCurtainColor = mix(vec3(1.00, 0.86, 0.48), vec3(1.00, 0.95, 0.76), 0.35);
 
         // 5. COMPOSE FINAL CINEMATIC FRAME:
-        //    Illuminated room + clearly visible additive volumetric downward beams + chandelier glow
+        //    Illuminated room + clearly visible downward ceiling beams + warm golden side-wall light curtains
         vec3 color = litSurface;
-        color += goldLightField * 0.26;      // Clearly visible warm golden downward shafts
-        color += colorLightField * 0.24;     // Clearly visible yellow, blue, red & pink shafts
-        color += colGold * chandGlow * 0.22; // Radiant chandelier glow
-        color += floorBounce;                // Subtle light reflections on marble floor
-        color += wallWash * uColorPower;     // Subtle blue & pink wall ambient glow
+        color += goldLightField * 0.26;             // Clearly visible warm golden downward shafts
+        color += colorLightField * 0.24;            // Existing ceiling spotlight shafts
+        color += colGold * chandGlow * 0.22;        // Radiant chandelier glow
+        color += floorBounce;                       // Subtle light reflections on marble floor
+        color += warmCurtainColor * bothCurtains * 0.42; // Warm golden-yellow hanging light curtains on both side walls
 
         // Subtle live sparkle on chandelier crystals & "Happy Birthday Amina" letters
         float brightEdge = smoothstep(0.56, 0.90, baseLuma);
@@ -1448,6 +1470,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         .to(roomUniforms.uColorPower, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.38)
         // 4. Gradually brighten chandelier, flowers, balloons, "Happy Birthday Amina" & room
         .to(roomUniforms.uRoomLift, { value: 1.0, duration: 1.65, ease: "power2.out" }, 0.30)
+        // Warm golden-yellow hanging light curtains flow smoothly down both side walls
+        .to(roomUniforms.uSideCurtain, { value: 1.0, duration: 1.55, ease: "power2.out" }, 0.28)
         // 5. Floating dust particles inside the beams + delicate falling rose petals
         .to(lightRevealFactor, { value: 1.0, duration: 1.0, ease: "power2.out" }, 0.50)
         .to(dustMat, { opacity: 0.76, duration: 1.2, ease: "power2.out" }, 0.55)
