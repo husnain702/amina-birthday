@@ -991,13 +991,16 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
 // ==========================================================================
 // LUXURY ROMANTIC ROOM 3D ENGINE (Three.js + GSAP)
-// Luxury birthday gala lighting rig:
-//   1. Main warm golden chandelier glow & descending golden volumetric beams
-//   2. Soft animated colored ceiling spotlights (yellow, blue, red, pink)
-//      slowly transitioning & blending naturally
-//   3. Gentle slow-moving spotlight sweeping smoothly across ceiling & room
-//   4. Subtle blue & pink ambient wall / floral wash (luxury, never disco!)
-//   5. Floating dust particles inside the beams + delicate falling petals
+// Single dim base room (room-bg-dark.jpg) illuminated 100% in real time:
+//   - No swap to a pre-lit image!
+//   - Starts genuinely dim & atmospheric
+//   - On "Turn On The Lights":
+//       1. Chandelier ignites with warm golden glow
+//       2. Clearly visible volumetric light beams (warm gold, yellow, blue,
+//          red, pink) travel DOWNWARDS from the ceiling towards the floor
+//       3. Beams physically illuminate the chandelier, flowers, balloons,
+//          "Happy Birthday Amina", teddy bears & marble floor
+//       4. Subtle floating golden dust particles glow inside the beams
 // ==========================================================================
 (function initLuxuryRomanticRoom3D() {
   const roomOverlay = document.getElementById("darkRoomOverlay");
@@ -1092,37 +1095,27 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     roomRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     roomRenderer.setSize(width, height, false);
 
-    let loadedCount = 0;
-    function onTexLoaded(t) {
-      loadedCount += 1;
+    // Load ONLY the dimly lit room image (room-bg-dark.jpg) — ALL lighting is real-time!
+    const texLoader = new THREE.TextureLoader();
+    const dimTex = texLoader.load("room-bg-dark.jpg", (t) => {
       if (roomUniforms && t.image) {
         roomUniforms.uTexSize.value.set(t.image.width || 756, t.image.height || 1344);
       }
-      if (loadedCount >= 2) {
-        roomOverlay.classList.add("room-webgl-ready");
-      }
-    }
-
-    const texLoader = new THREE.TextureLoader();
-    const darkTex = texLoader.load("room-bg-dark.jpg", onTexLoaded);
-    const litTex = texLoader.load("room-bg.jpg", onTexLoaded);
-    darkTex.minFilter = THREE.LinearFilter;
-    darkTex.magFilter = THREE.LinearFilter;
-    litTex.minFilter = THREE.LinearFilter;
-    litTex.magFilter = THREE.LinearFilter;
+      roomOverlay.classList.add("room-webgl-ready");
+    });
+    dimTex.minFilter = THREE.LinearFilter;
+    dimTex.magFilter = THREE.LinearFilter;
 
     roomUniforms = {
-      uTexDark: { value: darkTex },
-      uTexLit: { value: litTex },
+      uTexDim: { value: dimTex },
       uResolution: { value: new THREE.Vector2(width, height) },
       uTexSize: { value: new THREE.Vector2(756, 1344) },
       uTime: { value: 0.0 },
-      uChandelier: { value: 0.0 },
-      uRayLength: { value: 0.0 },
-      uRayIntensity: { value: 0.0 },
-      uPartyLights: { value: 0.0 },
-      uSpread: { value: 0.0 },
-      uFullLight: { value: 0.0 }
+      uChandelier: { value: 0.0 },    // Warm golden chandelier ignition
+      uBeamReach: { value: 0.0 },     // 0 -> 1: beams visibly travel downwards toward the floor!
+      uBeamPower: { value: 0.0 },     // Volumetric beam visibility
+      uRoomLift: { value: 0.0 },      // Gradual warm illumination of flowers, balloons & room
+      uColorPower: { value: 0.0 }     // Colored spotlights (yellow, blue, red, pink) & moving spot
     };
 
     const roomVertexShader = `
@@ -1135,32 +1128,39 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     const roomFragmentShader = `
       precision highp float;
-      uniform sampler2D uTexDark;
-      uniform sampler2D uTexLit;
+      uniform sampler2D uTexDim;
       uniform vec2 uResolution;
       uniform vec2 uTexSize;
       uniform float uTime;
       uniform float uChandelier;
-      uniform float uRayLength;
-      uniform float uRayIntensity;
-      uniform float uPartyLights;
-      uniform float uSpread;
-      uniform float uFullLight;
+      uniform float uBeamReach;
+      uniform float uBeamPower;
+      uniform float uRoomLift;
+      uniform float uColorPower;
       varying vec2 vUv;
 
-      // Smooth Gaussian volumetric ceiling light shaft
-      float volumetricBeam(vec2 uv, vec2 origin, float targetAngle, float angularWidth, float maxReach, float swaySpeed, float swayAmp, float phase) {
+      // Realistic downward volumetric spotlight beam reaching from ceiling towards the floor
+      float downwardSpotlight(vec2 uv, vec2 origin, float baseAngle, float widthAng, float maxDist, float swaySpeed, float swayAmp, float phase) {
         vec2 d = uv - origin;
         float dist = length(d);
-        float downMask = smoothstep(0.02, -0.08, d.y);
+        float downMask = smoothstep(0.02, -0.04, d.y);
         float ang = atan(d.x, -d.y);
-        float liveAngle = targetAngle + sin(uTime * swaySpeed + phase) * swayAmp;
-        float angDiff = ang - liveAngle;
-        float cone = exp(-pow(angDiff / angularWidth, 2.0));
-        float reach = max(0.001, maxReach);
-        float lenFade = smoothstep(reach, reach * 0.14, dist) * smoothstep(0.0, 0.06, dist);
-        float breath = 0.86 + 0.14 * sin(uTime * (swaySpeed * 1.25) + phase + dist * 2.8);
-        return cone * lenFade * downMask * breath;
+        float liveAng = baseAngle + sin(uTime * swaySpeed + phase) * swayAmp;
+        float diff = ang - liveAng;
+
+        // Crisp core + soft feathered volumetric outer cone (clearly visible beam, zero hard stripes!)
+        float core = exp(-pow(diff / (widthAng * 0.52), 2.0));
+        float halo = exp(-pow(diff / (widthAng * 1.18), 2.0)) * 0.55;
+        float shape = core + halo;
+
+        // Animated downward travel from ceiling (0) all the way towards floor (1.28)
+        float reach = max(0.001, maxDist);
+        float tipFade = smoothstep(reach, reach * 0.16, dist);
+        float sourceFade = smoothstep(0.0, 0.05, dist);
+        // Subtle atmospheric haze shimmer inside the beam
+        float haze = 0.88 + 0.12 * sin(uTime * (swaySpeed * 1.4) + phase + dist * 4.5);
+
+        return shape * tipFade * sourceFade * downMask * haze;
       }
 
       void main() {
@@ -1174,93 +1174,106 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         } else {
           uv.y *= texAspect / viewAspect;
         }
-        vec2 clampedUv = clamp(uv + 0.5, 0.001, 0.999);
+        vec2 p = clamp(uv + 0.5, 0.001, 0.999);
 
-        // 1. Genuine dark night-time room before Turn On The Lights
-        vec3 darkRoom = texture2D(uTexDark, clampedUv).rgb * vec3(0.30, 0.29, 0.36);
+        // Single dimly-lit room base texture
+        vec3 baseRoom = texture2D(uTexDim, p).rgb;
+        float baseLuma = dot(baseRoom, vec3(0.299, 0.587, 0.114));
 
-        // 2. Crisp, 100% natural full-bright lit room
-        vec3 litRoom = clamp(texture2D(uTexLit, clampedUv).rgb * 1.03 + vec3(0.01, 0.008, 0.002), 0.0, 1.0);
+        // 1. INITIAL DIM ATMOSPHERE (before Turn On The Lights)
+        vec3 dimState = baseRoom * vec3(0.42, 0.41, 0.49);
 
-        // 3. Main Warm Golden Volumetric Beams Descending From Ceiling
-        float reach = mix(0.02, 1.18, uRayLength);
-        float g1 = volumetricBeam(clampedUv, vec2(0.50, 1.04), -0.16, 0.17, reach * 1.04, 0.36, 0.030, 0.8) * 0.85;
-        float g2 = volumetricBeam(clampedUv, vec2(0.50, 1.04),  0.00, 0.21, reach * 1.08, 0.28, 0.025, 2.1) * 1.00;
-        float g3 = volumetricBeam(clampedUv, vec2(0.50, 1.04),  0.16, 0.17, reach * 1.04, 0.34, 0.030, 3.6) * 0.85;
-        float mainGoldBeams = clamp((g1 + g2 + g3) * 0.52, 0.0, 1.25) * uRayIntensity;
+        // 2. COLOR PALETTE (Warm Gold + Luxury Soft Yellow, Blue, Red, Pink)
+        vec3 colGold   = vec3(1.00, 0.86, 0.52);
+        vec3 colYellow = vec3(1.00, 0.92, 0.54);
+        vec3 colBlue   = vec3(0.36, 0.66, 1.00);
+        vec3 colRed    = vec3(1.00, 0.34, 0.44);
+        vec3 colPink   = vec3(1.00, 0.54, 0.80);
 
-        // 4. Warm Golden Chandelier Glow & Gradual Natural Illumination Spread
-        float dChand = length((clampedUv - vec2(0.50, 0.80)) * vec2(0.92, 1.12));
-        float chandHalo = smoothstep(0.42, 0.02, dChand) * uChandelier;
-        float spreadRadius = mix(-0.08, 1.58, uSpread);
-        float radialSpread = smoothstep(spreadRadius + 0.34, spreadRadius - 0.24, dChand) * smoothstep(0.0, 0.12, uSpread);
+        // Slow, natural color blending phases
+        float phA = 0.5 + 0.5 * sin(uTime * 0.28);
+        float phB = 0.5 + 0.5 * sin(uTime * 0.24 + 2.1);
+        float phC = 0.5 + 0.5 * sin(uTime * 0.26 + 4.2);
 
-        float revealMix = clamp(max(max(chandHalo, radialSpread), max(mainGoldBeams * 0.9, uFullLight)), 0.0, 1.0);
-        vec3 color = mix(darkRoom, litRoom, revealMix);
+        // 3. CLEARLY VISIBLE DOWNWARD VOLUMETRIC CEILING BEAMS REACHING TOWARDS FLOOR
+        float reach = mix(0.02, 1.28, uBeamReach);
 
-        // Add main warm golden volumetric rays & warm chandelier glow
-        vec3 warmGold   = vec3(1.00, 0.89, 0.60);
-        vec3 softYellow = vec3(1.00, 0.91, 0.56);
-        vec3 softBlue   = vec3(0.42, 0.68, 1.00);
-        vec3 softRed    = vec3(1.00, 0.38, 0.48);
-        vec3 softPink   = vec3(1.00, 0.58, 0.82);
+        // Main central warm golden beams descending from chandelier/ceiling
+        float goldCenter = downwardSpotlight(p, vec2(0.50, 1.03),  0.00, 0.15, reach * 1.05, 0.26, 0.025, 0.5);
+        float goldLeft   = downwardSpotlight(p, vec2(0.42, 1.03), -0.14, 0.12, reach * 0.98, 0.32, 0.030, 1.8);
+        float goldRight  = downwardSpotlight(p, vec2(0.58, 1.03),  0.14, 0.12, reach * 0.98, 0.30, 0.030, 3.1);
 
-        color += warmGold * mainGoldBeams * 0.20;
-        color += warmGold * chandHalo * 0.14;
+        // Colored ceiling spotlights (Blue, Pink, Yellow, Red) visibly travelling down to the floor!
+        float spotBlueL  = downwardSpotlight(p, vec2(0.14, 1.03),  0.22, 0.12, reach * 1.04, 0.28, 0.055, 0.3);
+        float spotPinkL  = downwardSpotlight(p, vec2(0.30, 1.03),  0.09, 0.11, reach * 1.00, 0.34, 0.045, 1.5);
+        float spotRedR   = downwardSpotlight(p, vec2(0.70, 1.03), -0.09, 0.11, reach * 1.00, 0.31, 0.045, 2.9);
+        float spotBlueR  = downwardSpotlight(p, vec2(0.86, 1.03), -0.22, 0.12, reach * 1.04, 0.27, 0.055, 4.2);
 
-        // 5. Luxury Colored Ceiling Spotlights (Soft Yellow, Blue, Red, Pink)
-        //    Slowly transitioning & blending naturally — elegant, never disco!
-        float blendA = 0.5 + 0.5 * sin(uTime * 0.26);
-        float blendB = 0.5 + 0.5 * sin(uTime * 0.22 + 2.1);
-        float blendC = 0.5 + 0.5 * sin(uTime * 0.24 + 4.2);
+        // Gentle moving spotlight sweeping smoothly across ceiling & room
+        float sweepAng = sin(uTime * 0.36) * 0.44;
+        float movingSpot = downwardSpotlight(p, vec2(0.50, 1.04), sweepAng, 0.12, reach * 1.06, 0.0, 0.0, 0.0);
 
-        vec3 tintLeftOuter  = mix(softBlue, softPink, blendA * 0.55);
-        vec3 tintLeftInner  = mix(softPink, softYellow, blendB * 0.5);
-        vec3 tintRightInner = mix(softRed, softPink, blendC * 0.6);
-        vec3 tintRightOuter = mix(softBlue, softYellow, (1.0 - blendA) * 0.45);
+        vec3 tintBL = mix(colBlue, colPink, phA * 0.42);
+        vec3 tintPL = mix(colPink, colYellow, phB * 0.45);
+        vec3 tintRR = mix(colRed,  colPink, phC * 0.45);
+        vec3 tintBR = mix(colBlue, colYellow, (1.0 - phA) * 0.42);
+        vec3 tintMv = mix(mix(colYellow, colPink, phB), colBlue, phA * 0.35);
 
-        float cBeam1 = volumetricBeam(clampedUv, vec2(0.16, 1.04),  0.22, 0.16, reach * 0.98, 0.30, 0.06, 0.4);
-        float cBeam2 = volumetricBeam(clampedUv, vec2(0.36, 1.04),  0.08, 0.15, reach * 0.94, 0.34, 0.05, 1.7);
-        float cBeam3 = volumetricBeam(clampedUv, vec2(0.64, 1.04), -0.08, 0.15, reach * 0.94, 0.32, 0.05, 3.1);
-        float cBeam4 = volumetricBeam(clampedUv, vec2(0.84, 1.04), -0.22, 0.16, reach * 0.98, 0.29, 0.06, 4.5);
+        vec3 goldLightField = colGold * (goldCenter * 0.95 + goldLeft * 0.65 + goldRight * 0.65) * uBeamPower;
+        vec3 colorLightField = (
+          tintBL * spotBlueL * 0.85 +
+          tintPL * spotPinkL * 0.78 +
+          tintRR * spotRedR  * 0.78 +
+          tintBR * spotBlueR * 0.85 +
+          tintMv * movingSpot * 0.72
+        ) * uColorPower;
 
-        vec3 coloredBeams =
-          tintLeftOuter  * cBeam1 * 0.15 +
-          tintLeftInner  * cBeam2 * 0.13 +
-          tintRightInner * cBeam3 * 0.13 +
-          tintRightOuter * cBeam4 * 0.15;
+        // 4. WARM GOLDEN CHANDELIER GLOW & REAL-TIME ROOM SURFACE ILLUMINATION
+        float dChand = length((p - vec2(0.50, 0.80)) * vec2(0.95, 1.15));
+        float chandGlow = smoothstep(0.44, 0.02, dChand) * uChandelier;
 
-        // 6. Gentle Moving Luxury Spotlight Sweeping Across Ceiling & Room
-        float sweepAngle = sin(uTime * 0.34) * 0.42;
-        float movingSpot = volumetricBeam(clampedUv, vec2(0.50, 1.05), sweepAngle, 0.15, reach * 1.02, 0.0, 0.0, 0.0);
-        vec3 movingTint = mix(mix(softYellow, softPink, blendB), softBlue, 0.28 * blendA);
-        coloredBeams += movingTint * movingSpot * 0.14;
+        // Center "Happy Birthday Amina" & floral arch warm illumination boost
+        float dSign = length((p - vec2(0.50, 0.52)) * vec2(1.4, 2.2));
+        float signLift = smoothstep(0.68, 0.12, dSign) * uRoomLift;
 
-        color += coloredBeams * uPartyLights;
+        // Marble floor light pool reflections at the bottom where beams hit the floor!
+        float floorZone = smoothstep(0.32, 0.02, p.y);
+        vec3 floorBounce = (goldLightField * 0.22 + colorLightField * 0.18) * floorZone;
 
-        // 7. Subtle Blue & Pink Ambient Lighting Around Walls & Floral Arch
-        float leftWall  = smoothstep(0.46, 0.02, clampedUv.x) * smoothstep(0.14, 0.72, clampedUv.y);
-        float rightWall = smoothstep(0.54, 0.98, clampedUv.x) * smoothstep(0.14, 0.72, clampedUv.y);
-        float floralArchZone = exp(-pow((clampedUv.y - 0.62) / 0.18, 2.0)) * smoothstep(0.95, 0.15, abs(clampedUv.x - 0.5) * 2.0);
+        // Physically illuminate the dim room surfaces with warm golden + colored spotlight diffuse light
+        vec3 diffuseLight =
+          vec3(0.42, 0.41, 0.49) +
+          vec3(1.12, 1.01, 0.84) * uRoomLift +
+          colGold * chandGlow * 0.62 +
+          colGold * signLift * 0.32 +
+          goldLightField * 0.48 +
+          colorLightField * 0.42;
 
-        vec3 wallAmbient =
-          mix(softBlue, softPink, blendA) * leftWall * 0.09 +
-          mix(softPink, softBlue, blendB) * rightWall * 0.09 +
-          mix(softPink, softRed, blendC * 0.5) * floralArchZone * 0.055;
+        vec3 litSurface = baseRoom * diffuseLight;
 
-        color += wallAmbient * uPartyLights;
+        // Subtle blue & pink ambient lighting around left/right walls & floral arch
+        float leftWall  = smoothstep(0.42, 0.02, p.x) * smoothstep(0.15, 0.75, p.y);
+        float rightWall = smoothstep(0.58, 0.98, p.x) * smoothstep(0.15, 0.75, p.y);
+        vec3 wallWash =
+          mix(colBlue, colPink, phA) * leftWall * 0.10 +
+          mix(colPink, colBlue, phB) * rightWall * 0.10;
 
-        // Pixel-locked subtle live twinkle on actual fairy lights & chandelier bulbs
-        float litLuma = dot(litRoom, vec3(0.299, 0.587, 0.114));
-        float fairyMask = smoothstep(0.78, 0.98, litLuma);
-        float twinkle = 0.86 + 0.14 * sin(uTime * 2.8 + clampedUv.x * 30.0 + clampedUv.y * 22.0);
-        color += vec3(1.0, 0.90, 0.68) * fairyMask * revealMix * twinkle * 0.06;
+        // 5. COMPOSE FINAL CINEMATIC FRAME:
+        //    Illuminated room + clearly visible additive volumetric downward beams + chandelier glow
+        vec3 color = litSurface;
+        color += goldLightField * 0.26;      // Clearly visible warm golden downward shafts
+        color += colorLightField * 0.24;     // Clearly visible yellow, blue, red & pink shafts
+        color += colGold * chandGlow * 0.22; // Radiant chandelier glow
+        color += floorBounce;                // Subtle light reflections on marble floor
+        color += wallWash * uColorPower;     // Subtle blue & pink wall ambient glow
 
-        // Pixel-locked gentle warm flicker on actual lower floor candle flames
-        float lowerZone = smoothstep(0.40, 0.18, clampedUv.y) * smoothstep(0.08, 0.16, clampedUv.y);
-        float candleMask = lowerZone * smoothstep(0.72, 0.96, litLuma);
-        float flicker = 0.78 + 0.14 * sin(uTime * 7.2 + clampedUv.x * 18.0) + 0.08 * cos(uTime * 11.4 + clampedUv.y * 21.0);
-        color += vec3(1.0, 0.84, 0.48) * candleMask * revealMix * flicker * 0.12;
+        // Subtle live sparkle on chandelier crystals & "Happy Birthday Amina" letters
+        float brightEdge = smoothstep(0.56, 0.90, baseLuma);
+        float twinkle = 0.85 + 0.15 * sin(uTime * 3.0 + p.x * 28.0 + p.y * 22.0);
+        color += colGold * brightEdge * uRoomLift * twinkle * 0.14;
+
+        // Soft filmic tone-curve so highlights glow warmly without harsh clipping
+        color = color / (color + vec3(0.48)) * 1.48;
 
         gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
       }
@@ -1289,7 +1302,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const visHalfH = Math.tan(THREE.MathUtils.degToRad(21)) * 7.6;
     const visHalfW = visHalfH * aspect;
 
-    // A few delicate small falling rose petals
+    // Delicate falling rose petals
     const petalGeom = createCuppedPetalPlane();
     const petalTextures = [
       makeVelvetPetalTexture("#ffd2dc", "#d6284c", "rgba(148, 16, 42, 0.85)"),
@@ -1330,22 +1343,22 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     }
 
-    // Subtle floating dust particles catching the overhead golden & colored light beams
-    const dustCount = isMobile ? 34 : 54;
+    // Floating dust particles clearly catching the descending volumetric light beams
+    const dustCount = isMobile ? 38 : 60;
     const dustPositions = new Float32Array(dustCount * 3);
     const dustPhases = new Float32Array(dustCount);
 
     for (let i = 0; i < dustCount; i++) {
       const i3 = i * 3;
-      dustPositions[i3] = (Math.random() - 0.5) * Math.max(visHalfW * 1.85, 3.2);
-      dustPositions[i3 + 1] = -1.4 + Math.random() * 4.4;
+      dustPositions[i3] = (Math.random() - 0.5) * Math.max(visHalfW * 1.9, 3.4);
+      dustPositions[i3 + 1] = -2.0 + Math.random() * 5.0;
       dustPositions[i3 + 2] = -1.0 + Math.random() * 2.2;
       dustPhases[i] = Math.random() * Math.PI * 2;
     }
 
     const dustGeom = new THREE.BufferGeometry();
     dustGeom.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
-    const dustTex = makeGlowTexture("rgba(255,250,226,0.96)", "rgba(255,216,138,0.42)");
+    const dustTex = makeGlowTexture("rgba(255,250,226,0.96)", "rgba(255,216,138,0.45)");
     dustMat = new THREE.PointsMaterial({
       size: isMobile ? 0.13 : 0.16,
       map: dustTex,
@@ -1400,7 +1413,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
           const i3 = i * 3;
           const ph = dustPhases[i];
           let y = posAttr.array[i3 + 1] + 0.0017;
-          if (y > 3.0) y = -1.6;
+          if (y > 3.0) y = -2.0;
           posAttr.array[i3 + 1] = y;
           posAttr.array[i3] += Math.sin(t * 0.45 + ph) * 0.0012;
         }
@@ -1426,21 +1439,19 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const tl = gsap.timeline();
 
     if (roomUniforms && !prefersReducedMotion) {
-      // 1. Warm golden chandelier glow ignites first
-      tl.to(roomUniforms.uChandelier, { value: 1.0, duration: 0.55, ease: "power2.out" }, 0.0)
-        // 2. Main warm golden volumetric beams descend from ceiling
-        .to(roomUniforms.uRayIntensity, { value: 1.0, duration: 0.9, ease: "power2.out" }, 0.10)
-        .to(roomUniforms.uRayLength, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.12)
-        // 3. Gradual natural full-room illumination
-        .to(roomUniforms.uSpread, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.24)
-        .to(roomUniforms.uFullLight, { value: 1.0, duration: 0.95, ease: "power2.out" }, 0.72)
-        // 4. Soft luxury colored ceiling spotlights (yellow, blue, red, pink),
-        //    gentle moving spotlight & subtle blue/pink wall/floral wash fade in
-        .to(roomUniforms.uPartyLights, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.55)
-        // 5. Floating dust particles inside the beams + delicate falling petals
-        .to(lightRevealFactor, { value: 1.0, duration: 0.95, ease: "power2.out" }, 0.45)
-        .to(dustMat, { opacity: 0.72, duration: 1.15, ease: "power2.out" }, 0.50)
-        .to(petalMats, { opacity: 0.85, duration: 1.0, stagger: 0.1, ease: "power2.out" }, 0.65);
+      // 1. Warm golden chandelier ignites first
+      tl.to(roomUniforms.uChandelier, { value: 1.0, duration: 0.65, ease: "power2.out" }, 0.0)
+        // 2. Volumetric ceiling beams visibly travel DOWNWARDS toward the marble floor!
+        .to(roomUniforms.uBeamPower, { value: 1.0, duration: 0.85, ease: "power2.out" }, 0.12)
+        .to(roomUniforms.uBeamReach, { value: 1.0, duration: 1.55, ease: "power2.out" }, 0.14)
+        // 3. Colorful spotlights (yellow, blue, red, pink) & moving spotlight fade in smoothly
+        .to(roomUniforms.uColorPower, { value: 1.0, duration: 1.35, ease: "power2.out" }, 0.38)
+        // 4. Gradually brighten chandelier, flowers, balloons, "Happy Birthday Amina" & room
+        .to(roomUniforms.uRoomLift, { value: 1.0, duration: 1.65, ease: "power2.out" }, 0.30)
+        // 5. Floating dust particles inside the beams + delicate falling rose petals
+        .to(lightRevealFactor, { value: 1.0, duration: 1.0, ease: "power2.out" }, 0.50)
+        .to(dustMat, { opacity: 0.76, duration: 1.2, ease: "power2.out" }, 0.55)
+        .to(petalMats, { opacity: 0.85, duration: 1.0, stagger: 0.1, ease: "power2.out" }, 0.70);
     }
 
     if (enterBtn) {
@@ -1448,7 +1459,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         enterBtn,
         { opacity: 0, y: 16, scale: 0.94 },
         { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
-        1.65
+        1.75
       );
     }
   }

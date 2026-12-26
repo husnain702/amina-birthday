@@ -8070,9 +8070,10 @@ body.world-3d-active .main-experience {
 }
 
 #darkRoomOverlay.luxury-room-scene .room-photo-lit {
-  background-image: url("room-bg.jpg");
+  background-image: url("room-bg-dark.jpg");
+  filter: brightness(1.45) contrast(1.06) saturate(1.12);
   opacity: 0;
-  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #darkRoomOverlay.luxury-room-scene.lights-on .room-photo-lit {
