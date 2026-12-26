@@ -487,32 +487,21 @@
   // 4. ORIGINAL ENVELOPE -> DARK ROOM -> TURN ON LIGHTS -> CAKE
   //    (NO EXTRA GREETING CARD — ZERO AUTO-SKIPPING!)
   // ========================================================================
-  openSurpriseBtn.addEventListener("click", () => {
+  // Single New Luxury 3D Envelope Entrance -> Starts Ishqa Music & Enters Dark Romantic Room Directly
+  window.addEventListener("amina:envelopeOpeningStarted", () => {
     if (isOpened) return;
     isOpened = true;
-
-    // Start Ishqa at 1:30 inside the click gesture (100% preserved)
+    // Start Ishqa at 1:30 inside the user click gesture (100% iPhone Safari compatible)
     startMusic();
+  }, { once: true });
 
-    openSurpriseBtn.disabled = true;
-    if (envelope) envelope.classList.add("opening");
-
-    const rect = envelope ? envelope.getBoundingClientRect() : { left: vw / 2, top: vh / 2, width: 0, height: 0 };
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    setTimeout(() => launchConfetti(cx, cy, 75), 320);
-    setTimeout(() => launchFirework(cx, cy - 40), 520);
-
-    // Go directly to Dark Romantic Room ("The Room Is Waiting For You")
-    setTimeout(() => {
-      openingOverlay.classList.add("dismissed");
-      musicPlayerEl.classList.add("visible");
-      if (darkRoomOverlay) {
-        darkRoomOverlay.classList.add("active");
-        window.dispatchEvent(new CustomEvent("amina:roomEntered"));
-      }
-    }, 1500);
-  });
+  window.addEventListener("amina:envelopeOpeningComplete", () => {
+    if (musicPlayerEl) musicPlayerEl.classList.add("visible");
+    if (darkRoomOverlay) {
+      darkRoomOverlay.classList.add("active");
+      window.dispatchEvent(new CustomEvent("amina:roomEntered"));
+    }
+  }, { once: true });
 
   // Dark Room "Turn On The Lights" -> Golden hanging lights from top + teddy bears + Next button
   if (turnOnLightsBtn && darkRoomOverlay) {

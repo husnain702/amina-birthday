@@ -8190,12 +8190,6 @@ body.world-3d-active .main-experience {
 }
 
 /* === CINEMATIC 3D LUXURY ROMANTIC ENVELOPE ENTRANCE === */
-/* Prevent existing welcome screen from ever peeking or accepting taps before envelope opens */
-body.env-intro-active #openingOverlay {
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
 .cinematic-env-intro {
   position: fixed;
   inset: 0;
@@ -8289,21 +8283,48 @@ body.env-intro-active #openingOverlay {
   gap: clamp(20px, 4.2vh, 30px);
 }
 
+.cinematic-env-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  will-change: transform, opacity;
+}
+
+.cinematic-env-kicker {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.72rem, 2.8vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f3ce88;
+  text-shadow: 0 2px 12px rgba(243, 206, 136, 0.32);
+}
+
 .cinematic-env-heading {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
   font-style: italic;
-  font-size: clamp(1.5rem, 6vw, 2.25rem);
-  line-height: 1.24;
-  letter-spacing: 0.015em;
-  color: #fce7c2;
-  background: linear-gradient(135deg, #fff9ea 0%, #f7d89c 48%, #f8cad8 100%);
+  font-size: clamp(1.62rem, 6.4vw, 2.38rem);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #fff6e6;
+  background: linear-gradient(135deg, #fffaf0 0%, #f7d99e 48%, #f8ccd9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  padding: 0 10px;
-  will-change: transform, opacity;
+}
+
+.cinematic-env-sub {
+  margin: 2px 0 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.86rem, 3.4vw, 0.98rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: rgba(252, 234, 228, 0.84);
 }
 
 /* Centered 3D Luxury Envelope Stage (Never Cropped On iPhone) */

@@ -1766,18 +1766,33 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     if (heartSeal) heartSeal.disabled = true;
     if (idleFloat) idleFloat.kill();
 
+    // Start Ishqa background music synchronously inside the click gesture
+    window.dispatchEvent(new CustomEvent("amina:envelopeOpeningStarted"));
+
     let flapDroppedBehind = false;
 
     const tl = gsap.timeline({
       onComplete: finishIntroOnce
     });
 
-    // 1. Tactile luxury button response + golden ripple
+    // 1. Tactile luxury button response + subtle physical envelope response
     tl.to(openBtn, {
       scale: 0.95,
       duration: 0.12,
       ease: "power2.out"
     }, 0.0)
+      .to(env3D, {
+        scale: 0.985,
+        y: 3,
+        duration: 0.14,
+        ease: "power2.out"
+      }, 0.02)
+      .to(env3D, {
+        scale: 1,
+        y: 0,
+        duration: 0.24,
+        ease: "power2.out"
+      }, 0.16)
       .to(openBtn, {
         scale: 1.03,
         duration: 0.18,
@@ -1907,19 +1922,18 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       }, 1.24);
     }
 
-    // 6. Seamless once-only golden transition into the EXISTING birthday welcome screen (#openingOverlay)
+    // 6. Seamless once-only golden transition DIRECTLY into the existing birthday surprise sequence (#darkRoomOverlay)
     tl.to(veilEl, {
       opacity: 0.96,
       duration: 0.52,
       ease: "power2.inOut",
       onComplete: () => {
-        // Reveal the existing birthday welcome screen ONLY while veiled — zero flash or peeking!
-        document.body.classList.remove("env-intro-active");
+        window.dispatchEvent(new CustomEvent("amina:envelopeOpeningComplete"));
       }
     }, 2.12)
       .to(introEl, {
         opacity: 0,
-        duration: 0.65,
+        duration: 0.70,
         ease: "power2.out"
       }, 2.66);
   }
