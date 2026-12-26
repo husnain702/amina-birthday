@@ -927,20 +927,22 @@ function initGsapChoreography() {
     }, { once: true });
   }
 
-  // 5. Five Luxury Gift Envelopes — Staggered 3D Entrance Reveal
-  gsap.fromTo(
-    ".gift-env-card",
-    { opacity: 0, y: 42, scale: 0.94 },
-    {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.82,
-      stagger: 0.12,
-      ease: "power3.out",
-      scrollTrigger: { trigger: "#giftEnvelopesGrid", start: "top 86%", once: true }
-    }
-  );
+  // 5. Five Reasons Single Interactive Card — Smooth Entrance Reveal
+  const srCard = document.getElementById("singleReasonCard");
+  if (srCard) {
+    gsap.fromTo(
+      srCard,
+      { opacity: 0, y: 36, scale: 0.95 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: { trigger: srCard, start: "top 86%", once: true }
+      }
+    );
+  }
 
   // 6. Outstanding Final Surprise — Dark Cinematic Emotional Climax
   const finaleInner = document.querySelector(".finale-inner");

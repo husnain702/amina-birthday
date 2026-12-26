@@ -300,7 +300,7 @@
         <!-- SECTION 1: REALISTIC INTERACTIVE CAKE CUTTING & BLOWABLE CANDLES -->
     <section class="story-section section-cake cake-hidden" id="cake" data-title="Cake Ceremony">
       <div class="section-inner cake-inner">
-        <span class="section-tag reveal-up">30 DECEMBER ❤️ • Birthday Ceremony</span>
+        <span class="section-tag reveal-up">Cut the Cake • 30 DECEMBER ❤️</span>
         <h2 class="section-heading reveal-up">Make a wish, my princess… ❤️</h2>
         
 
@@ -321,11 +321,7 @@
           </div>
 
           <div class="cake-stage" id="cakeStage">
-            <!-- Subtle Touch Swipe Guide Across Cake (No Knife / No Cut Button) -->
-            <div class="cut-guide" id="cutGuide" aria-hidden="true">
-              <span class="cut-guide-line"></span>
-              <span class="cut-guide-pill" id="cutGuidePill">Swipe your finger across the cake ✨</span>
-            </div>
+
 
             <!-- Live Golden Shimmer Slice Trail Following Finger -->
             <div class="slice-trail" id="sliceTrail" aria-hidden="true"></div>
@@ -533,6 +529,11 @@
             </div>
           </div>
 
+          <!-- Clean Swipe Instruction Positioned Below The Cake -->
+          <div class="cut-guide cut-guide-below" id="cutGuide" aria-hidden="true">
+            <span class="cut-guide-pill" id="cutGuidePill">Swipe your finger across the cake ✨</span>
+          </div>
+
           <!-- Celebration Banner revealed after BOTH candles blown & cake cut -->
           <div class="cake-celebration-msg" id="cakeCelebrationMsg" aria-live="polite">
             <p class="celebration-script">Happy Birthday Meri Jaan Amina! ❤️</p>
@@ -556,7 +557,7 @@
     <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
       <div id="petalShowerLayer" class="petal-shower-layer" aria-hidden="true"></div>
       <div class="section-inner bouquet-inner">
-        <span class="section-tag reveal-up">A Special Birthday Gift</span>
+        <span class="section-tag reveal-up">A Bouquet of Love ❤️</span>
         <h2 class="section-heading reveal-up">Red Roses For Meri Jaan Amina ❤️</h2>
         <p class="section-lead reveal-up bouquet-tap-hint" id="bouquetTapHint">Tap the bouquet to release rose petals &amp; reveal your note 🌹✨</p>
 
@@ -851,176 +852,40 @@
       </section>
 
       <!-- SECTION 5: REASONS WHY I LOVE YOU -->
-            <!-- SECTION 10: FIVE LUXURY GIFT ENVELOPE SURPRISE CARDS -->
-      <section class="story-section section-reasons section-gift-envelopes" id="reasons" data-title="Why I Love You">
+                  <!-- SECTION 10: FIVE REASONS — ONE COMPACT INTERACTIVE KEEPSAKE CARD -->
+      <section class="story-section section-reasons section-single-reason" id="reasons" data-title="Why I Love You">
         <div class="envelopes-ambient-glow" aria-hidden="true"></div>
-        <div class="section-inner reasons-inner envelopes-inner">
+        <div class="section-inner reasons-inner single-reason-inner">
           <span class="section-tag reveal-up">Five Reasons Out Of Infinite</span>
           <h2 class="section-heading reveal-up">Why You Are So Special To Me ❤️</h2>
-          <p class="section-lead reveal-up reasons-tap-hint">Tap each wax-sealed envelope to open your surprise ✨</p>
 
-          <div class="reasons-counter-pill reveal-up" id="reasonsCounterPill" aria-live="polite">
-            <span class="reasons-counter-dot" aria-hidden="true">♥</span>
-            <span id="reasonsCounterText">0 / 5 Envelopes Opened</span>
-          </div>
-
-          <div class="gift-envelopes-grid" id="giftEnvelopesGrid">
-            <!-- Envelope 01: Deep Burgundy Velvet & Champagne Gold -->
-            <article class="gift-env-card env-theme-burgundy reveal-up" data-env-idx="0" role="button" tabindex="0" aria-expanded="false" aria-label="Open Gift Envelope 1: My Beautiful Pookie">
-              <div class="gift-env-stage">
-                <div class="gift-env-body">
-                  <div class="gift-env-liner" aria-hidden="true"></div>
-                  <div class="gift-env-letter" aria-hidden="true">
-                    <div class="gift-letter-inner">
-                      <span class="gift-letter-kicker">Envelope 01 • ♥</span>
-                      <h3 class="gift-letter-title">My Beautiful Pookie ❤️</h3>
-                      <p class="gift-letter-msg">Your smile alone turns my ordinary days into my favourite memories.</p>
-                      <button type="button" class="gift-letter-close" aria-label="Close Envelope 1">Close ✕</button>
-                    </div>
-                  </div>
-                  <div class="gift-env-pocket" aria-hidden="true">
-                    <div class="gift-env-ribbon-h"></div>
-                    <div class="gift-env-pocket-content">
-                      <span class="gift-env-title-front">My Beautiful Pookie ❤️</span>
-                      <span class="gift-env-cue">Tap wax seal to open</span>
-                    </div>
-                  </div>
-                  <div class="gift-env-flap" aria-hidden="true"></div>
-                  <div class="gift-env-seal" aria-hidden="true">
-                    <span class="seal-ring"></span>
-                    <span class="seal-text">01</span>
-                    <span class="seal-glyph">♥</span>
-                  </div>
-                </div>
+          <div class="single-reason-card reveal-up" id="singleReasonCard">
+            <div class="single-reason-header">
+              <span class="single-reason-badge" id="singleReasonCounter">01 / 05</span>
+              <div class="single-reason-dots" id="singleReasonDots" aria-hidden="true">
+                <span class="sr-dot active"></span>
+                <span class="sr-dot"></span>
+                <span class="sr-dot"></span>
+                <span class="sr-dot"></span>
+                <span class="sr-dot"></span>
               </div>
-            </article>
+            </div>
 
-            <!-- Envelope 02: Rose Gold Silk & Cream Satin -->
-            <article class="gift-env-card env-theme-rosegold reveal-up" data-env-idx="1" role="button" tabindex="0" aria-expanded="false" aria-label="Open Gift Envelope 2: My Happiness">
-              <div class="gift-env-stage">
-                <div class="gift-env-body">
-                  <div class="gift-env-liner" aria-hidden="true"></div>
-                  <div class="gift-env-letter" aria-hidden="true">
-                    <div class="gift-letter-inner">
-                      <span class="gift-letter-kicker">Envelope 02 • ✦</span>
-                      <h3 class="gift-letter-title">My Happiness 😘</h3>
-                      <p class="gift-letter-msg">No matter how far apart we are, talking to you brings instant peace to my heart.</p>
-                      <button type="button" class="gift-letter-close" aria-label="Close Envelope 2">Close ✕</button>
-                    </div>
-                  </div>
-                  <div class="gift-env-pocket" aria-hidden="true">
-                    <div class="gift-env-ribbon-h"></div>
-                    <div class="gift-env-pocket-content">
-                      <span class="gift-env-title-front">My Happiness 😘</span>
-                      <span class="gift-env-cue">Tap wax seal to open</span>
-                    </div>
-                  </div>
-                  <div class="gift-env-flap" aria-hidden="true"></div>
-                  <div class="gift-env-seal" aria-hidden="true">
-                    <span class="seal-ring"></span>
-                    <span class="seal-text">02</span>
-                    <span class="seal-glyph">✦</span>
-                  </div>
-                </div>
-              </div>
-            </article>
+            <div class="single-reason-stage" id="singleReasonStage" aria-live="polite">
+              <span class="single-reason-glyph" id="singleReasonGlyph" aria-hidden="true">♥</span>
+              <h3 class="single-reason-title" id="singleReasonTitle">My Beautiful Pookie ❤️</h3>
+              <p class="single-reason-desc" id="singleReasonDesc">Your smile alone turns my ordinary days into my favourite memories.</p>
+            </div>
 
-            <!-- Envelope 03: Royal Plum Velvet & Rose Gold -->
-            <article class="gift-env-card env-theme-plum reveal-up" data-env-idx="2" role="button" tabindex="0" aria-expanded="false" aria-label="Open Gift Envelope 3: My Favourite Person">
-              <div class="gift-env-stage">
-                <div class="gift-env-body">
-                  <div class="gift-env-liner" aria-hidden="true"></div>
-                  <div class="gift-env-letter" aria-hidden="true">
-                    <div class="gift-letter-inner">
-                      <span class="gift-letter-kicker">Envelope 03 • 👑</span>
-                      <h3 class="gift-letter-title">My Favourite Person 👑</h3>
-                      <p class="gift-letter-msg">Through every laugh, every cute argument, and every quiet moment — it is always you.</p>
-                      <button type="button" class="gift-letter-close" aria-label="Close Envelope 3">Close ✕</button>
-                    </div>
-                  </div>
-                  <div class="gift-env-pocket" aria-hidden="true">
-                    <div class="gift-env-ribbon-h"></div>
-                    <div class="gift-env-pocket-content">
-                      <span class="gift-env-title-front">My Favourite Person 👑</span>
-                      <span class="gift-env-cue">Tap wax seal to open</span>
-                    </div>
-                  </div>
-                  <div class="gift-env-flap" aria-hidden="true"></div>
-                  <div class="gift-env-seal" aria-hidden="true">
-                    <span class="seal-ring"></span>
-                    <span class="seal-text">03</span>
-                    <span class="seal-glyph">👑</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Envelope 04: Blush Crimson Satin & Gold Foil -->
-            <article class="gift-env-card env-theme-crimson reveal-up" data-env-idx="3" role="button" tabindex="0" aria-expanded="false" aria-label="Open Gift Envelope 4: My Forever Love">
-              <div class="gift-env-stage">
-                <div class="gift-env-body">
-                  <div class="gift-env-liner" aria-hidden="true"></div>
-                  <div class="gift-env-letter" aria-hidden="true">
-                    <div class="gift-letter-inner">
-                      <span class="gift-letter-kicker">Envelope 04 • ♥</span>
-                      <h3 class="gift-letter-title">My Forever Love ❤️</h3>
-                      <p class="gift-letter-msg">Every passing day only makes me more grateful to Allah for writing you into my life.</p>
-                      <button type="button" class="gift-letter-close" aria-label="Close Envelope 4">Close ✕</button>
-                    </div>
-                  </div>
-                  <div class="gift-env-pocket" aria-hidden="true">
-                    <div class="gift-env-ribbon-h"></div>
-                    <div class="gift-env-pocket-content">
-                      <span class="gift-env-title-front">My Forever Love ❤️</span>
-                      <span class="gift-env-cue">Tap wax seal to open</span>
-                    </div>
-                  </div>
-                  <div class="gift-env-flap" aria-hidden="true"></div>
-                  <div class="gift-env-seal" aria-hidden="true">
-                    <span class="seal-ring"></span>
-                    <span class="seal-text">04</span>
-                    <span class="seal-glyph">♥</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Envelope 05: Champagne Ivory & Burgundy Gold Foil -->
-            <article class="gift-env-card env-theme-ivory reveal-up" data-env-idx="4" role="button" tabindex="0" aria-expanded="false" aria-label="Open Gift Envelope 5: My Life Partner">
-              <div class="gift-env-stage">
-                <div class="gift-env-body">
-                  <div class="gift-env-liner" aria-hidden="true"></div>
-                  <div class="gift-env-letter" aria-hidden="true">
-                    <div class="gift-letter-inner">
-                      <span class="gift-letter-kicker">Envelope 05 • 💍</span>
-                      <h3 class="gift-letter-title">My Life Partner 💍</h3>
-                      <p class="gift-letter-msg">My wife, my best friend, my home, and the most precious blessing of my entire life.</p>
-                      <button type="button" class="gift-letter-close" aria-label="Close Envelope 5">Close ✕</button>
-                    </div>
-                  </div>
-                  <div class="gift-env-pocket" aria-hidden="true">
-                    <div class="gift-env-ribbon-h"></div>
-                    <div class="gift-env-pocket-content">
-                      <span class="gift-env-title-front">My Life Partner 💍</span>
-                      <span class="gift-env-cue">Tap wax seal to open</span>
-                    </div>
-                  </div>
-                  <div class="gift-env-flap" aria-hidden="true"></div>
-                  <div class="gift-env-seal" aria-hidden="true">
-                    <span class="seal-ring"></span>
-                    <span class="seal-text">05</span>
-                    <span class="seal-glyph">💍</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="stage-action-wrap reveal-up">
-            <button type="button" id="finalSurpriseBtn" class="btn-luxury btn-glow final-surprise-locked" data-scroll-to="#husbandVoice" disabled aria-disabled="true">
-              <span class="btn-shimmer" aria-hidden="true"></span>
-              <span id="finalSurpriseBtnLabel">Open All 5 Envelopes To Unlock Final Surprise (0/5) 🔒</span>
-            </button>
+            <div class="single-reason-controls">
+              <button type="button" id="singleReasonPrevBtn" class="sr-prev-btn" aria-label="Previous message" disabled>
+                ←
+              </button>
+              <button type="button" id="singleReasonNextBtn" class="btn-luxury btn-glow sr-next-btn">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span id="singleReasonNextLabel">Next →</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
