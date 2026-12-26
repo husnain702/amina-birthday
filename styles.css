@@ -8441,219 +8441,44 @@ body.world-3d-active .main-experience {
   }
 }
 
-/* === PHOTOREALISTIC AMINA INTERACTIVE CAKE-CUTTING STAGE === */
-.cake-stage.amina-photo-cake-stage {
+/* === AMINA REAL PHOTOGRAPH BESIDE ORIGINAL BIRTHDAY CAKE === */
+.cake-stage {
   position: relative;
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 3 / 4;
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0.35rem auto 0.75rem !important;
-  padding: 0 !important;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1.5px solid rgba(246, 210, 142, 0.45);
-  box-shadow:
-    0 18px 42px rgba(45, 12, 24, 0.28),
-    0 0 28px rgba(255, 214, 140, 0.20);
-  background: #1a1014;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  --cut-progress: 0;
 }
 
-.cake-stage.amina-photo-cake-stage.dragging {
-  cursor: grabbing;
-}
-
-.amina-cake-scene {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.cake-scene-img {
+.amina-beside-cake-img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  display: block;
+  left: -4px;
+  bottom: 4px;
+  height: 82%;
+  max-height: 258px;
+  width: auto;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  will-change: opacity, transform;
-}
-
-.cake-scene-ready {
   z-index: 1;
-  transform: scale(1);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+  filter: drop-shadow(0 8px 18px rgba(84, 34, 48, 0.22)) drop-shadow(6px 0 14px rgba(255, 214, 134, 0.28));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cake-scene-cut {
-  z-index: 2;
-  opacity: var(--cut-progress, 0);
-  transform: scale(calc(1 + var(--cut-progress, 0) * 0.025));
-  transition: opacity 0.12s linear, transform 0.18s ease-out;
+.cake-stage.cut .amina-beside-cake-img {
+  transform: translateX(4px) scale(1.02);
 }
 
-.cake-stage.amina-photo-cake-stage.cut .cake-scene-cut {
-  opacity: 1 !important;
-  transform: scale(1.028);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Warm flickering glow around the 5 candles on the real photo */
-.cake-photo-candle-glow {
-  position: absolute;
-  left: 52.5%;
-  top: 66.5%;
-  width: 34%;
-  height: 18%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 232, 152, 0.42) 0%,
-    rgba(255, 196, 98, 0.20) 48%,
-    rgba(255, 196, 98, 0) 78%
-  );
-  mix-blend-mode: screen;
-  pointer-events: none;
+.cake-stage .luxury-cake.realistic-cake {
+  position: relative;
   z-index: 3;
-  animation: photoCandleBreath 2.2s ease-in-out infinite alternate;
-  transition: opacity 0.65s ease;
 }
 
-@keyframes photoCandleBreath {
-  0% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
-}
-
-.cake-stage.amina-photo-cake-stage.candles-out .cake-photo-candle-glow,
-.cake-stage.amina-photo-cake-stage.cut .cake-photo-candle-glow {
-  opacity: 0;
-}
-
-/* Soft golden flash shimmer right as the slice completes */
-.cake-photo-cut-flash {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    circle at 52% 74%,
-    rgba(255, 244, 196, 0.58) 0%,
-    rgba(255, 212, 128, 0.18) 38%,
-    rgba(255, 212, 128, 0) 70%
-  );
-}
-
-.cake-stage.amina-photo-cake-stage.cut .cake-photo-cut-flash {
-  animation: cakePhotoSliceFlash 0.95s ease-out forwards;
-}
-
-@keyframes cakePhotoSliceFlash {
-  0% { opacity: 0; }
-  25% { opacity: 0.95; }
-  100% { opacity: 0; }
-}
-
-/* Interactive blowable candle flame hotspots aligned over the 5 real golden candles */
-.cake-stage.amina-photo-cake-stage .candles-row.photo-candles-row {
-  position: absolute !important;
-  left: 52.3% !important;
-  top: 63.2% !important;
-  bottom: auto !important;
-  transform: translateX(-50%) !important;
-  width: 14.5% !important;
-  min-width: 58px;
-  height: 11% !important;
-  margin: 0 !important;
-  padding: 6px 2px !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: space-between !important;
-  gap: 0 !important;
-  z-index: 8 !important;
-  pointer-events: auto;
-}
-
-.cake-stage.amina-photo-cake-stage .photo-candle-btn {
-  position: relative !important;
-  width: 20% !important;
-  min-width: 11px !important;
-  height: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.cake-stage.amina-photo-cake-stage .photo-candle-btn .flame {
-  width: 9px !important;
-  height: 16px !important;
-  margin-top: 2px;
-  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 65%, #fffef2 0%, #ffe078 46%, rgba(255, 162, 42, 0.85) 82%, rgba(255, 140, 20, 0) 100%);
-  box-shadow: 0 0 10px 3px rgba(255, 214, 108, 0.78);
-  opacity: 0.92;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.cake-stage.amina-photo-cake-stage .photo-candle-btn .flame-core {
-  width: 4px !important;
-  height: 7px !important;
-}
-
-.cake-stage.amina-photo-cake-stage .photo-candle-btn.blown-out .flame,
-.cake-stage.amina-photo-cake-stage.cut .photo-candle-btn .flame {
-  opacity: 0 !important;
-  transform: scale(0.15) translateY(4px) !important;
-}
-
-/* Soft darkened cap over blown flame tip so candle looks extinguished even before cut */
-.cake-stage.amina-photo-cake-stage .photo-candle-btn.blown-out::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 10px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(22, 14, 18, 0.55) 0%, rgba(22, 14, 18, 0) 75%);
-  pointer-events: none;
-}
-
-.cake-stage.amina-photo-cake-stage.cut .photo-candle-btn.blown-out::after {
-  opacity: 0;
-}
-
-.cake-stage.amina-photo-cake-stage .photo-candle-btn .smoke {
-  top: -12px !important;
-}
-
-/* Golden swipe trail aligned across the 3-tier birthday cake */
-.cake-stage.amina-photo-cake-stage .slice-trail {
-  top: 76% !important;
-  left: 52% !important;
-  transform: translate(-50%, -50%) !important;
-  z-index: 7 !important;
-  height: 4px !important;
-  background: linear-gradient(90deg, rgba(255,244,200,0), rgba(255,232,158,0.95), #ffffff, rgba(255,232,158,0.95), rgba(255,244,200,0)) !important;
-  box-shadow: 0 0 14px rgba(255, 224, 134, 0.9) !important;
+@media (max-width: 480px) {
+  .amina-beside-cake-img {
+    left: -10px;
+    bottom: 6px;
+    height: 76%;
+    max-height: 215px;
+    opacity: 0.96;
+  }
 }
