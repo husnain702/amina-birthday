@@ -1524,19 +1524,31 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   const env3D = document.getElementById("luxEnv3D");
   const envFlap = document.getElementById("luxEnvFlap");
   const envCard = document.getElementById("luxEnvCard");
+  const envCardGlow = envCard ? envCard.querySelector(".lux-env-card-glow") : null;
   const envLight = document.getElementById("luxEnvInnerLight");
   const heartSeal = document.getElementById("luxHeartSeal");
+  const waxHalfLeft = document.getElementById("waxHalfLeft");
+  const waxHalfRight = document.getElementById("waxHalfRight");
+  const waxCrackFlash = document.getElementById("waxCrackFlash");
   const headingEl = document.getElementById("cinematicEnvHeading");
   const openBtn = document.getElementById("openCinematicEnvBtn");
+  const btnRipple = document.getElementById("cinematicEnvBtnRipple");
   const veilEl = document.getElementById("cinematicEnvVeil");
+  const raysEl = document.getElementById("cinematicEnvRays");
   const ambientGlow = document.getElementById("luxEnvAmbientGlow");
-  if (!introEl || !env3D || !openBtn) return;
+  const envShadow = document.getElementById("luxEnvShadow");
+
+  if (!introEl || !env3D || !openBtn) {
+    document.body.classList.remove("env-intro-active");
+    return;
+  }
 
   let openingStarted = false;
+  let transitionCompleted = false;
   let animRunning = true;
   let rafId = null;
 
-  // Lightweight 60fps Canvas2D Golden Dust & Slowly Falling Rose Petals
+  // Smooth 60fps Canvas2D: Golden Floating Dust + Realistic Falling Rose Petals
   const ctx = canvas ? canvas.getContext("2d", { alpha: true }) : null;
   let W = 0;
   let H = 0;
@@ -1557,69 +1569,84 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   function seedIntroParticles() {
     dust.length = 0;
     petals.length = 0;
-    const dustCount = isMobile ? 36 : 58;
+    const dustCount = isMobile ? 34 : 56;
     for (let i = 0; i < dustCount; i++) {
       dust.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: 0.9 + Math.random() * 2.1,
-        vy: -(0.14 + Math.random() * 0.28),
-        vx: (Math.random() - 0.5) * 0.16,
+        r: 0.8 + Math.random() * 1.9,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.14,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.8 + Math.random() * 1.4,
-        gold: Math.random() < 0.78
+        speed: 0.75 + Math.random() * 1.35,
+        gold: Math.random() < 0.82
       });
     }
-    const petalCount = isMobile ? 12 : 18;
+
+    const petalCount = isMobile ? 11 : 17;
+    const petalPalettes = [
+      ["#d43860", "#8e1535"],
+      ["#f2b2c6", "#c96886"],
+      ["#b51d44", "#6e0a24"]
+    ];
     for (let i = 0; i < petalCount; i++) {
       petals.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        size: 6.5 + Math.random() * 6.5,
-        vy: 0.35 + Math.random() * 0.48,
-        swayAmp: 0.45 + Math.random() * 0.65,
-        swayFreq: 0.45 + Math.random() * 0.55,
+        size: 6.5 + Math.random() * 6.0,
+        vy: 0.30 + Math.random() * 0.42,
+        swayAmp: 0.40 + Math.random() * 0.55,
+        swayFreq: 0.42 + Math.random() * 0.5,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.018,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        flipPhase: Math.random() * Math.PI * 2,
+        flipSpeed: 0.8 + Math.random() * 0.9,
         phase: Math.random() * Math.PI * 2,
-        color: i % 3 === 0 ? "rgba(242, 168, 190, 0.72)" : (i % 3 === 1 ? "rgba(196, 42, 82, 0.76)" : "rgba(154, 24, 58, 0.74)")
+        palette: petalPalettes[i % petalPalettes.length]
       });
     }
   }
 
   function spawnEnvelopeMagicBurst() {
     if (!W || !H) return;
-    const cx = W * 0.5;
-    const cy = H * 0.49;
-    const sparkCount = isMobile ? 42 : 68;
-    for (let i = 0; i < sparkCount; i++) {
-      const ang = -Math.PI * 0.88 + Math.random() * (Math.PI * 0.76);
-      const spd = 1.2 + Math.random() * 3.6;
+    const rect = env3D.getBoundingClientRect();
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.42;
+    const count = isMobile ? 44 : 70;
+    for (let i = 0; i < count; i++) {
+      const isPetal = i % 6 === 0;
+      const ang = -Math.PI * 0.86 + Math.random() * (Math.PI * 0.72);
+      const spd = 1.1 + Math.random() * 3.4;
       burstParticles.push({
-        kind: i % 5 === 0 ? "petal" : "gold",
-        x: cx + (Math.random() - 0.5) * 90,
-        y: cy + (Math.random() - 0.5) * 18,
+        kind: isPetal ? "petal" : "gold",
+        x: cx + (Math.random() - 0.5) * rect.width * 0.45,
+        y: cy + (Math.random() - 0.5) * 14,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.7,
-        size: i % 5 === 0 ? (6 + Math.random() * 5) : (1.5 + Math.random() * 2.8),
+        vy: Math.sin(ang) * spd - 0.65,
+        size: isPetal ? (6.2 + Math.random() * 4.8) : (1.3 + Math.random() * 2.5),
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.07,
+        rotSpeed: (Math.random() - 0.5) * 0.06,
         life: 1.0,
-        decay: 0.008 + Math.random() * 0.010
+        decay: 0.0075 + Math.random() * 0.0085
       });
     }
   }
 
-  function drawPetalShape(c, x, y, sz, rot, fillStyle) {
+  function drawVelvetPetal(c, x, y, sz, rot, scaleY, colLight, colDark, alpha) {
     c.save();
+    c.globalAlpha = alpha;
     c.translate(x, y);
     c.rotate(rot);
+    c.scale(1, Math.max(0.35, Math.abs(scaleY)));
+    const grad = c.createRadialGradient(-sz * 0.15, -sz * 0.2, sz * 0.06, 0, 0, sz * 0.78);
+    grad.addColorStop(0, colLight);
+    grad.addColorStop(1, colDark);
     c.beginPath();
-    c.moveTo(0, -sz * 0.65);
-    c.bezierCurveTo(sz * 0.58, -sz * 0.55, sz * 0.62, sz * 0.28, 0, sz * 0.68);
-    c.bezierCurveTo(-sz * 0.62, sz * 0.28, -sz * 0.58, -sz * 0.55, 0, -sz * 0.65);
+    c.moveTo(0, -sz * 0.68);
+    c.bezierCurveTo(sz * 0.58, -sz * 0.56, sz * 0.64, sz * 0.28, 0, sz * 0.70);
+    c.bezierCurveTo(-sz * 0.64, sz * 0.28, -sz * 0.58, -sz * 0.56, 0, -sz * 0.68);
     c.closePath();
-    c.fillStyle = fillStyle;
+    c.fillStyle = grad;
     c.fill();
     c.restore();
   }
@@ -1635,46 +1662,44 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       tSec += 0.016;
       ctx.clearRect(0, 0, W, H);
 
-      // Subtle floating golden dust
       for (let i = 0; i < dust.length; i++) {
         const d = dust[i];
         d.y += d.vy;
-        d.x += d.vx + Math.sin(tSec * 0.6 + d.phase) * 0.12;
-        if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
-        if (d.x < -10) d.x = W + 10;
-        if (d.x > W + 10) d.x = -10;
-        const alpha = 0.26 + 0.52 * (0.5 + 0.5 * Math.sin(tSec * d.speed + d.phase));
-        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3.2);
+        d.x += d.vx + Math.sin(tSec * 0.55 + d.phase) * 0.11;
+        if (d.y < -12) { d.y = H + 12; d.x = Math.random() * W; }
+        if (d.x < -12) d.x = W + 12;
+        if (d.x > W + 12) d.x = -12;
+        const alpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(tSec * d.speed + d.phase));
+        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3.1);
         if (d.gold) {
-          g.addColorStop(0, `rgba(255, 244, 206, ${alpha.toFixed(3)})`);
-          g.addColorStop(0.5, `rgba(242, 198, 114, ${(alpha * 0.45).toFixed(3)})`);
+          g.addColorStop(0, `rgba(255, 246, 212, ${alpha.toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(242, 198, 114, ${(alpha * 0.42).toFixed(3)})`);
         } else {
-          g.addColorStop(0, `rgba(255, 224, 232, ${alpha.toFixed(3)})`);
-          g.addColorStop(0.5, `rgba(244, 162, 188, ${(alpha * 0.4).toFixed(3)})`);
+          g.addColorStop(0, `rgba(255, 224, 234, ${alpha.toFixed(3)})`);
+          g.addColorStop(0.5, `rgba(242, 158, 186, ${(alpha * 0.36).toFixed(3)})`);
         }
         g.addColorStop(1, "rgba(255, 220, 140, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r * 3.2, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, d.r * 3.1, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Slowly falling velvet rose petals
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
         p.y += p.vy;
         p.x += Math.sin(tSec * p.swayFreq + p.phase) * p.swayAmp;
         p.rot += p.rotSpeed;
-        if (p.y > H + 20) { p.y = -18; p.x = Math.random() * W; }
-        drawPetalShape(ctx, p.x, p.y, p.size, p.rot, p.color);
+        if (p.y > H + 22) { p.y = -20; p.x = Math.random() * W; }
+        const flip = Math.cos(tSec * p.flipSpeed + p.flipPhase);
+        drawVelvetPetal(ctx, p.x, p.y, p.size, p.rot, flip, p.palette[0], p.palette[1], 0.78);
       }
 
-      // Rising golden sparkles & petals emerging from the open envelope
       for (let i = burstParticles.length - 1; i >= 0; i--) {
         const b = burstParticles[i];
         b.x += b.vx;
         b.y += b.vy;
-        b.vy += 0.022;
+        b.vy += 0.018;
         b.vx *= 0.992;
         b.rot += b.rotSpeed;
         b.life -= b.decay;
@@ -1683,15 +1708,15 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
           continue;
         }
         if (b.kind === "petal") {
-          drawPetalShape(ctx, b.x, b.y, b.size, b.rot, `rgba(232, 116, 152, ${(b.life * 0.85).toFixed(3)})`);
+          drawVelvetPetal(ctx, b.x, b.y, b.size, b.rot, 0.82, "#f4b0c6", "#b8244a", b.life * 0.88);
         } else {
-          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size * 3.0);
-          g.addColorStop(0, `rgba(255, 250, 224, ${(b.life * 0.95).toFixed(3)})`);
+          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size * 3.2);
+          g.addColorStop(0, `rgba(255, 250, 226, ${(b.life * 0.96).toFixed(3)})`);
           g.addColorStop(0.5, `rgba(248, 204, 112, ${(b.life * 0.55).toFixed(3)})`);
           g.addColorStop(1, "rgba(248, 204, 112, 0)");
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(b.x, b.y, b.size * 3.0, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, b.size * 3.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -1701,112 +1726,202 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     rafId = requestAnimationFrame(tickIntroCanvas);
   }
 
-  // Gentle GSAP luxury idle float on the 3D envelope
+  // Gentle luxury idle float (GPU transform only)
   const idleFloat = !prefersReducedMotion
     ? gsap.to(env3D, {
-        y: -7,
-        rotationX: 2.8,
-        rotationY: -2.2,
-        duration: 2.6,
+        y: -6,
+        duration: 2.5,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut"
       })
     : null;
 
-  // Entrance stagger when site first loads
+  // Clean staggered load reveal
   if (!prefersReducedMotion) {
-    gsap.fromTo(headingEl, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.95, ease: "power3.out", delay: 0.12 });
-    gsap.fromTo(env3D, { opacity: 0, scale: 0.92, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.05, ease: "power3.out", delay: 0.24 });
-    gsap.fromTo(openBtn, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.42 });
+    gsap.fromTo(headingEl, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.1 });
+    gsap.fromTo(env3D, { opacity: 0, scale: 0.94, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: "power3.out", delay: 0.22 });
+    gsap.fromTo(openBtn, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out", delay: 0.38 });
   }
 
-  function openCinematicEnvelope() {
-    if (openingStarted) return;
+  function finishIntroOnce() {
+    if (transitionCompleted) return;
+    transitionCompleted = true;
+    animRunning = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    window.removeEventListener("resize", resizeIntroCanvas);
+    document.body.classList.remove("env-intro-active");
+    introEl.classList.add("is-done");
+    introEl.setAttribute("aria-hidden", "true");
+  }
+
+  function openCinematicEnvelope(e) {
+    if (e) e.stopPropagation();
+    if (openingStarted || transitionCompleted) return;
     openingStarted = true;
     openBtn.disabled = true;
+    if (heartSeal) heartSeal.disabled = true;
     if (idleFloat) idleFloat.kill();
 
+    let flapDroppedBehind = false;
+
     const tl = gsap.timeline({
-      onComplete: () => {
-        animRunning = false;
-        if (rafId) cancelAnimationFrame(rafId);
-        introEl.classList.add("is-done");
-      }
+      onComplete: finishIntroOnce
     });
 
-    // 1. Gently fade button & heading so focus shifts to the 3D envelope
+    // 1. Tactile luxury button response + golden ripple
+    tl.to(openBtn, {
+      scale: 0.95,
+      duration: 0.12,
+      ease: "power2.out"
+    }, 0.0)
+      .to(openBtn, {
+        scale: 1.03,
+        duration: 0.18,
+        ease: "power2.out"
+      }, 0.12);
+
+    if (btnRipple) {
+      tl.fromTo(
+        btnRipple,
+        { scale: 0.2, opacity: 0.9 },
+        { scale: 14, opacity: 0, duration: 0.55, ease: "power2.out" },
+        0.02
+      );
+    }
+
+    // Smoothly clear button & heading so eyes stay on the 3D envelope
     tl.to([openBtn, headingEl], {
       opacity: 0,
       y: 10,
-      duration: 0.45,
+      duration: 0.42,
       ease: "power2.inOut"
-    }, 0.0)
-      // 2. Heart-shaped golden wax seal glows, lifts & releases naturally
-      .to(heartSeal, {
-        scale: 1.16,
-        y: -12,
-        rotation: -8,
-        duration: 0.36,
-        ease: "back.out(2)"
-      }, 0.06)
-      .to(heartSeal, {
-        opacity: 0,
-        scale: 0.68,
-        y: -26,
-        duration: 0.34,
-        ease: "power2.in"
-      }, 0.38)
-      // 3. Smooth 3D top flap unfold + subtle luxury tilt
-      .to(env3D, {
-        rotationX: 7,
-        rotationY: 0,
-        y: 14,
-        duration: 0.95,
-        ease: "power2.inOut"
-      }, 0.42)
-      .to(envFlap, {
-        rotateX: -178,
-        duration: 1.02,
-        ease: "power3.inOut",
-        onStart: () => {
-          setTimeout(() => {
-            if (envFlap) envFlap.style.zIndex = "1";
-          }, 480);
-        }
-      }, 0.46)
-      // 4. Warm golden light emerges from inside + card rises + particles & petals burst!
-      .call(spawnEnvelopeMagicBurst, [], 0.92)
-      .to(envLight, {
+    }, 0.26);
+
+    // 2. Heart-shaped golden wax seal flashes & breaks cleanly into two sculpted halves
+    if (waxCrackFlash) {
+      tl.to(waxCrackFlash, {
         opacity: 1,
-        scale: 1.18,
+        scaleY: 1.15,
+        duration: 0.22,
+        ease: "power2.out"
+      }, 0.24)
+        .to(waxCrackFlash, {
+          opacity: 0,
+          duration: 0.26,
+          ease: "power2.in"
+        }, 0.46);
+    }
+
+    if (waxHalfLeft && waxHalfRight) {
+      tl.to(waxHalfLeft, {
+        x: -20,
+        y: -8,
+        rotation: -18,
+        opacity: 0,
+        scale: 0.82,
+        duration: 0.52,
+        ease: "power2.inOut"
+      }, 0.34)
+        .to(waxHalfRight, {
+          x: 20,
+          y: -8,
+          rotation: 18,
+          opacity: 0,
+          scale: 0.82,
+          duration: 0.52,
+          ease: "power2.inOut"
+        }, 0.34);
+    }
+
+    // 3. Envelope settles slightly downward to make generous room for the rising card on iPhone
+    tl.to(env3D, {
+      y: 26,
+      duration: 1.0,
+      ease: "power2.inOut"
+    }, 0.52);
+    if (envShadow) {
+      tl.to(envShadow, {
+        scaleX: 0.92,
+        opacity: 0.55,
+        duration: 1.0,
+        ease: "power2.inOut"
+      }, 0.52);
+    }
+
+    // 4. Top envelope flap smoothly rotates open in realistic 3D (z-index drops at exact 90deg edge!)
+    const flapProxy = { deg: 0 };
+    tl.to(flapProxy, {
+      deg: 178,
+      duration: 1.02,
+      ease: "power3.inOut",
+      onUpdate: () => {
+        if (!envFlap) return;
+        envFlap.style.transform = `rotateX(${flapProxy.deg.toFixed(2)}deg)`;
+        if (!flapDroppedBehind && flapProxy.deg >= 90) {
+          flapDroppedBehind = true;
+          envFlap.style.zIndex = "2";
+        }
+      }
+    }, 0.62);
+
+    // 5. Warm golden light blooms out + delicate sparkles & petals burst + glowing card rises smoothly
+    tl.call(spawnEnvelopeMagicBurst, [], 1.18)
+      .to(envLight, {
+        opacity: 0.95,
+        scale: 1.16,
         duration: 0.95,
         ease: "power2.out"
-      }, 0.84)
+      }, 1.10)
       .to(ambientGlow, {
         opacity: 1,
-        scale: 1.35,
+        scale: 1.38,
+        duration: 1.0,
+        ease: "power2.out"
+      }, 1.10);
+
+    if (raysEl) {
+      tl.to(raysEl, {
+        opacity: 0.62,
         duration: 0.95,
         ease: "power2.out"
-      }, 0.84)
-      .to(envCard, {
-        y: -74,
-        scale: 1.03,
-        duration: 0.92,
+      }, 1.10);
+    }
+
+    if (envCard) {
+      tl.to(envCard, {
+        y: -112,
+        scale: 1.04,
+        duration: 1.05,
         ease: "power3.out"
-      }, 0.92)
-      // 5. Soft warm champagne-rose light transition into existing birthday welcome screen
-      .to(veilEl, {
-        opacity: 0.62,
-        duration: 0.55,
-        ease: "power2.inOut"
-      }, 1.55)
+      }, 1.16);
+    }
+    if (envCardGlow) {
+      tl.to(envCardGlow, {
+        opacity: 1,
+        duration: 0.85,
+        ease: "power2.out"
+      }, 1.24);
+    }
+
+    // 6. Seamless once-only golden transition into the EXISTING birthday welcome screen (#openingOverlay)
+    tl.to(veilEl, {
+      opacity: 0.96,
+      duration: 0.52,
+      ease: "power2.inOut",
+      onComplete: () => {
+        // Reveal the existing birthday welcome screen ONLY while veiled — zero flash or peeking!
+        document.body.classList.remove("env-intro-active");
+      }
+    }, 2.12)
       .to(introEl, {
         opacity: 0,
-        scale: 1.04,
-        duration: 0.85,
-        ease: "power2.inOut"
-      }, 1.82);
+        duration: 0.65,
+        ease: "power2.out"
+      }, 2.66);
   }
 
   openBtn.addEventListener("click", openCinematicEnvelope);

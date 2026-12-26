@@ -31,7 +31,7 @@
     }
   </script>
 </head>
-<body class="locked">
+<body class="locked env-intro-active">
   <!-- Ambient Background Layers -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <canvas id="threeBgCanvas" aria-hidden="true"></canvas>
@@ -56,83 +56,166 @@
   <!-- =========================================================
        CINEMATIC 3D LUXURY ROMANTIC ENVELOPE ENTRANCE
        ========================================================= -->
-  <section id="cinematicEnvelopeIntro" class="cinematic-env-intro" role="dialog" aria-modal="true" aria-label="Birthday Envelope Entrance">
+  <section id="cinematicEnvelopeIntro" class="cinematic-env-intro" role="dialog" aria-modal="true" aria-label="Birthday Invitation Entrance">
+    <!-- Subtle Warm Atmospheric Light & Rotating Volumetric Rays Behind Envelope -->
     <div class="cinematic-env-vignette" aria-hidden="true"></div>
+    <div class="cinematic-env-rays" id="cinematicEnvRays" aria-hidden="true"></div>
     <canvas id="cinematicEnvCanvas" class="cinematic-env-canvas" aria-hidden="true"></canvas>
     <div class="cinematic-env-veil" id="cinematicEnvVeil" aria-hidden="true"></div>
 
     <div class="cinematic-env-content" id="cinematicEnvContent">
       <h1 class="cinematic-env-heading" id="cinematicEnvHeading">Something Special Is Waiting For You ❤️</h1>
 
-      <!-- Realistic 3D Luxury Envelope with Heart-Shaped Golden Wax Seal -->
+      <!-- Physical 3D Luxury Burgundy, Blush & Champagne-Gold Invitation Envelope -->
       <div class="lux-env-stage" id="luxEnvStage">
         <div class="lux-env-ambient-glow" id="luxEnvAmbientGlow" aria-hidden="true"></div>
+        <div class="lux-env-floor-shadow" id="luxEnvShadow" aria-hidden="true"></div>
 
         <div class="lux-env-3d" id="luxEnv3D">
-          <!-- Warm Golden Light Emerging From Inside -->
-          <div class="lux-env-inner-light" id="luxEnvInnerLight" aria-hidden="true"></div>
-
-          <!-- Back Panel & Champagne Silk Lining -->
+          <!-- Layer 1: Deep Burgundy Envelope Back & Champagne-Gold Satin Lining -->
           <div class="lux-env-back">
             <div class="lux-env-lining"></div>
           </div>
 
-          <!-- Cream & Champagne Gold Keepsake Card Inside -->
-          <div class="lux-env-card" id="luxEnvCard" aria-hidden="true">
-            <div class="lux-env-card-frame">
-              <span class="lux-env-card-crest">✦</span>
-              <span class="lux-env-card-script">For You, My Love</span>
-              <span class="lux-env-card-heart">♥</span>
+          <!-- Layer 2: Clipped Slot That Lets Glowing Invitation Card Rise Smoothly Out -->
+          <div class="lux-env-card-slot" aria-hidden="true">
+            <div class="lux-env-card" id="luxEnvCard">
+              <div class="lux-env-card-glow" aria-hidden="true"></div>
+              <div class="lux-env-card-frame">
+                <span class="lux-env-card-crest">✦ 30 DECEMBER ✦</span>
+                <span class="lux-env-card-script">For You, My Love</span>
+                <span class="lux-env-card-line"></span>
+                <span class="lux-env-card-heart">♥</span>
+              </div>
             </div>
           </div>
 
-          <!-- Realistic Folded Left, Right & Bottom Pocket Flaps -->
+          <!-- Layer 3: Front Envelope Pocket (SVG Realistic Folds, Paper Texture & Foil Trim) -->
           <div class="lux-env-pocket" aria-hidden="true">
-            <div class="lux-env-fold-left"></div>
-            <div class="lux-env-fold-right"></div>
-            <div class="lux-env-fold-bottom"></div>
-            <div class="lux-env-gold-trim"></div>
-          </div>
-
-          <!-- 3D Unfolding Top Flap -->
-          <div class="lux-env-flap-wrap" id="luxEnvFlap">
-            <div class="lux-env-flap-front"></div>
-            <div class="lux-env-flap-inner"></div>
-          </div>
-
-          <!-- Realistic 3D Heart-Shaped Golden Wax Seal -->
-          <button type="button" class="lux-heart-wax-seal" id="luxHeartSeal" aria-label="Open Envelope">
-            <svg viewBox="0 0 80 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="lux-env-pocket-svg" viewBox="0 0 320 216" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <radialGradient id="goldWaxOuter" cx="34%" cy="28%" r="72%">
-                  <stop offset="0%" stop-color="#fff6d1" />
-                  <stop offset="30%" stop-color="#f0c874" />
-                  <stop offset="68%" stop-color="#c69138" />
-                  <stop offset="100%" stop-color="#7c5115" />
-                </radialGradient>
-                <radialGradient id="goldWaxInner" cx="42%" cy="34%" r="65%">
-                  <stop offset="0%" stop-color="#ffeaa8" />
-                  <stop offset="52%" stop-color="#d7a246" />
-                  <stop offset="100%" stop-color="#8f5f1c" />
-                </radialGradient>
-                <filter id="waxDrop" x="-20%" y="-20%" width="140%" height="145%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#2b0c15" flood-opacity="0.58" />
-                </filter>
+                <linearGradient id="envLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7c2240" />
+                  <stop offset="55%" stop-color="#5d1730" />
+                  <stop offset="100%" stop-color="#450e22" />
+                </linearGradient>
+                <linearGradient id="envRightGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#842746" />
+                  <stop offset="55%" stop-color="#5a152d" />
+                  <stop offset="100%" stop-color="#400d20" />
+                </linearGradient>
+                <linearGradient id="envBottomGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#963253" />
+                  <stop offset="35%" stop-color="#6f1e3a" />
+                  <stop offset="100%" stop-color="#4c1126" />
+                </linearGradient>
+                <linearGradient id="envGoldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.72" />
+                  <stop offset="50%" stop-color="#d7a752" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#fce5a8" stop-opacity="0.78" />
+                </linearGradient>
+                <linearGradient id="envFoldShadow" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#19040b" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#19040b" stop-opacity="0" />
+                </linearGradient>
               </defs>
-              <!-- Organic Wax Rim -->
-              <path filter="url(#waxDrop)" d="M40 70 C36 67, 10 49, 7 29 C5 16, 15 6, 27 7 C33 7.5, 37.5 11.5, 40 16.5 C42.5 11.5, 47 7.5, 53 7 C65 6, 75 16, 73 29 C70 49, 44 67, 40 70 Z" fill="url(#goldWaxOuter)" stroke="#fff1be" stroke-width="1.1" />
-              <!-- Recessed Inner Heart Stamp -->
-              <path d="M40 61 C36.8 58.6, 16.5 44.5, 14.5 29.5 C13.2 20.5, 20.5 13.8, 28.6 14.6 C33.5 15.1, 37.6 18.4, 40 22.8 C42.4 18.4, 46.5 15.1, 51.4 14.6 C59.5 13.8, 66.8 20.5, 65.5 29.5 C63.5 44.5, 43.2 58.6, 40 61 Z" fill="url(#goldWaxInner)" stroke="#9e6c22" stroke-width="0.9" />
-              <!-- Specular Metallic Highlight -->
-              <path d="M21 22 C23 17, 29 15.5, 33 17.5" fill="none" stroke="rgba(255,253,238,0.78)" stroke-width="2.1" stroke-linecap="round" />
-              <!-- Raised Embossed Center Heart -->
-              <path d="M40 46.5 C38.5 45.2, 29.5 38.8, 28.8 32.5 C28.3 28.6, 31.4 25.8, 35 26.2 C37.2 26.5, 39 28, 40 29.8 C41 28, 42.8 26.5, 45 26.2 C48.6 25.8, 51.7 28.6, 51.2 32.5 C50.5 38.8, 41.5 45.2, 40 46.5 Z" fill="#fff2c2" opacity="0.92" />
+              <!-- Left & Right Folded Wings -->
+              <polygon points="0,0 164,114 0,216" fill="url(#envLeftGrad)" />
+              <polygon points="320,0 156,114 320,216" fill="url(#envRightGrad)" />
+              <!-- Subtle Shadow Under Bottom Flap Crease -->
+              <polygon points="0,216 160,96 320,216" fill="url(#envFoldShadow)" />
+              <!-- Bottom Triangular Fold -->
+              <polygon points="0,216 160,104 320,216" fill="url(#envBottomGrad)" />
+              <!-- Soft Champagne-Gold Foil Seam Highlights -->
+              <polyline points="0,216 160,104 320,216" fill="none" stroke="url(#envGoldEdge)" stroke-width="1.2" />
+              <line x1="0" y1="0" x2="152" y2="108" stroke="rgba(255,232,184,0.22)" stroke-width="0.9" />
+              <line x1="320" y1="0" x2="168" y2="108" stroke="rgba(255,232,184,0.22)" stroke-width="0.9" />
+              <!-- Luxury Double Gold Foil Hairline Border -->
+              <rect x="6" y="6" width="308" height="204" rx="7" fill="none" stroke="url(#envGoldEdge)" stroke-width="1" />
+            </svg>
+          </div>
+
+          <!-- Layer 4: 3D Rotating Top Flap (WebKit-Safe Double-Sided SVG Faces) -->
+          <div class="lux-env-flap-wrap" id="luxEnvFlap">
+            <div class="lux-env-flap-face lux-env-flap-front">
+              <svg viewBox="0 0 320 128" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="flapOuterGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#a2395c" />
+                    <stop offset="52%" stop-color="#7b2341" />
+                    <stop offset="100%" stop-color="#57142b" />
+                  </linearGradient>
+                  <linearGradient id="flapBlushSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f9ccd8" stop-opacity="0.22" />
+                    <stop offset="50%" stop-color="#f9ccd8" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#ffe7b5" stop-opacity="0.14" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,0 L320,0 L168,122 Q160,128 152,122 Z" fill="url(#flapOuterGrad)" />
+                <path d="M0,0 L320,0 L168,122 Q160,128 152,122 Z" fill="url(#flapBlushSheen)" />
+                <path d="M8,3 L312,3 L165,115 Q160,119 155,115 Z" fill="none" stroke="rgba(248,214,148,0.52)" stroke-width="1.1" />
+              </svg>
+            </div>
+            <div class="lux-env-flap-face lux-env-flap-inner">
+              <svg viewBox="0 0 320 128" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="flapInnerSilk" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#f6dba2" />
+                    <stop offset="48%" stop-color="#d7a456" />
+                    <stop offset="100%" stop-color="#b47d32" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,0 L320,0 L168,122 Q160,128 152,122 Z" fill="url(#flapInnerSilk)" />
+                <path d="M12,6 L308,6 L165,113 Q160,117 155,113 Z" fill="none" stroke="rgba(255,248,224,0.55)" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Layer 5: Warm Golden Light Emerging From Inside The Envelope -->
+          <div class="lux-env-inner-light" id="luxEnvInnerLight" aria-hidden="true"></div>
+
+          <!-- Layer 6: Sculpted 3D Heart-Shaped Golden Wax Seal (Breaks Cleanly Into Two Halves) -->
+          <button type="button" class="lux-heart-wax-seal" id="luxHeartSeal" aria-label="Break golden wax seal to open surprise">
+            <span class="wax-crack-flash" id="waxCrackFlash" aria-hidden="true"></span>
+            <svg class="wax-half wax-half-left" id="waxHalfLeft" viewBox="0 0 84 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGoldL" cx="38%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#fff8d9" />
+                  <stop offset="32%" stop-color="#f2ca76" />
+                  <stop offset="72%" stop-color="#c38b32" />
+                  <stop offset="100%" stop-color="#744910" />
+                </radialGradient>
+                <clipPath id="clipWaxLeft"><polygon points="0,0 42,0 40,26 44,50 42,80 0,80" /></clipPath>
+              </defs>
+              <g clip-path="url(#clipWaxLeft)">
+                <path d="M42 74 C37 70.5, 10 51.5, 7 30.5 C5 16.5, 16 6, 28.5 7.2 C34.8 7.8, 39.4 12, 42 17.5 C44.6 12, 49.2 7.8, 55.5 7.2 C68 6, 79 16.5, 77 30.5 C74 51.5, 47 70.5, 42 74 Z" fill="url(#waxGoldL)" stroke="#fff0bc" stroke-width="1.2" />
+                <path d="M42 64 C38.5 61.3, 17 46.5, 15 31 C13.7 21.5, 21.5 14.2, 30 15.2 C35.2 15.8, 39.5 19.2, 42 24 C44.5 19.2, 48.8 15.8, 54 15.2 C62.5 14.2, 70.3 21.5, 69 31 C67 46.5, 45.5 61.3, 42 64 Z" fill="rgba(160,104,28,0.28)" stroke="#9b681d" stroke-width="0.9" />
+                <path d="M21 23 C23.5 17.5, 30 15.8, 34.5 18" fill="none" stroke="rgba(255,253,240,0.82)" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M42 49 C40.4 47.6, 30.8 40.8, 30 34 C29.5 29.8, 32.8 26.8, 36.6 27.2 C39 27.5, 40.9 29.2, 42 31.2 C43.1 29.2, 45 27.5, 47.4 27.2 C51.2 26.8, 54.5 29.8, 54 34 C53.2 40.8, 43.6 47.6, 42 49 Z" fill="#fff4c8" opacity="0.95" />
+              </g>
+            </svg>
+            <svg class="wax-half wax-half-right" id="waxHalfRight" viewBox="0 0 84 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGoldR" cx="38%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#fff8d9" />
+                  <stop offset="32%" stop-color="#f2ca76" />
+                  <stop offset="72%" stop-color="#c38b32" />
+                  <stop offset="100%" stop-color="#744910" />
+                </radialGradient>
+                <clipPath id="clipWaxRight"><polygon points="42,0 84,0 84,80 42,80 44,50 40,26" /></clipPath>
+              </defs>
+              <g clip-path="url(#clipWaxRight)">
+                <path d="M42 74 C37 70.5, 10 51.5, 7 30.5 C5 16.5, 16 6, 28.5 7.2 C34.8 7.8, 39.4 12, 42 17.5 C44.6 12, 49.2 7.8, 55.5 7.2 C68 6, 79 16.5, 77 30.5 C74 51.5, 47 70.5, 42 74 Z" fill="url(#waxGoldR)" stroke="#fff0bc" stroke-width="1.2" />
+                <path d="M42 64 C38.5 61.3, 17 46.5, 15 31 C13.7 21.5, 21.5 14.2, 30 15.2 C35.2 15.8, 39.5 19.2, 42 24 C44.5 19.2, 48.8 15.8, 54 15.2 C62.5 14.2, 70.3 21.5, 69 31 C67 46.5, 45.5 61.3, 42 64 Z" fill="rgba(160,104,28,0.28)" stroke="#9b681d" stroke-width="0.9" />
+                <path d="M42 49 C40.4 47.6, 30.8 40.8, 30 34 C29.5 29.8, 32.8 26.8, 36.6 27.2 C39 27.5, 40.9 29.2, 42 31.2 C43.1 29.2, 45 27.5, 47.4 27.2 C51.2 26.8, 54.5 29.8, 54 34 C53.2 40.8, 43.6 47.6, 42 49 Z" fill="#fff4c8" opacity="0.95" />
+              </g>
             </svg>
           </button>
         </div>
       </div>
 
       <button type="button" id="openCinematicEnvBtn" class="cinematic-env-btn">
+        <span class="cinematic-env-btn-ripple" id="cinematicEnvBtnRipple" aria-hidden="true"></span>
         <span class="cinematic-env-btn-sheen" aria-hidden="true"></span>
         <span>OPEN YOUR SURPRISE ❤️</span>
       </button>
