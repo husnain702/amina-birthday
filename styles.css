@@ -8332,3 +8332,19 @@ body.world-3d-active .main-experience {
     animation: none !important;
   }
 }
+
+
+/* WebGL Real-Time Dynamic Lighting Mode */
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-three-canvas {
+  opacity: 1 !important;
+}
+
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-photo-bg,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-dark-veil,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-ambient-wash,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-chandelier-aura,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready .room-depth-vignette,
+#darkRoomOverlay.luxury-room-scene.room-webgl-ready::before {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

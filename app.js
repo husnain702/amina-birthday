@@ -509,6 +509,7 @@
       musicPlayerEl.classList.add("visible");
       if (darkRoomOverlay) {
         darkRoomOverlay.classList.add("active");
+        window.dispatchEvent(new CustomEvent("amina:roomEntered"));
       }
     }, 1500);
   });
@@ -522,7 +523,7 @@
 
       setTimeout(() => {
         if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
-      }, 1450);
+      }, 2550);
     });
   }
 

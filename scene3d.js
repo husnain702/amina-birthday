@@ -991,7 +991,13 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
 // ==========================================================================
 // LUXURY ROMANTIC ROOM 3D ENGINE (Three.js + GSAP)
-// Runs ONLY while #darkRoomOverlay is lit; pauses cleanly on Let the Magic Begin.
+// Real-time dynamic lighting shader on the exact room-bg.jpg + 3D lighting rig:
+//   - Starts genuinely DIM & DARK (chandelier OFF, fairy lights OFF, sign OFF)
+//   - On "Turn On The Lights": GSAP drives real-time chandelier ignition ->
+//     warm golden overhead rays -> downward light spread across flowers,
+//     balloons, curtains, teddy bears & marble floor -> fairy lights &
+//     "Happy Birthday Amina" glow -> 3D velvety rose petals & golden dust!
+//   - Pauses cleanly on amina:roomDismissed (0% GPU after leaving room).
 // ==========================================================================
 (function initLuxuryRomanticRoom3D() {
   const roomOverlay = document.getElementById("darkRoomOverlay");
@@ -1002,9 +1008,22 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   let roomScene = null;
   let roomCamera = null;
   let roomRaf = null;
+  let roomMounted = false;
   let roomActive = false;
+  let lightsTriggered = false;
   let pointerX = 0;
   let pointerY = 0;
+
+  // Dynamic lighting objects shared between mount & Turn On The Lights
+  let roomUniforms = null;
+  let overheadWarmLight = null;
+  let blushFillLight = null;
+  let goldRimLight = null;
+  let ambientLight = null;
+  let dustMat = null;
+  let petalMats = [];
+  let glints = [];
+  let lightRevealFactor = { value: 0 };
 
   function makeVelvetPetalTexture(innerHex, midHex, edgeHex) {
     const size = 128;
@@ -1017,7 +1036,6 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     ctx.save();
     ctx.translate(size / 2, size / 2);
 
-    // Organic heart-curved rose petal silhouette
     ctx.beginPath();
     ctx.moveTo(0, -size * 0.42);
     ctx.bezierCurveTo(size * 0.36, -size * 0.44, size * 0.44, size * 0.06, 0, size * 0.44);
@@ -1031,7 +1049,6 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Soft translucent silk highlight along upper petal curve
     const sheen = ctx.createRadialGradient(-size * 0.1, -size * 0.16, 2, -size * 0.08, -size * 0.14, size * 0.24);
     sheen.addColorStop(0, "rgba(255, 250, 246, 0.42)");
     sheen.addColorStop(1, "rgba(255, 250, 246, 0)");
@@ -1061,7 +1078,6 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, size, size);
 
-    // Subtle 4-point crystal reflection glint
     ctx.save();
     ctx.translate(cx, cy);
     ctx.fillStyle = "rgba(255, 250, 232, 0.78)";
@@ -1099,39 +1115,19 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     }
   }
 
-  function startRoom3D() {
-    if (roomActive || prefersReducedMotion) return;
-    const canWebGL = checkWebGL();
+  function mountDarkRoom3D() {
+    if (roomMounted || prefersReducedMotion) return;
+    if (!checkWebGL()) return;
 
-    // Subtle GSAP cinematic camera push-in on the luxury room backdrop
-    const camState = { scale: 1.072 };
-    gsap.to(camState, {
-      scale: 1.015,
-      duration: 2.8,
-      ease: "power2.out",
-      onUpdate: () => {
-        roomOverlay.style.setProperty("--room-cam-scale", camState.scale.toFixed(4));
-      }
-    });
-
-    const enterBtn = document.getElementById("enterCakeBtn");
-    if (enterBtn) {
-      gsap.fromTo(
-        enterBtn,
-        { opacity: 0, y: 16, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.95, delay: 1.45, ease: "power3.out" }
-      );
-    }
-
-    if (!canWebGL) return;
-
+    roomMounted = true;
     roomActive = true;
+
     const width = window.innerWidth;
     const height = window.innerHeight;
 
     roomScene = new THREE.Scene();
     roomCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 40);
-    roomCamera.position.set(0, 0.12, 8.4);
+    roomCamera.position.set(0, 0.12, 8.6);
 
     roomRenderer = new THREE.WebGLRenderer({
       canvas: roomCanvas,
@@ -1142,46 +1138,212 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     roomRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     roomRenderer.setSize(width, height, false);
     roomRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-    roomRenderer.toneMappingExposure = 1.12;
+    roomRenderer.toneMappingExposure = 1.08;
 
-    // Warm Realistic Chandelier & Ambient Room Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff3e0, 0.45);
+    // -----------------------------------------------------------------------
+    // 1. REAL-TIME DYNAMIC LIGHTING SHADER BACKDROP (EXACT room-bg.jpg)
+    //    Initially genuinely DARK: chandelier OFF, fairy lights OFF, sign OFF.
+    // -----------------------------------------------------------------------
+    const texLoader = new THREE.TextureLoader();
+    const roomTex = texLoader.load("room-bg.jpg", (t) => {
+      if (roomUniforms && t.image) {
+        roomUniforms.uTexSize.value.set(t.image.width || 756, t.image.height || 1344);
+      }
+      roomOverlay.classList.add("room-webgl-ready");
+    });
+    roomTex.minFilter = THREE.LinearFilter;
+    roomTex.magFilter = THREE.LinearFilter;
+
+    roomUniforms = {
+      uTex: { value: roomTex },
+      uResolution: { value: new THREE.Vector2(width, height) },
+      uTexSize: { value: new THREE.Vector2(756, 1344) },
+      uTime: { value: 0.0 },
+      uCamZoom: { value: 1.075 },
+      uCamOffset: { value: new THREE.Vector2(0.0, 0.0) },
+      uChandelier: { value: 0.0 },   // 0 = chandelier OFF, 1 = chandelier glowing
+      uSpread: { value: 0.0 },       // 0 = dark room, 1 = full downward light spread
+      uRays: { value: 0.0 },         // 0 = no rays, 1 = soft warm volumetric rays from above
+      uFairy: { value: 0.0 },        // 0 = fairy lights OFF, 1 = fairy lights twinkling
+      uSign: { value: 0.0 },         // 0 = sign & floor reflection dim, 1 = fully illuminated
+      uAmbient: { value: 0.0 }       // 0 = moonlight twilight, 1 = warm champagne-gold luxury glow
+    };
+
+    const roomVertexShader = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position.xy, 0.999, 1.0);
+      }
+    `;
+
+    const roomFragmentShader = `
+      precision highp float;
+      uniform sampler2D uTex;
+      uniform vec2 uResolution;
+      uniform vec2 uTexSize;
+      uniform float uTime;
+      uniform float uCamZoom;
+      uniform vec2 uCamOffset;
+      uniform float uChandelier;
+      uniform float uSpread;
+      uniform float uRays;
+      uniform float uFairy;
+      uniform float uSign;
+      uniform float uAmbient;
+      varying vec2 vUv;
+
+      void main() {
+        float viewAspect = uResolution.x / max(uResolution.y, 1.0);
+        float texAspect = uTexSize.x / max(uTexSize.y, 1.0);
+
+        // Aspect-preserving cover on portrait/mobile, elegant centered framing on desktop
+        vec2 uv = vUv - 0.5;
+        if (viewAspect < texAspect) {
+          uv.x *= viewAspect / texAspect;
+        } else {
+          uv.y *= texAspect / viewAspect;
+        }
+        uv = uv / max(uCamZoom, 0.5) + 0.5 + uCamOffset;
+        vec2 clampedUv = clamp(uv, 0.001, 0.999);
+
+        vec3 litColor = texture2D(uTex, clampedUv).rgb;
+        float luma = dot(litColor, vec3(0.299, 0.587, 0.114));
+
+        // -----------------------------------------------------------
+        // STEP A: GENUINE DARK ROOM BASE (CHANDELIER & LIGHTS OFF)
+        // Compress bright baked bulbs/fairy-lights/sign so they look
+        // physically switched OFF in cool intimate twilight shadow.
+        // -----------------------------------------------------------
+        float highlightMask = smoothstep(0.62, 0.96, luma);
+        vec3 suppressed = mix(litColor, litColor * 0.24, highlightMask);
+        float dimLuma = dot(suppressed, vec3(0.299, 0.587, 0.114));
+        vec3 darkRoom = mix(vec3(dimLuma), suppressed, 0.42) * vec3(0.11, 0.10, 0.15);
+
+        // Soft peripheral moonlight vignette in the dark room
+        float edgeDist = length((vUv - vec2(0.5, 0.48)) * vec2(1.1, 0.95));
+        darkRoom *= smoothstep(1.25, 0.18, edgeDist) * 0.85 + 0.22;
+
+        // -----------------------------------------------------------
+        // STEP B: REAL-TIME SPATIAL LIGHTING ZONES (FROM ABOVE)
+        // -----------------------------------------------------------
+        // 1. Chandelier crown zone (upper center)
+        vec2 chandPos = vec2(0.50, 0.79);
+        float dChand = length((clampedUv - chandPos) * vec2(1.05, 1.35));
+        float chandPool = smoothstep(0.42, 0.02, dChand) * uChandelier;
+
+        // 2. Natural downward light spread wave from chandelier to floor
+        //    Radius expands smoothly from 0 -> 1.45 so ceiling/arch light up first,
+        //    then balloons/curtains/teddy bears, then marble floor reflections!
+        vec2 spreadOrigin = vec2(0.50, 0.84);
+        float dSpread = length((clampedUv - spreadOrigin) * vec2(0.92, 0.95));
+        float spreadRadius = mix(-0.08, 1.42, uSpread);
+        float spreadWave = smoothstep(spreadRadius + 0.28, spreadRadius - 0.16, dSpread);
+        float lightField = clamp(max(chandPool * 0.95, spreadWave), 0.0, 1.0);
+
+        // 3. Fairy lights & curtain highlights zone
+        float curtainMask = smoothstep(0.24, 0.36, clampedUv.y) * smoothstep(0.76, 0.62, clampedUv.y);
+        float fairySparkle = highlightMask * curtainMask;
+        float twinkle = 0.82 + 0.18 * sin(uTime * 2.8 + clampedUv.x * 26.0 + clampedUv.y * 18.0);
+
+        // 4. "Happy Birthday Amina" neon sign & marble floor reflection zones
+        float dSign = length((clampedUv - vec2(0.50, 0.52)) * vec2(2.2, 3.2));
+        float signZone = smoothstep(0.55, 0.16, dSign) * highlightMask;
+        float dFloorRef = length((clampedUv - vec2(0.50, 0.11)) * vec2(2.0, 4.0));
+        float floorRefZone = smoothstep(0.55, 0.14, dFloorRef) * highlightMask;
+
+        // Combine real-time illumination factor per pixel
+        float roomIllum = lightField;
+        // Keep baked bulbs/fairy/sign dimmed until their specific stage activates
+        float bulbGate = mix(1.0, clamp(uChandelier * chandPool + uFairy * curtainMask + uSign * (signZone + floorRefZone) + uAmbient * 0.85, 0.0, 1.0), highlightMask * 0.85);
+        float finalMix = clamp(roomIllum * bulbGate, 0.0, 1.0);
+
+        vec3 color = mix(darkRoom, litColor, finalMix);
+
+        // Warm golden ambient glow & natural shadow depth when lit
+        vec3 warmGold = vec3(1.0, 0.87, 0.64);
+        vec3 warmBlush = vec3(1.0, 0.80, 0.84);
+        color += warmGold * chandPool * (0.14 + 0.10 * highlightMask);
+        color += warmGold * fairySparkle * uFairy * twinkle * 0.14;
+        color += warmGold * (signZone + floorRefZone * 0.7) * uSign * 0.12;
+        color += mix(warmGold, warmBlush, 0.25) * uAmbient * smoothstep(0.95, 0.2, edgeDist) * 0.055;
+
+        // -----------------------------------------------------------
+        // STEP C: ULTRA-SMOOTH VOLUMETRIC OVERHEAD LIGHT RAYS
+        //         (Mathematically feathered — ZERO hard stripe edges!)
+        // -----------------------------------------------------------
+        vec2 rayVec = clampedUv - vec2(0.50, 0.88);
+        float rayDist = length(rayVec);
+        float rayAngle = atan(rayVec.x, -rayVec.y);
+        float downwardMask = smoothstep(-0.08, 0.14, -rayVec.y);
+        float rayPattern =
+          0.50 +
+          0.26 * sin(rayAngle * 5.0 + 0.3 + sin(uTime * 0.35) * 0.15) +
+          0.24 * cos(rayAngle * 9.0 - 0.4 + cos(uTime * 0.28) * 0.12);
+        float rayFalloff = smoothstep(0.92, 0.05, rayDist) * smoothstep(1.15, 0.0, abs(rayAngle));
+        float rayGlow = max(0.0, rayPattern) * rayFalloff * downwardMask * uRays * 0.16;
+        color += warmGold * rayGlow;
+
+        // Subtle cinematic vignette for luxury depth & grounded shadows
+        float litVignette = mix(1.0, smoothstep(1.32, 0.34, edgeDist) * 0.30 + 0.72, uAmbient);
+        color *= litVignette;
+
+        // Slight filmic contrast enhancement once lit
+        color = mix(color, smoothstep(0.0, 1.0, color) * 0.18 + color * 0.84, uAmbient * 0.65);
+
+        gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+      }
+    `;
+
+    const bgQuad = new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 2),
+      new THREE.ShaderMaterial({
+        uniforms: roomUniforms,
+        vertexShader: roomVertexShader,
+        fragmentShader: roomFragmentShader,
+        depthWrite: false,
+        depthTest: false
+      })
+    );
+    bgQuad.frustumCulled = false;
+    bgQuad.renderOrder = -10;
+    roomScene.add(bgQuad);
+
+    // -----------------------------------------------------------------------
+    // 2. GENUINE 3D LIGHTING RIG (STARTS DIM/OFF -> RAMPS UP VIA GSAP)
+    // -----------------------------------------------------------------------
+    ambientLight = new THREE.AmbientLight(0x6e6a8a, 0.08);
     roomScene.add(ambientLight);
 
-    const overheadWarmLight = new THREE.PointLight(0xffdfa6, 0.0, 22, 1.5);
-    overheadWarmLight.position.set(0, 5.0, 2.5);
+    overheadWarmLight = new THREE.PointLight(0xffdfa6, 0.0, 24, 1.45);
+    overheadWarmLight.position.set(0, 4.8, 2.5);
     roomScene.add(overheadWarmLight);
 
-    const blushFillLight = new THREE.PointLight(0xffcad6, 0.0, 18, 1.8);
+    blushFillLight = new THREE.PointLight(0xffcad6, 0.0, 18, 1.8);
     blushFillLight.position.set(-3.0, 1.2, 3.0);
     roomScene.add(blushFillLight);
 
-    const goldRimLight = new THREE.DirectionalLight(0xffe9be, 0.0);
+    goldRimLight = new THREE.DirectionalLight(0xffe9be, 0.0);
     goldRimLight.position.set(2.0, 6.0, 4.0);
     roomScene.add(goldRimLight);
 
-    // GSAP smooth illumination ramp & gentle 3D camera push-in
-    gsap.to(overheadWarmLight, { intensity: 2.5, duration: 2.0, ease: "power2.out" });
-    gsap.to(blushFillLight, { intensity: 0.95, duration: 2.2, delay: 0.2, ease: "power2.out" });
-    gsap.to(goldRimLight, { intensity: 1.3, duration: 2.0, delay: 0.1, ease: "power2.out" });
-    gsap.to(ambientLight, { intensity: 0.95, duration: 2.1, ease: "power2.out" });
-    gsap.to(roomCamera.position, { z: 7.3, duration: 2.8, ease: "power2.out" });
-
-    // 1. Delicate Velvety 3D Falling Rose Petals (Painted Translucent Texture)
+    // -----------------------------------------------------------------------
+    // 3. DELICATE VELVETY 3D FALLING ROSE PETALS (ILLUMINATED BY 3D LIGHTS)
+    // -----------------------------------------------------------------------
     const petalGeom = createCuppedPetalPlane();
     const petalTextures = [
       makeVelvetPetalTexture("#fff0f3", "#f4b8c8", "rgba(218, 134, 158, 0.85)"),
       makeVelvetPetalTexture("#fff7f2", "#f6dfd6", "rgba(232, 192, 178, 0.82)"),
       makeVelvetPetalTexture("#ffe4ec", "#e28ea6", "rgba(186, 86, 114, 0.84)")
     ];
-    const petalMats = petalTextures.map((tex) => new THREE.MeshStandardMaterial({
+    petalMats = petalTextures.map((tex) => new THREE.MeshStandardMaterial({
       map: tex,
-      roughness: 0.58,
-      metalness: 0.04,
+      roughness: 0.56,
+      metalness: 0.05,
       side: THREE.DoubleSide,
       transparent: true,
       alphaTest: 0.05,
-      opacity: 0.88
+      opacity: 0.0
     }));
 
     const petalCount = isMobile ? 11 : 17;
@@ -1190,12 +1352,10 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       const mesh = new THREE.Mesh(petalGeom, petalMats[i % petalMats.length]);
       const sc = 0.62 + Math.random() * 0.45;
       mesh.scale.set(sc, sc, sc);
-      // Keep petals softly distributed so they gracefully frame rather than block the chandelier/text
-      const xPos = (Math.random() - 0.5) * 6.8;
       mesh.position.set(
-        xPos,
+        (Math.random() - 0.5) * 6.8,
         -3.2 + Math.random() * 7.2,
-        -1.2 + Math.random() * 3.0
+        -1.0 + Math.random() * 2.8
       );
       mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
       roomScene.add(mesh);
@@ -1211,28 +1371,30 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     }
 
-    // 2. Twinkling 3D Chandelier Crystal Glints & Curtain Fairy Lights
+    // -----------------------------------------------------------------------
+    // 4. TWINKLING 3D CHANDELIER CRYSTAL GLINTS & CURTAIN FAIRY LIGHTS
+    // -----------------------------------------------------------------------
     const starTex = makeStarGlintTexture();
     const glintSpecs = [
-      // Chandelier crown crystal sparkles
-      { x: 0.0,  y: 2.35, z: -0.6, s: 0.44 },
-      { x: -0.58, y: 2.15, z: -0.5, s: 0.36 },
-      { x: 0.58,  y: 2.18, z: -0.5, s: 0.38 },
-      { x: -0.28, y: 1.85, z: -0.4, s: 0.32 },
-      { x: 0.32,  y: 1.88, z: -0.4, s: 0.34 },
-      // Hanging fairy-light curtain twinkles (left, center & right)
-      { x: -1.85, y: 1.65, z: -1.4, s: 0.30 },
-      { x: -1.45, y: 0.45, z: -1.4, s: 0.28 },
-      { x: -0.75, y: -0.55, z: -1.4, s: 0.28 },
-      { x: 0.05,  y: -0.65, z: -1.4, s: 0.30 },
-      { x: 0.78,  y: -0.45, z: -1.4, s: 0.28 },
-      { x: 1.48,  y: 0.55, z: -1.4, s: 0.28 },
-      { x: 1.88,  y: 1.70, z: -1.4, s: 0.30 },
-      { x: -1.25, y: 2.05, z: -1.2, s: 0.26 },
-      { x: 1.25,  y: 2.02, z: -1.2, s: 0.26 }
+      // Chandelier crystal sparkles (ignite first with chandelier)
+      { x: 0.0,   y: 2.35, z: -0.5, s: 0.44, group: "chand" },
+      { x: -0.56, y: 2.15, z: -0.5, s: 0.36, group: "chand" },
+      { x: 0.56,  y: 2.18, z: -0.5, s: 0.38, group: "chand" },
+      { x: -0.26, y: 1.86, z: -0.4, s: 0.32, group: "chand" },
+      { x: 0.30,  y: 1.88, z: -0.4, s: 0.34, group: "chand" },
+      // Curtain fairy-light twinkles (ignite with fairy lights)
+      { x: -1.85, y: 1.65, z: -1.3, s: 0.30, group: "fairy" },
+      { x: -1.45, y: 0.45, z: -1.3, s: 0.28, group: "fairy" },
+      { x: -0.75, y: -0.55, z: -1.3, s: 0.28, group: "fairy" },
+      { x: 0.05,  y: -0.65, z: -1.3, s: 0.30, group: "fairy" },
+      { x: 0.78,  y: -0.45, z: -1.3, s: 0.28, group: "fairy" },
+      { x: 1.48,  y: 0.55, z: -1.3, s: 0.28, group: "fairy" },
+      { x: 1.88,  y: 1.70, z: -1.3, s: 0.30, group: "fairy" },
+      { x: -1.25, y: 2.05, z: -1.2, s: 0.26, group: "fairy" },
+      { x: 1.25,  y: 2.02, z: -1.2, s: 0.26, group: "fairy" }
     ];
 
-    const glints = [];
+    glints = [];
     for (let i = 0; i < glintSpecs.length; i++) {
       const g = glintSpecs[i];
       const mat = new THREE.SpriteMaterial({
@@ -1249,14 +1411,17 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       glints.push({
         sprite,
         mat,
+        group: g.group,
         baseScale: g.s,
         speed: 1.3 + Math.random() * 1.6,
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // 3. Fine 3D Warm Golden Dust Particles Catching The Light
-    const dustCount = isMobile ? 42 : 70;
+    // -----------------------------------------------------------------------
+    // 5. FINE 3D GOLDEN DUST PARTICLES CATCHING THE OVERHEAD LIGHT RAYS
+    // -----------------------------------------------------------------------
+    const dustCount = isMobile ? 42 : 68;
     const dustPositions = new Float32Array(dustCount * 3);
     const dustPhases = new Float32Array(dustCount);
 
@@ -1264,14 +1429,14 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       const i3 = i * 3;
       dustPositions[i3] = (Math.random() - 0.5) * 7.6;
       dustPositions[i3 + 1] = -3.0 + Math.random() * 6.8;
-      dustPositions[i3 + 2] = -2.4 + Math.random() * 4.8;
+      dustPositions[i3 + 2] = -2.2 + Math.random() * 4.4;
       dustPhases[i] = Math.random() * Math.PI * 2;
     }
 
     const dustGeom = new THREE.BufferGeometry();
     dustGeom.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
     const dustTex = makeGlowTexture("rgba(255,248,226,0.92)", "rgba(255,216,148,0.34)");
-    const dustMat = new THREE.PointsMaterial({
+    dustMat = new THREE.PointsMaterial({
       size: isMobile ? 0.16 : 0.19,
       map: dustTex,
       transparent: true,
@@ -1281,15 +1446,15 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     });
     const dustPoints = new THREE.Points(dustGeom, dustMat);
     roomScene.add(dustPoints);
-    gsap.to(dustMat, { opacity: 0.68, duration: 2.2, delay: 0.35, ease: "power2.out" });
 
     function onRoomResize() {
-      if (!roomRenderer || !roomCamera) return;
+      if (!roomRenderer || !roomCamera || !roomUniforms) return;
       const w = window.innerWidth;
       const h = window.innerHeight;
       roomCamera.aspect = w / h;
       roomCamera.updateProjectionMatrix();
       roomRenderer.setSize(w, h, false);
+      roomUniforms.uResolution.value.set(w, h);
     }
     window.addEventListener("resize", onRoomResize, { passive: true });
 
@@ -1308,57 +1473,67 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       }
 
       const t = clock.getElapsedTime();
-      const fadeIn = Math.min(1, t / 1.8);
+      roomUniforms.uTime.value = t;
 
-      // Subtle immersive camera breathing + soft pointer perspective
-      const targetCamX = Math.sin(t * 0.26) * 0.18 + pointerX * 0.14;
-      const targetCamY = 0.12 + Math.cos(t * 0.2) * 0.1 - pointerY * 0.1;
+      // Subtle breathing camera motion (stronger once lights are on)
+      const camMotion = 0.25 + 0.75 * lightRevealFactor.value;
+      const targetCamX = (Math.sin(t * 0.26) * 0.18 + pointerX * 0.14) * camMotion;
+      const targetCamY = 0.12 + (Math.cos(t * 0.2) * 0.1 - pointerY * 0.1) * camMotion;
       roomCamera.position.x += (targetCamX - roomCamera.position.x) * 0.032;
       roomCamera.position.y += (targetCamY - roomCamera.position.y) * 0.032;
       roomCamera.lookAt(0, 0.08, 0);
 
-      // Synchronize subtle depth shift on room photo backdrop (±4px max)
-      roomOverlay.style.setProperty("--room-cam-x", `${(-roomCamera.position.x * 12).toFixed(2)}px`);
-      roomOverlay.style.setProperty("--room-cam-y", `${((roomCamera.position.y - 0.12) * 10).toFixed(2)}px`);
+      // Synchronize subtle shader UV offset with camera pan
+      roomUniforms.uCamOffset.value.set(
+        -roomCamera.position.x * 0.012,
+        (roomCamera.position.y - 0.12) * 0.010
+      );
 
-      // Animate velvety 3D rose petals gently falling & tumbling
-      for (let i = 0; i < petals.length; i++) {
-        const p = petals[i];
-        p.mesh.position.y -= p.vy;
-        p.mesh.position.x += Math.sin(t * p.swaySpeed + p.phase) * p.swayAmp;
-        p.mesh.rotation.x += p.rx;
-        p.mesh.rotation.y += p.ry;
-        p.mesh.rotation.z += p.rz;
+      // Gently animate velvety 3D rose petals falling & tumbling
+      if (lightRevealFactor.value > 0.05) {
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.mesh.position.y -= p.vy;
+          p.mesh.position.x += Math.sin(t * p.swaySpeed + p.phase) * p.swayAmp;
+          p.mesh.rotation.x += p.rx;
+          p.mesh.rotation.y += p.ry;
+          p.mesh.rotation.z += p.rz;
 
-        if (p.mesh.position.y < -3.6) {
-          p.mesh.position.y = 3.8 + Math.random() * 0.6;
-          p.mesh.position.x = (Math.random() - 0.5) * 6.8;
+          if (p.mesh.position.y < -3.6) {
+            p.mesh.position.y = 3.8 + Math.random() * 0.6;
+            p.mesh.position.x = (Math.random() - 0.5) * 6.8;
+          }
         }
       }
 
-      // Twinkle chandelier crystal reflections & fairy-light glints
+      // Twinkle chandelier crystal reflections & curtain fairy-light glints by stage
       for (let i = 0; i < glints.length; i++) {
         const g = glints[i];
+        const stageStrength = g.group === "chand" ? roomUniforms.uChandelier.value : roomUniforms.uFairy.value;
         const pulse = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * g.speed + g.phase));
-        g.mat.opacity = fadeIn * pulse * 0.78;
-        const sc = g.baseScale * (0.82 + 0.32 * pulse);
+        g.mat.opacity = stageStrength * pulse * 0.82;
+        const sc = g.baseScale * (0.82 + 0.34 * pulse);
         g.sprite.scale.set(sc, sc, 1);
       }
 
-      // Gently drift warm 3D dust motes
-      const posAttr = dustGeom.attributes.position;
-      for (let i = 0; i < dustCount; i++) {
-        const i3 = i * 3;
-        const ph = dustPhases[i];
-        let y = posAttr.array[i3 + 1] + 0.0018;
-        if (y > 3.8) y = -3.0;
-        posAttr.array[i3 + 1] = y;
-        posAttr.array[i3] += Math.sin(t * 0.42 + ph) * 0.001;
+      // Gently drift warm 3D dust motes catching the light
+      if (dustMat && dustMat.opacity > 0.01) {
+        const posAttr = dustGeom.attributes.position;
+        for (let i = 0; i < dustCount; i++) {
+          const i3 = i * 3;
+          const ph = dustPhases[i];
+          let y = posAttr.array[i3 + 1] + 0.0018;
+          if (y > 3.8) y = -3.0;
+          posAttr.array[i3 + 1] = y;
+          posAttr.array[i3] += Math.sin(t * 0.42 + ph) * 0.001;
+        }
+        posAttr.needsUpdate = true;
       }
-      posAttr.needsUpdate = true;
 
-      // Subtle warm chandelier light shimmer
-      overheadWarmLight.intensity = 2.45 + Math.sin(t * 1.7) * 0.12;
+      // Subtle warm flicker on chandelier point light once switched on
+      if (overheadWarmLight && roomUniforms.uChandelier.value > 0.5) {
+        overheadWarmLight.intensity = 2.45 * roomUniforms.uChandelier.value + Math.sin(t * 1.7) * 0.12;
+      }
 
       roomRenderer.render(roomScene, roomCamera);
       roomRaf = requestAnimationFrame(animateRoom);
@@ -1367,6 +1542,70 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     roomRaf = requestAnimationFrame(animateRoom);
   }
 
-  window.addEventListener("amina:roomLightsOn", startRoom3D, { once: true });
+  // -------------------------------------------------------------------------
+  // GSAP CHOREOGRAPHED REAL-TIME LIGHTING SEQUENCE ON "TURN ON THE LIGHTS"
+  // -------------------------------------------------------------------------
+  function triggerDynamicLightsSequence() {
+    if (lightsTriggered) return;
+    lightsTriggered = true;
+
+    if (!roomMounted) {
+      mountDarkRoom3D();
+    }
+
+    const enterBtn = document.getElementById("enterCakeBtn");
+
+    if (!roomUniforms || prefersReducedMotion) {
+      if (enterBtn) {
+        gsap.fromTo(
+          enterBtn,
+          { opacity: 0, y: 16, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.9, delay: 2.55, ease: "power3.out" }
+        );
+      }
+      return;
+    }
+
+    const tl = gsap.timeline();
+
+    // Stage 1 (0.0s - 0.7s): Chandelier switches on with realistic warm filament bloom
+    tl.to(roomUniforms.uChandelier, { value: 0.42, duration: 0.18, ease: "power2.out" }, 0.0)
+      .to(roomUniforms.uChandelier, { value: 0.28, duration: 0.10, ease: "power1.inOut" }, 0.18)
+      .to(roomUniforms.uChandelier, { value: 1.0,  duration: 0.55, ease: "power2.out" }, 0.28)
+      .to(overheadWarmLight, { intensity: 2.45, duration: 0.85, ease: "power2.out" }, 0.15);
+
+    // Stage 2 (0.35s - 1.95s): Warm golden rays appear from above & light spreads naturally downward
+    tl.to(roomUniforms.uRays, { value: 1.0, duration: 1.45, ease: "power2.out" }, 0.35)
+      .to(roomUniforms.uSpread, { value: 1.0, duration: 1.75, ease: "power2.inOut" }, 0.40)
+      .to(goldRimLight, { intensity: 1.3, duration: 1.5, ease: "power2.out" }, 0.45)
+      .to(blushFillLight, { intensity: 0.95, duration: 1.6, ease: "power2.out" }, 0.65)
+      .to(ambientLight, { intensity: 0.95, duration: 1.6, ease: "power2.out" }, 0.55)
+      .to(ambientLight.color, { r: 1.0, g: 0.95, b: 0.88, duration: 1.5, ease: "power2.out" }, 0.55);
+
+    // Stage 3 (1.15s - 2.35s): Fairy lights, "Happy Birthday Amina" sign & warm ambient glow awaken
+    tl.to(roomUniforms.uFairy, { value: 1.0, duration: 1.25, ease: "power2.out" }, 1.10)
+      .to(roomUniforms.uSign, { value: 1.0, duration: 1.15, ease: "power2.out" }, 1.25)
+      .to(roomUniforms.uAmbient, { value: 1.0, duration: 1.35, ease: "power2.out" }, 1.05);
+
+    // Stage 4 (1.35s - 2.8s): 3D rose petals, golden dust motes & smooth cinematic camera push-in
+    tl.to(lightRevealFactor, { value: 1.0, duration: 1.5, ease: "power2.out" }, 1.25)
+      .to(dustMat, { opacity: 0.68, duration: 1.5, ease: "power2.out" }, 1.35)
+      .to(petalMats, { opacity: 0.88, duration: 1.4, stagger: 0.12, ease: "power2.out" }, 1.45)
+      .to(roomUniforms.uCamZoom, { value: 1.015, duration: 2.6, ease: "power2.out" }, 0.35)
+      .to(roomCamera.position, { z: 7.35, duration: 2.6, ease: "power2.out" }, 0.35);
+
+    // Stage 5 (2.55s): Smooth reveal of "Let the Magic Begin ✨" button once room is fully illuminated
+    if (enterBtn) {
+      tl.fromTo(
+        enterBtn,
+        { opacity: 0, y: 18, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" },
+        2.55
+      );
+    }
+  }
+
+  window.addEventListener("amina:roomEntered", mountDarkRoom3D, { once: true });
+  window.addEventListener("amina:roomLightsOn", triggerDynamicLightsSequence, { once: true });
   window.addEventListener("amina:roomDismissed", stopRoom3D);
 })();
