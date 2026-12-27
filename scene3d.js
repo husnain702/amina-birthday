@@ -1967,41 +1967,65 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
 // === FINAL BURGUNDY LUXURY INTERACTIONS (WIFEY 3D FRAME, 4-PHOTO CAROUSEL, 3D MEMORY BOOK) ===
 (function initFinalLuxuryInteractions() {
-  // 1. FOR MY BEAUTIFUL WIFEY — Interactive 3D Floating Photo Frame
+  // 1. FOR MY BEAUTIFUL WIFEY — Floating Polaroid/Glass 3D Flip Animation
   const wifeyFrame = document.getElementById("wifeyInteractiveFrame");
-  const wifeyReveal = document.getElementById("wifeySecretReveal");
   if (wifeyFrame) {
-    if (!prefersReducedMotion) {
-      gsap.to(wifeyFrame, {
-        y: -7,
-        rotationY: 2.2,
-        rotationX: 1.4,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-    }
+    let wifeyFlipped = false;
+    let wifeyFlipping = false;
 
-    const triggerWifeyReveal = () => {
-      const opening = !wifeyFrame.classList.contains("is-revealed");
-      wifeyFrame.classList.toggle("is-revealed", opening);
-      if (wifeyReveal) wifeyReveal.classList.toggle("is-open", opening);
+    const floatTween = !prefersReducedMotion
+      ? gsap.to(wifeyFrame, {
+          y: -6,
+          duration: 2.7,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        })
+      : null;
+
+    const triggerWifeyFlip = () => {
+      if (wifeyFlipping) return;
+      wifeyFlipping = true;
+      wifeyFlipped = !wifeyFlipped;
+      const targetRot = wifeyFlipped ? 180 : 0;
+
       if (!prefersReducedMotion) {
-        gsap.fromTo(
-          wifeyFrame,
-          { scale: 0.97 },
-          { scale: opening ? 1.035 : 1.0, duration: 0.65, ease: "back.out(1.7)" }
-        );
+        if (floatTween) floatTween.pause();
+        gsap.to(wifeyFrame, {
+          rotateY: targetRot,
+          scale: wifeyFlipped ? 1.03 : 1.0,
+          duration: 0.85,
+          ease: "power3.inOut",
+          onComplete: () => {
+            wifeyFlipping = false;
+            if (!wifeyFlipped && floatTween) floatTween.resume();
+          }
+        });
+      } else {
+        wifeyFrame.style.transform = `rotateY(${targetRot}deg)`;
+        wifeyFlipping = false;
       }
     };
 
-    wifeyFrame.addEventListener("click", triggerWifeyReveal);
+    wifeyFrame.addEventListener("click", triggerWifeyFlip);
     wifeyFrame.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        triggerWifeyReveal();
+        triggerWifeyFlip();
       }
+    });
+  }
+
+  // Smooth GSAP entrance for the Favorite Person gallery when tapping "Explore Your Gallery"
+  const galleryInviteBtn = document.getElementById("heroScrollCue");
+  const carouselShell = document.getElementById("aminaCarouselShell");
+  if (galleryInviteBtn && carouselShell && !prefersReducedMotion) {
+    galleryInviteBtn.addEventListener("click", () => {
+      gsap.fromTo(
+        carouselShell,
+        { opacity: 0.4, y: 26, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out", delay: 0.25 }
+      );
     });
   }
 

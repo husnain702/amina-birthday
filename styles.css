@@ -9379,3 +9379,410 @@ body.world-3d-active .main-experience {
   width: 22px;
   background: #f5ce86;
 }
+
+/* === PINK-AND-WHITE POST-BOUQUET LUXURY UPGRADES (POLAROID FLIP, PKT COUNTDOWN, GALLERY INVITE, 3D SLIDER, LETTER) === */
+
+/* 1. COMPACT GLASS COUNTDOWN INSIDE BEAUTIFUL WIFE SECTION */
+.hero-compact-countdown {
+  width: 100%;
+  max-width: 360px;
+  margin: 0.25rem auto 0.9rem;
+  padding: 12px 14px 14px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 252, 253, 0.78) 0%, rgba(253, 232, 240, 0.72) 100%);
+  border: 1px solid rgba(218, 174, 108, 0.45);
+  box-shadow:
+    0 12px 28px rgba(154, 72, 102, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-cd-label {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9e4b68;
+}
+
+.hero-cd-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.hero-cd-unit {
+  padding: 9px 4px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(226, 176, 148, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(164, 78, 108, 0.08) !important;
+  min-width: 0 !important;
+}
+
+.hero-cd-unit .cd-num {
+  font-size: clamp(1.18rem, 4.6vw, 1.48rem) !important;
+  line-height: 1.1 !important;
+  color: #7c2444 !important;
+}
+
+.hero-cd-unit .cd-label {
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em !important;
+  color: #a65c74 !important;
+  margin-top: 2px !important;
+}
+
+.hero-cd-celeb {
+  padding: 8px 6px;
+}
+
+.hero-cd-celeb .cd-celeb-msg {
+  font-size: 1.15rem !important;
+  color: #842246 !important;
+}
+
+/* 2. FLOATING POLAROID / GLASS 3D FLIP FRAME (FULL UNCROPPED PHOTO!) */
+.wifey-polaroid-stage {
+  position: relative;
+  width: min(300px, 84vw);
+  margin: 0.35rem auto 1.1rem;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.wifey-polaroid-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.25;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.wifey-polaroid-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wifey-polaroid-front {
+  padding: 11px 11px 14px;
+  background: linear-gradient(165deg, #ffffff 0%, #fff7fa 65%, #fdeef3 100%);
+  border: 1.5px solid rgba(226, 184, 120, 0.62);
+  box-shadow:
+    0 22px 46px rgba(132, 48, 78, 0.18),
+    0 0 36px rgba(248, 210, 146, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.wifey-polaroid-photo-wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fdf2f6;
+  border: 1px solid rgba(236, 198, 210, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wifey-polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.wifey-polaroid-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 6px 0;
+}
+
+.wifey-polaroid-script {
+  font-family: "Great Vibes", "Dancing Script", cursive;
+  font-size: 1.38rem;
+  color: #7c2444;
+  line-height: 1.1;
+}
+
+.wifey-polaroid-hint {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #a96d38;
+  background: rgba(252, 236, 206, 0.55);
+  border: 1px solid rgba(218, 174, 108, 0.45);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.wifey-polaroid-back {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  padding: 26px 22px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fdeef3 55%, #fae0e8 100%);
+  border: 1.5px solid rgba(218, 174, 108, 0.72);
+  box-shadow:
+    0 22px 46px rgba(132, 48, 78, 0.20),
+    0 0 38px rgba(248, 210, 146, 0.36);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.wifey-back-ornament {
+  color: #c89342;
+  font-size: 0.9rem;
+  letter-spacing: 0.24em;
+}
+
+.wifey-back-heading {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.52rem;
+  color: #781f3e;
+}
+
+.wifey-back-note {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.14rem;
+  line-height: 1.52;
+  color: #5e2438;
+}
+
+.wifey-back-hint {
+  margin-top: 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a65c74;
+  letter-spacing: 0.04em;
+}
+
+/* 3. SEPARATE HAPPY BIRTHDAY WISH CARD */
+.wifey-wish-box {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto 1.1rem;
+  padding: 16px 20px 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(254, 240, 245, 0.80) 100%);
+  border: 1px solid rgba(226, 184, 126, 0.42);
+  box-shadow: 0 12px 28px rgba(146, 62, 92, 0.10);
+}
+
+.wifey-wish-box .wifey-wish-sub {
+  margin: 6px 0 6px !important;
+}
+
+.wifey-wish-box .short-wish-body {
+  margin: 0 auto 8px !important;
+  font-size: 0.95rem !important;
+  line-height: 1.55 !important;
+}
+
+.wifey-wish-box .short-wish-sign {
+  margin: 0 !important;
+}
+
+/* 4. ATTRACTIVE INTERACTIVE "EXPLORE YOUR GALLERY" INVITATION CARD */
+.gallery-invite-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 340px;
+  margin: 0.2rem auto 0;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(218, 172, 104, 0.62);
+  background: linear-gradient(135deg, rgba(255, 252, 253, 0.94) 0%, rgba(252, 228, 237, 0.90) 58%, rgba(252, 238, 214, 0.92) 100%);
+  box-shadow:
+    0 14px 32px rgba(148, 58, 90, 0.15),
+    0 0 24px rgba(242, 198, 126, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-invite-card:active {
+  transform: scale(0.97);
+}
+
+.gallery-invite-sheen {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+  animation: galleryInviteSheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes galleryInviteSheen {
+  0%, 20% { left: -120%; }
+  60%, 100% { left: 160%; }
+}
+
+.gallery-invite-seal {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d86c90 0%, #c89446 100%);
+  color: #fffdf8;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(176, 86, 114, 0.28);
+}
+
+.gallery-invite-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.gallery-invite-kicker {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b57d38;
+}
+
+.gallery-invite-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.24rem;
+  color: #741e3c;
+  line-height: 1.15;
+}
+
+.gallery-invite-sub {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  color: #8f4d64;
+}
+
+.gallery-invite-arrow {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(196, 82, 118, 0.12);
+  color: #8a284a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: galleryArrowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes galleryArrowPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* 5. PINK-AND-WHITE LUXURY 3D-DEPTH FAVORITE PERSON SLIDER (#photo) */
+.lux-carousel-shell {
+  max-width: 376px !important;
+  margin: 0.6rem auto 0.2rem !important;
+  perspective: 1100px;
+  -webkit-perspective: 1100px;
+}
+
+.lux-carousel-viewport {
+  padding: 10px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 236, 242, 0.88) 100%) !important;
+  border: 1.5px solid rgba(224, 180, 118, 0.52) !important;
+  box-shadow:
+    0 18px 40px rgba(148, 62, 92, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-card.lux-slide {
+  opacity: 0.42 !important;
+  transform: scale(0.92) rotateY(8deg) !important;
+  transition: opacity 0.52s ease, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-card.lux-slide.is-active {
+  opacity: 1 !important;
+  transform: scale(1) rotateY(0deg) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-img-wrap {
+  aspect-ratio: 3 / 4 !important;
+  max-height: 410px !important;
+  background: #fdf2f6 !important;
+  border: 1px solid rgba(232, 192, 206, 0.65) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-img-wrap img {
+  object-fit: cover !important;
+  object-position: center 15% !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-caption {
+  color: #74203e !important;
+  font-size: 1.04rem !important;
+  font-weight: 600 !important;
+  margin: 10px 6px 2px !important;
+}
+
+.lux-car-btn {
+  width: 36px !important;
+  height: 36px !important;
+  background: linear-gradient(135deg, #fffdf9 0%, #fdeaf0 100%) !important;
+  border: 1px solid rgba(212, 162, 102, 0.55) !important;
+  color: #822446 !important;
+  box-shadow: 0 5px 14px rgba(148, 62, 92, 0.12) !important;
+}
+
+/* 6. REFINED UNFOLDING LOVE LETTER PRESENTATION (#wish) */
+.section-wish-premium .letter-card.handwritten-letter-card {
+  transform-origin: top center;
+  padding: clamp(20px, 5vw, 30px) clamp(18px, 4.8vw, 28px) !important;
+}
+
+.section-wish-premium .letter-card.handwritten-letter-card.card-opened {
+  animation: letterUnfoldReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterUnfoldReveal {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-16deg) translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
+}

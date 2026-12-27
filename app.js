@@ -1698,16 +1698,20 @@
   const cdSecondsEl = document.getElementById("cdSeconds");
 
   if (countdownGrid && cdDaysEl && cdHoursEl && cdMinutesEl && cdSecondsEl) {
-    // 30 December 2026 00:00:00 CET (Europe/Brussels = UTC+1 in December) == 2026-12-29T23:00:00Z
-    const TARGET_BRUSSELS_MS = Date.UTC(2026, 11, 29, 23, 0, 0);
+    // 30 December 2026 00:00:00 PKT (Asia/Karachi = UTC+5) == 2026-12-29T19:00:00Z
+    const TARGET_PKT_MS = Date.UTC(2026, 11, 29, 19, 0, 0);
     let countdownReached = false;
     let countdownTimer = null;
 
     const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
 
     const renderCountdown = () => {
-      const diffMs = TARGET_BRUSSELS_MS - Date.now();
+      const diffMs = Math.max(0, TARGET_PKT_MS - Date.now());
       if (diffMs <= 0) {
+        cdDaysEl.textContent = "00";
+        cdHoursEl.textContent = "00";
+        cdMinutesEl.textContent = "00";
+        cdSecondsEl.textContent = "00";
         countdownGrid.hidden = true;
         if (countdownCelebration) {
           countdownCelebration.hidden = false;
@@ -1723,14 +1727,15 @@
           if (cardEl) {
             const r = cardEl.getBoundingClientRect();
             if (r.top < window.innerHeight && r.bottom > 0) {
-              launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+              launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 90);
+              launchFirework(vw * 0.5, vh * 0.25);
             }
           }
         }
         return;
       }
 
-      const totalSec = Math.floor(diffMs / 1000);
+      const totalSec = Math.max(0, Math.floor(diffMs / 1000));
       const days = Math.floor(totalSec / 86400);
       const hours = Math.floor((totalSec % 86400) / 3600);
       const minutes = Math.floor((totalSec % 3600) / 60);
