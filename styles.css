@@ -10086,3 +10086,170 @@ body.world-3d-active .main-experience {
   width: 22px;
   background: linear-gradient(90deg, #d05882, #c89446) !important;
 }
+
+
+/* === OPENING SPOTLIGHT ALIGNMENT + MEMORY BOOK VIDEO PLAYER === */
+
+/* 1. Opening Screen — Centered Cinematic Spotlight Directly on "HAPPY BIRTHDAY, MY LOVE ❤️" */
+.cinematic-env-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 1.15rem !important;
+  z-index: 2;
+}
+
+.cinematic-env-heading-spotlight {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: min(440px, 96vw);
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 232, 174, 0.34) 0%,
+    rgba(244, 194, 114, 0.18) 38%,
+    rgba(218, 122, 148, 0.08) 65%,
+    transparent 82%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: -1;
+  animation: envSpotlightBreathe 4.6s ease-in-out infinite;
+}
+
+@keyframes envSpotlightBreathe {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.cinematic-env-header .cinematic-env-kicker {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: clamp(1rem, 3.8vw, 1.24rem) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: none !important;
+  color: #f8dce6 !important;
+  margin: 0 0 8px !important;
+  text-shadow: 0 2px 12px rgba(24, 4, 12, 0.55);
+}
+
+.cinematic-env-header .cinematic-env-heading.cinematic-env-main-title {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(1.52rem, 6.2vw, 2.38rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.22 !important;
+  margin: 0 !important;
+  padding: 2px 6px;
+  background: linear-gradient(135deg, #fffdf5 0%, #ffe6aa 45%, #f7c976 78%, #fff6e0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 18px rgba(255, 214, 134, 0.42)) drop-shadow(0 3px 10px rgba(28, 4, 14, 0.65));
+}
+
+/* 2. Memory Book Integrated Video Player (Full Aspect Ratio, Original Audio, iPhone-Friendly) */
+.membook-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #14080e;
+}
+
+.membook-video-wrap[hidden],
+.membook-video-bar[hidden],
+.membook-video-play-overlay[hidden],
+#memBookImg[hidden] {
+  display: none !important;
+}
+
+.membook-video {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #14080e;
+  border-radius: 8px;
+  display: block;
+}
+
+.membook-video-play-overlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 232, 186, 0.9);
+  background: radial-gradient(circle at 35% 30%, rgba(226, 114, 152, 0.92), rgba(146, 36, 74, 0.94));
+  color: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(42, 8, 22, 0.48),
+    0 0 24px rgba(248, 206, 142, 0.45);
+  z-index: 4;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.membook-video-play-overlay:active {
+  transform: scale(0.94);
+}
+
+.mb-play-triangle {
+  font-size: 1.38rem;
+  line-height: 1;
+  margin-left: 3px;
+}
+
+.mb-play-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff4df;
+}
+
+.membook-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.mb-vid-ctrl-btn {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 170, 110, 0.62);
+  background: linear-gradient(135deg, #ffffff 0%, #fdebf1 100%);
+  color: #842446;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(148, 62, 92, 0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mb-vid-ctrl-btn:active {
+  transform: scale(0.96);
+}

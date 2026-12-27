@@ -483,6 +483,21 @@
 
   musicMuteBtn.addEventListener("click", toggleMute);
 
+  // Gently pause Ishqa background music when a Memory Book video plays with original audio
+  let musicPausedForMemoryVideo = false;
+  window.addEventListener("amina:memoryVideoPlay", () => {
+    if (isPlaying) {
+      musicPausedForMemoryVideo = true;
+      pauseMusic();
+    }
+  });
+  window.addEventListener("amina:memoryVideoStop", () => {
+    if (musicPausedForMemoryVideo) {
+      musicPausedForMemoryVideo = false;
+      startMusic();
+    }
+  });
+
   // ========================================================================
   // 4. ORIGINAL ENVELOPE -> DARK ROOM -> TURN ON LIGHTS -> CAKE
   //    (NO EXTRA GREETING CARD — ZERO AUTO-SKIPPING!)

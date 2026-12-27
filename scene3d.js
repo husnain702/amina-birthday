@@ -2072,12 +2072,17 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     }
   }
 
-  // 3. OUR LITTLE BOOK OF MEMORIES — Interactive 3D Burgundy Memory Book (3 Pages)
+  // 3. OUR LITTLE BOOK OF MEMORIES — 5-Memory Interactive 3D Scrapbook (3 Photos + 2 MP4 Videos w/ Original Audio)
   const bookCover = document.getElementById("memoryBookCover");
   const pagesShell = document.getElementById("memoryBookPagesShell");
-  const activePage = document.getElementById("memBookActivePage");
   const turnLeaf = document.getElementById("memBookTurnLeaf");
   const bookImg = document.getElementById("memBookImg");
+  const bookVideoWrap = document.getElementById("memBookVideoWrap");
+  const bookVideo = document.getElementById("memBookVideo");
+  const bookVideoOverlay = document.getElementById("memBookVideoPlayOverlay");
+  const bookVideoBar = document.getElementById("memBookVideoBar");
+  const bookVidPlayBtn = document.getElementById("memBookVidPlayBtn");
+  const bookVidMuteBtn = document.getElementById("memBookVidMuteBtn");
   const bookCaption = document.getElementById("memBookCaption");
   const bookChapter = document.getElementById("memBookChapter");
   const bookCounter = document.getElementById("memBookCounter");
@@ -2091,19 +2096,36 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   if (bookCover && pagesShell && bookImg && bookCaption) {
     const MEMORY_PAGES = [
       {
+        type: "photo",
         chapter: "Memory I",
         src: "memory-1.jpg",
         alt: "Us together in the rain",
         caption: "In the rain, right beside you — my favourite place in the whole world ❤️"
       },
       {
-        chapter: "Memory II",
+        type: "video",
+        chapter: "Memory II • Video",
+        src: "memory-video-1.mp4",
+        poster: "memory-video-1-poster.jpg",
+        caption: "Twirling in your arms — my whole heart belongs to you ❤️"
+      },
+      {
+        type: "photo",
+        chapter: "Memory III",
         src: "memory-2.jpg",
         alt: "Every quiet moment together",
         caption: "Every quiet moment feels brighter with you by my side ✨"
       },
       {
-        chapter: "Memory III",
+        type: "video",
+        chapter: "Memory IV • Video",
+        src: "memory-video-2.mp4",
+        poster: "memory-video-2-poster.jpg",
+        caption: "Made for each other, in every dance & every lifetime ✨"
+      },
+      {
+        type: "photo",
+        chapter: "Memory V",
         src: "memory-4.jpg",
         alt: "Safe in my arms forever",
         caption: "Safe in my arms — my home, my peace, my forever ❤️"
@@ -2114,10 +2136,119 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     let pageIdx = 0;
     let isTurning = false;
 
+    function updateVideoControlLabels() {
+      if (!bookVideo) return;
+      const playing = !bookVideo.paused && !bookVideo.ended;
+      if (bookVideoOverlay) bookVideoOverlay.hidden = playing;
+      if (bookVidPlayBtn) bookVidPlayBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+      if (bookVidMuteBtn) bookVidMuteBtn.textContent = bookVideo.muted ? "🔇 Muted" : "🔊 Sound On";
+    }
+
+    function stopMemoryVideo() {
+      if (!bookVideo) return;
+      if (!bookVideo.paused) {
+        bookVideo.pause();
+      }
+      window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
+      updateVideoControlLabels();
+    }
+
+    function playMemoryVideoWithSound() {
+      if (!bookVideo) return;
+      // Preserve original audio — never auto-mute
+      bookVideo.muted = false;
+      bookVideo.volume = 1.0;
+      window.dispatchEvent(new CustomEvent("amina:memoryVideoPlay"));
+      const playPromise = bookVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          updateVideoControlLabels();
+        });
+      }
+      updateVideoControlLabels();
+    }
+
+    if (bookVideo) {
+      bookVideo.muted = false;
+      bookVideo.volume = 1.0;
+
+      bookVideo.addEventListener("play", () => {
+        window.dispatchEvent(new CustomEvent("amina:memoryVideoPlay"));
+        updateVideoControlLabels();
+      });
+      bookVideo.addEventListener("pause", () => {
+        window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
+        updateVideoControlLabels();
+      });
+      bookVideo.addEventListener("ended", () => {
+        window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
+        updateVideoControlLabels();
+      });
+      bookVideo.addEventListener("volumechange", updateVideoControlLabels);
+
+      if (bookVideoOverlay) {
+        bookVideoOverlay.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playMemoryVideoWithSound();
+        });
+      }
+
+      if (bookVidPlayBtn) {
+        bookVidPlayBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (bookVideo.paused || bookVideo.ended) {
+            playMemoryVideoWithSound();
+          } else {
+            bookVideo.pause();
+          }
+        });
+      }
+
+      if (bookVidMuteBtn) {
+        bookVidMuteBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          bookVideo.muted = !bookVideo.muted;
+          if (!bookVideo.muted) bookVideo.volume = 1.0;
+          updateVideoControlLabels();
+        });
+      }
+
+      // Prevent taps on the video player or control bar from accidentally flipping the page
+      if (bookVideoWrap) {
+        bookVideoWrap.addEventListener("click", (e) => e.stopPropagation());
+      }
+      if (bookVideoBar) {
+        bookVideoBar.addEventListener("click", (e) => e.stopPropagation());
+      }
+    }
+
     function syncBookUI() {
       const p = MEMORY_PAGES[pageIdx];
-      bookImg.src = p.src;
-      bookImg.alt = p.alt;
+      stopMemoryVideo();
+
+      if (p.type === "video" && bookVideo && bookVideoWrap) {
+        bookImg.hidden = true;
+        bookVideoWrap.hidden = false;
+        if (bookVideoBar) bookVideoBar.hidden = false;
+
+        // Load selected video without autoplay & with original unmuted audio
+        if (bookVideo.getAttribute("src") !== p.src) {
+          bookVideo.setAttribute("src", p.src);
+          bookVideo.setAttribute("poster", p.poster || "");
+          bookVideo.load();
+        }
+        bookVideo.muted = false;
+        bookVideo.volume = 1.0;
+        bookVideo.currentTime = 0;
+        updateVideoControlLabels();
+      } else {
+        if (bookVideoWrap) bookVideoWrap.hidden = true;
+        if (bookVideoBar) bookVideoBar.hidden = true;
+        bookImg.hidden = false;
+        bookImg.src = p.src;
+        bookImg.alt = p.alt || "Our Memory";
+      }
+
       bookCaption.textContent = p.caption;
       if (bookChapter) bookChapter.textContent = p.chapter;
       if (bookCounter) bookCounter.textContent = `${pageIdx + 1} / ${MEMORY_PAGES.length}`;
@@ -2154,6 +2285,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     function closeMemoryBook() {
       if (!isBookOpen || isTurning) return;
+      stopMemoryVideo();
       isTurning = true;
       if (bookControls) bookControls.hidden = true;
       if (swipeHint) swipeHint.hidden = true;
@@ -2183,6 +2315,9 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         closeMemoryBook();
         return;
       }
+
+      // Immediately pause any playing video before leaving its page
+      stopMemoryVideo();
       isTurning = true;
 
       if (turnLeaf && !prefersReducedMotion) {
@@ -2236,7 +2371,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     });
 
-    // Swipe OR tap on the open book pages to turn smoothly on iPhone
+    // Swipe left/right to turn pages smoothly on iPhone (even from a video page!)
     let bTouchX = 0;
     let bTouchY = 0;
     pagesShell.addEventListener("touchstart", (e) => {
@@ -2249,13 +2384,15 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       if (!isBookOpen || !e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - bTouchX;
       const dy = e.changedTouches[0].clientY - bTouchY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         turnPage(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
 
+    // Tap left/right margin on photo pages to turn pages; video pages use arrows/swipe/dots
     pagesShell.addEventListener("click", (e) => {
       if (!isBookOpen || isTurning) return;
+      if (MEMORY_PAGES[pageIdx].type === "video") return;
       const rect = pagesShell.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
       turnPage(relX < 0.34 ? -1 : 1);
