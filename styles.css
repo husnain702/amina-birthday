@@ -9786,3 +9786,36 @@ body.world-3d-active .main-experience {
   0% { opacity: 0; transform: perspective(900px) rotateX(-16deg) translateY(18px) scale(0.97); }
   100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
 }
+
+
+/* === REFINED POST-BOUQUET SPACING & COUNTDOWN BELOW WISH === */
+.section-wifey-dedication {
+  padding: clamp(44px, 6vh, 72px) 16px clamp(42px, 6vh, 66px) !important;
+}
+
+.wifey-dedication-card {
+  gap: 0;
+}
+
+.wifey-polaroid-stage {
+  margin: 0.55rem auto 1rem !important;
+}
+
+.wifey-wish-box {
+  margin: 0.1rem auto 0.85rem !important;
+}
+
+.hero-compact-countdown.hero-countdown-below-wish {
+  margin: 0.1rem auto 1.05rem !important;
+  padding: 11px 13px 13px !important;
+  max-width: 356px;
+}
+
+.hero-countdown-below-wish .hero-cd-label {
+  margin-bottom: 7px;
+  font-size: 0.69rem;
+}
+
+.gallery-invite-card {
+  margin-top: 0.1rem !important;
+}

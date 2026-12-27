@@ -1552,8 +1552,8 @@
     });
     lifetimeCards.forEach((card, idx) => {
       const openCard = () => {
-        if (typeof openLightboxList === "function") {
-          openLightboxList(lifetimePhotos, idx);
+        if (typeof openGalleryLightbox === "function") {
+          openGalleryLightbox(lifetimePhotos, idx);
         }
       };
       card.addEventListener("click", openCard);
@@ -1688,70 +1688,80 @@
   }
 
   // ========================================================================
-  // LIVE BIRTHDAY COUNTDOWN -> 30 DECEMBER 2026, 12:00 AM (EUROPE/BRUSSELS)
+  // LIVE BIRTHDAY COUNTDOWN -> 30 DECEMBER 2026, 00:00:00 BRUSSELS TIME (CET, UTC+1)
   // ========================================================================
-  const countdownGrid = document.getElementById("countdownGrid");
-  const countdownCelebration = document.getElementById("countdownCelebration");
-  const cdDaysEl = document.getElementById("cdDays");
-  const cdHoursEl = document.getElementById("cdHours");
-  const cdMinutesEl = document.getElementById("cdMinutes");
-  const cdSecondsEl = document.getElementById("cdSeconds");
+  (function initBrusselsBirthdayCountdown() {
+    try {
+      const countdownGrid = document.getElementById("countdownGrid");
+      const countdownCelebration = document.getElementById("countdownCelebration");
+      const cdDaysEl = document.getElementById("cdDays");
+      const cdHoursEl = document.getElementById("cdHours");
+      const cdMinutesEl = document.getElementById("cdMinutes");
+      const cdSecondsEl = document.getElementById("cdSeconds");
 
-  if (countdownGrid && cdDaysEl && cdHoursEl && cdMinutesEl && cdSecondsEl) {
-    // 30 December 2026 00:00:00 PKT (Asia/Karachi = UTC+5) == 2026-12-29T19:00:00Z
-    const TARGET_PKT_MS = Date.UTC(2026, 11, 29, 19, 0, 0);
-    let countdownReached = false;
-    let countdownTimer = null;
+      if (!countdownGrid || !cdDaysEl || !cdHoursEl || !cdMinutesEl || !cdSecondsEl) return;
 
-    const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
+      // 30 December 2026, 00:00:00 Europe/Brussels (CET = UTC+1) == 2026-12-29T23:00:00Z
+      const TARGET_BRUSSELS_MS = Date.UTC(2026, 11, 29, 23, 0, 0);
+      let countdownReached = false;
+      let countdownTimer = null;
 
-    const renderCountdown = () => {
-      const diffMs = Math.max(0, TARGET_PKT_MS - Date.now());
-      if (diffMs <= 0) {
-        cdDaysEl.textContent = "00";
-        cdHoursEl.textContent = "00";
-        cdMinutesEl.textContent = "00";
-        cdSecondsEl.textContent = "00";
-        countdownGrid.hidden = true;
-        if (countdownCelebration) {
-          countdownCelebration.hidden = false;
-          countdownCelebration.classList.add("cd-celeb-active");
-        }
-        if (!countdownReached) {
-          countdownReached = true;
-          if (countdownTimer) {
-            clearInterval(countdownTimer);
-            countdownTimer = null;
+      const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
+
+      const renderCountdown = () => {
+        const nowMs = Date.now();
+        const diffMs = Math.max(0, TARGET_BRUSSELS_MS - nowMs);
+
+        if (diffMs <= 0) {
+          cdDaysEl.textContent = "00";
+          cdHoursEl.textContent = "00";
+          cdMinutesEl.textContent = "00";
+          cdSecondsEl.textContent = "00";
+          countdownGrid.hidden = true;
+          if (countdownCelebration) {
+            countdownCelebration.hidden = false;
+            countdownCelebration.classList.add("cd-celeb-active");
           }
-          const cardEl = document.getElementById("countdownCard");
-          if (cardEl) {
-            const r = cardEl.getBoundingClientRect();
-            if (r.top < window.innerHeight && r.bottom > 0) {
-              launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 90);
-              launchFirework(vw * 0.5, vh * 0.25);
+          if (!countdownReached) {
+            countdownReached = true;
+            if (countdownTimer) {
+              clearInterval(countdownTimer);
+              countdownTimer = null;
+            }
+            const cardEl = document.getElementById("countdownCard");
+            if (cardEl) {
+              const r = cardEl.getBoundingClientRect();
+              if (r.top < window.innerHeight && r.bottom > 0) {
+                launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 90);
+                launchFirework(vw * 0.5, vh * 0.25);
+              }
             }
           }
+          return;
         }
-        return;
+
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        countdownGrid.hidden = false;
+        if (countdownCelebration) countdownCelebration.hidden = true;
+        cdDaysEl.textContent = pad2(days);
+        cdHoursEl.textContent = pad2(hours);
+        cdMinutesEl.textContent = pad2(minutes);
+        cdSecondsEl.textContent = pad2(seconds);
+      };
+
+      renderCountdown();
+      if (!countdownReached) {
+        countdownTimer = setInterval(renderCountdown, 1000);
       }
-
-      const totalSec = Math.max(0, Math.floor(diffMs / 1000));
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const minutes = Math.floor((totalSec % 3600) / 60);
-      const seconds = totalSec % 60;
-
-      cdDaysEl.textContent = pad2(days);
-      cdHoursEl.textContent = pad2(hours);
-      cdMinutesEl.textContent = pad2(minutes);
-      cdSecondsEl.textContent = pad2(seconds);
-    };
-
-    renderCountdown();
-    if (!countdownReached) {
-      countdownTimer = setInterval(renderCountdown, 1000);
+    } catch (err) {
+      console.warn("Countdown init warning:", err);
     }
-  }
+  })();
 
   initFairyLights();
 })();
