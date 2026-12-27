@@ -10189,3 +10189,55 @@ body.world-3d-active .main-experience {
 .mb-vid-ctrl-btn:active {
   transform: scale(0.96);
 }
+
+
+/* === ENVELOPE CARD MINIMALISM & LIGHTING READABILITY FIX === */
+/* Soften overhead light rays so they remain cinematic without washing out text */
+.cinematic-env-rays {
+  opacity: 0.20 !important;
+}
+
+/* Add subtle dark contrast halo behind opening text so every word reads crisply */
+.cinematic-env-kicker {
+  text-shadow: 0 2px 10px rgba(18, 3, 10, 0.82) !important;
+}
+
+.cinematic-env-heading {
+  filter: drop-shadow(0 3px 14px rgba(16, 2, 9, 0.85)) !important;
+}
+
+.cinematic-env-sub {
+  text-shadow: 0 2px 12px rgba(16, 2, 9, 0.86) !important;
+  color: rgba(255, 240, 245, 0.94) !important;
+}
+
+/* Prevent inner envelope light burst from washing out the invitation card text */
+.lux-env-inner-light {
+  background: radial-gradient(
+    ellipse at 50% 56%,
+    rgba(255, 246, 214, 0.42) 0%,
+    rgba(255, 214, 128, 0.28) 32%,
+    rgba(246, 172, 194, 0.12) 56%,
+    rgba(255, 214, 134, 0) 74%
+  ) !important;
+  z-index: 2 !important;
+}
+
+.lux-env-card-glow {
+  background: radial-gradient(circle, rgba(255, 228, 162, 0.26) 0%, rgba(255, 212, 146, 0) 70%) !important;
+}
+
+.lux-env-card-frame {
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 14px 12px !important;
+}
+
+.lux-env-card-heading {
+  color: #5a0f2a !important;
+  font-size: clamp(1.22rem, 4.7vw, 1.52rem) !important;
+  line-height: 1.28 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}

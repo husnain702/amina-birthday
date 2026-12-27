@@ -1279,7 +1279,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         // Protect "Happy Birthday Amina" text from beam glare so lettering stays crisp & readable
         float dSign = length((p - vec2(0.50, 0.51)) * vec2(1.45, 2.35));
         float signZone = 1.0 - smoothstep(0.08, 0.34, dSign);
-        float signBeamSoften = 1.0 - signZone * 0.62;
+        float signBeamSoften = 1.0 - signZone * 0.80;
         float signLift = (1.0 - smoothstep(0.12, 0.62, dSign)) * uRoomLift;
 
         // Marble floor light pool reflections at the bottom where beams hit the floor!
@@ -1307,8 +1307,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         // 5. COMPOSE FINAL CINEMATIC FRAME:
         //    Illuminated room + clearly visible downward ceiling beams + warm golden side-wall light curtains
         vec3 color = litSurface;
-        color += goldLightField * (0.26 * signBeamSoften);  // Warm golden downward shafts, softened over sign
-        color += colorLightField * (0.24 * signBeamSoften); // Ceiling spotlight shafts, softened over sign
+        color += goldLightField * (0.20 * signBeamSoften);  // Warm golden downward shafts, softened over sign
+        color += colorLightField * (0.18 * signBeamSoften); // Ceiling spotlight shafts, softened over sign
         color += colGold * chandGlow * 0.22;                // Radiant chandelier glow
         color += floorBounce;                               // Subtle light reflections on marble floor
         color += warmCurtainColor * bothCurtains * 0.78;    // Delicate warm fairy-light strands hanging from ceiling on both sides
