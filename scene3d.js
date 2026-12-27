@@ -1964,3 +1964,271 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   if (heartSeal) heartSeal.addEventListener("click", openCinematicEnvelope);
   if (continueBtn) continueBtn.addEventListener("click", proceedFromOpenEnvelope);
 })();
+
+// === FINAL BURGUNDY LUXURY INTERACTIONS (WIFEY 3D FRAME, 4-PHOTO CAROUSEL, 3D MEMORY BOOK) ===
+(function initFinalLuxuryInteractions() {
+  // 1. FOR MY BEAUTIFUL WIFEY — Interactive 3D Floating Photo Frame
+  const wifeyFrame = document.getElementById("wifeyInteractiveFrame");
+  const wifeyReveal = document.getElementById("wifeySecretReveal");
+  if (wifeyFrame) {
+    if (!prefersReducedMotion) {
+      gsap.to(wifeyFrame, {
+        y: -7,
+        rotationY: 2.2,
+        rotationX: 1.4,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
+
+    const triggerWifeyReveal = () => {
+      const opening = !wifeyFrame.classList.contains("is-revealed");
+      wifeyFrame.classList.toggle("is-revealed", opening);
+      if (wifeyReveal) wifeyReveal.classList.toggle("is-open", opening);
+      if (!prefersReducedMotion) {
+        gsap.fromTo(
+          wifeyFrame,
+          { scale: 0.97 },
+          { scale: opening ? 1.035 : 1.0, duration: 0.65, ease: "back.out(1.7)" }
+        );
+      }
+    };
+
+    wifeyFrame.addEventListener("click", triggerWifeyReveal);
+    wifeyFrame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerWifeyReveal();
+      }
+    });
+  }
+
+  // 2. MY FOREVER FAVOURITE PERSON — 4-Photo Luxury Interactive Carousel
+  const carTrack = document.getElementById("aminaGalleryGrid");
+  const carViewport = document.getElementById("aminaCarouselViewport");
+  const carPrev = document.getElementById("aminaCarPrev");
+  const carNext = document.getElementById("aminaCarNext");
+  const carDots = Array.from(document.querySelectorAll("#aminaCarDots .lux-car-dot"));
+  const carSlides = carTrack ? Array.from(carTrack.querySelectorAll(".lux-slide")) : [];
+
+  if (carTrack && carSlides.length > 0) {
+    let currentSlide = 0;
+    const totalSlides = carSlides.length;
+
+    function goToSlide(idx) {
+      currentSlide = (idx + totalSlides) % totalSlides;
+      carTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+      carSlides.forEach((s, i) => s.classList.toggle("is-active", i === currentSlide));
+      carDots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+    }
+
+    if (carPrev) carPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
+    if (carNext) carNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+    carDots.forEach((dot, i) => dot.addEventListener("click", () => goToSlide(i)));
+
+    if (carViewport) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      carViewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      carViewport.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+    }
+  }
+
+  // 3. OUR LITTLE BOOK OF MEMORIES — Interactive 3D Burgundy Memory Book (3 Pages)
+  const bookCover = document.getElementById("memoryBookCover");
+  const pagesShell = document.getElementById("memoryBookPagesShell");
+  const activePage = document.getElementById("memBookActivePage");
+  const turnLeaf = document.getElementById("memBookTurnLeaf");
+  const bookImg = document.getElementById("memBookImg");
+  const bookCaption = document.getElementById("memBookCaption");
+  const bookChapter = document.getElementById("memBookChapter");
+  const bookCounter = document.getElementById("memBookCounter");
+  const closedHint = document.getElementById("memBookClosedHint");
+  const swipeHint = document.getElementById("memBookSwipeHint");
+  const bookControls = document.getElementById("memBookControls");
+  const prevBtn = document.getElementById("memBookPrevBtn");
+  const nextBtn = document.getElementById("memBookNextBtn");
+  const bookDots = Array.from(document.querySelectorAll("#memBookDots .mb-dot"));
+
+  if (bookCover && pagesShell && bookImg && bookCaption) {
+    const MEMORY_PAGES = [
+      {
+        chapter: "Memory I",
+        src: "memory-1.jpg",
+        alt: "Us together in the rain",
+        caption: "In the rain, right beside you — my favourite place in the whole world ❤️"
+      },
+      {
+        chapter: "Memory II",
+        src: "memory-2.jpg",
+        alt: "Every quiet moment together",
+        caption: "Every quiet moment feels brighter with you by my side ✨"
+      },
+      {
+        chapter: "Memory III",
+        src: "memory-4.jpg",
+        alt: "Safe in my arms forever",
+        caption: "Safe in my arms — my home, my peace, my forever ❤️"
+      }
+    ];
+
+    let isBookOpen = false;
+    let pageIdx = 0;
+    let isTurning = false;
+
+    function syncBookUI() {
+      const p = MEMORY_PAGES[pageIdx];
+      bookImg.src = p.src;
+      bookImg.alt = p.alt;
+      bookCaption.textContent = p.caption;
+      if (bookChapter) bookChapter.textContent = p.chapter;
+      if (bookCounter) bookCounter.textContent = `${pageIdx + 1} / ${MEMORY_PAGES.length}`;
+      bookDots.forEach((d, i) => d.classList.toggle("active", i === pageIdx));
+      if (prevBtn) prevBtn.disabled = pageIdx === 0;
+      if (nextBtn) nextBtn.textContent = pageIdx === MEMORY_PAGES.length - 1 ? "Close Book ✦" : "Next →";
+    }
+
+    function openMemoryBook() {
+      if (isBookOpen || isTurning) return;
+      isBookOpen = true;
+      isTurning = true;
+      pageIdx = 0;
+      syncBookUI();
+
+      if (closedHint) closedHint.hidden = true;
+      const coverProxy = { deg: 0 };
+      gsap.to(coverProxy, {
+        deg: -172,
+        duration: 1.15,
+        ease: "power3.inOut",
+        onUpdate: () => {
+          bookCover.style.transform = `rotateY(${coverProxy.deg.toFixed(2)}deg)`;
+        },
+        onComplete: () => {
+          bookCover.style.pointerEvents = "none";
+          bookCover.style.opacity = "0";
+          if (bookControls) bookControls.hidden = false;
+          if (swipeHint) swipeHint.hidden = false;
+          isTurning = false;
+        }
+      });
+    }
+
+    function closeMemoryBook() {
+      if (!isBookOpen || isTurning) return;
+      isTurning = true;
+      if (bookControls) bookControls.hidden = true;
+      if (swipeHint) swipeHint.hidden = true;
+      bookCover.style.opacity = "1";
+      bookCover.style.pointerEvents = "auto";
+      const coverProxy = { deg: -172 };
+      gsap.to(coverProxy, {
+        deg: 0,
+        duration: 0.95,
+        ease: "power3.inOut",
+        onUpdate: () => {
+          bookCover.style.transform = `rotateY(${coverProxy.deg.toFixed(2)}deg)`;
+        },
+        onComplete: () => {
+          isBookOpen = false;
+          isTurning = false;
+          if (closedHint) closedHint.hidden = false;
+        }
+      });
+    }
+
+    function turnPage(dir) {
+      if (!isBookOpen || isTurning) return;
+      const nextIdx = pageIdx + dir;
+      if (nextIdx < 0) return;
+      if (nextIdx >= MEMORY_PAGES.length) {
+        closeMemoryBook();
+        return;
+      }
+      isTurning = true;
+
+      if (turnLeaf && !prefersReducedMotion) {
+        const startDeg = dir > 0 ? 0 : -172;
+        const endDeg = dir > 0 ? -172 : 0;
+        const leafProxy = { deg: startDeg };
+        gsap.set(turnLeaf, { opacity: 0.96 });
+        let swapped = false;
+
+        gsap.to(leafProxy, {
+          deg: endDeg,
+          duration: 0.72,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            turnLeaf.style.transform = `rotateY(${leafProxy.deg.toFixed(2)}deg)`;
+            if (!swapped && Math.abs(leafProxy.deg + 86) < 28) {
+              swapped = true;
+              pageIdx = nextIdx;
+              syncBookUI();
+            }
+          },
+          onComplete: () => {
+            if (!swapped) {
+              pageIdx = nextIdx;
+              syncBookUI();
+            }
+            gsap.to(turnLeaf, { opacity: 0, duration: 0.18, onComplete: () => { isTurning = false; } });
+          }
+        });
+      } else {
+        pageIdx = nextIdx;
+        syncBookUI();
+        isTurning = false;
+      }
+    }
+
+    bookCover.addEventListener("click", openMemoryBook);
+    bookCover.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openMemoryBook();
+      }
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => turnPage(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => turnPage(1));
+
+    // Swipe OR tap on the open book pages to turn smoothly on iPhone
+    let bTouchX = 0;
+    let bTouchY = 0;
+    pagesShell.addEventListener("touchstart", (e) => {
+      if (!isBookOpen || e.touches.length !== 1) return;
+      bTouchX = e.touches[0].clientX;
+      bTouchY = e.touches[0].clientY;
+    }, { passive: true });
+
+    pagesShell.addEventListener("touchend", (e) => {
+      if (!isBookOpen || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - bTouchX;
+      const dy = e.changedTouches[0].clientY - bTouchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        turnPage(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    pagesShell.addEventListener("click", (e) => {
+      if (!isBookOpen || isTurning) return;
+      const rect = pagesShell.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+      turnPage(relX < 0.34 ? -1 : 1);
+    });
+  }
+})();

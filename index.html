@@ -665,10 +665,21 @@
 
           <h1 class="hero-heading short-wish-heading wifey-dedication-heading reveal-up">For My Beautiful Wifey ❤️</h1>
 
-          <div class="wifey-portrait-frame reveal-up">
-            <div class="wifey-portrait-glow" aria-hidden="true"></div>
-            <div class="wifey-portrait-inner">
-              <img src="amina.jpg" alt="My Beautiful Wifey Amina" class="wifey-portrait-img" loading="eager" decoding="async" />
+          <div class="wifey-portrait-3d-wrap reveal-up">
+            <div class="wifey-floating-sparkles" aria-hidden="true">
+              <span>✦</span><span>♥</span><span>✦</span><span>✦</span>
+            </div>
+            <div class="wifey-portrait-frame wifey-frame-3d" id="wifeyInteractiveFrame" role="button" tabindex="0" aria-label="Tap Amina's photograph for a romantic reveal">
+              <div class="wifey-portrait-glow" aria-hidden="true"></div>
+              <div class="wifey-glass-bevel" aria-hidden="true"></div>
+              <div class="wifey-portrait-inner">
+                <img src="amina.jpg" alt="My Beautiful Wifey Amina" class="wifey-portrait-img" loading="eager" decoding="async" />
+                <div class="wifey-frame-sheen" aria-hidden="true"></div>
+              </div>
+              <span class="wifey-tap-badge" id="wifeyTapBadge">Tap photo ✨</span>
+            </div>
+            <div class="wifey-secret-reveal" id="wifeySecretReveal" aria-live="polite">
+              <p class="wifey-secret-text">Every glance at you reminds me how lucky I am to call you mine. ❤️</p>
             </div>
           </div>
 
@@ -747,87 +758,143 @@
           <h2 class="section-heading reveal-up">My Forever Favourite Person ❤️</h2>
           <p class="section-lead reveal-up gallery-lead">Alhamdulillah, I found my happiness in you.</p>
 
-          <div class="editorial-gallery" id="aminaGalleryGrid" aria-label="Amina's Romantic Photo Gallery">
-            <figure class="gallery-card gallery-card-featured reveal-up" data-gallery-idx="0" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
-              <div class="gallery-img-wrap">
-                <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
-                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-              </div>
-              <figcaption class="gallery-caption">My Forever Favourite Person ❤️</figcaption>
-            </figure>
+          <div class="lux-carousel-shell reveal-up" id="aminaCarouselShell">
+            <div class="lux-carousel-viewport" id="aminaCarouselViewport">
+              <div class="editorial-gallery lux-carousel-track" id="aminaGalleryGrid" aria-label="Amina's Romantic Photo Gallery">
+                <figure class="gallery-card lux-slide is-active" data-gallery-idx="0" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
+                  <div class="gallery-img-wrap">
+                    <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
+                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                  </div>
+                  <figcaption class="gallery-caption">My Forever Favourite Person ❤️</figcaption>
+                </figure>
 
-            <figure class="gallery-card reveal-up" data-gallery-idx="1" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
-              <div class="gallery-img-wrap">
-                <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
-                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-              </div>
-              <figcaption class="gallery-caption">Meri Pookie, Meri Shahzadi 👑</figcaption>
-            </figure>
+                <figure class="gallery-card lux-slide" data-gallery-idx="1" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
+                  <div class="gallery-img-wrap">
+                    <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
+                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                  </div>
+                  <figcaption class="gallery-caption">Meri Pookie, Meri Shahzadi 👑</figcaption>
+                </figure>
 
-            <figure class="gallery-card reveal-up" data-gallery-idx="2" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
-              <div class="gallery-img-wrap">
-                <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
-                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-              </div>
-              <figcaption class="gallery-caption">My Queen Flying High ❤️</figcaption>
-            </figure>
+                <figure class="gallery-card lux-slide" data-gallery-idx="2" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
+                  <div class="gallery-img-wrap">
+                    <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
+                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                  </div>
+                  <figcaption class="gallery-caption">My Queen Flying High ❤️</figcaption>
+                </figure>
 
-            <figure class="gallery-card reveal-up" data-gallery-idx="3" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨">
-              <div class="gallery-img-wrap">
-                <img src="amina-4.jpg" alt="Amina — Grace, Elegance and Pure Beauty" loading="lazy" />
-                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                <figure class="gallery-card lux-slide" data-gallery-idx="3" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
+                  <div class="gallery-img-wrap">
+                    <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
+                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                  </div>
+                  <figcaption class="gallery-caption">My Forever Bride &amp; Best Friend 💍</figcaption>
+                </figure>
               </div>
-              <figcaption class="gallery-caption">Grace, Elegance &amp; Pure Beauty ✨</figcaption>
-            </figure>
+            </div>
 
-            <figure class="gallery-card reveal-up" data-gallery-idx="4" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
-              <div class="gallery-img-wrap">
-                <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
-                <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+            <div class="lux-carousel-controls">
+              <button type="button" class="lux-car-btn" id="aminaCarPrev" aria-label="Previous photo">←</button>
+              <div class="lux-car-dots" id="aminaCarDots" aria-label="Select photo">
+                <button type="button" class="lux-car-dot active" data-slide="0" aria-label="Photo 1"></button>
+                <button type="button" class="lux-car-dot" data-slide="1" aria-label="Photo 2"></button>
+                <button type="button" class="lux-car-dot" data-slide="2" aria-label="Photo 3"></button>
+                <button type="button" class="lux-car-dot" data-slide="3" aria-label="Photo 4"></button>
               </div>
-              <figcaption class="gallery-caption">My Forever Bride &amp; Best Friend 💍</figcaption>
-            </figure>
+              <button type="button" class="lux-car-btn" id="aminaCarNext" aria-label="Next photo">→</button>
+            </div>
+            <p class="lux-car-hint">Swipe or tap a photo to view closer ✨</p>
           </div>
 
           <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#usInEveryLifetime">
-              <span>Us, In Every Lifetime →</span>
+              <span>Our Little Book of Memories →</span>
             </button>
           </div>
         </div>
       </section>
 
-            <!-- SECTION 8: US, IN EVERY LIFETIME (3 FEATURED COUPLE PHOTOGRAPHS) -->
-      <section class="story-section section-lifetime" id="usInEveryLifetime" data-title="Us, In Every Lifetime">
-        <div class="lifetime-ambient-glow" aria-hidden="true"></div>
-        <div class="section-inner lifetime-inner">
-          <span class="section-tag reveal-up">You &amp; Me • Forever</span>
-          <h2 class="section-heading lifetime-heading reveal-up">Us, In Every Lifetime</h2>
-          <p class="section-lead reveal-up lifetime-subtitle">Every picture holds a little piece of our forever. ❤️</p>
+            <!-- SECTION 8: INTERACTIVE 3D ROMANTIC MEMORY BOOK (3 EXISTING COUPLE MEMORIES) -->
+      <section class="story-section section-memory-book" id="usInEveryLifetime" data-title="Our Little Book of Memories">
+        <div class="membook-ambient-glow" aria-hidden="true"></div>
+        <div class="membook-petals" aria-hidden="true">
+          <span class="mb-petal mbp-1"></span>
+          <span class="mb-petal mbp-2"></span>
+          <span class="mb-petal mbp-3"></span>
+          <span class="mb-petal mbp-4"></span>
+          <span class="mb-petal mbp-5"></span>
+        </div>
 
-          <div class="lifetime-editorial-grid" id="lifetimeGalleryGrid" aria-label="Couple Memories Gallery">
-            <figure class="lifetime-card lifetime-card-featured reveal-up" role="button" tabindex="0" aria-label="View featured couple photograph">
-              <div class="lifetime-photo-wrap">
-                <img src="memory-1.jpg" alt="Us together in the rain" loading="lazy" decoding="async" />
+        <div class="section-inner membook-inner">
+          <span class="section-tag reveal-up">A Love Story Kept Forever</span>
+          <h2 class="section-heading membook-heading reveal-up">Our Little Book of Memories ❤️</h2>
+
+          <!-- Interactive 3D Deep Burgundy & Champagne-Gold Memory Book -->
+          <div class="membook-stage reveal-up" id="memoryBookStage">
+            <div class="membook-3d" id="memoryBook3D">
+              <!-- Open Book Interior (3 Memory Pages with Realistic 3D Page Flip) -->
+              <div class="membook-pages-shell" id="memoryBookPagesShell">
+                <div class="membook-spine-shadow" aria-hidden="true"></div>
+
+                <!-- Active Memory Page -->
+                <div class="membook-page-active" id="memBookActivePage" aria-live="polite">
+                  <div class="membook-page-top">
+                    <span class="membook-page-chapter" id="memBookChapter">Memory I</span>
+                    <span class="membook-page-num" id="memBookCounter">1 / 3</span>
+                  </div>
+
+                  <figure class="membook-photo-card">
+                    <div class="membook-photo-frame">
+                      <img src="memory-1.jpg" alt="Us together in the rain" id="memBookImg" loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption class="membook-caption" id="memBookCaption">
+                      In the rain, right beside you — my favourite place in the whole world ❤️
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <!-- Animated 3D Turning Page Leaf -->
+                <div class="membook-turn-leaf" id="memBookTurnLeaf" aria-hidden="true">
+                  <div class="membook-leaf-front"></div>
+                  <div class="membook-leaf-back"></div>
+                </div>
               </div>
-              <figcaption class="lifetime-caption">In the rain, right beside you — my favourite place in the whole world ❤️</figcaption>
-            </figure>
 
-            <div class="lifetime-supporting-row">
-              <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 2">
-                <div class="lifetime-photo-wrap">
-                  <img src="memory-2.jpg" alt="Mirror selfie together" class="lifetime-img-mirror-blue" loading="lazy" decoding="async" />
-                </div>
-                <figcaption class="lifetime-caption">Every quiet moment feels brighter with you by my side ✨</figcaption>
-              </figure>
+              <!-- Closed Book Deep Burgundy Velvet Hardcover (Rotates Open in 3D!) -->
+              <div class="membook-cover" id="memoryBookCover" role="button" tabindex="0" aria-label="Open Our Memories">
+                <div class="membook-cover-face membook-cover-front">
+                  <div class="membook-cover-spine" aria-hidden="true"></div>
+                  <div class="membook-cover-border">
+                    <span class="mb-corner mb-c-tl" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-tr" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-bl" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-br" aria-hidden="true">✦</span>
 
-              <figure class="lifetime-card reveal-up" role="button" tabindex="0" aria-label="View couple photograph 3">
-                <div class="lifetime-photo-wrap">
-                  <img src="memory-4.jpg" alt="Warm embrace together" class="lifetime-img-mirror-hug" loading="lazy" decoding="async" />
+                    <span class="membook-cover-crest" aria-hidden="true">♥</span>
+                    <p class="membook-cover-title">Our Little Book<br/>of Memories</p>
+                    <span class="membook-cover-divider" aria-hidden="true"></span>
+                    <p class="membook-cover-cta">Open Our Memories ❤️</p>
+                  </div>
                 </div>
-                <figcaption class="lifetime-caption">Safe in my arms — my home, my peace, my forever ❤️</figcaption>
-              </figure>
+                <div class="membook-cover-face membook-cover-inside" aria-hidden="true"></div>
+              </div>
             </div>
+
+            <!-- Subtle Instruction Below Closed Book / Page Controls When Open -->
+            <p class="membook-closed-hint" id="memBookClosedHint">Tap the book to open our memories ✨</p>
+
+            <div class="membook-controls" id="memBookControls" hidden>
+              <button type="button" class="membook-nav-btn" id="memBookPrevBtn" aria-label="Previous memory page" disabled>← Prev</button>
+              <div class="membook-dots" id="memBookDots" aria-hidden="true">
+                <span class="mb-dot active"></span>
+                <span class="mb-dot"></span>
+                <span class="mb-dot"></span>
+              </div>
+              <button type="button" class="membook-nav-btn membook-nav-next" id="memBookNextBtn" aria-label="Next memory page">Next →</button>
+            </div>
+            <p class="membook-swipe-hint" id="memBookSwipeHint" hidden>Swipe or tap to turn pages ✨</p>
           </div>
 
           <div class="stage-action-wrap reveal-up">
@@ -891,48 +958,9 @@
           </article>
 
           <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#reasons">
+            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#husbandVoice">
               <span>Next →</span>
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: REASONS WHY I LOVE YOU -->
-                  <!-- SECTION 10: FIVE REASONS — ONE COMPACT INTERACTIVE KEEPSAKE CARD -->
-      <section class="story-section section-reasons section-single-reason" id="reasons" data-title="Why I Love You">
-        <div class="envelopes-ambient-glow" aria-hidden="true"></div>
-        <div class="section-inner reasons-inner single-reason-inner">
-          <span class="section-tag reveal-up">Five Reasons Out Of Infinite</span>
-          <h2 class="section-heading reveal-up">Why You Are So Special To Me ❤️</h2>
-
-          <div class="single-reason-card reveal-up" id="singleReasonCard">
-            <div class="single-reason-header">
-              <span class="single-reason-badge" id="singleReasonCounter">01 / 05</span>
-              <div class="single-reason-dots" id="singleReasonDots" aria-hidden="true">
-                <span class="sr-dot active"></span>
-                <span class="sr-dot"></span>
-                <span class="sr-dot"></span>
-                <span class="sr-dot"></span>
-                <span class="sr-dot"></span>
-              </div>
-            </div>
-
-            <div class="single-reason-stage" id="singleReasonStage" aria-live="polite">
-              <span class="single-reason-glyph" id="singleReasonGlyph" aria-hidden="true">♥</span>
-              <h3 class="single-reason-title" id="singleReasonTitle">My Beautiful Pookie ❤️</h3>
-              <p class="single-reason-desc" id="singleReasonDesc">Your smile alone turns my ordinary days into my favourite memories.</p>
-            </div>
-
-            <div class="single-reason-controls">
-              <button type="button" id="singleReasonPrevBtn" class="sr-prev-btn" aria-label="Previous message" disabled>
-                ←
-              </button>
-              <button type="button" id="singleReasonNextBtn" class="btn-luxury btn-glow sr-next-btn">
-                <span class="btn-shimmer" aria-hidden="true"></span>
-                <span id="singleReasonNextLabel">Next →</span>
-              </button>
-            </div>
           </div>
         </div>
       </section>
