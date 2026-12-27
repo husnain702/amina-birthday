@@ -526,8 +526,13 @@
       window.dispatchEvent(new CustomEvent("amina:roomLightsOn"));
 
       setTimeout(() => {
+        const roomLitMessage = document.getElementById("roomLitMessage");
+        if (roomLitMessage) roomLitMessage.hidden = false;
+      }, 1300);
+
+      setTimeout(() => {
         if (enterCakeBtn) enterCakeBtn.classList.remove("hidden");
-      }, 1650);
+      }, 1750);
     });
   }
 

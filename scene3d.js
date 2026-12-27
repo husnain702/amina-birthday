@@ -1228,12 +1228,19 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const h = window.innerHeight;
     const isPortrait = h > w;
 
-    roomRenderer = new THREE.WebGLRenderer({
-      canvas: roomCanvas,
-      antialias: true,
-      alpha: false,
-      powerPreference: "high-performance"
-    });
+    try {
+      roomRenderer = new THREE.WebGLRenderer({
+        canvas: roomCanvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+    } catch (err) {
+      console.warn("3D Room WebGL fallback active:", err);
+      roomMounted = false;
+      roomActive = false;
+      return;
+    }
     roomRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     roomRenderer.setSize(w, h, false);
     roomRenderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1739,6 +1746,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       roomRaf = requestAnimationFrame(animateRoom);
     }
 
+    roomRenderer.render(roomScene, roomCamera);
+    roomOverlay.classList.add("room-webgl-ready");
     roomRaf = requestAnimationFrame(animateRoom);
   }
 
@@ -1755,7 +1764,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const tl = gsap.timeline();
 
     // 1. Gradual cinematic room illumination (chandelier + side fairy lights + ambient warmth)
-    tl.to(revealState, { lights: 1.0, duration: 1.8, ease: "power2.out" }, 0.0)
+    if (roomMounted && chandelierLight && ambientLight && hemiLight) {
+      tl.to(revealState, { lights: 1.0, duration: 1.8, ease: "power2.out" }, 0.0)
       .to(revealState, { fairy: 1.0, duration: 1.9, ease: "power2.out" }, 0.15)
       .to(ambientLight, { intensity: 1.45, duration: 1.6, ease: "power2.out" }, 0.05)
       .to(hemiLight, { intensity: 0.95, duration: 1.6, ease: "power2.out" }, 0.08)
@@ -1773,7 +1783,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       // Floating 3D rose petals & glowing air particles
       .to(revealState, { petals: 1.0, duration: 1.0, ease: "power2.out" }, 0.65)
       .to(petalMats, { opacity: 0.9, duration: 1.1, stagger: 0.1, ease: "power2.out" }, 0.7)
-      .to(dustMat, { opacity: 0.82, duration: 1.2, ease: "power2.out" }, 0.6);
+        .to(dustMat, { opacity: 0.82, duration: 1.2, ease: "power2.out" }, 0.6);
+    }
 
     // 2. Reveal Main Romantic Message cleanly after lights bloom
     if (litMessage) {
@@ -1788,18 +1799,27 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     // 3. Reveal "Continue to Your Surprise ❤️" button
     if (enterBtn) {
-      tl.fromTo(
-        enterBtn,
-        { opacity: 0, y: 16, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
-        1.85
-      );
+      tl.call(() => { enterBtn.classList.remove("hidden"); }, null, 1.75)
+        .fromTo(
+          enterBtn,
+          { opacity: 0, y: 16, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
+          1.78
+        );
     }
   }
 
   window.addEventListener("amina:roomEntered", mountDarkRoom3D, { once: true });
   window.addEventListener("amina:roomLightsOn", triggerDynamicLightsSequence, { once: true });
   window.addEventListener("amina:roomDismissed", stopRoom3D);
+
+  // Race-condition safety: if the user already entered the room before this module loaded
+  if (roomOverlay.classList.contains("active")) {
+    mountDarkRoom3D();
+    if (roomOverlay.classList.contains("lights-on")) {
+      triggerDynamicLightsSequence();
+    }
+  }
 })();
 
 // === CINEMATIC 3D LUXURY ENVELOPE ENTRANCE (GSAP + PARTICLES) ===
