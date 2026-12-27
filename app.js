@@ -985,47 +985,220 @@
   }
 
   // ========================================================================
-  // 6. INTERACTIVE RED ROSE BOUQUET — TAP PETAL SHOWER & ROMANTIC REVEAL
+  // 6. INTERACTIVE RED ROSE BOUQUET — INSTAGRAM-REELS TALKING KITTEN & AUDIO
   // ========================================================================
   const bouquetInteractive = document.getElementById("bouquetInteractive");
   const bouquetRevealCard = document.getElementById("bouquetRevealCard");
   const bouquetTapHint = document.getElementById("bouquetTapHint");
   const petalShowerLayer = document.getElementById("petalShowerLayer");
 
+  const kittenReelStage = document.getElementById("kittenReelStage");
+  const kittenGreetTalk = document.getElementById("kittenGreetTalk");
+  const kittenBouquetTalk = document.getElementById("kittenBouquetTalk");
+  const kittenSpeechBubble = document.getElementById("kittenSpeechBubble");
+  const kittenSpeechText = document.getElementById("kittenSpeechText");
+  const kittenTapOverlay = document.getElementById("kittenTapOverlay");
+  const kittenControlsBar = document.getElementById("kittenControlsBar");
+  const kittenReplayBtn = document.getElementById("kittenReplayBtn");
+  const kittenReplayIcon = document.getElementById("kittenReplayIcon");
+  const kittenReplayText = document.getElementById("kittenReplayText");
+  const kittenVoiceAudio = document.getElementById("kittenVoiceAudio");
+
+  // 20fps amplitude envelope extracted directly from kitten-birthday-voice.mp3 for exact mouth lip-sync on iPhone Safari
+  const KITTEN_VOICE_ENV = [0, 0, 0, 22, 45, 45, 43, 54, 50, 50, 53, 48, 45, 48, 42, 53, 59, 53, 51, 46, 47, 37, 39, 38, 39, 51, 70, 68, 77, 93, 90, 32, 0, 0, 32, 32, 23, 0, 27, 36, 61, 83, 83, 82, 67, 0, 0, 52, 59, 62, 73, 43, 15, 28, 86, 71, 88, 47, 0, 0, 0, 0, 75, 73, 84, 68, 80, 82, 89, 84, 97, 96, 98, 97, 95, 91, 77, 74, 70, 64, 58, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 49, 69, 71, 80, 65, 67, 56, 56, 48, 48, 47, 50, 43, 28, 22, 0, 0, 0, 0, 0, 0, 0, 28, 25, 0, 0, 0, 0, 66, 86, 71, 80, 50, 51, 48, 28, 46, 66, 60, 51, 78, 44, 37, 44, 44, 33, 42, 52, 56, 36, 0, 0, 55, 53, 51, 49, 35, 33, 29, 0, 54, 53, 66, 45, 22, 39, 100, 91, 91, 90, 59, 31, 18, 17, 0, 0, 0, 0, 0, 0, 59, 68, 24, 0, 0, 0, 0];
+  const KITTEN_BOUQUET_CUE = 4.248;
+  const KITTEN_LINE2_START = 4.818;
+  const KITTEN_FINAL_MEOW_CUE = 8.502;
+  let kittenRafId = null;
+  let kittenHasStarted = false;
+  let kittenBouquetRevealed = false;
+  let kittenFinalMeowBurst = false;
+  let kittenSmoothMouth = 0;
+
   function spawnRosePetals(count = 30) {
     if (!petalShowerLayer) return;
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
         const petal = document.createElement("span");
-        petal.className = "falling-rose-petal";
-        petal.style.left = `${4 + Math.random() * 92}%`;
-        const size = 12 + Math.random() * 12;
-        petal.style.width = `${size}px`;
-        petal.style.height = `${size * 1.32}px`;
-        petal.style.setProperty("--petal-dur", `${3.4 + Math.random() * 2.4}s`);
-        petal.style.setProperty("--petal-sway", `${(Math.random() - 0.5) * 110}px`);
+        petal.className = "falling-petal";
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+        petal.style.setProperty("--dur", `${3.4 + Math.random() * 2.8}s`);
+        petal.style.setProperty("--rot", `${Math.random() * 360}deg`);
+        petal.style.width = `${14 + Math.random() * 14}px`;
+        petal.style.height = `${18 + Math.random() * 16}px`;
         petalShowerLayer.appendChild(petal);
-        setTimeout(() => petal.remove(), 6200);
+        setTimeout(() => petal.remove(), 6500);
       }, i * 65);
     }
   }
 
-  function triggerBouquetSurprise() {
-    if (!bouquetInteractive) return;
-    bouquetInteractive.classList.add("tapped");
-    bouquetInteractive.classList.remove("pulse-bloom");
-    void bouquetInteractive.offsetWidth;
-    bouquetInteractive.classList.add("pulse-bloom");
+  function setKittenSpeech(text, show = true) {
+    if (!kittenSpeechBubble || !kittenSpeechText) return;
+    if (text && kittenSpeechText.textContent !== text) {
+      kittenSpeechText.textContent = text;
+    }
+    kittenSpeechBubble.classList.toggle("visible", !!show);
+  }
 
-    spawnRosePetals(32);
-    const rect = bouquetInteractive.getBoundingClientRect();
-    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.38, 45);
+  function resetKittenMouth() {
+    kittenSmoothMouth = 0;
+    if (kittenGreetTalk) kittenGreetTalk.style.opacity = "0";
+    if (kittenBouquetTalk) kittenBouquetTalk.style.opacity = "0";
+  }
 
-    if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
+  function stopKittenPerformance(resumeBgMusic = true) {
+    if (kittenRafId) {
+      cancelAnimationFrame(kittenRafId);
+      kittenRafId = null;
+    }
+    if (kittenVoiceAudio && !kittenVoiceAudio.paused) {
+      try { kittenVoiceAudio.pause(); } catch (e) {}
+    }
+    resetKittenMouth();
+    if (kittenReelStage) {
+      kittenReelStage.classList.remove("kitten-speaking", "kitten-playing");
+    }
+    if (kittenReplayBtn) kittenReplayBtn.classList.remove("is-playing");
+    if (kittenReplayIcon) kittenReplayIcon.textContent = "🔊";
+    if (kittenReplayText) kittenReplayText.textContent = "Replay Kitten Voice";
+    if (resumeBgMusic) {
+      window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
+    }
+  }
+
+  function syncKittenLipFrame() {
+    if (!kittenVoiceAudio || kittenVoiceAudio.paused || kittenVoiceAudio.ended) {
+      kittenRafId = null;
+      return;
+    }
+    const t = kittenVoiceAudio.currentTime || 0;
+    const idx = Math.min(KITTEN_VOICE_ENV.length - 1, Math.max(0, Math.floor(t * 20)));
+    const targetOpen = (KITTEN_VOICE_ENV[idx] || 0) / 100;
+    // Fast-attack, natural-release mouth smoothing
+    kittenSmoothMouth += (targetOpen - kittenSmoothMouth) * (targetOpen > kittenSmoothMouth ? 0.58 : 0.32);
+    const mouthOpacity = kittenSmoothMouth < 0.06 ? 0 : Math.min(1, kittenSmoothMouth * 1.08);
+
+    // Stage 1 (0s .. bouquetCue): Greeting & "Meowww... Happy Birthday, Amina!"
+    if (t < KITTEN_BOUQUET_CUE) {
+      if (kittenGreetTalk) kittenGreetTalk.style.opacity = mouthOpacity.toFixed(3);
+      if (kittenBouquetTalk) kittenBouquetTalk.style.opacity = "0";
+      setKittenSpeech("“Meowww… Happy Birthday, Amina! ❤️”", true);
+    } else {
+      // Stage 2: Kitten brings forward the BIG full red rose bouquet with "WIFEY ❤️" ribbon!
+      if (!kittenBouquetRevealed) {
+        kittenBouquetRevealed = true;
+        if (kittenReelStage) {
+          kittenReelStage.classList.add("kitten-bouquet-shown", "kitten-bouquet-reveal-pop");
+        }
+        if (kittenGreetTalk) kittenGreetTalk.style.opacity = "0";
+        spawnRosePetals(28);
+        if (bouquetInteractive) {
+          const rect = bouquetInteractive.getBoundingClientRect();
+          launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 38);
+        }
+        if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
+      }
+
+      if (kittenBouquetTalk) kittenBouquetTalk.style.opacity = mouthOpacity.toFixed(3);
+
+      if (t >= KITTEN_FINAL_MEOW_CUE) {
+        setKittenSpeech("“Meow! 🐾❤️”", true);
+        if (!kittenFinalMeowBurst) {
+          kittenFinalMeowBurst = true;
+          spawnRosePetals(24);
+        }
+      } else if (t >= KITTEN_LINE2_START - 0.15) {
+        setKittenSpeech("“These roses are just for you! 🌹✨”", true);
+      }
+    }
+
+    kittenRafId = requestAnimationFrame(syncKittenLipFrame);
+  }
+
+  function startKittenPerformance(isReplay = false) {
+    if (!kittenVoiceAudio || !kittenReelStage) return;
+
+    kittenHasStarted = true;
+    kittenBouquetRevealed = false;
+    kittenFinalMeowBurst = false;
+    resetKittenMouth();
+
+    if (kittenTapOverlay) kittenTapOverlay.classList.add("hidden");
+    if (kittenControlsBar) kittenControlsBar.classList.add("visible");
     if (bouquetTapHint) {
       bouquetTapHint.classList.add("bouquet-hint-hidden");
       bouquetTapHint.setAttribute("aria-hidden", "true");
     }
+    if (bouquetInteractive) bouquetInteractive.classList.add("tapped");
+
+    // Reset visual stage cleanly so replay shows the full entrance -> greeting -> bouquet reveal again
+    kittenReelStage.classList.remove("kitten-bouquet-shown", "kitten-bouquet-reveal-pop");
+    void kittenReelStage.offsetWidth;
+    kittenReelStage.classList.add("kitten-entered", "kitten-playing", "kitten-speaking");
+    setKittenSpeech("“Meowww… Happy Birthday, Amina! ❤️”", true);
+
+    if (kittenReplayBtn) kittenReplayBtn.classList.add("is-playing");
+    if (kittenReplayIcon) kittenReplayIcon.textContent = "🐾";
+    if (kittenReplayText) kittenReplayText.textContent = "Playing Kitten Voice…";
+
+    // Gently pause background song so Amina hears the cute kitten voice clearly
+    window.dispatchEvent(new CustomEvent("amina:memoryVideoPlay"));
+
+    try {
+      kittenVoiceAudio.currentTime = 0;
+      const playPromise = kittenVoiceAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // If browser blocked audio, keep visual sequence graceful
+          if (kittenReplayText) kittenReplayText.textContent = "Tap to Replay Sound";
+        });
+      }
+    } catch (e) {}
+
+    if (kittenRafId) cancelAnimationFrame(kittenRafId);
+    kittenRafId = requestAnimationFrame(syncKittenLipFrame);
+
+    if (!isReplay) {
+      spawnRosePetals(16);
+    }
+  }
+
+  if (kittenVoiceAudio) {
+    kittenVoiceAudio.addEventListener("ended", () => {
+      if (kittenRafId) {
+        cancelAnimationFrame(kittenRafId);
+        kittenRafId = null;
+      }
+      resetKittenMouth();
+      if (kittenReelStage) {
+        kittenReelStage.classList.remove("kitten-speaking");
+        kittenReelStage.classList.add("kitten-bouquet-shown");
+      }
+      if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
+      setKittenSpeech("“These roses are just for you! 🌹❤️”", true);
+      if (kittenReplayBtn) kittenReplayBtn.classList.remove("is-playing");
+      if (kittenReplayIcon) kittenReplayIcon.textContent = "🔊";
+      if (kittenReplayText) kittenReplayText.textContent = "Replay Kitten Voice";
+      // Smoothly resume background song after kitten finishes
+      setTimeout(() => {
+        if (kittenVoiceAudio.paused || kittenVoiceAudio.ended) {
+          window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
+        }
+      }, 450);
+    });
+  }
+
+  function triggerBouquetSurprise(e) {
+    if (e && e.target && e.target.closest("#kittenReplayBtn")) return;
+    startKittenPerformance(kittenHasStarted);
+  }
+
+  if (kittenReplayBtn) {
+    kittenReplayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startKittenPerformance(true);
+    });
   }
 
   if (bouquetInteractive) {
@@ -1033,7 +1206,7 @@
     bouquetInteractive.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        triggerBouquetSurprise();
+        triggerBouquetSurprise(e);
       }
     });
   }
@@ -1341,6 +1514,7 @@
       bouquetTransitioning = true;
 
       const curtain = document.getElementById("bouquetTransitionCurtain");
+      stopKittenPerformance(true);
       if (bouquetStage) bouquetStage.classList.add("bouquet-exiting");
       spawnRosePetals(22);
 
