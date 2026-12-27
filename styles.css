@@ -10090,68 +10090,16 @@ body.world-3d-active .main-experience {
 
 /* === OPENING SPOTLIGHT ALIGNMENT + MEMORY BOOK VIDEO PLAYER === */
 
-/* 1. Opening Screen — Centered Cinematic Spotlight Directly on "HAPPY BIRTHDAY, MY LOVE ❤️" */
-.cinematic-env-header {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin-bottom: 1.15rem !important;
-  z-index: 2;
-}
-
-.cinematic-env-heading-spotlight {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  width: min(440px, 96vw);
-  height: 170px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(255, 232, 174, 0.34) 0%,
-    rgba(244, 194, 114, 0.18) 38%,
-    rgba(218, 122, 148, 0.08) 65%,
-    transparent 82%
-  );
-  filter: blur(16px);
-  pointer-events: none;
-  z-index: -1;
-  animation: envSpotlightBreathe 4.6s ease-in-out infinite;
-}
-
-@keyframes envSpotlightBreathe {
-  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
-}
-
-.cinematic-env-header .cinematic-env-kicker {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-style: italic !important;
-  font-size: clamp(1rem, 3.8vw, 1.24rem) !important;
-  letter-spacing: 0.06em !important;
-  text-transform: none !important;
-  color: #f8dce6 !important;
-  margin: 0 0 8px !important;
-  text-shadow: 0 2px 12px rgba(24, 4, 12, 0.55);
-}
-
-.cinematic-env-header .cinematic-env-heading.cinematic-env-main-title {
-  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
-  font-size: clamp(1.52rem, 6.2vw, 2.38rem) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  line-height: 1.22 !important;
-  margin: 0 !important;
-  padding: 2px 6px;
-  background: linear-gradient(135deg, #fffdf5 0%, #ffe6aa 45%, #f7c976 78%, #fff6e0 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 18px rgba(255, 214, 134, 0.42)) drop-shadow(0 3px 10px rgba(28, 4, 14, 0.65));
+/* 1. Opening Screen — Restored Original Header Paragraph Styling */
+.cinematic-env-para {
+  margin: 8px auto 0;
+  max-width: 320px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.96rem, 3.6vw, 1.12rem);
+  line-height: 1.48;
+  color: rgba(252, 232, 238, 0.88);
+  text-shadow: 0 2px 10px rgba(20, 4, 12, 0.55);
 }
 
 /* 2. Memory Book Integrated Video Player (Full Aspect Ratio, Original Audio, iPhone-Friendly) */

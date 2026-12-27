@@ -9,11 +9,11 @@
   "use strict";
 
   // Official TuneCore / ARY Digital YouTube Upload:
-  // "Ishqa (From Dar-E-Nijaat)" — Naveed Nashad, Osaf Fateh Ali Khan & Nabeel Shaukat Ali
-  const ISHQA_YT_VIDEO_ID = "A_Sdgoik66k";
+  // "Tum Ho Toh (From Saiyaara)" — Vishal Mishra & Hansika Pareek (Official YRF)
+  const ISHQA_YT_VIDEO_ID = "rOUuGvJkBrQ";
   // Exact lead-in (1:30) right before "Tujhe jo dekhoon toh dekhoon na kisi ko" (1:31)
-  const ISHQA_START_SECONDS = 90;
-  const LOCAL_MP3_PATH = "ishqa.mp3";
+  const ISHQA_START_SECONDS = 49;
+  const LOCAL_MP3_PATH = "tum-ho-toh.mp3";
 
   const sections = Array.from(document.querySelectorAll(".story-section"));
   let currentSectionIndex = 0;
@@ -299,7 +299,7 @@
   renderFx();
 
   // ========================================================================
-  // 3. BACKGROUND MUSIC ENGINE — "ISHQA (FROM DAR-E-NIJAAT)"
+  // 3. BACKGROUND MUSIC ENGINE — "TUM HO TOH (FROM SAIYAARA)"
   //    Starts smoothly at 1:30 (right before "Tujhe jo dekhoon toh dekhoon na kisi ko")
   // ========================================================================
   let musicMode = "youtube"; // "local" | "youtube"
@@ -377,7 +377,7 @@
         onStateChange: (e) => {
           if (musicMode !== "youtube") return;
           if (e.data === YT.PlayerState.PLAYING) {
-            setMusicUI(true, "Playing • Dar-E-Nijaat");
+            setMusicUI(true, "Playing • Saiyaara");
           } else if (e.data === YT.PlayerState.PAUSED) {
             setMusicUI(false, "Paused • Tap Play");
           } else if (e.data === YT.PlayerState.ENDED) {
@@ -387,7 +387,7 @@
         },
         onError: () => {
           if (musicMode === "youtube") {
-            setMusicUI(false, "Add ishqa.mp3 / Tap Play");
+            setMusicUI(false, "Tap Play for Tum Ho Toh 🎶");
           }
         }
       }
@@ -410,12 +410,12 @@
       localAudio
         .play()
         .then(() => {
-          setMusicUI(true, "Playing • Dar-E-Nijaat");
+          setMusicUI(true, "Playing • Saiyaara");
           if (!isMuted) {
             fadeInAudio((v) => { localAudio.volume = v / 100; }, 90);
           }
         })
-        .catch(() => setMusicUI(false, "Tap Play for Ishqa 🎶"));
+        .catch(() => setMusicUI(false, "Tap Play for Tum Ho Toh 🎶"));
       return;
     }
 
@@ -433,14 +433,14 @@
             try { ytPlayer.setVolume(v); } catch (_) {}
           }, 85);
         }
-        setMusicUI(true, "Playing • Dar-E-Nijaat");
+        setMusicUI(true, "Playing • Saiyaara");
         pendingPlay = false;
       } catch (_) {
-        setMusicUI(false, "Tap Play for Ishqa 🎶");
+        setMusicUI(false, "Tap Play for Tum Ho Toh 🎶");
       }
     } else {
       pendingPlay = true;
-      musicStatusEl.textContent = "Loading Ishqa…";
+      musicStatusEl.textContent = "Loading Tum Ho Toh…";
     }
   }
 
