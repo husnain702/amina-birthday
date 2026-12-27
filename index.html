@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228" />
+  <link rel="stylesheet" href="styles.css?v=20261228b" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -232,16 +232,15 @@
   <!-- =========================================================
        STAGE 3: ROMANTIC BIRTHDAY ROOM WITH WEDDING-STAGE TOP LIGHTS
        ========================================================= -->
-  <section id="darkRoomOverlay" class="dark-room-overlay luxury-room-scene" role="dialog" aria-modal="true" aria-label="Birthday Room">
-    <!-- Fallback Dual Room Layers (Hidden Automatically When Three.js WebGL Mounts) -->
-    <div class="room-photo-bg room-photo-dark" aria-hidden="true"></div>
-    <div class="room-photo-bg room-photo-lit" aria-hidden="true"></div>
-
-    <!-- Genuine Three.js 3D Real-Time Dual-Texture Dynamic Lighting Layer -->
+  <section id="darkRoomOverlay" class="dark-room-overlay luxury-room-scene room-3d-immersive" role="dialog" aria-modal="true" aria-label="3D Romantic Birthday Room">
+    <!-- Full-Screen Genuine Three.js 3D Cinematic Romantic Room -->
     <canvas id="roomThreeCanvas" class="room-three-canvas" aria-hidden="true"></canvas>
 
+    <!-- Subtle Bottom-Gradient Readability Veil (Keeps 3D Room Crystal Clear While Making Text Effortless to Read) -->
+    <div class="room-3d-readability-veil" aria-hidden="true"></div>
+
     <!-- Clean Unobstructed Interaction Controls -->
-    <div class="dark-room-inner" id="darkRoomCard">
+    <div class="dark-room-inner room-3d-ui" id="darkRoomCard">
       <div class="room-dark-intro" id="roomDarkIntro">
         <p class="dark-room-kicker">30 DECEMBER ❤️</p>
         <h2 class="dark-room-title" id="darkRoomTitle">The Room Is Waiting For You</h2>
@@ -249,13 +248,18 @@
 
       <button type="button" id="turnOnLightsBtn" class="btn-luxury btn-glow room-lights-btn">
         <span class="btn-shimmer" aria-hidden="true"></span>
-        <span>Turn On The Lights</span>
+        <span>Turn On Light ✨</span>
       </button>
+
+      <!-- Main Romantic Message Revealed Smoothly After Lights Turn On -->
+      <div class="room-lit-message" id="roomLitMessage" aria-live="polite" hidden>
+        <p class="room-lit-primary">This little world is all for you, Amina ❤️</p>
+        <p class="room-lit-secondary">Happy Birthday, My Beautiful Wife ❤️</p>
+      </div>
 
       <button type="button" id="enterCakeBtn" class="btn-luxury btn-glow btn-gift-glow room-magic-btn hidden">
         <span class="btn-shimmer" aria-hidden="true"></span>
-        <span class="gift-btn-icon" aria-hidden="true">🎁</span>
-        <span>Let the Magic Begin ✨</span>
+        <span>Continue to Your Surprise ❤️</span>
       </button>
     </div>
   </section>
@@ -1166,8 +1170,8 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228"></script>
+  <script src="app.js?v=20261228b"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js?v=20261228"></script>
+  <script type="module" src="scene3d.js?v=20261228b"></script>
 </body>
 </html>
