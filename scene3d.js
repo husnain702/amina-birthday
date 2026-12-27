@@ -1031,6 +1031,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   let chandelierRingMat = null;
   let chandelierBulbMat = null;
   let heartTubeMat = null;
+  let heartInnerGoldMat = null;
+  let heartOuterBloomMat = null;
   let heartGlowMat = null;
   let nameSignMat = null;
   let petals = [];
@@ -1166,7 +1168,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     return tex;
   }
 
-  // Luxury Champagne-Golden 3D Neon Sign: "HAPPY BIRTHDAY" (smaller) / "WIFEY ❤️" (larger)
+  // Luxury Physical 3D LED Neon Lettering: "HAPPY BIRTHDAY" (smaller) / "WIFEY ❤️" (larger)
   function makeWifeyNeonSignTexture() {
     const c = document.createElement("canvas");
     c.width = 1024;
@@ -1174,73 +1176,98 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const ctx = c.getContext("2d");
     ctx.clearRect(0, 0, c.width, c.height);
 
-    // Soft dark architectural contrast backdrop behind neon tubes so lettering is razor-sharp
-    const halo = ctx.createRadialGradient(512, 256, 30, 512, 256, 420);
-    halo.addColorStop(0, "rgba(24, 5, 14, 0.50)");
-    halo.addColorStop(0.58, "rgba(24, 5, 14, 0.20)");
-    halo.addColorStop(1, "rgba(24, 5, 14, 0)");
+    // Subtle dark-rose acrylic contrast field behind the LED letters so reflections pop
+    const halo = ctx.createRadialGradient(512, 252, 24, 512, 252, 410);
+    halo.addColorStop(0, "rgba(20, 4, 12, 0.56)");
+    halo.addColorStop(0.55, "rgba(22, 5, 14, 0.24)");
+    halo.addColorStop(1, "rgba(20, 4, 12, 0)");
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, c.width, c.height);
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Helper for multi-pass realistic 3D champagne-gold neon glow
-    function drawNeonText(text, font, y, coreColor, glowColor, outerGlow) {
+    // Multi-pass physical 3D LED Neon Tube renderer (extruded backing + outer scatter + glass glow + hot filament core)
+    function drawLEDNeon(text, font, y, opts) {
       ctx.font = font;
-      // 3D depth shadow behind tube
+
+      // Pass 1: Physical 3D acrylic channel extrusion / drop shadow onto the wall
       ctx.save();
-      ctx.shadowColor = "rgba(18, 3, 10, 0.85)";
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(10, 2, 6, 0.92)";
+      ctx.shadowBlur = 12;
       ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 5;
-      ctx.fillStyle = "#8a5a20";
+      ctx.shadowOffsetY = 7;
+      ctx.fillStyle = "#5c3412";
+      ctx.fillText(text, 512, y + 3);
+      ctx.restore();
+
+      // Pass 2: Metallic champagne-gold 3D bevel edge (gives physical depth to letters)
+      ctx.save();
+      ctx.lineWidth = opts.bevelWidth;
+      ctx.strokeStyle = "#b87f34";
+      ctx.strokeText(text, 512, y + 2);
+      ctx.restore();
+
+      // Pass 3: Wide warm pink + champagne-gold ambient LED light reflection
+      ctx.save();
+      ctx.shadowColor = opts.outerBloom;
+      ctx.shadowBlur = opts.outerBlur;
+      ctx.fillStyle = opts.midGlow;
       ctx.fillText(text, 512, y);
       ctx.restore();
 
-      // Wide warm golden neon bloom
+      // Pass 4: Crisp champagne-gold LED glass tube halo
       ctx.save();
-      ctx.shadowColor = outerGlow;
-      ctx.shadowBlur = 42;
-      ctx.fillStyle = glowColor;
+      ctx.shadowColor = opts.midGlow;
+      ctx.shadowBlur = opts.innerBlur;
+      ctx.lineWidth = opts.tubeStroke;
+      ctx.strokeStyle = opts.tubeRim;
+      ctx.strokeText(text, 512, y);
+      ctx.fillStyle = opts.tubeFill;
       ctx.fillText(text, 512, y);
       ctx.restore();
 
-      // Tight bright champagne-gold tube glow
+      // Pass 5: Luminous white-gold LED inner filament core
       ctx.save();
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = coreColor;
-      ctx.fillText(text, 512, y);
-      ctx.restore();
-
-      // Luminous inner filament core
-      ctx.save();
-      ctx.shadowColor = "rgba(255, 252, 236, 0.9)";
-      ctx.shadowBlur = 4;
-      ctx.fillStyle = "#fffdf5";
-      ctx.fillText(text, 512, y);
+      ctx.shadowColor = "rgba(255, 253, 240, 0.95)";
+      ctx.shadowBlur = 5;
+      ctx.fillStyle = "#fffef8";
+      ctx.fillText(text, 512, y - 1);
       ctx.restore();
     }
 
-    // Top Line: smaller, refined luxury champagne-gold uppercase
-    drawNeonText(
+    // Subtle champagne-gold LED accent dots flanking top line
+    drawLEDNeon(
       "HAPPY BIRTHDAY",
-      '600 54px "Cinzel", "Cormorant Garamond", Georgia, serif',
-      172,
-      "#ffecc4",
-      "rgba(255, 210, 128, 0.92)",
-      "rgba(255, 182, 86, 0.85)"
+      '600 50px "Cinzel", "Cormorant Garamond", Georgia, serif',
+      174,
+      {
+        bevelWidth: 4,
+        outerBloom: "rgba(255, 168, 198, 0.85)",
+        outerBlur: 38,
+        midGlow: "rgba(255, 214, 134, 0.95)",
+        innerBlur: 14,
+        tubeStroke: 2.4,
+        tubeRim: "#ffd88a",
+        tubeFill: "#ffefc8"
+      }
     );
 
-    // Bottom Line: significantly larger centerpiece "WIFEY ❤️"
-    drawNeonText(
+    // Centerpiece larger 3D LED neon lettering: "WIFEY ❤️"
+    drawLEDNeon(
       "WIFEY ❤️",
-      '700 132px "Cinzel", "Cormorant Garamond", Georgia, serif',
-      306,
-      "#fff4d6",
-      "rgba(255, 216, 134, 0.98)",
-      "rgba(255, 174, 96, 0.92)"
+      '700 136px "Cinzel", "Cormorant Garamond", Georgia, serif',
+      308,
+      {
+        bevelWidth: 7,
+        outerBloom: "rgba(255, 152, 188, 0.90)",
+        outerBlur: 52,
+        midGlow: "rgba(255, 212, 126, 1.0)",
+        innerBlur: 20,
+        tubeStroke: 3.6,
+        tubeRim: "#ffda8c",
+        tubeFill: "#fff3d4"
+      }
     );
 
     const tex = new THREE.CanvasTexture(c);
@@ -1610,24 +1637,85 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     });
 
-    // --- 4. ILLUMINATED 3D HEART DECORATION + LUXURY CHAMPAGNE-GOLD "HAPPY BIRTHDAY / WIFEY ❤️" NEON SIGN ---
-    const heartPts = [];
-    for (let i = 0; i <= 72; i++) {
-      const t = (i / 72) * Math.PI * 2;
-      const hx = 16 * Math.pow(Math.sin(t), 3) * 0.105;
-      const hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.105;
-      heartPts.push(new THREE.Vector3(hx, hy + 1.18, -5.22));
+    // --- 4. LUXURY PHYSICAL 3D ILLUMINATED LED NEON HEART SIGNBOARD ("HAPPY BIRTHDAY / WIFEY ❤️") ---
+    const heartOuterPts = [];
+    const heartInnerPts = [];
+    const heartShape2D = new THREE.Shape();
+    for (let i = 0; i <= 84; i++) {
+      const t = (i / 84) * Math.PI * 2;
+      const bx = 16 * Math.pow(Math.sin(t), 3);
+      const by = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      heartOuterPts.push(new THREE.Vector3(bx * 0.114, by * 0.114 + 1.18, -5.19));
+      heartInnerPts.push(new THREE.Vector3(bx * 0.105, by * 0.105 + 1.18, -5.16));
+      if (i === 0) heartShape2D.moveTo(bx * 0.118, by * 0.118);
+      else heartShape2D.lineTo(bx * 0.118, by * 0.118);
     }
-    const heartCurve = new THREE.CatmullRomCurve3(heartPts, true);
+
+    // Physical translucent dark-acrylic sculpted heart backing mounted off the wall
+    const acrylicGeo = new THREE.ExtrudeGeometry(heartShape2D, {
+      depth: 0.055,
+      bevelEnabled: true,
+      bevelThickness: 0.018,
+      bevelSize: 0.018,
+      bevelSegments: 2
+    });
+    const acrylicMat = new THREE.MeshStandardMaterial({
+      color: 0x1a0711,
+      roughness: 0.14,
+      metalness: 0.42,
+      transparent: true,
+      opacity: 0.72
+    });
+    const acrylicBoard = new THREE.Mesh(acrylicGeo, acrylicMat);
+    acrylicBoard.position.set(0, 1.18, -5.27);
+    roomScene.add(acrylicBoard);
+
+    // 4 tiny champagne-gold brass wall-mount standoffs behind the signboard
+    const standoffGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8);
+    standoffGeo.rotateX(Math.PI / 2);
+    [[-1.05, 1.65], [1.05, 1.65], [-0.72, 0.48], [0.72, 0.48]].forEach(([sx, sy]) => {
+      const pin = new THREE.Mesh(standoffGeo, goldTrimMat);
+      pin.position.set(sx, sy, -5.28);
+      roomScene.add(pin);
+    });
+
+    // Outer Warm-Pink LED Neon Glass Tube
+    const heartOuterCurve = new THREE.CatmullRomCurve3(heartOuterPts, true);
     heartTubeMat = new THREE.MeshBasicMaterial({
-      color: 0xffb4cc,
+      color: 0xffa4c8,
       transparent: true,
       opacity: 0.05
     });
-    const heartNeon = new THREE.Mesh(new THREE.TubeGeometry(heartCurve, 84, 0.032, 8, true), heartTubeMat);
-    roomScene.add(heartNeon);
+    const heartPinkTube = new THREE.Mesh(new THREE.TubeGeometry(heartOuterCurve, 96, 0.030, 8, true), heartTubeMat);
+    roomScene.add(heartPinkTube);
 
-    const roseGlowTex = makeGlowSpriteTexture("rgba(255,212,172,0.88)", "rgba(255,148,176,0.38)", "rgba(255,112,148,0.06)");
+    // Soft additive pink outer LED bloom sleeve around the tube
+    heartOuterBloomMat = new THREE.MeshBasicMaterial({
+      color: 0xff6fa8,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const heartBloomSleeve = new THREE.Mesh(new THREE.TubeGeometry(heartOuterCurve, 96, 0.072, 8, true), heartOuterBloomMat);
+    roomScene.add(heartBloomSleeve);
+
+    // Inner Champagne-Golden LED Neon Glass Tube (pairs warm pink + champagne gold)
+    const heartInnerCurve = new THREE.CatmullRomCurve3(heartInnerPts, true);
+    heartInnerGoldMat = new THREE.MeshBasicMaterial({
+      color: 0xffe8b0,
+      transparent: true,
+      opacity: 0.04
+    });
+    const heartGoldTube = new THREE.Mesh(new THREE.TubeGeometry(heartInnerCurve, 96, 0.022, 8, true), heartInnerGoldMat);
+    roomScene.add(heartGoldTube);
+
+    // Subtle warm-pink & champagne-gold light halo washing onto the back wall behind the entire heart sign
+    const roseGlowTex = makeGlowSpriteTexture(
+      "rgba(255,224,186,0.92)",
+      "rgba(255,146,188,0.44)",
+      "rgba(255,102,152,0.08)"
+    );
     heartGlowMat = new THREE.SpriteMaterial({
       map: roseGlowTex,
       transparent: true,
@@ -1636,19 +1724,19 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       blending: THREE.AdditiveBlending
     });
     const heartGlowSprite = new THREE.Sprite(heartGlowMat);
-    heartGlowSprite.scale.set(4.8, 4.3, 1);
-    heartGlowSprite.position.set(0, 1.15, -5.28);
+    heartGlowSprite.scale.set(5.4, 4.8, 1);
+    heartGlowSprite.position.set(0, 1.15, -5.31);
     roomScene.add(heartGlowSprite);
 
-    // Champagne-Golden 3D Neon Sign ("HAPPY BIRTHDAY" / "WIFEY ❤️")
+    // 3D Illuminated LED Neon Lettering ("HAPPY BIRTHDAY" / "WIFEY ❤️") mounted cleanly in front of acrylic board
     nameSignMat = new THREE.MeshBasicMaterial({
       map: makeWifeyNeonSignTexture(),
       transparent: true,
       opacity: 0.0,
       depthWrite: false
     });
-    const nameSignPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.25, 1.62), nameSignMat);
-    nameSignPlane.position.set(0, 1.14, -5.12);
+    const nameSignPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.32, 1.66), nameSignMat);
+    nameSignPlane.position.set(0, 1.14, -5.10);
     roomScene.add(nameSignPlane);
 
     // --- 5. FLICKERING PILLAR CANDLES & LUSH RED ROSE DECORATIONS ALONG BOTH SIDES ---
@@ -1764,12 +1852,18 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     petalGeo.computeVertexNormals();
 
     const petalCount = isMobile ? 22 : 34;
+    function pickSafePetalX(i) {
+      // Keep petals drifting gracefully along left & right romantic side lanes so they NEVER block the neon sign
+      const side = i % 2 === 0 ? -1 : 1;
+      return side * (1.85 + Math.random() * 1.95);
+    }
+
     for (let i = 0; i < petalCount; i++) {
       const mesh = new THREE.Mesh(petalGeo, petalMats[i % petalMats.length]);
       mesh.position.set(
-        (Math.random() - 0.5) * 6.4,
+        pickSafePetalX(i),
         -1.8 + Math.random() * 5.6,
-        -4.5 + Math.random() * 5.2
+        -4.2 + Math.random() * 4.6
       );
       mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
       const sc = 0.72 + Math.random() * 0.65;
@@ -1876,7 +1970,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
           p.mesh.rotation.z += p.rz;
           if (p.mesh.position.y < -2.2) {
             p.mesh.position.y = 3.6 + Math.random() * 0.4;
-            p.mesh.position.x = (Math.random() - 0.5) * 6.4;
+            p.mesh.position.x = pickSafePetalX(i);
           }
         }
       }
@@ -1928,8 +2022,10 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         .to(chandelierRingMat, { emissiveIntensity: 0.78, duration: 1.2, ease: "power2.out" }, 0.08)
         .to(chandelierBulbMat, { opacity: 0.98, duration: 1.0, ease: "power2.out" }, 0.08)
         .to(beamMats, { opacity: 0.06, duration: 1.4, stagger: 0.12, ease: "power2.out" }, 0.25)
-        .to(heartTubeMat, { opacity: 0.94, duration: 1.2, ease: "power2.out" }, 0.45)
-        .to(nameSignMat, { opacity: 1.0, duration: 1.2, ease: "power2.out" }, 0.62)
+        .to(heartTubeMat, { opacity: 0.98, duration: 1.15, ease: "power2.out" }, 0.42)
+        .to(heartInnerGoldMat, { opacity: 0.98, duration: 1.15, ease: "power2.out" }, 0.48)
+        .to(heartOuterBloomMat, { opacity: 0.34, duration: 1.3, ease: "power2.out" }, 0.45)
+        .to(nameSignMat, { opacity: 1.0, duration: 1.2, ease: "power2.out" }, 0.60)
         .to(camState, { z: 3.85, y: 0.12, lookY: 0.42, swayAmp: 0.20, duration: 2.6, ease: "power2.inOut" }, 0.15)
         .to(revealState, { petals: 1.0, duration: 1.0, ease: "power2.out" }, 0.65)
         .to(petalMats, { opacity: 0.92, duration: 1.1, stagger: 0.1, ease: "power2.out" }, 0.7)
