@@ -10735,3 +10735,68 @@ body.world-3d-active .main-experience {
     padding: 10px 15px;
   }
 }
+
+
+/* ============================================================================
+   PHOTOREALISTIC 3D ANIMATED KITTEN BOUQUET VIDEO STAGE (IPHONE OPTIMIZED)
+   ============================================================================ */
+.kitten-video-wrap {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.kitten-video-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+  max-height: 68vh;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #ffe9f0 0%, #c96f8b 54%, #431022 100%);
+  border: 2px solid rgba(255, 224, 182, 0.78);
+  box-shadow:
+    0 20px 54px rgba(84, 12, 34, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.32) inset,
+    0 0 38px rgba(246, 173, 198, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kitten-bouquet-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #230913;
+}
+
+.kitten-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, rgba(25, 6, 14, 0) 54%, rgba(36, 8, 20, 0.62) 100%);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.kitten-video-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 430px) {
+  .kitten-video-stage {
+    max-width: 300px;
+    border-radius: 22px;
+  }
+}

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228g" />
+  <link rel="stylesheet" href="styles.css?v=20261228h" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -613,7 +613,7 @@
         <h2 class="section-heading reveal-up">Red Roses For Meri Jaan Amina ❤️</h2>
         <p class="section-lead reveal-up bouquet-tap-hint" id="bouquetTapHint">Tap the bouquet to release rose petals &amp; reveal your note 🌹✨</p>
 
-        <div class="svg-bouquet-wrap kitten-reel-wrap reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap to open your cute talking kitten birthday rose surprise with voice audio">
+        <div class="svg-bouquet-wrap kitten-video-wrap reveal-up" id="bouquetInteractive">
           <div class="bouquet-aura-ring" aria-hidden="true"></div>
           <div class="bouquet-ambient-petals" aria-hidden="true">
             <span class="b-petal bp-1"></span>
@@ -625,60 +625,31 @@
             <span class="b-petal bp-7"></span>
           </div>
 
-          <!-- Instagram-Reels-Style Photorealistic Animated Talking Kitten Stage -->
-          <div class="kitten-reel-stage" id="kittenReelStage">
-            <div class="kitten-reel-motion" id="kittenReelMotion">
-              <!-- Scene 1: Fluffy white kitten greeting & lip-synced meowing -->
-              <img src="kitten-greet.jpg?v=20261228g" alt="Adorable fluffy white kitten with a tiny pink bow" class="kitten-layer kitten-greet-base" id="kittenGreetBase" loading="eager" decoding="async" />
-              <img src="kitten-meow.jpg?v=20261228g" alt="" class="kitten-layer kitten-greet-talk" id="kittenGreetTalk" aria-hidden="true" loading="eager" decoding="async" />
+          <!-- Photorealistic 3D Animated Kitten Bouquet Video Stage (iPhone-Optimized) -->
+          <div class="kitten-video-stage" id="kittenVideoStage" role="button" tabindex="0" aria-label="Tap to play your animated kitten birthday rose surprise with voice">
+            <video
+              id="kittenBouquetVideo"
+              class="kitten-bouquet-video"
+              src="kitten-bouquet.mp4?v=20261228h#t=0.05"
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+            ></video>
 
-              <!-- Scene 2: Kitten presenting BIG FULL red rose bouquet with WIFEY ribbon & lip-synced talking -->
-              <img src="kitten-bouquet.jpg?v=20261228g" alt="Fluffy white kitten happily holding a big full bouquet of red roses with a WIFEY ribbon" class="kitten-layer kitten-bouquet-base" id="kittenBouquetBase" loading="eager" decoding="async" />
-              <img src="kitten-bouquet-talk.jpg?v=20261228g" alt="" class="kitten-layer kitten-bouquet-talk" id="kittenBouquetTalk" aria-hidden="true" loading="eager" decoding="async" />
-            </div>
-
-            <!-- Romantic Sparkles, Blush Aura & Floating Hearts Layer -->
-            <div class="kitten-reel-sparkles" aria-hidden="true">
-              <span class="kr-spark s1">✨</span>
-              <span class="kr-spark s2">❤️</span>
-              <span class="kr-spark s3">🌸</span>
-              <span class="kr-spark s4">✨</span>
-              <span class="kr-spark s5">🐾</span>
-            </div>
-
-            <!-- Reels-Style Sound Wave Badge (top-right, visible when speaking) -->
-            <div class="kitten-sound-badge" id="kittenSoundBadge" aria-hidden="true">
-              <span class="ksb-bar b1"></span>
-              <span class="ksb-bar b2"></span>
-              <span class="ksb-bar b3"></span>
-              <span class="ksb-label">Meow Voice</span>
-            </div>
-
-            <!-- Cute Speech Subtitle Pill (synchronized with voice lines, never covers kitten's face) -->
-            <div class="kitten-speech-bubble" id="kittenSpeechBubble" aria-live="polite">
-              <span class="kitten-speech-paw" aria-hidden="true">🐾</span>
-              <span class="kitten-speech-text" id="kittenSpeechText">Meowww… Happy Birthday, Amina! ❤️</span>
-            </div>
-
-            <!-- Tap-to-Start Interactive Overlay (no autoplay before user interacts) -->
-            <div class="kitten-tap-overlay" id="kittenTapOverlay">
+            <!-- Tap-to-Play Romantic Overlay (No Autoplay Before Interaction) -->
+            <div class="kitten-video-overlay" id="kittenVideoOverlay">
               <div class="kitten-play-pill">
                 <span class="kitten-play-icon" aria-hidden="true">🔊</span>
-                <span class="kitten-play-label">Tap to Hear Your Kitten Surprise 🐾</span>
+                <span class="kitten-play-label">Tap to Watch Your Kitten Surprise 🐾</span>
               </div>
             </div>
           </div>
 
-          <!-- Real Playable Kitten Voice Audio (Preloaded, triggered on user interaction) -->
-          <audio id="kittenVoiceAudio" preload="auto" playsinline>
-            <source src="kitten-birthday-voice.mp3?v=20261228g" type="audio/mpeg" />
-          </audio>
-
-          <!-- Replay Sound Button (appears once surprise is opened) -->
-          <div class="kitten-controls-bar" id="kittenControlsBar">
-            <button type="button" id="kittenReplayBtn" class="kitten-replay-btn" aria-label="Replay cute kitten birthday voice">
+          <!-- Clean Replay & Sound Controls Below Video -->
+          <div class="kitten-controls-bar visible" id="kittenControlsBar">
+            <button type="button" id="kittenReplayBtn" class="kitten-replay-btn" aria-label="Play or replay kitten birthday surprise with sound">
               <span class="kitten-replay-icon" id="kittenReplayIcon" aria-hidden="true">🔊</span>
-              <span id="kittenReplayText">Replay Kitten Voice</span>
+              <span id="kittenReplayText">Play With Sound</span>
             </button>
           </div>
 
@@ -1229,7 +1200,7 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228g"></script>
+  <script src="app.js?v=20261228h"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
   <script type="module" src="scene3d.js?v=20261228f"></script>
 </body>
