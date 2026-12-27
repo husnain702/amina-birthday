@@ -790,7 +790,7 @@ function initGsapChoreography() {
     .fromTo(".short-wish-card", { opacity: 0, y: 30, rotateX: 7, scale: 0.96 }, { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 0.9, ease: "power3.out" })
     .fromTo(".wifey-dedication-heading", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, "-=0.45")
     .fromTo(".wifey-polaroid-stage", { opacity: 0, scale: 0.92, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "back.out(1.2)" }, "-=0.4")
-    .fromTo(".wifey-wish-box, #countdownCard, #heroScrollCue", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.35");
+    .fromTo(".wifey-wish-box, #countdownCard", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power2.out" }, "-=0.35");
 
   // 2. Romantic Photo Gallery Cards — Smooth Depth Reveal While Scrolling
   document.querySelectorAll(".gallery-card").forEach((card, i) => {
@@ -865,7 +865,7 @@ function initGsapChoreography() {
   });
 
   // 3. Us, In Every Lifetime — Luxury Editorial 3-Photo Couple Reveal
-  const ltHead = document.querySelectorAll("#usInEveryLifetime .section-tag, #usInEveryLifetime .lifetime-heading, #usInEveryLifetime .lifetime-subtitle");
+  const ltHead = document.querySelectorAll("#usInEveryLifetime .section-tag, #usInEveryLifetime .membook-heading, #usInEveryLifetime .membook-subtitle, #memoryBookStage");
   if (ltHead.length) {
     gsap.fromTo(
       ltHead,
@@ -2229,6 +2229,12 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
     if (prevBtn) prevBtn.addEventListener("click", () => turnPage(-1));
     if (nextBtn) nextBtn.addEventListener("click", () => turnPage(1));
+    bookDots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        if (!isBookOpen || isTurning || i === pageIdx) return;
+        turnPage(i - pageIdx);
+      });
+    });
 
     // Swipe OR tap on the open book pages to turn smoothly on iPhone
     let bTouchX = 0;

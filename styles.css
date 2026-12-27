@@ -9819,3 +9819,270 @@ body.world-3d-active .main-experience {
 .gallery-invite-card {
   margin-top: 0.1rem !important;
 }
+
+
+/* === FINAL PINK-AND-WHITE REFINEMENT (NO GALLERY CTA, UNCROPPED SLIDER, LUXURY SCRAPBOOK) === */
+
+/* 1. Balanced Beautiful Wifey section spacing without Explore Your Gallery button */
+.section-wifey-dedication {
+  padding: clamp(42px, 5.5vh, 66px) 16px clamp(36px, 5vh, 54px) !important;
+}
+
+.hero-compact-countdown.hero-countdown-below-wish {
+  margin: 0.25rem auto 0 !important;
+  padding: 12px 14px 14px !important;
+  max-width: 360px;
+}
+
+/* 2. Favorite Person Slider — Full Uncropped Photos & Enhanced 3D Depth */
+.section-photo {
+  padding-top: clamp(34px, 5vh, 56px) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-card.lux-slide {
+  opacity: 0.35 !important;
+  transform: scale(0.91) perspective(900px) rotateY(7deg) !important;
+  transition: opacity 0.55s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-card.lux-slide.is-active {
+  opacity: 1 !important;
+  transform: scale(1) perspective(900px) rotateY(0deg) !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-img-wrap {
+  aspect-ratio: 3 / 4 !important;
+  max-height: 430px !important;
+  background: linear-gradient(155deg, #fffafb 0%, #fdeef3 100%) !important;
+  border: 1px solid rgba(232, 192, 206, 0.72) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.editorial-gallery.lux-carousel-track .gallery-img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+}
+
+/* 3. Pink-and-White Luxury Romantic 3D Memory Book (#usInEveryLifetime) */
+.section-memory-book.section-memory-book-pink {
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(255, 250, 252, 0.98) 0%, rgba(253, 236, 242, 0.94) 55%, rgba(249, 224, 234, 0.92) 100%) !important;
+  color: #5b1d34 !important;
+  padding: clamp(46px, 6.5vh, 72px) 16px clamp(46px, 6.5vh, 72px) !important;
+}
+
+.section-memory-book-pink .section-tag {
+  color: #9e4b68 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(218, 174, 114, 0.48) !important;
+}
+
+.section-memory-book-pink .membook-heading {
+  color: #7c2142 !important;
+  background: linear-gradient(135deg, #7c2142 0%, #b84a70 55%, #a86c34 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.membook-subtitle {
+  margin: 6px auto 16px !important;
+  font-size: 0.94rem !important;
+  color: #8c4860 !important;
+}
+
+.section-memory-book-pink .membook-ambient-glow {
+  background: radial-gradient(circle, rgba(255, 212, 226, 0.52) 0%, rgba(246, 212, 162, 0.24) 48%, transparent 74%) !important;
+}
+
+.section-memory-book-pink .mb-petal {
+  background: linear-gradient(135deg, rgba(244, 164, 190, 0.78), rgba(226, 116, 152, 0.62)) !important;
+  opacity: 0.55 !important;
+}
+
+.section-memory-book-pink .membook-stage {
+  max-width: 356px !important;
+  margin: 0.85rem auto 0.4rem !important;
+  perspective: 1600px !important;
+  -webkit-perspective: 1600px !important;
+}
+
+.section-memory-book-pink .membook-3d {
+  aspect-ratio: 3 / 4.25 !important;
+  max-height: 496px !important;
+  border-radius: 10px 20px 20px 10px !important;
+  box-shadow:
+    0 24px 48px rgba(142, 54, 86, 0.20),
+    0 6px 18px rgba(186, 134, 82, 0.16) !important;
+}
+
+/* Blush-Rose & Champagne-Gold Luxury Hardcover */
+.section-memory-book-pink .membook-cover-front {
+  background: linear-gradient(148deg, #e48aa8 0%, #c85c82 48%, #a63d64 100%) !important;
+  border: 1.5px solid rgba(248, 218, 168, 0.82) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 250, 0.45),
+    inset -6px 0 18px rgba(96, 22, 50, 0.22) !important;
+}
+
+.section-memory-book-pink .membook-cover-spine {
+  background: linear-gradient(90deg, rgba(114, 28, 58, 0.42) 0%, rgba(255, 226, 234, 0.18) 55%, rgba(114, 28, 58, 0.25) 100%) !important;
+}
+
+.section-memory-book-pink .membook-cover-border {
+  border-color: rgba(255, 232, 186, 0.72) !important;
+}
+
+.section-memory-book-pink .membook-cover-crest {
+  background: linear-gradient(135deg, #fffdf9 0%, #fde6ec 100%) !important;
+  color: #b43e66 !important;
+  box-shadow: 0 8px 20px rgba(114, 28, 58, 0.24) !important;
+}
+
+.section-memory-book-pink .membook-cover-title {
+  color: #fffdf9 !important;
+  text-shadow: 0 2px 10px rgba(110, 24, 54, 0.26) !important;
+}
+
+.membook-cover-sub {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 228, 0.9);
+  margin-bottom: 10px;
+}
+
+.section-memory-book-pink .membook-cover-cta {
+  background: linear-gradient(135deg, #fffdf9 0%, #fdeef3 100%) !important;
+  color: #8c2448 !important;
+  border: 1px solid rgba(242, 204, 146, 0.85) !important;
+  box-shadow: 0 8px 20px rgba(102, 22, 50, 0.22) !important;
+  padding: 9px 18px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.section-memory-book-pink .membook-cover-inside {
+  background: linear-gradient(155deg, #fdf1f5 0%, #f7dce5 100%) !important;
+  border: 1px solid rgba(218, 174, 114, 0.5) !important;
+}
+
+/* Open Ivory & Blush Scrapbook Pages */
+.section-memory-book-pink .membook-pages-shell {
+  background: linear-gradient(155deg, #ffffff 0%, #fff8fa 55%, #fdf0f4 100%) !important;
+  border: 1.5px solid rgba(224, 180, 122, 0.65) !important;
+  padding: 15px 15px 14px 21px !important;
+}
+
+.section-memory-book-pink .membook-spine-shadow {
+  background: linear-gradient(90deg, rgba(164, 82, 112, 0.22) 0%, rgba(164, 82, 112, 0.06) 48%, transparent 100%) !important;
+}
+
+.membook-page-stack {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 2px;
+  width: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(218, 178, 146, 0.45) 0px,
+    rgba(255, 255, 255, 0.9) 1.5px,
+    rgba(218, 178, 146, 0.45) 3px
+  );
+  border-radius: 0 12px 12px 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Uncropped Full-Frame Scrapbook Photo Mat with Corner Mounts */
+.section-memory-book-pink .membook-photo-frame {
+  position: relative !important;
+  min-height: 245px !important;
+  max-height: 318px !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  background: linear-gradient(155deg, #fffdfd 0%, #fceef3 100%) !important;
+  border: 1.5px solid rgba(224, 180, 122, 0.58) !important;
+  box-shadow:
+    0 10px 24px rgba(148, 62, 92, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.section-memory-book-pink .membook-photo-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 8px !important;
+  display: block !important;
+}
+
+.mb-photo-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(212, 162, 96, 0.78);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+.mb-pc-tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.mb-pc-tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.mb-pc-bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.mb-pc-br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.section-memory-book-pink .membook-caption {
+  color: #6b223d !important;
+  font-size: 1.02rem !important;
+  line-height: 1.38 !important;
+}
+
+/* Realistic Physical 3D Page-Turning Leaf */
+.section-memory-book-pink .membook-turn-leaf {
+  background: linear-gradient(90deg, #f3dce4 0%, #fffcfd 18%, #fff6f8 78%, #ebd0da 100%) !important;
+  box-shadow: -10px 0 28px rgba(132, 48, 78, 0.24) !important;
+  border: 1px solid rgba(224, 180, 122, 0.5) !important;
+}
+
+.section-memory-book-pink .membook-closed-hint,
+.section-memory-book-pink .membook-swipe-hint {
+  color: #8c4860 !important;
+}
+
+.section-memory-book-pink .membook-nav-btn {
+  background: linear-gradient(135deg, #ffffff 0%, #fdebf1 100%) !important;
+  color: #842446 !important;
+  border: 1px solid rgba(218, 170, 110, 0.62) !important;
+  box-shadow: 0 5px 14px rgba(148, 62, 92, 0.12) !important;
+}
+
+.section-memory-book-pink .membook-nav-btn:disabled {
+  opacity: 0.42 !important;
+}
+
+.section-memory-book-pink .membook-dots .mb-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(188, 102, 134, 0.30) !important;
+  cursor: pointer;
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.section-memory-book-pink .membook-dots .mb-dot.active {
+  width: 22px;
+  background: linear-gradient(90deg, #d05882, #c89446) !important;
+}

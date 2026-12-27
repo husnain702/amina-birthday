@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261227" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -733,18 +733,6 @@
               <p class="cd-celeb-msg">Happy Birthday, My Beautiful Amina! ❤️</p>
             </div>
           </div>
-
-          <!-- Single Animated Luxury Gallery Invitation -->
-          <button type="button" class="gallery-invite-card reveal-up" id="heroScrollCue" data-scroll-to="#photo" aria-label="Tap to reveal your photo gallery">
-            <span class="gallery-invite-sheen" aria-hidden="true"></span>
-            <span class="gallery-invite-seal" aria-hidden="true">♥</span>
-            <span class="gallery-invite-copy">
-              <span class="gallery-invite-kicker">A Curated Keepsake</span>
-              <span class="gallery-invite-title">Explore Your Gallery</span>
-              <span class="gallery-invite-sub">Tap to reveal your favourite moments ✨</span>
-            </span>
-            <span class="gallery-invite-arrow" aria-hidden="true">↓</span>
-          </button>
         </div>
       </section>
 
@@ -816,42 +804,99 @@
 
           <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#usInEveryLifetime">
-              <span>Us, In Every Lifetime →</span>
+              <span>Our Little Book of Memories →</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 8: US, IN EVERY LIFETIME (3 COUPLE MEMORIES) -->
-      <section class="story-section section-lifetime" id="usInEveryLifetime" data-title="Us, In Every Lifetime">
-        <div class="section-inner lifetime-inner">
-          <span class="section-tag reveal-up">Our Favourite Chapters</span>
-          <h2 class="section-heading lifetime-heading reveal-up">Us, In Every Lifetime ❤️</h2>
-          <p class="section-lead lifetime-subtitle reveal-up">Every moment with you is my favourite memory.</p>
+      <!-- SECTION 8: SINGLE INTERACTIVE 3D ROMANTIC MEMORY BOOK (ALL 3 COUPLE MEMORIES — RAIN PHOTO FIRST) -->
+      <section class="story-section section-memory-book section-memory-book-pink" id="usInEveryLifetime" data-title="Our Little Book of Memories">
+        <div class="membook-ambient-glow" aria-hidden="true"></div>
+        <div class="membook-petals" aria-hidden="true">
+          <span class="mb-petal mbp-1"></span>
+          <span class="mb-petal mbp-2"></span>
+          <span class="mb-petal mbp-3"></span>
+          <span class="mb-petal mbp-4"></span>
+          <span class="mb-petal mbp-5"></span>
+        </div>
 
-          <div class="lifetime-editorial-grid" id="lifetimeGalleryGrid">
-            <figure class="lifetime-card lifetime-card-featured" role="button" tabindex="0" aria-label="View couple memory photo 1">
-              <div class="lifetime-photo-wrap">
-                <img src="memory-1.jpg" alt="Us together in the rain" loading="lazy" decoding="async" />
+        <div class="section-inner membook-inner">
+          <span class="section-tag reveal-up">A Love Story Kept Forever</span>
+          <h2 class="section-heading membook-heading reveal-up">Our Little Book of Memories ❤️</h2>
+          <p class="section-lead membook-subtitle reveal-up">Every chapter with you is my favourite keepsake.</p>
+
+          <!-- Single Interactive 3D Pink-and-Ivory Luxury Photo Album (3 Memories Inside) -->
+          <div class="membook-stage reveal-up" id="memoryBookStage">
+            <div class="membook-3d" id="memoryBook3D">
+              <!-- Open Luxury Scrapbook Interior (All 3 Memories with Realistic 3D Page Turn) -->
+              <div class="membook-pages-shell" id="memoryBookPagesShell">
+                <div class="membook-spine-shadow" aria-hidden="true"></div>
+                <div class="membook-page-stack" aria-hidden="true"></div>
+
+                <!-- Active Memory Page -->
+                <div class="membook-page-active" id="memBookActivePage" aria-live="polite">
+                  <div class="membook-page-top">
+                    <span class="membook-page-chapter" id="memBookChapter">Memory I</span>
+                    <span class="membook-page-num" id="memBookCounter">1 / 3</span>
+                  </div>
+
+                  <figure class="membook-photo-card">
+                    <div class="membook-photo-frame">
+                      <span class="mb-photo-corner mb-pc-tl" aria-hidden="true"></span>
+                      <span class="mb-photo-corner mb-pc-tr" aria-hidden="true"></span>
+                      <span class="mb-photo-corner mb-pc-bl" aria-hidden="true"></span>
+                      <span class="mb-photo-corner mb-pc-br" aria-hidden="true"></span>
+                      <img src="memory-1.jpg" alt="Us together in the rain" id="memBookImg" loading="eager" decoding="async" />
+                    </div>
+                    <figcaption class="membook-caption" id="memBookCaption">
+                      In the rain, right beside you — my favourite place in the whole world ❤️
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <!-- Animated 3D Turning Physical Page Leaf -->
+                <div class="membook-turn-leaf" id="memBookTurnLeaf" aria-hidden="true">
+                  <div class="membook-leaf-front"></div>
+                  <div class="membook-leaf-back"></div>
+                  <div class="membook-leaf-shadow"></div>
+                </div>
               </div>
-              <figcaption class="lifetime-caption">In the rain, right beside you — my favourite place in the whole world ❤️</figcaption>
-            </figure>
 
-            <div class="lifetime-supporting-row">
-              <figure class="lifetime-card" role="button" tabindex="0" aria-label="View couple memory photo 2">
-                <div class="lifetime-photo-wrap">
-                  <img src="memory-2.jpg" alt="Every quiet moment feels brighter with you" class="lifetime-img-mirror-blue" loading="lazy" decoding="async" />
-                </div>
-                <figcaption class="lifetime-caption">Every quiet moment feels brighter with you by my side ✨</figcaption>
-              </figure>
+              <!-- Closed Blush-Rose & Champagne-Gold Luxury Hardcover -->
+              <div class="membook-cover" id="memoryBookCover" role="button" tabindex="0" aria-label="Open Our Memories">
+                <div class="membook-cover-face membook-cover-front">
+                  <div class="membook-cover-spine" aria-hidden="true"></div>
+                  <div class="membook-cover-border">
+                    <span class="mb-corner mb-c-tl" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-tr" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-bl" aria-hidden="true">✦</span>
+                    <span class="mb-corner mb-c-br" aria-hidden="true">✦</span>
 
-              <figure class="lifetime-card" role="button" tabindex="0" aria-label="View couple memory photo 3">
-                <div class="lifetime-photo-wrap">
-                  <img src="memory-4.jpg" alt="Safe in my arms — my home, my peace, my forever" class="lifetime-img-mirror-hug" loading="lazy" decoding="async" />
+                    <span class="membook-cover-crest" aria-hidden="true">♥</span>
+                    <p class="membook-cover-title">Our Little Book<br/>of Memories</p>
+                    <span class="membook-cover-divider" aria-hidden="true"></span>
+                    <span class="membook-cover-sub">Amina &amp; Forever</span>
+                    <p class="membook-cover-cta">Open Our Memories ❤️</p>
+                  </div>
                 </div>
-                <figcaption class="lifetime-caption">Safe in my arms — my home, my peace, my forever ❤️</figcaption>
-              </figure>
+                <div class="membook-cover-face membook-cover-inside" aria-hidden="true"></div>
+              </div>
             </div>
+
+            <!-- Subtle Instruction Below Closed Book / Page Controls When Open -->
+            <p class="membook-closed-hint" id="memBookClosedHint">Tap the book to open our memories ✨</p>
+
+            <div class="membook-controls" id="memBookControls" hidden>
+              <button type="button" class="membook-nav-btn" id="memBookPrevBtn" aria-label="Previous memory page" disabled>← Prev</button>
+              <div class="membook-dots" id="memBookDots" aria-label="Memory pages">
+                <button type="button" class="mb-dot active" data-page="0" aria-label="Memory 1"></button>
+                <button type="button" class="mb-dot" data-page="1" aria-label="Memory 2"></button>
+                <button type="button" class="mb-dot" data-page="2" aria-label="Memory 3"></button>
+              </div>
+              <button type="button" class="membook-nav-btn membook-nav-next" id="memBookNextBtn" aria-label="Next memory page">Next →</button>
+            </div>
+            <p class="membook-swipe-hint" id="memBookSwipeHint" hidden>Swipe left/right or use arrows to turn pages ✨</p>
           </div>
 
           <div class="stage-action-wrap reveal-up">
@@ -1108,8 +1153,8 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Ishqa playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261227"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js"></script>
+  <script type="module" src="scene3d.js?v=20261227"></script>
 </body>
 </html>
