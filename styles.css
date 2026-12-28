@@ -12414,11 +12414,22 @@ body.world-3d-active .main-experience {
 }
 
 .collage-promise-sanctuary .collage-promise-heading {
-  margin: 0 auto 1.15rem !important;
-  font-size: clamp(1.42rem, 5.2vw, 1.76rem) !important;
-  line-height: 1.24 !important;
-  max-width: 18ch;
+  margin: 0 auto 1.1rem !important;
+  font-size: clamp(0.96rem, 3.65vw, 1.38rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  max-width: 100% !important;
+  width: 100%;
+  white-space: nowrap;
   color: #7c1839 !important;
+}
+
+@media (max-width: 370px) {
+  .collage-promise-sanctuary .collage-promise-heading {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: 1.04rem !important;
+  }
 }
 
 .collage-promise-sanctuary .collage-promise-card {
