@@ -1049,11 +1049,11 @@
 
     if (typeof window.openRoseDelivery3D === "function") {
       window.openRoseDelivery3D(() => {
-        spawnRosePetals(16);
+        spawnRosePetals(6);
         if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
       });
     } else {
-      spawnRosePetals(16);
+      spawnRosePetals(6);
       if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
     }
   }

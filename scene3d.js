@@ -2962,23 +2962,57 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     livingBouquetMesh.renderOrder = 4;
     bouquetGroup.add(livingBouquetMesh);
 
-    // Subtle warm sunlit romantic halo right behind the bouquet
-    const haloTex = makeSoftGlowSprite(
-      "rgba(255,244,230,0.85)",
-      "rgba(252,202,220,0.38)",
-      "rgba(252,202,220,0.0)"
+    // 1. Very subtle soft blush-pink glow behind the bouquet
+    const blushHaloTex = makeSoftGlowSprite(
+      "rgba(255,214,228,0.68)",
+      "rgba(248,176,204,0.28)",
+      "rgba(248,176,204,0.0)"
     );
     const haloMat = new THREE.SpriteMaterial({
-      map: haloTex,
+      map: blushHaloTex,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.34,
+      depthWrite: false,
+      blending: THREE.NormalBlending
+    });
+    const haloSprite = new THREE.Sprite(haloMat);
+    haloSprite.position.set(0, 0.05, -0.28);
+    haloSprite.scale.set(3.9, 4.3, 1);
+    bouquetGroup.add(haloSprite);
+
+    // 2. Gentle warm lighting glow centered softly around the upper roses
+    const roseWarmTex = makeSoftGlowSprite(
+      "rgba(255,240,214,0.72)",
+      "rgba(255,214,176,0.24)",
+      "rgba(255,200,170,0.0)"
+    );
+    const roseWarmMat = new THREE.SpriteMaterial({
+      map: roseWarmTex,
+      transparent: true,
+      opacity: 0.30,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const haloSprite = new THREE.Sprite(haloMat);
-    haloSprite.position.set(0, 0.12, -0.25);
-    haloSprite.scale.set(3.8, 4.2, 1);
-    bouquetGroup.add(haloSprite);
+    const roseWarmSprite = new THREE.Sprite(roseWarmMat);
+    roseWarmSprite.position.set(0, 0.72, -0.18);
+    roseWarmSprite.scale.set(3.1, 2.5, 1);
+    bouquetGroup.add(roseWarmSprite);
+
+    // 3. Soft natural contact shadow beneath the stems for grounded realism
+    const stemShadowTex = makeSoftGlowSprite(
+      "rgba(96,18,44,0.22)",
+      "rgba(120,28,58,0.08)",
+      "rgba(120,28,58,0.0)"
+    );
+    const stemShadowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: stemShadowTex,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false
+    }));
+    stemShadowSprite.position.set(0, -1.78, -0.10);
+    stemShadowSprite.scale.set(2.1, 0.45, 1);
+    bouquetGroup.add(stemShadowSprite);
 
     // ------------------------------------------------------------------------
     // B. GENTLY UNTYING 3D BLUSH-PINK SATIN RIBBON ACCENT AT BOUQUET WAIST
@@ -3032,7 +3066,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       "rgba(255,214,156,0.55)",
       "rgba(255,180,196,0.0)"
     );
-    const sCount = 38;
+    const sCount = 12;
     const sPos = new Float32Array(sCount * 3);
     const sSpeed = [];
     for (let i = 0; i < sCount; i++) {
@@ -3047,7 +3081,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       size: 0.13,
       map: sparkTex,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.42,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
@@ -3061,10 +3095,10 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       metalness: 0.04,
       side: THREE.DoubleSide
     });
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 5; i++) {
       const pm = new THREE.Mesh(pGeo, pMat);
       pm.scale.setScalar(0.68 + Math.random() * 0.28);
-      const isAmbient = i < 3;
+      const isAmbient = i < 2;
       pm.position.set(
         (Math.random() - 0.5) * 3.4,
         -0.8 + Math.random() * 2.8,
@@ -3170,7 +3204,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       // Gentle overall presentation sway & float
       bouquetGroup.rotation.y = Math.sin(t * 0.65) * 0.075 + currentTiltY;
       if (deliveryOpened) {
-        bouquetGroup.position.y += (0.05 + Math.sin(t * 1.35) * 0.045 - bouquetGroup.position.y) * 0.04;
+        bouquetGroup.position.y += (0.05 + Math.sin(t * 1.15) * 0.032 - bouquetGroup.position.y) * 0.035;
       }
 
       // Warm sparkles drift upward
