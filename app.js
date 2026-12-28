@@ -726,14 +726,126 @@
     }, 180);
   }
 
+  let cakeAutoNextTimer = null;
+  let cakeCelebrationTimers = [];
+  const cakeCardEl = document.getElementById("cakeCard");
+  const cakeKnifeCursor = document.getElementById("cakeKnifeCursor");
+
+  function clearCakeCelebrationTimers() {
+    if (cakeAutoNextTimer) {
+      clearTimeout(cakeAutoNextTimer);
+      cakeAutoNextTimer = null;
+    }
+    cakeCelebrationTimers.forEach((t) => clearTimeout(t));
+    cakeCelebrationTimers = [];
+  }
+
+  function emitGoldenCakeSparkles(cx, cy, count = 28) {
+    const goldPalette = ["#ffe8a6", "#f7c96e", "#fff6d8", "#f3b384", "#ffd580"];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.7 + Math.random() * 2.4;
+      fxParticles.push({
+        type: "spark",
+        x: cx + (Math.random() - 0.5) * 140,
+        y: cy + (Math.random() - 0.5) * 90,
+        vx: Math.cos(angle) * speed * 0.7,
+        vy: Math.sin(angle) * speed * 0.6 - 0.85,
+        gravity: 0.018,
+        drag: 0.982,
+        size: 2.2 + Math.random() * 2.8,
+        color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
+        life: 1,
+        decay: 0.012 + Math.random() * 0.01
+      });
+    }
+  }
+
+  function launchSoftFallingConfetti(count = 54) {
+    const celebColors = ["#ff7aa8", "#ffd478", "#ff9ec4", "#b8e1ff", "#d9b8ff", "#fff0c8", "#ff8c7a"];
+    for (let i = 0; i < count; i++) {
+      fxParticles.push({
+        type: "confetti",
+        x: vw * (0.06 + Math.random() * 0.88),
+        y: -14 - Math.random() * 90,
+        vx: (Math.random() - 0.5) * 1.9,
+        vy: 1.1 + Math.random() * 2.1,
+        gravity: 0.045,
+        drag: 0.992,
+        size: 4.5 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.16,
+        color: celebColors[Math.floor(Math.random() * celebColors.length)],
+        life: 1,
+        decay: 0.0045 + Math.random() * 0.004
+      });
+    }
+  }
+
+  function launchRomanticFireworkBurst(x, y, palette) {
+    const count = 44;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+      const speed = 1.6 + Math.random() * 4.6;
+      fxParticles.push({
+        type: i % 8 === 0 ? "heart" : "spark",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        gravity: 0.048,
+        drag: 0.968,
+        size: i % 8 === 0 ? 5.2 : 2.5 + Math.random() * 2.4,
+        color: palette[i % palette.length],
+        life: 1,
+        decay: 0.011 + Math.random() * 0.009
+      });
+    }
+  }
+
+  function triggerCakeCelebrationShow() {
+    clearCakeCelebrationTimers();
+    if (cakeCardEl) cakeCardEl.classList.add("cake-celebrating");
+
+    const rect = cakeStage.getBoundingClientRect();
+    emitGoldenCakeSparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 34);
+    launchSoftFallingConfetti(60);
+
+    const fireworkWaves = [
+      { delay: 60,   x: vw * 0.24, y: vh * 0.22, colors: ["#ffd77a", "#ff85b3", "#fff4d2"] },
+      { delay: 420,  x: vw * 0.76, y: vh * 0.20, colors: ["#ff7ba9", "#d8b4ff", "#ffe39c"] },
+      { delay: 860,  x: vw * 0.50, y: vh * 0.17, colors: ["#ffe08a", "#ff9482", "#ffd1e3"] },
+      { delay: 1320, x: vw * 0.28, y: vh * 0.30, colors: ["#a9dcff", "#ffd478", "#ff8cb8"] },
+      { delay: 1760, x: vw * 0.72, y: vh * 0.28, colors: ["#f9c676", "#ff7ea8", "#fff0cf"] }
+    ];
+
+    fireworkWaves.forEach((fw) => {
+      cakeCelebrationTimers.push(setTimeout(() => {
+        launchRomanticFireworkBurst(fw.x, fw.y, fw.colors);
+      }, fw.delay));
+    });
+
+    cakeCelebrationTimers.push(setTimeout(() => {
+      launchSoftFallingConfetti(42);
+    }, 950));
+  }
+
   function checkCeremonyComplete() {
     updateCakeStatusUI();
     if (cakeHasBeenCut && candlesBlownOut) {
       stopMicBlow();
       if (cakeInstruction) {
-        if (cakeInstruction) cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next below ❤️";
+        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! ❤️";
       }
-      setTimeout(showCakeNextControls, 280);
+      setTimeout(showCakeNextControls, 260);
+      triggerCakeCelebrationShow();
+
+      // Keep fireworks & celebration visible for ~2.7s, then smoothly transition to the next section
+      cakeAutoNextTimer = setTimeout(() => {
+        if (cakeSection && !cakeSection.classList.contains("cake-hidden") && typeof window.aminaGoToBouquetStage === "function") {
+          window.aminaGoToBouquetStage();
+        }
+      }, 2700);
     }
   }
 
@@ -752,7 +864,8 @@
       cakeStage.classList.add("candles-out");
       stopMicBlow();
       if (micBtnLabel) micBtnLabel.textContent = "Candles Blown ✨";
-      launchFirework(vw * 0.5, vh * 0.22);
+      const stageRect = cakeStage.getBoundingClientRect();
+      emitGoldenCakeSparkles(stageRect.left + stageRect.width / 2, stageRect.top + stageRect.height * 0.42, 36);
 
       if (!cakeHasBeenCut) {
         if (cutGuidePill) cutGuidePill.textContent = "Now swipe your finger across the cake ✨";
@@ -865,10 +978,22 @@
     micBlowBtn.addEventListener("click", startMicBlow);
   }
 
+  function updateKnifePosition(clientX, clientY, progressRatio) {
+    if (!cakeKnifeCursor) return;
+    const rect = cakeStage.getBoundingClientRect();
+    const localX = Math.max(18, Math.min(rect.width - 18, clientX - rect.left));
+    const localY = Math.max(24, Math.min(rect.height - 16, clientY - rect.top));
+    const tilt = -22 + progressRatio * 14;
+    cakeKnifeCursor.style.left = `${localX}px`;
+    cakeKnifeCursor.style.top = `${localY}px`;
+    cakeKnifeCursor.style.transform = `translate(-16%, -52%) rotate(${tilt.toFixed(1)}deg) scale(1)`;
+  }
+
   function completeCakeCut() {
     if (cakeHasBeenCut) return;
     cakeHasBeenCut = true;
     isSlicingCake = false;
+    cakeStage.style.setProperty("--cut-progress", "1");
     cakeStage.classList.remove("dragging");
     cakeStage.classList.add("cut");
 
@@ -877,13 +1002,16 @@
     const cy = rect.top + rect.height * 0.52;
 
     if (sliceTrail) sliceTrail.style.width = "240px";
+    emitGoldenCakeSparkles(cx, cy, 30);
 
-    launchConfetti(cx, cy, 135);
-    launchFirework(vw * 0.25, vh * 0.25);
-    setTimeout(() => launchFirework(vw * 0.75, vh * 0.24), 240);
-    burstBalloons(10);
+    if (typeof playRomanticGiftChime === "function") {
+      try { playRomanticGiftChime(); } catch (_) {}
+    }
 
     if (!candlesBlownOut) {
+      launchSoftFallingConfetti(40);
+      launchRomanticFireworkBurst(vw * 0.3, vh * 0.24, ["#ffd77a", "#ff85b3", "#fff4d2"]);
+      setTimeout(() => launchRomanticFireworkBurst(vw * 0.72, vh * 0.22, ["#ff7ba9", "#d8b4ff", "#ffe39c"]), 280);
       if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now blow or tap the glowing candles to make your wish 🕯️✨";
       updateCakeStatusUI();
     } else {
@@ -898,7 +1026,9 @@
     sliceStartY = clientY;
     sliceMinX = clientX;
     sliceMaxX = clientX;
+    cakeStage.style.setProperty("--cut-progress", "0");
     cakeStage.classList.add("dragging");
+    updateKnifePosition(clientX, clientY, 0);
   }
 
   function moveSlice(clientX, clientY) {
@@ -909,19 +1039,23 @@
     const horizSpan = sliceMaxX - sliceMinX;
     const totalDist = Math.hypot(clientX - sliceStartX, clientY - sliceStartY);
     const progressSpan = Math.max(horizSpan, totalDist * 0.88);
+    const progressRatio = Math.max(0, Math.min(1, progressSpan / 62));
+
+    cakeStage.style.setProperty("--cut-progress", progressRatio.toFixed(3));
+    updateKnifePosition(clientX, clientY, progressRatio);
 
     if (sliceTrail) {
-      sliceTrail.style.width = `${Math.min(240, progressSpan * 2.6)}px`;
+      sliceTrail.style.width = `${Math.min(240, progressSpan * 2.8)}px`;
     }
 
     const now = Date.now();
-    if (now - lastSparkTime > 55 && progressSpan > 6) {
+    if (now - lastSparkTime > 48 && progressSpan > 6) {
       lastSparkTime = now;
-      launchConfetti(clientX, clientY, 7);
+      emitGoldenCakeSparkles(clientX, clientY, 4);
     }
 
-    // Smooth 55px finger swipe threshold for effortless iPhone cutting
-    if (progressSpan >= 55) {
+    // Smooth 62px finger swipe threshold for realistic, effortless iPhone cutting
+    if (progressSpan >= 62) {
       completeCakeCut();
     }
   }
@@ -930,8 +1064,14 @@
     if (!isSlicingCake) return;
     isSlicingCake = false;
     cakeStage.classList.remove("dragging");
-    if (!cakeHasBeenCut && sliceTrail) {
-      sliceTrail.style.width = "0px";
+    if (!cakeHasBeenCut) {
+      cakeStage.style.setProperty("--cut-progress", "0");
+      if (sliceTrail) sliceTrail.style.width = "0px";
+      if (cakeKnifeCursor) {
+        cakeKnifeCursor.style.left = "";
+        cakeKnifeCursor.style.top = "";
+        cakeKnifeCursor.style.transform = "";
+      }
     }
   }
 
@@ -973,7 +1113,16 @@
       blownSet.clear();
       stopMicBlow();
       candleBtns.forEach((btn) => btn.classList.remove("blown-out", "blowing"));
+      clearCakeCelebrationTimers();
+      cakeStage.style.setProperty("--cut-progress", "0");
       cakeStage.classList.remove("dragging", "cut", "candles-out");
+      if (cakeCardEl) cakeCardEl.classList.remove("cake-celebrating");
+      if (cakeSection) cakeSection.classList.remove("cake-exiting");
+      if (cakeKnifeCursor) {
+        cakeKnifeCursor.style.left = "";
+        cakeKnifeCursor.style.top = "";
+        cakeKnifeCursor.style.transform = "";
+      }
       cakeCelebrationMsg.classList.remove("show");
       relightCakeBtn.classList.add("hidden");
       relightCakeBtn.style.display = "";
@@ -1344,24 +1493,33 @@
     }
   }
 
-  // After Cake & Candles, clicking "Next →" smoothly opens Red Rose Bouquet
+  // After Cake & Candles, smoothly transition to Red Rose Bouquet (after ~2.7s fireworks or on "Next →" tap)
   if (continueAfterCakeBtn) {
     let cakeNextLock = false;
     const goToRedRoses = () => {
       if (cakeNextLock) return;
       cakeNextLock = true;
+      clearCakeCelebrationTimers();
       stopMicBlow();
-      if (cakeSection) cakeSection.classList.add("cake-hidden");
-      if (bouquetStage) {
-        bouquetStage.classList.remove("bouquet-hidden");
-        bouquetStage.classList.add("bouquet-visible");
-        requestAnimationFrame(() => { if (typeof window.initRoseDelivery3D === "function") window.initRoseDelivery3D(); });
-        bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
-      }
-      launchConfetti(vw / 2, vh * 0.36, 55);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => { cakeNextLock = false; }, 500);
+
+      if (cakeSection) cakeSection.classList.add("cake-exiting");
+      setTimeout(() => {
+        if (cakeSection) {
+          cakeSection.classList.add("cake-hidden");
+          cakeSection.classList.remove("cake-exiting");
+        }
+        if (bouquetStage) {
+          bouquetStage.classList.remove("bouquet-hidden");
+          bouquetStage.classList.add("bouquet-visible");
+          requestAnimationFrame(() => { if (typeof window.initRoseDelivery3D === "function") window.initRoseDelivery3D(); });
+          bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
+        }
+        launchConfetti(vw / 2, vh * 0.36, 45);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => { cakeNextLock = false; }, 500);
+      }, 520);
     };
+    window.aminaGoToBouquetStage = goToRedRoses;
     continueAfterCakeBtn.addEventListener("click", goToRedRoses);
     continueAfterCakeBtn.addEventListener("touchend", (e) => {
       e.preventDefault();

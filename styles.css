@@ -12660,3 +12660,136 @@ body.world-3d-active .main-experience {
 .section-editorial-collage .btn-promise-next:hover .btn-next-arrow {
   transform: translateX(4px);
 }
+
+
+/* ============================================================================
+   ENHANCED ROMANTIC CAKE-CUTTING & GOLDEN CELEBRATION (#cake ONLY)
+   ============================================================================ */
+.section-cake {
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-cake.cake-exiting {
+  opacity: 0 !important;
+  transform: translateY(-14px) scale(0.985) !important;
+  pointer-events: none;
+}
+
+/* Subtle Golden Lighting & Sparkle Halo After Candles Are Blown */
+.cake-stage.candles-out .cake-candle-aura {
+  background: radial-gradient(circle, rgba(255, 236, 186, 0.72) 0%, rgba(246, 200, 134, 0.32) 48%, transparent 74%) !important;
+  opacity: 1 !important;
+  animation: cakeGoldAuraPulse 3.4s ease-in-out infinite;
+}
+
+.cake-stage.cut .cake-candle-aura {
+  background: radial-gradient(circle, rgba(255, 234, 174, 0.88) 0%, rgba(248, 192, 146, 0.42) 52%, transparent 78%) !important;
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+@keyframes cakeGoldAuraPulse {
+  0%, 100% { opacity: 0.76; transform: translate(-50%, -50%) scale(0.98); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.cake-golden-sparkle-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  transition: opacity 0.75s ease;
+}
+
+.cake-stage.candles-out .cake-golden-sparkle-ring,
+.cake-stage.cut .cake-golden-sparkle-ring {
+  opacity: 1;
+}
+
+.cake-golden-sparkle-ring .cgs {
+  position: absolute;
+  color: #f6cf7a;
+  font-size: 0.92rem;
+  text-shadow: 0 0 10px rgba(255, 224, 140, 0.95), 0 0 22px rgba(242, 184, 96, 0.65);
+  animation: cakeGoldTwinkle 2.8s ease-in-out infinite;
+}
+
+.cake-golden-sparkle-ring .cgs-1 { left: 14%; top: 24%; animation-delay: 0.0s; font-size: 0.95rem; }
+.cake-golden-sparkle-ring .cgs-2 { right: 15%; top: 22%; animation-delay: 0.45s; font-size: 0.82rem; }
+.cake-golden-sparkle-ring .cgs-3 { left: 9%; top: 52%; animation-delay: 0.9s; font-size: 0.88rem; }
+.cake-golden-sparkle-ring .cgs-4 { right: 10%; top: 54%; animation-delay: 1.3s; font-size: 0.98rem; }
+.cake-golden-sparkle-ring .cgs-5 { left: 22%; top: 14%; animation-delay: 1.7s; font-size: 0.78rem; }
+.cake-golden-sparkle-ring .cgs-6 { right: 23%; top: 13%; animation-delay: 2.1s; font-size: 0.86rem; }
+.cake-golden-sparkle-ring .cgs-7 { left: 18%; bottom: 18%; animation-delay: 0.65s; font-size: 0.84rem; }
+.cake-golden-sparkle-ring .cgs-8 { right: 18%; bottom: 16%; animation-delay: 1.55s; font-size: 0.9rem; }
+
+@keyframes cakeGoldTwinkle {
+  0%, 100% { opacity: 0.28; transform: translateY(0) scale(0.76) rotate(0deg); }
+  50% { opacity: 1; transform: translateY(-5px) scale(1.18) rotate(22deg); }
+}
+
+/* Realistic Interactive Champagne-Gold Cake Knife */
+.cake-knife-cursor {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 96px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 16;
+  opacity: 0;
+  transform: translate(-18%, -50%) rotate(-18deg) scale(0.92);
+  filter: drop-shadow(0 6px 14px rgba(132, 68, 36, 0.28));
+  transition: opacity 0.32s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, top, transform, opacity;
+}
+
+.cake-stage.candles-out:not(.cut):not(.dragging) .cake-knife-cursor {
+  opacity: 0.88;
+  left: 68%;
+  top: 44%;
+  animation: knifeGentleInvite 2.4s ease-in-out infinite;
+}
+
+.cake-stage.dragging .cake-knife-cursor {
+  opacity: 1;
+  animation: none;
+  transition: opacity 0.14s ease;
+}
+
+.cake-stage.cut .cake-knife-cursor {
+  opacity: 0;
+  transform: translate(18%, -65%) rotate(-32deg) scale(0.85);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes knifeGentleInvite {
+  0%, 100% { transform: translate(-18%, -50%) rotate(-18deg) translateX(0); }
+  50% { transform: translate(-18%, -50%) rotate(-14deg) translateX(-14px); }
+}
+
+/* Live Progressive Cake Split & Cut-Line Illumination While Slicing */
+.cake-stage.dragging .cake-half-left {
+  transform: translateX(calc(var(--cut-progress, 0) * -6px)) rotate(calc(var(--cut-progress, 0) * -0.8deg));
+  transition: transform 0.08s linear;
+}
+
+.cake-stage.dragging .cake-half-right {
+  transform: translateX(calc(var(--cut-progress, 0) * 6px)) rotate(calc(var(--cut-progress, 0) * 0.8deg));
+  transition: transform 0.08s linear;
+}
+
+.cake-stage.dragging .cake-svg-cut-line {
+  opacity: calc(var(--cut-progress, 0) * 0.92) !important;
+  filter: drop-shadow(0 0 8px rgba(255, 232, 162, 0.95));
+}
+
+/* Warm Golden Romantic Glow on Cake Card During Celebration */
+.cake-card.cake-celebrating {
+  border-color: rgba(242, 198, 128, 0.72) !important;
+  box-shadow:
+    0 24px 56px rgba(154, 58, 92, 0.18),
+    0 0 42px rgba(248, 208, 134, 0.34),
+    inset 0 1px 0 rgba(255, 252, 244, 0.95) !important;
+  transition: box-shadow 0.65s ease, border-color 0.65s ease;
+}
