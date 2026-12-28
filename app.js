@@ -260,13 +260,114 @@
     fCtx.clearRect(0, 0, vw, vh);
     for (let i = fxParticles.length - 1; i >= 0; i--) {
       const p = fxParticles[i];
+
+      if (p.type === "fw-rocket") {
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+
+        // Subtle golden ascent trail
+        fCtx.save();
+        fCtx.strokeStyle = "rgba(255, 232, 168, 0.72)";
+        fCtx.lineWidth = 2;
+        fCtx.lineCap = "round";
+        fCtx.shadowColor = "#ffd97d";
+        fCtx.shadowBlur = 10;
+        fCtx.beginPath();
+        fCtx.moveTo(p.prevX, p.prevY);
+        fCtx.lineTo(p.x, p.y);
+        fCtx.stroke();
+        fCtx.restore();
+
+        if (p.y <= p.targetY || p.vy >= -0.4) {
+          const burstX = p.x;
+          const burstY = p.y;
+          const palette = p.palette;
+          fxParticles.splice(i, 1);
+          spawnRealisticFireworkBurst(burstX, burstY, palette);
+        }
+        continue;
+      }
+
+      if (p.type === "fw-streak") {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > p.maxTrail) p.trail.shift();
+
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+
+        const twinkle = p.twinkle ? (0.65 + 0.35 * Math.sin(p.life * 28 + p.phase)) : 1;
+        const alpha = Math.max(0, Math.min(1, p.life * twinkle));
+
+        if (p.trail.length >= 2) {
+          fCtx.save();
+          fCtx.globalAlpha = alpha * 0.88;
+          fCtx.strokeStyle = p.color;
+          fCtx.lineWidth = p.size;
+          fCtx.lineCap = "round";
+          fCtx.shadowColor = p.color;
+          fCtx.shadowBlur = 12;
+          fCtx.beginPath();
+          fCtx.moveTo(p.trail[0].x, p.trail[0].y);
+          for (let t = 1; t < p.trail.length; t++) {
+            fCtx.lineTo(p.trail[t].x, p.trail[t].y);
+          }
+          fCtx.lineTo(p.x, p.y);
+          fCtx.stroke();
+
+          // Luminous warm-white tip core
+          fCtx.globalAlpha = alpha;
+          fCtx.fillStyle = "#fffaf0";
+          fCtx.beginPath();
+          fCtx.arc(p.x, p.y, Math.max(1.1, p.size * 0.55), 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.restore();
+        }
+        continue;
+      }
+
+      if (p.type === "fw-flash") {
+        p.radius += (p.maxRadius - p.radius) * 0.22;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+        const grad = fCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+        grad.addColorStop(0, `rgba(255, 250, 232, ${(p.life * 0.65).toFixed(3)})`);
+        grad.addColorStop(0.45, p.glowColor.replace("ALPHA", (p.life * 0.26).toFixed(3)));
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        fCtx.save();
+        fCtx.fillStyle = grad;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        fCtx.fill();
+        fCtx.restore();
+        continue;
+      }
+
       p.vx *= p.drag;
       p.vy = p.vy * p.drag + p.gravity;
-      p.x += p.vx;
+      if (p.swayAmp) {
+        p.swayPhase += p.swaySpeed;
+        p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+      } else {
+        p.x += p.vx;
+      }
       p.y += p.vy;
       p.life -= p.decay;
 
-      if (p.life <= 0) {
+      if (p.life <= 0 || p.y > vh + 40) {
         fxParticles.splice(i, 1);
         continue;
       }
@@ -276,11 +377,12 @@
       } else if (p.type === "confetti") {
         p.rot += p.vRot;
         fCtx.save();
-        fCtx.globalAlpha = p.life;
+        fCtx.globalAlpha = Math.min(1, p.life * 1.15);
         fCtx.translate(p.x, p.y);
         fCtx.rotate(p.rot);
+        fCtx.scale(1, Math.cos(p.rot * 1.4));
         fCtx.fillStyle = p.color;
-        fCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.65);
+        fCtx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.62);
         fCtx.restore();
       } else {
         fCtx.save();
@@ -740,94 +842,158 @@
     cakeCelebrationTimers = [];
   }
 
-  function emitGoldenCakeSparkles(cx, cy, count = 28) {
-    const goldPalette = ["#ffe8a6", "#f7c96e", "#fff6d8", "#f3b384", "#ffd580"];
+  function emitGoldenCakeSparkles(cx, cy, count = 16) {
+    const goldPalette = ["#ffe8a6", "#f7c96e", "#fff6d8", "#f3b384"];
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.7 + Math.random() * 2.4;
+      const radius = 14 + Math.random() * 58;
+      const speed = 0.35 + Math.random() * 1.1;
       fxParticles.push({
         type: "spark",
-        x: cx + (Math.random() - 0.5) * 140,
-        y: cy + (Math.random() - 0.5) * 90,
-        vx: Math.cos(angle) * speed * 0.7,
-        vy: Math.sin(angle) * speed * 0.6 - 0.85,
-        gravity: 0.018,
-        drag: 0.982,
-        size: 2.2 + Math.random() * 2.8,
+        x: cx + Math.cos(angle) * radius,
+        y: cy + Math.sin(angle) * radius * 0.72,
+        vx: Math.cos(angle) * speed * 0.5,
+        vy: Math.sin(angle) * speed * 0.4,
+        gravity: 0.008,
+        drag: 0.97,
+        size: 1.8 + Math.random() * 2.1,
         color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
-        life: 1,
-        decay: 0.012 + Math.random() * 0.01
+        life: 0.95,
+        decay: 0.018 + Math.random() * 0.012
       });
     }
   }
 
-  function launchSoftFallingConfetti(count = 54) {
-    const celebColors = ["#ff7aa8", "#ffd478", "#ff9ec4", "#b8e1ff", "#d9b8ff", "#fff0c8", "#ff8c7a"];
+  function launchSoftFallingConfetti(count = 46) {
+    const celebColors = ["#ff88b2", "#ffd77d", "#ffb3ce", "#b9e0ff", "#dcc0ff", "#fff1cf", "#ff9a8b"];
     for (let i = 0; i < count; i++) {
       fxParticles.push({
         type: "confetti",
-        x: vw * (0.06 + Math.random() * 0.88),
-        y: -14 - Math.random() * 90,
-        vx: (Math.random() - 0.5) * 1.9,
-        vy: 1.1 + Math.random() * 2.1,
-        gravity: 0.045,
-        drag: 0.992,
-        size: 4.5 + Math.random() * 5,
+        x: vw * (0.04 + Math.random() * 0.92),
+        y: -12 - Math.random() * 110,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: 0.95 + Math.random() * 1.45,
+        gravity: 0.022,
+        drag: 0.994,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.04 + Math.random() * 0.04,
+        swayAmp: 0.45 + Math.random() * 0.65,
+        size: 4.5 + Math.random() * 4.5,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
+        vRot: (Math.random() - 0.5) * 0.12,
         color: celebColors[Math.floor(Math.random() * celebColors.length)],
-        life: 1,
-        decay: 0.0045 + Math.random() * 0.004
+        life: 1.25,
+        decay: 0.0038 + Math.random() * 0.0028
       });
     }
   }
 
-  function launchRomanticFireworkBurst(x, y, palette) {
-    const count = 44;
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-      const speed = 1.6 + Math.random() * 4.6;
+  function spawnRealisticFireworkBurst(x, y, palette) {
+    // Soft luminous bloom flash at burst center
+    fxParticles.push({
+      type: "fw-flash",
+      x,
+      y,
+      radius: 8,
+      maxRadius: 96,
+      glowColor: "rgba(255, 224, 152, ALPHA)",
+      life: 0.95,
+      decay: 0.045
+    });
+
+    // Outer chrysanthemum colourful streaks
+    const outerCount = 46;
+    for (let i = 0; i < outerCount; i++) {
+      const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.09;
+      const speed = 2.6 + Math.random() * 3.4;
       fxParticles.push({
-        type: i % 8 === 0 ? "heart" : "spark",
+        type: "fw-streak",
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        gravity: 0.048,
-        drag: 0.968,
-        size: i % 8 === 0 ? 5.2 : 2.5 + Math.random() * 2.4,
+        gravity: 0.042,
+        drag: 0.962,
+        size: 1.7 + Math.random() * 1.2,
         color: palette[i % palette.length],
+        trail: [],
+        maxTrail: 7,
+        twinkle: true,
+        phase: Math.random() * Math.PI * 2,
         life: 1,
-        decay: 0.011 + Math.random() * 0.009
+        decay: 0.012 + Math.random() * 0.007
       });
     }
+
+    // Inner delicate champagne-gold shimmer ring
+    const innerCount = 20;
+    for (let i = 0; i < innerCount; i++) {
+      const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.12;
+      const speed = 1.2 + Math.random() * 1.8;
+      fxParticles.push({
+        type: "fw-streak",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        gravity: 0.032,
+        drag: 0.956,
+        size: 1.4,
+        color: "#ffe7a8",
+        trail: [],
+        maxTrail: 5,
+        twinkle: true,
+        phase: Math.random() * Math.PI * 2,
+        life: 0.92,
+        decay: 0.015 + Math.random() * 0.008
+      });
+    }
+  }
+
+  function launchRealisticSkyFirework(targetX, targetY, palette) {
+    const startX = targetX + (Math.random() - 0.5) * 44;
+    const startY = Math.min(vh * 0.72, targetY + 185);
+    fxParticles.push({
+      type: "fw-rocket",
+      x: startX,
+      y: startY,
+      prevX: startX,
+      prevY: startY,
+      targetY,
+      vx: (targetX - startX) / 22,
+      vy: -10.5,
+      gravity: 0.24,
+      palette
+    });
+  }
+
+  function launchRomanticFireworkBurst(x, y, palette) {
+    spawnRealisticFireworkBurst(x, y, palette);
   }
 
   function triggerCakeCelebrationShow() {
     clearCakeCelebrationTimers();
     if (cakeCardEl) cakeCardEl.classList.add("cake-celebrating");
 
-    const rect = cakeStage.getBoundingClientRect();
-    emitGoldenCakeSparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 34);
-    launchSoftFallingConfetti(60);
+    launchSoftFallingConfetti(48);
 
-    const fireworkWaves = [
-      { delay: 60,   x: vw * 0.24, y: vh * 0.22, colors: ["#ffd77a", "#ff85b3", "#fff4d2"] },
-      { delay: 420,  x: vw * 0.76, y: vh * 0.20, colors: ["#ff7ba9", "#d8b4ff", "#ffe39c"] },
-      { delay: 860,  x: vw * 0.50, y: vh * 0.17, colors: ["#ffe08a", "#ff9482", "#ffd1e3"] },
-      { delay: 1320, x: vw * 0.28, y: vh * 0.30, colors: ["#a9dcff", "#ffd478", "#ff8cb8"] },
-      { delay: 1760, x: vw * 0.72, y: vh * 0.28, colors: ["#f9c676", "#ff7ea8", "#fff0cf"] }
+    const skyBursts = [
+      { delay: 40,   x: vw * 0.22, y: vh * 0.19, colors: ["#ffd678", "#ff7aa8", "#fff3cc"] },
+      { delay: 420,  x: vw * 0.78, y: vh * 0.17, colors: ["#ff85b3", "#d4b0ff", "#ffe296"] },
+      { delay: 880,  x: vw * 0.50, y: vh * 0.14, colors: ["#ffe088", "#ff917d", "#ffd2e6"] },
+      { delay: 1360, x: vw * 0.28, y: vh * 0.27, colors: ["#9ad8ff", "#ffd478", "#ff88b6"] },
+      { delay: 1840, x: vw * 0.72, y: vh * 0.25, colors: ["#f8c572", "#ff7aa6", "#fff1cf"] }
     ];
 
-    fireworkWaves.forEach((fw) => {
+    skyBursts.forEach((fw) => {
       cakeCelebrationTimers.push(setTimeout(() => {
-        launchRomanticFireworkBurst(fw.x, fw.y, fw.colors);
+        launchRealisticSkyFirework(fw.x, fw.y, fw.colors);
       }, fw.delay));
     });
 
     cakeCelebrationTimers.push(setTimeout(() => {
-      launchSoftFallingConfetti(42);
-    }, 950));
+      launchSoftFallingConfetti(36);
+    }, 1150));
   }
 
   function checkCeremonyComplete() {
@@ -835,17 +1001,15 @@
     if (cakeHasBeenCut && candlesBlownOut) {
       stopMicBlow();
       if (cakeInstruction) {
-        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! ❤️";
+        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next whenever you're ready ❤️";
       }
-      setTimeout(showCakeNextControls, 260);
+      if (cakeCelebrationMsg) cakeCelebrationMsg.classList.add("show");
       triggerCakeCelebrationShow();
 
-      // Keep fireworks & celebration visible for ~2.7s, then smoothly transition to the next section
-      cakeAutoNextTimer = setTimeout(() => {
-        if (cakeSection && !cakeSection.classList.contains("cake-hidden") && typeof window.aminaGoToBouquetStage === "function") {
-          window.aminaGoToBouquetStage();
-        }
-      }, 2700);
+      // Reveal Next & Replay controls smoothly after the fireworks celebration finishes; NEVER auto-advance!
+      cakeCelebrationTimers.push(setTimeout(() => {
+        showCakeNextControls();
+      }, 2400));
     }
   }
 

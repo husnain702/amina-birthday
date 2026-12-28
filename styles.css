@@ -12793,3 +12793,8 @@ body.world-3d-active .main-experience {
     inset 0 1px 0 rgba(255, 252, 244, 0.95) !important;
   transition: box-shadow 0.65s ease, border-color 0.65s ease;
 }
+
+/* Remove basic boxy upward-floating spans inside cake stage; real sky fireworks & golden halo handle celebration */
+.cake-stage .cake-ambient-sparkles {
+  display: none !important;
+}
