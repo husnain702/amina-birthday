@@ -1033,6 +1033,11 @@
     if (!kittenBouquetVideo) return;
 
     if (kittenVideoOverlay) kittenVideoOverlay.classList.add("hidden");
+    if (kittenVideoStage) {
+      kittenVideoStage.classList.remove("kitten-walking-in");
+      void kittenVideoStage.offsetWidth;
+      kittenVideoStage.classList.add("kitten-walking-in");
+    }
     if (bouquetTapHint) {
       bouquetTapHint.classList.add("bouquet-hint-hidden");
       bouquetTapHint.setAttribute("aria-hidden", "true");

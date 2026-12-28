@@ -10800,3 +10800,80 @@ body.world-3d-active .main-experience {
     border-radius: 22px;
   }
 }
+
+
+/* ============================================================================
+   FRAMELESS SEAMLESS WALK-IN KITTEN STAGE (ZERO BOX, ZERO BORDER, FEATHERED)
+   ============================================================================ */
+.kitten-video-wrap {
+  width: 100%;
+  max-width: 390px;
+  margin: -0.4rem auto 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.kitten-video-wrap .bouquet-aura-ring {
+  opacity: 0.45;
+  filter: blur(22px);
+}
+
+.kitten-video-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 9 / 15;
+  max-height: 70vh;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: scale(0.92) translateY(16px);
+  opacity: 0.96;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.kitten-video-stage.kitten-walking-in {
+  transform: scale(1.02) translateY(0);
+  opacity: 1;
+}
+
+.kitten-bouquet-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: transparent !important;
+  /* Soft radial feather mask melts all four edges invisibly into the romantic background */
+  -webkit-mask-image: radial-gradient(ellipse 76% 82% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.82) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 76% 82% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.82) 72%, transparent 98%);
+}
+
+.kitten-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 14px;
+  background: transparent !important;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.kitten-video-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 430px) {
+  .kitten-video-stage {
+    max-width: 340px;
+  }
+}
