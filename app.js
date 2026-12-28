@@ -1815,5 +1815,37 @@
     }
   })();
 
+
+  // ========================================================================
+  // HOLD MY HAND / FOREVER PROMISE INTERACTIVE MOMENT
+  // ========================================================================
+  (function initForeverPromiseSection() {
+    const promiseInteractive = document.getElementById("promiseInteractive");
+    const promiseRevealNote = document.getElementById("promiseRevealNote");
+    if (!promiseInteractive) return;
+    let promiseUnlocked = false;
+    const unlockPromise = () => {
+      if (promiseUnlocked) {
+        promiseInteractive.classList.remove("promised");
+        void promiseInteractive.offsetWidth;
+        promiseInteractive.classList.add("promised");
+        return;
+      }
+      promiseUnlocked = true;
+      promiseInteractive.classList.add("promised");
+      if (promiseRevealNote) promiseRevealNote.classList.add("revealed");
+      if (typeof playRomanticGiftChime === "function") {
+        try { playRomanticGiftChime(); } catch (_) {}
+      }
+    };
+    promiseInteractive.addEventListener("click", unlockPromise);
+    promiseInteractive.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        unlockPromise();
+      }
+    });
+  })();
+
   initFairyLights();
 })();

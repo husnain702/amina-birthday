@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228w" />
+  <link rel="stylesheet" href="styles.css?v=20261228x" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -919,6 +919,52 @@
           </div>
 
           <div class="stage-action-wrap reveal-up">
+            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#foreverPromise">
+              <span>A Forever Promise →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3B: HOLD MY HAND / FOREVER PROMISE INTERACTIVE MOMENT -->
+      <section class="story-section section-promise" id="foreverPromise" data-title="Forever Promise">
+        <div class="section-inner promise-inner">
+          <span class="section-tag reveal-up">My Forever Promise 💍</span>
+          <h2 class="section-heading reveal-up promise-heading">Always Holding Your Hand ❤️</h2>
+
+          <div class="promise-photo-card reveal-up" id="promiseInteractive" role="button" tabindex="0" aria-label="Tap Amina's hand and ring to reveal your forever promise">
+            <div class="promise-card-aura" aria-hidden="true"></div>
+            <div class="promise-img-frame">
+              <img
+                src="forever-promise.jpg?v=20261228x"
+                alt="Holding Amina's hand with her diamond ring and fresh floral gajra"
+                class="promise-img"
+                loading="eager"
+                decoding="async"
+              />
+              <!-- Delicate Pulsing Diamond Ring Sparkle Hotspot -->
+              <div class="promise-ring-glint" id="promiseRingGlint" aria-hidden="true">
+                <span class="ring-pulse-ring"></span>
+                <span class="ring-star-core">✦</span>
+              </div>
+              <!-- Subtle Floating Hearts Burst on Tap -->
+              <div class="promise-hearts-burst" id="promiseHeartsBurst" aria-hidden="true">
+                <span>❤️</span><span>✨</span><span>💍</span><span>❤️</span><span>✨</span>
+              </div>
+              <!-- Gentle Tap Prompt Pill (hides cleanly on tap) -->
+              <div class="promise-tap-overlay" id="promiseTapOverlay">
+                <span class="promise-tap-pill">Tap My Hand 💍</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emotional Promise Note (Reveals smoothly when Amina taps the hand/ring) -->
+          <div class="promise-reveal-note" id="promiseRevealNote" aria-live="polite">
+            <p class="promise-quote">“Ye haath thaama hai, toh hamesha saath nibhaunga — in every lifetime, only you, Meri Jaan Amina. ❤️”</p>
+            <p class="promise-sign">Forever Yours 💍</p>
+          </div>
+
+          <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#wish">
               <span>Read My Birthday Letter →</span>
             </button>
@@ -1172,7 +1218,7 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228v"></script>
+  <script src="app.js?v=20261228x"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
   <script type="module" src="scene3d.js?v=20261228w"></script>
 </body>
