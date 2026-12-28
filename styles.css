@@ -12858,3 +12858,48 @@ body {
 .section-finale {
   padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem)) !important;
 }
+
+
+/* ============================================================================
+   SUBTLE COMPACT GLASS FLOATING MUSIC PLAYER (SAME TOP-RIGHT POSITION)
+   ============================================================================ */
+.music-player {
+  padding: 2.5px 6px 2.5px 4.5px !important;
+  gap: 4.5px !important;
+  background: rgba(255, 252, 253, 0.56) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  border: 0.75px solid rgba(226, 192, 204, 0.48) !important;
+  box-shadow:
+    0 6px 18px rgba(132, 62, 86, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.music-player .music-disc {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.music-player .music-meta {
+  max-width: 78px !important;
+}
+
+.music-player .music-title {
+  font-size: 0.65rem !important;
+}
+
+.music-player .music-artist {
+  font-size: 0.54rem !important;
+}
+
+.music-player .music-btn {
+  width: 22px !important;
+  height: 22px !important;
+  background: rgba(255, 255, 255, 0.52) !important;
+  border: 0.75px solid rgba(220, 180, 194, 0.42) !important;
+}
+
+.music-player .music-btn svg {
+  width: 10.5px !important;
+  height: 10.5px !important;
+}

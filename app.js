@@ -1417,10 +1417,11 @@
     const item = activeLightboxList[activeLightboxIndex];
     lightboxImg.src = item.src;
     lightboxCaption.textContent = item.caption || "";
-    if (lightboxCounter) {
-      lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
-    }
     const showNav = activeLightboxList.length > 1;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = showNav ? `${activeLightboxIndex + 1} / ${activeLightboxList.length}` : "";
+      lightboxCounter.style.display = showNav ? "" : "none";
+    }
     if (lightboxPrev) lightboxPrev.style.display = showNav ? "flex" : "none";
     if (lightboxNext) lightboxNext.style.display = showNav ? "flex" : "none";
     photoLightbox.hidden = false;
@@ -1439,6 +1440,23 @@
   aminaGalleryCards.forEach((card, idx) => {
     card.addEventListener("click", () => openGalleryLightbox(aminaGalleryItems, idx));
   });
+
+  // Bind Holding Hands photo as its own standalone single-image lightbox (never mixed with other galleries)
+  const promisePhotoCard = document.getElementById("promiseInteractive");
+  if (promisePhotoCard) {
+    const openPromiseOnly = () => {
+      const src = promisePhotoCard.dataset.promiseSrc || "forever-promise.jpg";
+      const caption = promisePhotoCard.dataset.promiseCaption || "No matter where life takes us, I’ll always hold your hand. ❤️";
+      openGalleryLightbox([{ src, caption }], 0);
+    };
+    promisePhotoCard.addEventListener("click", openPromiseOnly);
+    promisePhotoCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPromiseOnly();
+      }
+    });
+  }
 
   if (lightboxPrev) {
     lightboxPrev.addEventListener("click", (e) => {

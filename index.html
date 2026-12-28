@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229a" />
+  <link rel="stylesheet" href="styles.css?v=20261229b" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -836,9 +836,11 @@
               </figure>
             </div>
 
-            <!-- Row 4: Romantic Heirloom Holding-Hands Keepsake inside My Favorite Person -->
-            <div class="collage-row collage-row-promise">
-              <div class="collage-promise-sanctuary reveal-up" id="promiseSanctuary">
+          </div>
+
+          <!-- Standalone Heirloom Holding-Hands Keepsake (Separated from Collage Gallery Lightbox) -->
+          <div class="collage-row collage-row-promise">
+            <div class="collage-promise-sanctuary reveal-up" id="promiseSanctuary">
                 <!-- Luxury Intertwined Gold Rings & Rose-Heart Crest -->
                 <div class="promise-crest-wrap" aria-hidden="true">
                   <span class="promise-crest-line"></span>
@@ -867,7 +869,7 @@
                 <span class="promise-kicker">A Special Memory • Forever Yours</span>
                 <h2 class="section-heading promise-heading collage-promise-heading">My Favorite Promise: Always Holding Your Hand ❤️</h2>
 
-                <figure class="gallery-card collage-item collage-promise-card" id="promiseInteractive" data-gallery-idx="5" data-src="forever-promise.jpg" data-caption="No matter where life takes us, I’ll always hold your hand. ❤️">
+                <figure class="collage-item collage-promise-card" id="promiseInteractive" role="button" tabindex="0" aria-label="View Holding Hands memory closer" data-promise-src="forever-promise.jpg" data-promise-caption="No matter where life takes us, I’ll always hold your hand. ❤️">
                   <div class="collage-promise-aura" aria-hidden="true"></div>
                   <div class="collage-promise-frame">
                     <span class="promise-frame-corner pf-tl" aria-hidden="true">✦</span>
@@ -901,10 +903,7 @@
                   <p class="promise-subnote" id="promiseSubnote">Always &amp; forever — my heart is yours ❤️</p>
                 </div>
               </div>
-            </div>
           </div>
-
-          <p class="collage-tap-hint reveal-up">Tap any memory to view closer ✨</p>
 
           <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-promise-next smooth-next-btn" data-scroll-to="#usInEveryLifetime">
@@ -1005,7 +1004,6 @@
             </div>
 
             <!-- Subtle Instruction Below Closed Book / Page Controls When Open -->
-            <p class="membook-closed-hint" id="memBookClosedHint">Tap the book to open our memories ✨</p>
 
             <div class="membook-controls" id="memBookControls" hidden>
               <button type="button" class="membook-nav-btn" id="memBookPrevBtn" aria-label="Previous memory page" disabled>← Prev</button>
@@ -1274,7 +1272,7 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228ad"></script>
+  <script src="app.js?v=20261229b"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
   <script type="module" src="scene3d.js?v=20261228ad"></script>
 </body>
