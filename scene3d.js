@@ -2857,13 +2857,13 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   }
 
   // ========================================================================
-  // 8. THE MAGICAL ROSE GIFT — REAL 3D BURGUNDY GIFT BOX & EMERGING BOUQUET
+  // 8. MAGICAL GLASS DOME — INTERACTIVE 3D ENCHANTED ROSE -> LUXURY BOUQUET
   // ========================================================================
   let giftInitialized = false;
   let giftOpenedState = false;
   let giftTriggerOpen = null;
 
-  function makeGiftGlowSpriteTexture(c1, c2, c3) {
+  function makeDomeGlowSpriteTexture(c1, c2, c3) {
     const c = document.createElement("canvas");
     c.width = 128;
     c.height = 128;
@@ -2879,120 +2879,95 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     return tex;
   }
 
-  function makeWifeyRibbonTexture() {
-    const c = document.createElement("canvas");
-    c.width = 1024;
-    c.height = 220;
-    const ctx = c.getContext("2d");
+  // Realistic multi-layered 3D deep-red enchanted single rose
+  function createEnchantedSingleRose() {
+    const roseRoot = new THREE.Group();
 
-    // Blush-champagne silk satin ribbon gradient
-    const bg = ctx.createLinearGradient(0, 0, 1024, 0);
-    bg.addColorStop(0, "#e9b9c8");
-    bg.addColorStop(0.25, "#f8d8e2");
-    bg.addColorStop(0.5, "#fff0f4");
-    bg.addColorStop(0.75, "#f8d8e2");
-    bg.addColorStop(1, "#e9b9c8");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1024, 220);
-
-    // Subtle champagne-gold satin border stripes
-    ctx.fillStyle = "#d9a85c";
-    ctx.fillRect(0, 12, 1024, 10);
-    ctx.fillRect(0, 198, 1024, 10);
-
-    // Crisp luxury serif "WIFEY ❤️" lettering centered cleanly
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = '700 108px "Cormorant Garamond", "Playfair Display", Georgia, serif';
-    ctx.fillStyle = "rgba(95, 14, 38, 0.25)";
-    ctx.fillText("WIFEY ❤️", 515, 118);
-
-    const txtGrad = ctx.createLinearGradient(320, 60, 700, 165);
-    txtGrad.addColorStop(0, "#8f1938");
-    txtGrad.addColorStop(0.5, "#b82248");
-    txtGrad.addColorStop(1, "#7a122e");
-    ctx.fillStyle = txtGrad;
-    ctx.fillText("WIFEY ❤️", 512, 114);
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return tex;
-  }
-
-  // Sculpted 3-tier velvet rose builder (organic, lush, deeply layered)
-  function createSculptedRoseMesh(scale = 1.0, clipPlanes = []) {
-    const rose = new THREE.Group();
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x5c0416,
+    // Slender organic curved green stem
+    const stemCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.78, 0),
+      new THREE.Vector3(0.05, -0.35, 0.02),
+      new THREE.Vector3(-0.03, 0.08, -0.02),
+      new THREE.Vector3(0, 0.48, 0)
+    ]);
+    const stemMat = new THREE.MeshStandardMaterial({
+      color: 0x1f5c28,
       roughness: 0.48,
-      metalness: 0.08,
-      side: THREE.DoubleSide,
-      clippingPlanes: clipPlanes
+      metalness: 0.06
     });
-    const midMat = new THREE.MeshStandardMaterial({
-      color: 0x9e0b28,
-      roughness: 0.42,
-      metalness: 0.06,
-      side: THREE.DoubleSide,
-      clippingPlanes: clipPlanes
+    const stemMesh = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.032, 8, false), stemMat);
+    roseRoot.add(stemMesh);
+
+    // Sculpted realistic green rose leaves along the stem
+    const leafShape = new THREE.Shape();
+    leafShape.moveTo(0, 0);
+    leafShape.quadraticCurveTo(0.16, 0.14, 0.12, 0.34);
+    leafShape.quadraticCurveTo(0.05, 0.46, 0, 0.52);
+    leafShape.quadraticCurveTo(-0.05, 0.46, -0.12, 0.34);
+    leafShape.quadraticCurveTo(-0.16, 0.14, 0, 0);
+    const leafGeo = new THREE.ShapeGeometry(leafShape, 8);
+    const lPos = leafGeo.attributes.position;
+    for (let i = 0; i < lPos.count; i++) {
+      lPos.setZ(i, -Math.sin((lPos.getY(i) / 0.52) * Math.PI) * 0.07);
+    }
+    leafGeo.computeVertexNormals();
+    const leafMat = new THREE.MeshStandardMaterial({
+      color: 0x246b2e,
+      roughness: 0.34,
+      metalness: 0.10,
+      side: THREE.DoubleSide
     });
-    const outerMat = new THREE.MeshStandardMaterial({
-      color: 0xc91638,
-      roughness: 0.38,
-      metalness: 0.05,
-      side: THREE.DoubleSide,
-      clippingPlanes: clipPlanes
+
+    const leaf1 = new THREE.Mesh(leafGeo, leafMat);
+    leaf1.position.set(0.02, -0.12, 0.01);
+    leaf1.rotation.set(0.55, 0.4, -1.05);
+    roseRoot.add(leaf1);
+
+    const leaf2 = new THREE.Mesh(leafGeo, leafMat);
+    leaf2.position.set(-0.02, 0.06, -0.01);
+    leaf2.rotation.set(-0.45, -0.5, 1.15);
+    leaf2.scale.setScalar(0.88);
+    roseRoot.add(leaf2);
+
+    // Calyx base cup under the bloom
+    const calyx = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.18, 8), stemMat);
+    calyx.rotation.x = Math.PI;
+    calyx.position.set(0, 0.44, 0);
+    roseRoot.add(calyx);
+
+    // Lush deep velvet red rose head (4 concentric petal tiers)
+    const bloomGroup = new THREE.Group();
+    bloomGroup.position.set(0, 0.56, 0);
+    roseRoot.add(bloomGroup);
+
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0x520312, roughness: 0.45, metalness: 0.08, side: THREE.DoubleSide });
+    const innerMat = new THREE.MeshStandardMaterial({ color: 0x8f0822, roughness: 0.40, metalness: 0.06, side: THREE.DoubleSide });
+    const midMat = new THREE.MeshStandardMaterial({ color: 0xb80e2e, roughness: 0.36, metalness: 0.05, side: THREE.DoubleSide });
+    const outerMat = new THREE.MeshStandardMaterial({ color: 0xd4173b, roughness: 0.34, metalness: 0.05, side: THREE.DoubleSide });
+
+    const bud = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), coreMat);
+    bud.scale.set(1, 1.22, 1);
+    bud.position.y = 0.06;
+    bloomGroup.add(bud);
+
+    const tierConfigs = [
+      { count: 5, rad: 0.20, offset: 0.06, y: 0.04, tilt: 0.18, mat: innerMat },
+      { count: 7, rad: 0.28, offset: 0.10, y: 0.01, tilt: 0.38, mat: midMat },
+      { count: 9, rad: 0.36, offset: 0.14, y: -0.03, tilt: 0.62, mat: outerMat }
+    ];
+    tierConfigs.forEach((tc, tIdx) => {
+      const pGeo = new THREE.SphereGeometry(tc.rad, 12, 10, 0, Math.PI * 0.72, Math.PI * 0.14, Math.PI * 0.62);
+      for (let i = 0; i < tc.count; i++) {
+        const a = (i / tc.count) * Math.PI * 2 + tIdx * 0.45;
+        const p = new THREE.Mesh(pGeo, tc.mat);
+        p.rotation.y = a;
+        p.rotation.z = tc.tilt;
+        p.position.set(Math.cos(a) * tc.offset, tc.y, Math.sin(a) * tc.offset);
+        bloomGroup.add(p);
+      }
     });
 
-    // Tight inner spiral bud
-    const bud = new THREE.Mesh(new THREE.SphereGeometry(0.11 * scale, 10, 8), coreMat);
-    bud.scale.set(1, 1.15, 1);
-    bud.position.y = 0.05 * scale;
-    rose.add(bud);
-
-    // Curved cup petal geometry (partial sphere shell)
-    const innerPetalGeo = new THREE.SphereGeometry(0.16 * scale, 10, 8, 0, Math.PI * 0.78, Math.PI * 0.16, Math.PI * 0.58);
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 + 0.3;
-      const p = new THREE.Mesh(innerPetalGeo, midMat);
-      p.rotation.y = a;
-      p.rotation.z = 0.22;
-      p.position.set(Math.cos(a) * 0.045 * scale, 0.02 * scale, Math.sin(a) * 0.045 * scale);
-      rose.add(p);
-    }
-
-    const outerPetalGeo = new THREE.SphereGeometry(0.23 * scale, 10, 8, 0, Math.PI * 0.72, Math.PI * 0.14, Math.PI * 0.62);
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const p = new THREE.Mesh(outerPetalGeo, outerMat);
-      p.rotation.y = a;
-      p.rotation.z = 0.46;
-      p.position.set(Math.cos(a) * 0.08 * scale, -0.02 * scale, Math.sin(a) * 0.08 * scale);
-      rose.add(p);
-    }
-
-    return rose;
-  }
-
-  // Pointed sculpted green rose leaf
-  function createRoseLeafGeometry() {
-    const s = new THREE.Shape();
-    s.moveTo(0, 0);
-    s.quadraticCurveTo(0.14, 0.12, 0.11, 0.32);
-    s.quadraticCurveTo(0.05, 0.44, 0, 0.50);
-    s.quadraticCurveTo(-0.05, 0.44, -0.11, 0.32);
-    s.quadraticCurveTo(-0.14, 0.12, 0, 0);
-    const geo = new THREE.ShapeGeometry(s, 8);
-    // Gentle organic arch along the leaf
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i);
-      const x = pos.getX(i);
-      pos.setZ(i, -Math.sin((y / 0.5) * Math.PI) * 0.06 - Math.abs(x) * 0.12);
-    }
-    geo.computeVertexNormals();
-    return geo;
+    return roseRoot;
   }
 
   function initMagicalRoseGift3D() {
@@ -3008,9 +2983,9 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     giftInitialized = true;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 40);
-    camera.position.set(0, 1.85, 6.2);
-    camera.lookAt(0, 0.55, 0);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 40);
+    camera.position.set(0, 0.72, 5.65);
+    camera.lookAt(0, 0.18, 0);
 
     let renderer;
     try {
@@ -3021,453 +2996,289 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.localClippingEnabled = true;
+    renderer.toneMappingExposure = 1.12;
 
-    // Romantic Burgundy, Blush-Pink & Champagne-Gold Lighting Rig
-    const hemi = new THREE.HemisphereLight(0xffe9dc, 0x3b0b1b, 1.05);
+    // Soft Romantic Pink-White & Warm Champagne-Gold Studio Lighting
+    const hemi = new THREE.HemisphereLight(0xfff9f5, 0xf2cad8, 1.35);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffe4c4, 1.75);
-    keyLight.position.set(3.2, 5.8, 4.5);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.bias = -0.0008;
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.65);
+    keyLight.position.set(3.4, 5.2, 4.6);
     scene.add(keyLight);
 
-    const rimPink = new THREE.PointLight(0xff8fb4, 2.2, 14, 1.4);
-    rimPink.position.set(-3.2, 2.8, -2.4);
-    scene.add(rimPink);
+    const pinkRim = new THREE.PointLight(0xffb6cf, 1.8, 12, 1.4);
+    pinkRim.position.set(-3.0, 2.2, 2.2);
+    scene.add(pinkRim);
 
-    const fillGold = new THREE.PointLight(0xffd496, 1.35, 12, 1.5);
-    fillGold.position.set(2.6, 1.5, 3.2);
-    scene.add(fillGold);
+    const fairyWarmLight = new THREE.PointLight(0xffd488, 2.1, 7.5, 1.5);
+    fairyWarmLight.position.set(0, 0.35, 0.25);
+    scene.add(fairyWarmLight);
 
-    // Warm golden light emanating from INSIDE the opening gift box
-    const interiorLight = new THREE.PointLight(0xffd07a, 0.0, 9.5, 1.3);
-    interiorLight.position.set(0, 0.45, 0.1);
-    scene.add(interiorLight);
-
-    // Soft reflective luxury pedestal catching real shadows
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x260611,
-      roughness: 0.34,
-      metalness: 0.32,
-      transparent: true,
-      opacity: 0.86
-    });
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(3.8, 48), floorMat);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.82;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    // Root hero group (supports gentle idle float & finger drag inspection)
     const heroGroup = new THREE.Group();
-    heroGroup.position.set(0, -0.05, 0);
+    heroGroup.position.set(0, -0.08, 0);
     scene.add(heroGroup);
 
     // ------------------------------------------------------------------------
-    // A. HOLLOW LUXURY BURGUNDY GIFT BOX + CHAMPAGNE-GOLD TRIM
+    // A. LUXURY IVORY-PORCELAIN & CHAMPAGNE-GOLD PEDESTAL BASE
     // ------------------------------------------------------------------------
-    const burgundyMat = new THREE.MeshStandardMaterial({
-      color: 0x5c0c24,
-      roughness: 0.36,
-      metalness: 0.18
-    });
-    const innerVelvetMat = new THREE.MeshStandardMaterial({
-      color: 0x280510,
-      roughness: 0.82,
-      metalness: 0.05
-    });
-    const goldSatinMat = new THREE.MeshStandardMaterial({
-      color: 0xe8c27e,
+    const baseGroup = new THREE.Group();
+    heroGroup.add(baseGroup);
+
+    const ivoryMat = new THREE.MeshStandardMaterial({
+      color: 0xfff8f4,
       roughness: 0.24,
-      metalness: 0.72,
-      emissive: 0x3a2408,
-      emissiveIntensity: 0.18
+      metalness: 0.10
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xe6be7c,
+      roughness: 0.22,
+      metalness: 0.76,
+      emissive: 0x422b0c,
+      emissiveIntensity: 0.14
     });
 
-    const boxGroup = new THREE.Group();
-    heroGroup.add(boxGroup);
+    const pedBottom = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.28, 0.22, 48), ivoryMat);
+    pedBottom.position.y = -0.92;
+    baseGroup.add(pedBottom);
 
-    const bw = 1.78, bh = 1.40, bd = 1.78, wallT = 0.08;
-    const baseY = -0.77;
+    const pedGoldRing = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.032, 12, 56), goldMat);
+    pedGoldRing.rotation.x = Math.PI / 2;
+    pedGoldRing.position.y = -0.80;
+    baseGroup.add(pedGoldRing);
 
-    // Box bottom slab
-    const bottomSlab = new THREE.Mesh(new THREE.BoxGeometry(bw, wallT, bd), burgundyMat);
-    bottomSlab.position.y = baseY + wallT / 2;
-    bottomSlab.castShadow = true;
-    bottomSlab.receiveShadow = true;
-    boxGroup.add(bottomSlab);
+    const pedTop = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.12, 0.10, 48), ivoryMat);
+    pedTop.position.y = -0.78;
+    baseGroup.add(pedTop);
 
-    // 4 hollow walls so the bouquet genuinely rises from INSIDE the box
-    const frontWall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, wallT), burgundyMat);
-    frontWall.position.set(0, baseY + bh / 2, bd / 2 - wallT / 2);
-    frontWall.castShadow = true;
-    boxGroup.add(frontWall);
-
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, wallT), burgundyMat);
-    backWall.position.set(0, baseY + bh / 2, -bd / 2 + wallT / 2);
-    backWall.castShadow = true;
-    boxGroup.add(backWall);
-
-    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, bh, bd - wallT * 2), burgundyMat);
-    leftWall.position.set(-bw / 2 + wallT / 2, baseY + bh / 2, 0);
-    leftWall.castShadow = true;
-    boxGroup.add(leftWall);
-
-    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, bh, bd - wallT * 2), burgundyMat);
-    rightWall.position.set(bw / 2 - wallT / 2, baseY + bh / 2, 0);
-    rightWall.castShadow = true;
-    boxGroup.add(rightWall);
-
-    // Dark velvet interior floor
-    const innerFloor = new THREE.Mesh(new THREE.PlaneGeometry(bw - 0.18, bd - 0.18), innerVelvetMat);
-    innerFloor.rotation.x = -Math.PI / 2;
-    innerFloor.position.y = baseY + wallT + 0.01;
-    boxGroup.add(innerFloor);
-
-    // Champagne-gold bottom trim molding
-    const goldBaseTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.05, 0.06, bd + 0.05), goldSatinMat);
-    goldBaseTrim.position.y = baseY + 0.03;
-    boxGroup.add(goldBaseTrim);
-
-    // Vertical satin ribbon strips on the 4 outer walls
-    const vRibFront = new THREE.Mesh(new THREE.BoxGeometry(0.24, bh, 0.02), goldSatinMat);
-    vRibFront.position.set(0, baseY + bh / 2, bd / 2 + 0.008);
-    boxGroup.add(vRibFront);
-
-    const vRibBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, bh, 0.02), goldSatinMat);
-    vRibBack.position.set(0, baseY + bh / 2, -bd / 2 - 0.008);
-    boxGroup.add(vRibBack);
-
-    const vRibLeft = new THREE.Mesh(new THREE.BoxGeometry(0.02, bh, 0.24), goldSatinMat);
-    vRibLeft.position.set(-bw / 2 - 0.008, baseY + bh / 2, 0);
-    boxGroup.add(vRibLeft);
-
-    const vRibRight = new THREE.Mesh(new THREE.BoxGeometry(0.02, bh, 0.24), goldSatinMat);
-    vRibRight.position.set(bw / 2 + 0.008, baseY + bh / 2, 0);
-    boxGroup.add(vRibRight);
+    // Soft rose-velvet cushion pad on pedestal
+    const padMat = new THREE.MeshStandardMaterial({ color: 0xf6d3df, roughness: 0.78, metalness: 0.04 });
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.0, 0.05, 42), padMat);
+    pad.position.y = -0.72;
+    baseGroup.add(pad);
 
     // ------------------------------------------------------------------------
-    // B. HINGED 3D BURGUNDY LID + UNTYING CHAMPAGNE-GOLD BOW
+    // B. SINGLE REALISTIC DEEP-RED ENCHANTED ROSE INSIDE THE DOME
     // ------------------------------------------------------------------------
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, baseY + bh + 0.02, -bd / 2 - 0.03);
-    boxGroup.add(lidPivot);
+    const singleRoseGroup = createEnchantedSingleRose();
+    singleRoseGroup.position.set(0, 0.06, 0);
+    heroGroup.add(singleRoseGroup);
 
-    const lidW = bw + 0.12, lidH = 0.26, lidD = bd + 0.12;
-    const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(lidW, lidH, lidD), burgundyMat);
-    lidMesh.position.set(0, lidH / 2 - 0.04, lidD / 2 - 0.02);
-    lidMesh.castShadow = true;
-    lidPivot.add(lidMesh);
+    // ------------------------------------------------------------------------
+    // C. SUBTLE WARM FAIRY LIGHTS SPIRALING INSIDE THE GLASS DOME
+    // ------------------------------------------------------------------------
+    const fairyGroup = new THREE.Group();
+    heroGroup.add(fairyGroup);
 
-    const lidGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(lidW + 0.02, 0.045, lidD + 0.02), goldSatinMat);
-    lidGoldTrim.position.set(0, -0.02, lidD / 2 - 0.02);
-    lidPivot.add(lidGoldTrim);
-
-    // Cross ribbons on lid (loosen and glide off when untying!)
-    const lidBandZ = new THREE.Mesh(new THREE.BoxGeometry(0.25, lidH + 0.02, lidD + 0.025), goldSatinMat);
-    lidBandZ.position.set(0, lidH / 2 - 0.035, lidD / 2 - 0.02);
-    lidPivot.add(lidBandZ);
-
-    const lidBandX = new THREE.Mesh(new THREE.BoxGeometry(lidW + 0.025, lidH + 0.02, 0.25), goldSatinMat);
-    lidBandX.position.set(0, lidH / 2 - 0.035, lidD / 2 - 0.02);
-    lidPivot.add(lidBandX);
-
-    // Sculpted 3D Champagne-Gold Satin Bow on top of the lid
-    const bowGroup = new THREE.Group();
-    bowGroup.position.set(0, lidH - 0.02, lidD / 2 - 0.02);
-    lidPivot.add(bowGroup);
-
-    const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), goldSatinMat);
-    bowKnot.scale.set(1.1, 0.85, 1.1);
-    bowKnot.position.y = 0.06;
-    bowGroup.add(bowKnot);
-
-    const bowLoops = [];
-    const loopGeo = new THREE.TorusGeometry(0.24, 0.062, 12, 26);
-    [
-      { rotY: 0.35, rotZ: 0.38, x: -0.22, z: 0.05 },
-      { rotY: -0.35, rotZ: -0.38, x: 0.22, z: 0.05 },
-      { rotY: Math.PI - 0.4, rotZ: 0.42, x: -0.18, z: -0.12 },
-      { rotY: -Math.PI + 0.4, rotZ: -0.42, x: 0.18, z: -0.12 }
-    ].forEach((cfg) => {
-      const lp = new THREE.Mesh(loopGeo, goldSatinMat);
-      lp.scale.set(1.22, 0.72, 0.58);
-      lp.position.set(cfg.x, 0.14, cfg.z);
-      lp.rotation.set(0.22, cfg.rotY, cfg.rotZ);
-      bowGroup.add(lp);
-      bowLoops.push(lp);
-    });
-
-    const tailGeo = new THREE.BoxGeometry(0.14, 0.52, 0.024);
-    const tailL = new THREE.Mesh(tailGeo, goldSatinMat);
-    tailL.position.set(-0.22, -0.05, 0.26);
-    tailL.rotation.set(-0.55, 0.28, -0.35);
-    bowGroup.add(tailL);
-
-    const tailR = new THREE.Mesh(tailGeo, goldSatinMat);
-    tailR.position.set(0.22, -0.05, 0.26);
-    tailR.rotation.set(-0.55, -0.28, 0.35);
-    bowGroup.add(tailR);
-
-    // Warm golden glow sprite swelling from inside the box on reveal
-    const boxGlowTex = makeGiftGlowSpriteTexture(
-      "rgba(255,235,180,0.95)",
-      "rgba(255,190,120,0.48)",
-      "rgba(255,130,150,0.0)"
+    const fairyPts = [];
+    const fairyBulbs = [];
+    const glowTex = makeDomeGlowSpriteTexture(
+      "rgba(255,248,215,1.0)",
+      "rgba(255,212,135,0.62)",
+      "rgba(255,180,140,0.0)"
     );
-    const boxGlowMat = new THREE.SpriteMaterial({
-      map: boxGlowTex,
+    for (let i = 0; i <= 26; i++) {
+      const f = i / 26;
+      const ang = f * Math.PI * 5.2;
+      const rad = 0.68 - f * 0.22;
+      const y = -0.62 + f * 1.55;
+      const pt = new THREE.Vector3(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+      fairyPts.push(pt);
+
+      if (i % 2 === 0) {
+        const spMat = new THREE.SpriteMaterial({
+          map: glowTex,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const sp = new THREE.Sprite(spMat);
+        sp.position.copy(pt);
+        sp.scale.setScalar(0.24 + (i % 3) * 0.05);
+        fairyGroup.add(sp);
+        fairyBulbs.push({ sprite: sp, mat: spMat, phase: i * 0.7 });
+      }
+    }
+    const wireCurve = new THREE.CatmullRomCurve3(fairyPts);
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0xe8c488, transparent: true, opacity: 0.42 });
+    const fairyWire = new THREE.Mesh(new THREE.TubeGeometry(wireCurve, 64, 0.006, 5, false), wireMat);
+    fairyGroup.add(fairyWire);
+
+    // ------------------------------------------------------------------------
+    // D. CRYSTAL-CLEAR TRANSPARENT 3D GLASS DOME (CLOCHE)
+    // ------------------------------------------------------------------------
+    const domeGroup = new THREE.Group();
+    heroGroup.add(domeGroup);
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xfff7fa,
+      roughness: 0.05,
+      metalness: 0.08,
+      transmission: 0.72,
+      transparent: true,
+      opacity: 0.34,
+      ior: 1.48,
+      reflectivity: 0.92,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      side: THREE.FrontSide,
+      depthWrite: false
+    });
+
+    const domeRadius = 1.04;
+    const domeCylH = 1.48;
+    const domeWall = new THREE.Mesh(
+      new THREE.CylinderGeometry(domeRadius, domeRadius, domeCylH, 48, 1, true),
+      glassMat
+    );
+    domeWall.position.y = -0.74 + domeCylH / 2;
+    domeWall.renderOrder = 6;
+    domeGroup.add(domeWall);
+
+    const domeCap = new THREE.Mesh(
+      new THREE.SphereGeometry(domeRadius, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+      glassMat
+    );
+    domeCap.position.y = -0.74 + domeCylH;
+    domeCap.renderOrder = 6;
+    domeGroup.add(domeCap);
+
+    // Delicate specular glass highlight streaks so the dome gleams realistically on light backgrounds
+    const highlightMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.34,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const glossArc = new THREE.Mesh(
+      new THREE.CylinderGeometry(domeRadius + 0.005, domeRadius + 0.005, domeCylH * 0.88, 16, 1, true, -0.75, 0.22),
+      highlightMat
+    );
+    glossArc.position.y = -0.74 + domeCylH / 2;
+    glossArc.renderOrder = 7;
+    domeGroup.add(glossArc);
+
+    const domeBaseLip = new THREE.Mesh(new THREE.TorusGeometry(domeRadius, 0.022, 10, 56), goldMat);
+    domeBaseLip.rotation.x = Math.PI / 2;
+    domeBaseLip.position.y = -0.74;
+    domeGroup.add(domeBaseLip);
+
+    // Crystal glass finial knob on top of the dome
+    const finialStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 0.08, 16), goldMat);
+    finialStem.position.y = -0.74 + domeCylH + domeRadius + 0.02;
+    domeGroup.add(finialStem);
+
+    const finialKnob = new THREE.Mesh(new THREE.SphereGeometry(0.10, 20, 16), glassMat);
+    finialKnob.position.y = -0.74 + domeCylH + domeRadius + 0.12;
+    domeGroup.add(finialKnob);
+
+    // ------------------------------------------------------------------------
+    // E. MAGICAL TRANSFORMATION TARGET: REALISTIC LUXURY RED ROSE BOUQUET
+    // ------------------------------------------------------------------------
+    const bouquetRevealGroup = new THREE.Group();
+    bouquetRevealGroup.position.set(0, 0.16, 0.06);
+    bouquetRevealGroup.scale.setScalar(0.18);
+    bouquetRevealGroup.visible = false;
+    heroGroup.add(bouquetRevealGroup);
+
+    const bouquetTex = new THREE.TextureLoader().load("luxury-rose-bouquet.png?v=20261228n");
+    bouquetTex.colorSpace = THREE.SRGBColorSpace;
+    bouquetTex.anisotropy = 4;
+
+    const bouquetPlaneMat = new THREE.MeshBasicMaterial({
+      map: bouquetTex,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false
+    });
+    const bouquetPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 3.40), bouquetPlaneMat);
+    bouquetPlane.renderOrder = 8;
+    bouquetRevealGroup.add(bouquetPlane);
+
+    // Subtle warm golden-pink glowing aura behind the revealed bouquet
+    const auraTex = makeDomeGlowSpriteTexture(
+      "rgba(255,232,204,0.92)",
+      "rgba(255,182,208,0.46)",
+      "rgba(255,160,192,0.0)"
+    );
+    const magicAuraMat = new THREE.SpriteMaterial({
+      map: auraTex,
       transparent: true,
       opacity: 0.0,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const boxGlowSprite = new THREE.Sprite(boxGlowMat);
-    boxGlowSprite.position.set(0, 0.62, 0);
-    boxGlowSprite.scale.set(3.2, 3.2, 1);
-    boxGroup.add(boxGlowSprite);
+    const magicAuraSprite = new THREE.Sprite(magicAuraMat);
+    magicAuraSprite.position.set(0, 0.22, -0.35);
+    magicAuraSprite.scale.set(4.1, 4.4, 1);
+    heroGroup.add(magicAuraSprite);
 
     // ------------------------------------------------------------------------
-    // C. LARGE, FULL 3D RED ROSE BOUQUET (PHYSICALLY EMERGES FROM INSIDE BOX)
+    // F. MAGICAL GLOWING PARTICLES INSIDE DOME & SOFTLY FALLING ROSE PETALS
     // ------------------------------------------------------------------------
-    // Horizontal clipping plane at the box rim prevents any stem from poking out below while closed/rising!
-    const boxRimClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(baseY + 0.16));
-    const bouquetClipPlanes = [boxRimClipPlane];
-
-    const bouquetGroup = new THREE.Group();
-    bouquetGroup.position.set(0, -1.78, 0.04);
-    bouquetGroup.scale.setScalar(0.55);
-    bouquetGroup.visible = false;
-    heroGroup.add(bouquetGroup);
-
-    // 1. Complete visible bundled green stems at the bottom
-    const stemMat = new THREE.MeshStandardMaterial({
-      color: 0x265928,
-      roughness: 0.62,
-      metalness: 0.05,
-      clippingPlanes: bouquetClipPlanes
-    });
-    for (let i = 0; i < 15; i++) {
-      const ang = (i / 15) * Math.PI * 2;
-      const rad = i === 0 ? 0 : 0.06 + (i % 3) * 0.045;
-      const stemH = 1.48 + (i % 3) * 0.12;
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, stemH, 7), stemMat);
-      stem.position.set(Math.cos(ang) * rad, -0.58, Math.sin(ang) * rad);
-      stem.rotation.z = Math.cos(ang) * 0.10;
-      stem.rotation.x = Math.sin(ang) * 0.10;
-      bouquetGroup.add(stem);
-    }
-
-    // 2. Luxurious Blush-Pink Multi-Fold Wrapping Paper + Champagne-Gold Rim
-    const wrapBlushMat = new THREE.MeshStandardMaterial({
-      color: 0xf6c6d4,
-      roughness: 0.52,
-      metalness: 0.06,
-      side: THREE.DoubleSide,
-      clippingPlanes: bouquetClipPlanes
-    });
-    const wrapInnerMat = new THREE.MeshStandardMaterial({
-      color: 0xfff0f3,
-      roughness: 0.65,
-      metalness: 0.02,
-      side: THREE.DoubleSide,
-      clippingPlanes: bouquetClipPlanes
-    });
-    const wrapGoldEdgeMat = new THREE.MeshStandardMaterial({
-      color: 0xe6bf7a,
-      roughness: 0.28,
-      metalness: 0.68,
-      clippingPlanes: bouquetClipPlanes
-    });
-
-    // Main pleated blush-pink cone
-    const outerCone = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.22, 1.38, 22, 1, true), wrapBlushMat);
-    outerCone.position.y = 0.04;
-    bouquetGroup.add(outerCone);
-
-    // Layered luxury fanned blush-pink paper collars around the back & sides
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const fold = new THREE.Mesh(new THREE.ConeGeometry(0.56, 1.24, 6, 1, true), i % 2 === 0 ? wrapBlushMat : wrapInnerMat);
-      fold.rotation.x = Math.PI;
-      fold.position.set(Math.cos(a) * 0.24, 0.34, Math.sin(a) * 0.24);
-      fold.rotation.z = -Math.cos(a) * 0.26;
-      fold.rotation.x = Math.PI + Math.sin(a) * 0.26;
-      bouquetGroup.add(fold);
-    }
-
-    // Delicate gold rim ring around the wrapping top
-    const wrapRim = new THREE.Mesh(new THREE.TorusGeometry(0.87, 0.016, 8, 36), wrapGoldEdgeMat);
-    wrapRim.rotation.x = Math.PI / 2;
-    wrapRim.position.y = 0.72;
-    bouquetGroup.add(wrapRim);
-
-    // 3. Prominent Satin Ribbon with "WIFEY ❤️" Text wrapped cleanly around bouquet waist
-    const wifeyRibbonMat = new THREE.MeshStandardMaterial({
-      map: makeWifeyRibbonTexture(),
-      roughness: 0.32,
-      metalness: 0.14,
-      side: THREE.DoubleSide,
-      clippingPlanes: bouquetClipPlanes
-    });
-    const ribbonBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.45, 0.35, 0.28, 32, 1, true, -Math.PI * 0.58, Math.PI * 1.16),
-      wifeyRibbonMat
-    );
-    ribbonBand.position.y = -0.34;
-    bouquetGroup.add(ribbonBand);
-
-    // Matching satin ribbon tails draping gracefully on the front
-    const bTailMat = new THREE.MeshStandardMaterial({
-      color: 0xf4c7d6,
-      roughness: 0.34,
-      metalness: 0.12,
-      clippingPlanes: bouquetClipPlanes
-    });
-    const bTailL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.46, 0.018), bTailMat);
-    bTailL.position.set(-0.14, -0.62, 0.36);
-    bTailL.rotation.set(0.22, 0.18, -0.24);
-    bouquetGroup.add(bTailL);
-
-    const bTailR = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.46, 0.018), bTailMat);
-    bTailR.position.set(0.14, -0.62, 0.36);
-    bTailR.rotation.set(0.22, -0.18, 0.24);
-    bouquetGroup.add(bTailR);
-
-    // 4. 18 Sculpted Realistic Deep-Green Rose Leaves around the collar
-    const leafGeo = createRoseLeafGeometry();
-    const leafMat = new THREE.MeshStandardMaterial({
-      color: 0x1e5c26,
-      roughness: 0.36,
-      metalness: 0.10,
-      side: THREE.DoubleSide,
-      clippingPlanes: bouquetClipPlanes
-    });
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2;
-      const leaf = new THREE.Mesh(leafGeo, leafMat);
-      leaf.position.set(Math.cos(a) * 0.68, 0.68 + (i % 2) * 0.06, Math.sin(a) * 0.68);
-      leaf.rotation.y = -a + Math.PI / 2;
-      leaf.rotation.x = 0.88 + (i % 3) * 0.12;
-      bouquetGroup.add(leaf);
-    }
-
-    // 5. 19 Lush Multi-Layered 3D Velvet Red Roses forming a BIG FULL dome!
-    const roseSpecs = [
-      // Center hero rose
-      { x: 0, y: 1.06, z: 0, s: 1.08, tiltX: 0, tiltZ: 0 }
-    ];
-    // Inner ring: 6 full roses
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.2;
-      roseSpecs.push({
-        x: Math.cos(a) * 0.35,
-        y: 0.96,
-        z: Math.sin(a) * 0.35,
-        s: 0.96,
-        tiltX: Math.sin(a) * 0.34,
-        tiltZ: -Math.cos(a) * 0.34
-      });
-    }
-    // Outer ring: 12 full roses
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      roseSpecs.push({
-        x: Math.cos(a) * 0.65,
-        y: 0.78 + (i % 2) * 0.05,
-        z: Math.sin(a) * 0.65,
-        s: 0.88,
-        tiltX: Math.sin(a) * 0.62,
-        tiltZ: -Math.cos(a) * 0.62
-      });
-    }
-
-    roseSpecs.forEach((sp) => {
-      const r = createSculptedRoseMesh(sp.s, bouquetClipPlanes);
-      r.position.set(sp.x, sp.y, sp.z);
-      r.rotation.set(sp.tiltX, Math.random() * Math.PI * 2, sp.tiltZ);
-      bouquetGroup.add(r);
-    });
-
-    // ------------------------------------------------------------------------
-    // D. SUBTLE GLOWING GOLDEN PARTICLES & FLOATING 3D ROSE PETALS
-    // ------------------------------------------------------------------------
-    const pCount = 72;
+    const pCount = 68;
     const pPos = new Float32Array(pCount * 3);
-    const pVel = [];
+    const pData = [];
     for (let i = 0; i < pCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 5.2;
-      pPos[i * 3 + 1] = -0.6 + Math.random() * 4.4;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 3.8;
-      pVel.push(0.18 + Math.random() * 0.32);
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 0.12 + Math.random() * 0.72;
+      const y = -0.60 + Math.random() * 2.05;
+      pPos[i * 3] = Math.cos(ang) * rad;
+      pPos[i * 3 + 1] = y;
+      pPos[i * 3 + 2] = Math.sin(ang) * rad;
+      pData.push({ ang, rad, speed: 0.25 + Math.random() * 0.45, vy: 0.14 + Math.random() * 0.22 });
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
     const pMat = new THREE.PointsMaterial({
-      size: 0.16,
-      map: makeGiftGlowSpriteTexture("rgba(255,244,210,1)", "rgba(255,210,140,0.55)", "rgba(255,180,120,0)"),
+      size: 0.15,
+      map: glowTex,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.78,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const dustPoints = new THREE.Points(pGeo, pMat);
-    scene.add(dustPoints);
+    const magicParticles = new THREE.Points(pGeo, pMat);
+    heroGroup.add(magicParticles);
 
-    // 26 curved 3D red rose petals (6 gentle ambient initially; remaining 20 burst upward when opened!)
-    const floatingPetals = [];
-    const petalGeo = new THREE.SphereGeometry(0.11, 7, 6, 0, Math.PI * 0.65, Math.PI * 0.2, Math.PI * 0.52);
+    // 18 softly falling 3D crimson rose petals (emerge gracefully during transformation!)
+    const fallingPetals = [];
+    const petalGeo = new THREE.SphereGeometry(0.095, 7, 6, 0, Math.PI * 0.68, Math.PI * 0.18, Math.PI * 0.54);
     const petalMat = new THREE.MeshStandardMaterial({
-      color: 0xc81539,
-      roughness: 0.42,
+      color: 0xc91438,
+      roughness: 0.38,
       metalness: 0.05,
       side: THREE.DoubleSide
     });
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 18; i++) {
       const pm = new THREE.Mesh(petalGeo, petalMat);
-      const isAmbient = i < 6;
-      pm.position.set(
-        isAmbient ? (Math.random() - 0.5) * 4.2 : (Math.random() - 0.5) * 0.9,
-        isAmbient ? -0.4 + Math.random() * 3.2 : 0.45,
-        isAmbient ? (Math.random() - 0.5) * 2.2 : (Math.random() - 0.5) * 0.9
-      );
-      pm.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-      pm.visible = isAmbient;
+      pm.visible = false;
       scene.add(pm);
-      floatingPetals.push({
+      fallingPetals.push({
         mesh: pm,
-        isAmbient,
-        active: isAmbient,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: isAmbient ? -(0.16 + Math.random() * 0.18) : (0.75 + Math.random() * 0.85),
-        vz: (Math.random() - 0.5) * 0.45,
+        active: false,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: -(0.28 + Math.random() * 0.26),
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // Gentle finger drag rotation after reveal
-    let targetDragRotY = 0;
-    let currentDragRotY = 0;
-    let dragStartX = null;
-    stageEl.addEventListener("pointerdown", (e) => {
-      dragStartX = e.clientX;
-    });
+    // Gentle touch/pointer parallax on iPhone
+    let targetTiltY = 0;
+    let currentTiltY = 0;
+    let dragX = null;
+    stageEl.addEventListener("pointerdown", (e) => { dragX = e.clientX; });
     window.addEventListener("pointermove", (e) => {
-      if (dragStartX === null) return;
-      const dx = e.clientX - dragStartX;
-      dragStartX = e.clientX;
-      targetDragRotY = Math.max(-0.95, Math.min(0.95, targetDragRotY + dx * 0.008));
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      targetTiltY = Math.max(-0.32, Math.min(0.32, targetTiltY + dx * 0.004));
     });
-    window.addEventListener("pointerup", () => { dragStartX = null; });
+    window.addEventListener("pointerup", () => { dragX = null; });
 
     // ------------------------------------------------------------------------
-    // E. GSAP INTERACTIVE GIFT REVEAL CHOREOGRAPHY
+    // G. GSAP CINEMATIC DOME LIFT & ROSE -> LUXURY BOUQUET TRANSFORMATION
     // ------------------------------------------------------------------------
     giftTriggerOpen = (onRevealComplete) => {
       if (giftOpenedState) return;
@@ -3475,117 +3286,102 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
       const tl = gsap.timeline();
 
-      // Step 1 (0.0s – 1.05s): Ribbon slowly unties itself!
-      bowLoops.forEach((lp, idx) => {
-        const dir = idx % 2 === 0 ? -1 : 1;
-        tl.to(lp.position, { x: lp.position.x + dir * 0.42, y: -0.14, duration: 0.95, ease: "power2.inOut" }, 0.05)
-          .to(lp.rotation, { z: lp.rotation.z + dir * 0.85, x: 0.9, duration: 0.95, ease: "power2.inOut" }, 0.05)
-          .to(lp.scale, { x: 1.5, y: 0.35, duration: 0.85, ease: "power2.in" }, 0.15);
-      });
-      tl.to([tailL.position, tailR.position], { y: -0.45, z: 0.52, duration: 0.9, ease: "power2.inOut" }, 0.08)
-        .to(bowGroup.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.45, ease: "power2.in" }, 0.72)
-        .to([lidBandX.scale, lidBandZ.scale], { y: 0.05, duration: 0.55, ease: "power2.in" }, 0.65)
-        .set([bowGroup, lidBandX, lidBandZ], { visible: false }, 1.18);
-
-      // Step 2 (0.88s – 2.10s): Lid physically swings open & golden light swells from inside!
-      tl.to(lidPivot.position, { y: baseY + bh + 0.10, duration: 0.32, ease: "power2.out" }, 0.85)
-        .to(lidPivot.rotation, { x: -1.96, duration: 1.25, ease: "power3.inOut" }, 0.96)
-        .to(interiorLight, { intensity: 4.8, duration: 1.25, ease: "power2.out" }, 1.05)
-        .to(boxGlowMat, { opacity: 0.86, duration: 1.15, ease: "power2.out" }, 1.05);
-
-      // Step 3 (1.32s – 3.35s): Large, full 3D red rose bouquet rises genuinely from INSIDE the box!
-      tl.set(bouquetGroup, { visible: true }, 1.28)
-        .to(bouquetGroup.position, { y: 0.58, duration: 2.05, ease: "power3.out" }, 1.32)
-        .to(bouquetGroup.scale, { x: 1.06, y: 1.06, z: 1.06, duration: 2.05, ease: "back.out(1.25)" }, 1.32)
-        .fromTo(bouquetGroup.rotation, { y: -0.52 }, { y: 0.0, duration: 2.15, ease: "power2.out" }, 1.32)
-        .to(camera.position, { y: 1.65, z: 5.55, duration: 2.1, ease: "power2.inOut" }, 1.35)
+      // 1. Magic shimmer swells inside the dome
+      tl.to(fairyWarmLight, { intensity: 4.5, duration: 0.85, ease: "power2.out" }, 0.0)
+        .to(magicAuraMat, { opacity: 0.92, duration: 1.05, ease: "power2.out" }, 0.2)
+        // 2. Glass dome gently lifts upward and dissolves into sparkling air
+        .to(domeGroup.position, { y: 2.65, duration: 1.55, ease: "power2.inOut" }, 0.32)
+        .to(domeGroup.rotation, { y: 0.65, duration: 1.55, ease: "power2.inOut" }, 0.32)
+        .to(glassMat, { opacity: 0.0, duration: 1.15, ease: "power2.in" }, 0.65)
+        .to(highlightMat, { opacity: 0.0, duration: 0.95, ease: "power2.in" }, 0.65)
+        .set(domeGroup, { visible: false }, 1.85)
+        // 3. Pedestal & fairy wire fade gracefully away as the single rose transforms into the full bouquet
+        .to(singleRoseGroup.scale, { x: 1.25, y: 1.25, z: 1.25, duration: 0.65, ease: "power2.out" }, 0.75)
+        .to(singleRoseGroup.rotation, { y: Math.PI * 1.4, duration: 1.05, ease: "power2.in" }, 0.75)
+        .to(singleRoseGroup.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.45, ease: "power2.in" }, 1.30)
+        .to(baseGroup.position, { y: -1.45, duration: 1.05, ease: "power2.in" }, 1.05)
+        .to(baseGroup.scale, { x: 0.4, y: 0.4, z: 0.4, duration: 1.05, ease: "power2.in" }, 1.05)
+        .to(wireMat, { opacity: 0.0, duration: 0.7, ease: "power2.in" }, 1.0)
+        .set([singleRoseGroup, baseGroup, fairyWire], { visible: false }, 1.95)
+        // 4. Realistic, luxurious red rose bouquet blooms cleanly into center view
+        .set(bouquetRevealGroup, { visible: true }, 1.28)
+        .to(bouquetPlaneMat, { opacity: 1.0, duration: 1.15, ease: "power2.out" }, 1.32)
+        .to(bouquetRevealGroup.scale, { x: 1.0, y: 1.0, z: 1.0, duration: 1.45, ease: "back.out(1.2)" }, 1.30)
+        .to(magicAuraMat, { opacity: 0.48, duration: 1.2, ease: "power2.out" }, 2.2)
         .call(() => {
-          // Launch 20 curved 3D red rose petals gracefully upward as bouquet emerges!
-          floatingPetals.forEach((fp) => {
-            if (!fp.isAmbient) {
-              fp.active = true;
-              fp.mesh.visible = true;
-              fp.mesh.position.set((Math.random() - 0.5) * 0.9, 0.55, (Math.random() - 0.5) * 0.9);
-            }
+          fallingPetals.forEach((fp) => {
+            fp.active = true;
+            fp.mesh.visible = true;
+            fp.mesh.position.set((Math.random() - 0.5) * 3.4, 1.8 + Math.random() * 1.6, (Math.random() - 0.5) * 1.4);
           });
-        }, null, 1.65)
-        .to(boxGlowMat, { opacity: 0.36, duration: 1.2, ease: "power2.out" }, 2.75)
-        .to(interiorLight, { intensity: 2.2, duration: 1.2, ease: "power2.out" }, 2.75)
+        }, null, 1.45)
         .call(() => {
           if (typeof onRevealComplete === "function") onRevealComplete();
-        }, null, 2.95);
+        }, null, 2.55);
     };
 
-    // Resize handling
-    const handleResize = () => {
+    window.addEventListener("resize", () => {
       const w = stageEl.clientWidth;
       const h = stageEl.clientHeight;
       if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-    };
-    window.addEventListener("resize", handleResize);
+    });
 
-    // Smooth 60fps animation loop (pauses cleanly when section is hidden)
     const clock = new THREE.Clock();
-    function animateGift() {
-      requestAnimationFrame(animateGift);
+    function animateDome() {
+      requestAnimationFrame(animateDome);
       const bouquetSec = document.getElementById("bouquetStage");
       if (bouquetSec && bouquetSec.classList.contains("bouquet-hidden")) return;
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      currentDragRotY += (targetDragRotY - currentDragRotY) * 0.09;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
 
       if (!giftOpenedState) {
-        heroGroup.rotation.y = Math.sin(t * 0.7) * 0.16 + currentDragRotY;
-        heroGroup.position.y = -0.05 + Math.sin(t * 1.6) * 0.045;
+        singleRoseGroup.rotation.y = t * 0.35;
+        heroGroup.rotation.y = Math.sin(t * 0.65) * 0.10 + currentTiltY;
+        heroGroup.position.y = -0.08 + Math.sin(t * 1.5) * 0.035;
       } else {
-        heroGroup.rotation.y = Math.sin(t * 0.55) * 0.12 + currentDragRotY;
-        heroGroup.position.y = -0.05 + Math.sin(t * 1.2) * 0.025;
+        bouquetRevealGroup.position.y = 0.16 + Math.sin(t * 1.4) * 0.055;
+        bouquetRevealGroup.rotation.y = Math.sin(t * 0.8) * 0.06 + currentTiltY;
+        heroGroup.rotation.y = currentTiltY * 0.5;
       }
 
-      // Drift golden particles gently upward
+      // Gentle fairy light twinkle
+      for (const fb of fairyBulbs) {
+        fb.mat.opacity = (giftOpenedState ? 0.45 : 0.72) + Math.sin(t * 3.2 + fb.phase) * 0.24;
+      }
+
+      // Magical particles drift gently upward (constrained inside dome before opening, floating wider after)
       const posAttr = pGeo.attributes.position;
       for (let i = 0; i < pCount; i++) {
-        let py = posAttr.getY(i) + pVel[i] * dt;
-        if (py > 3.6) py = -0.7;
-        posAttr.setY(i, py);
+        const pd = pData[i];
+        pd.ang += pd.speed * dt;
+        const spread = giftOpenedState ? 2.1 : 1.0;
+        let py = posAttr.getY(i) + pd.vy * dt;
+        if (py > (giftOpenedState ? 2.6 : 1.45)) py = -0.62;
+        posAttr.setXYZ(i, Math.cos(pd.ang) * pd.rad * spread, py, Math.sin(pd.ang) * pd.rad * spread);
       }
       posAttr.needsUpdate = true;
 
-      // Animate floating 3D rose petals
-      for (const fp of floatingPetals) {
+      // Softly falling 3D red rose petals around the revealed bouquet
+      for (const fp of fallingPetals) {
         if (!fp.active) continue;
-        if (fp.isAmbient) {
-          fp.mesh.position.y += fp.vy * dt;
-          fp.mesh.position.x += Math.sin(t * 1.1 + fp.phase) * 0.18 * dt;
-          fp.mesh.rotation.x += 0.65 * dt;
-          fp.mesh.rotation.y += 0.45 * dt;
-          if (fp.mesh.position.y < -0.75) {
-            fp.mesh.position.y = 2.9 + Math.random() * 0.6;
-            fp.mesh.position.x = (Math.random() - 0.5) * 4.2;
-          }
-        } else {
-          fp.mesh.position.x += (fp.vx + Math.sin(t * 1.8 + fp.phase) * 0.25) * dt;
-          fp.mesh.position.y += fp.vy * dt;
-          fp.mesh.position.z += fp.vz * dt;
-          fp.vy -= 0.22 * dt; // Gentle gravity float after rising
-          if (fp.vy < -0.22) fp.vy = -0.22;
-          fp.mesh.rotation.x += 1.2 * dt;
-          fp.mesh.rotation.z += 0.85 * dt;
-          if (fp.mesh.position.y < -0.85) {
-            fp.mesh.position.set((Math.random() - 0.5) * 3.6, 2.8 + Math.random() * 0.6, (Math.random() - 0.5) * 2.0);
-            fp.vy = -0.18;
-          }
+        fp.mesh.position.y += fp.vy * dt;
+        fp.mesh.position.x += (fp.vx * 0.35 + Math.sin(t * 1.4 + fp.phase) * 0.22) * dt;
+        fp.mesh.rotation.x += 0.85 * dt;
+        fp.mesh.rotation.y += 0.65 * dt;
+        if (fp.mesh.position.y < -1.8) {
+          fp.mesh.position.set((Math.random() - 0.5) * 3.6, 2.2 + Math.random() * 0.8, (Math.random() - 0.5) * 1.2);
         }
       }
 
       renderer.render(scene, camera);
     }
-    animateGift();
+    animateDome();
   }
 
   window.initMagicalRoseGift3D = initMagicalRoseGift3D;
@@ -3594,5 +3390,4 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     if (typeof giftTriggerOpen === "function") giftTriggerOpen(cb);
     else if (typeof cb === "function") cb();
   };
-
 })();
