@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228y" />
+  <link rel="stylesheet" href="styles.css?v=20261228z" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -329,7 +329,7 @@
             <div class="card-cover-frame">
               <span class="card-cover-ornament">✦</span>
               <span class="card-cover-kicker">30 DECEMBER</span>
-              <span class="card-cover-script">For Meri Jaan</span>
+              <span class="card-cover-script">A Little Surprise<br />for My Wifey ❤️</span>
               <div class="card-cover-seal" aria-hidden="true">A ♥</div>
               <span class="card-cover-sub">A Little Surprise Inside</span>
             </div>
@@ -740,70 +740,101 @@
       </section>
 
       <!-- SECTION 2: PREMIUM ROMANTIC PHOTO GALLERY (ALL 5 ORIGINAL AMINA PHOTOS) -->
-      <section class="story-section section-photo" id="photo" data-title="My Queen">
-        <div class="section-inner photo-inner">
+      <section class="story-section section-photo section-editorial-collage" id="photo" data-title="My Queen">
+        <div class="collage-ambient-light" aria-hidden="true"></div>
+        <div class="section-inner photo-inner collage-inner">
           <span class="section-tag reveal-up">The Most Beautiful Soul</span>
           <h2 class="section-heading reveal-up">My Forever Favourite Person ❤️</h2>
           <p class="section-lead reveal-up gallery-lead">Alhamdulillah, I found my happiness in you.</p>
 
-          <div class="lux-carousel-shell reveal-up" id="aminaCarouselShell">
-            <div class="lux-carousel-viewport" id="aminaCarouselViewport">
-              <div class="editorial-gallery lux-carousel-track" id="aminaGalleryGrid" aria-label="Amina's Romantic Photo Gallery">
-                <figure class="gallery-card lux-slide is-active" data-gallery-idx="0" data-src="amina.jpg" data-caption="My Forever Favourite Person ❤️">
-                  <div class="gallery-img-wrap">
-                    <img src="amina.jpg" alt="Amina — My Forever Favourite Person" loading="eager" />
-                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-                  </div>
-                  <figcaption class="gallery-caption">My Forever Favourite Person ❤️</figcaption>
-                </figure>
+          <div class="editorial-collage-board" id="aminaGalleryGrid" aria-label="Amina's Romantic Memory Collage">
+            <!-- Row 1: Asymmetric Editorial Pair (Tall Blush Portrait + Tilted Heritage Moment) -->
+            <div class="collage-row collage-row-asym-1">
+              <figure class="gallery-card collage-item collage-tall reveal-up" data-gallery-idx="0" data-src="collage-3.jpg" data-caption="Softest Glow, Sweetest Soul ✨">
+                <div class="collage-frame">
+                  <img src="collage-3.jpg" alt="Amina in blush pink anarkali with floral gajra" loading="eager" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">Softest Glow, Sweetest Soul ✨</figcaption>
+              </figure>
 
-                <figure class="gallery-card lux-slide" data-gallery-idx="1" data-src="amina-2.jpg" data-caption="Meri Pookie, Meri Shahzadi 👑">
-                  <div class="gallery-img-wrap">
-                    <img src="amina-2.jpg" alt="Amina — Meri Pookie, Meri Shahzadi" loading="lazy" />
-                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-                  </div>
-                  <figcaption class="gallery-caption">Meri Pookie, Meri Shahzadi 👑</figcaption>
-                </figure>
+              <figure class="gallery-card collage-item collage-offset-right reveal-up" data-gallery-idx="1" data-src="collage-1.jpg" data-caption="Grace in Every Step 🤍">
+                <div class="collage-frame">
+                  <img src="collage-1.jpg" alt="Amina in pastel blue walking at Minar-e-Pakistan" loading="lazy" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">Grace in Every Step 🤍</figcaption>
+              </figure>
+            </div>
 
-                <figure class="gallery-card lux-slide" data-gallery-idx="2" data-src="amina-3.jpg" data-caption="My Queen Flying High ❤️">
-                  <div class="gallery-img-wrap">
-                    <img src="amina-3.jpg" alt="Amina — My Queen Flying High" loading="lazy" />
-                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-                  </div>
-                  <figcaption class="gallery-caption">My Queen Flying High ❤️</figcaption>
-                </figure>
+            <!-- Row 2: Editorial Spotlight Feature -->
+            <div class="collage-row collage-row-feature">
+              <figure class="gallery-card collage-item collage-spotlight reveal-up" data-gallery-idx="2" data-src="collage-2.jpg" data-caption="Pure Royal Elegance 👑">
+                <div class="collage-frame">
+                  <img src="collage-2.jpg" alt="Amina in embroidered black and rose-gold formal gown" loading="lazy" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">Pure Royal Elegance 👑</figcaption>
+              </figure>
+            </div>
 
-                <figure class="gallery-card lux-slide" data-gallery-idx="3" data-src="amina-4.jpg" data-caption="Grace, Elegance &amp; Pure Beauty ✨">
-                  <div class="gallery-img-wrap">
-                    <img src="amina-4.jpg" alt="Amina — Grace, Elegance and Pure Beauty" loading="lazy" />
-                    <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-                  </div>
-                  <figcaption class="gallery-caption">Grace, Elegance &amp; Pure Beauty ✨</figcaption>
-                </figure>
+            <!-- Row 3: Reverse Asymmetric Editorial Pair (Tropical Nest + Jungle Swing) -->
+            <div class="collage-row collage-row-asym-2">
+              <figure class="gallery-card collage-item collage-offset-left reveal-up" data-gallery-idx="3" data-src="collage-5.jpg" data-caption="My Favourite View in the World 🌹">
+                <div class="collage-frame">
+                  <img src="collage-5.jpg" alt="Amina in red gown inside floral tropical nest" loading="lazy" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">My Favourite View in the World 🌹</figcaption>
+              </figure>
 
-                <figure class="gallery-card lux-slide" data-gallery-idx="4" data-src="amina-5.jpg" data-caption="My Forever Bride &amp; Best Friend 💍">
-                  <div class="gallery-img-wrap">
-                    <img src="amina-5.jpg" alt="Amina — My Forever Bride and Best Friend" loading="lazy" />
+              <figure class="gallery-card collage-item collage-tall reveal-up" data-gallery-idx="4" data-src="collage-6.jpg" data-caption="Flying High, My Queen ❤️">
+                <div class="collage-frame">
+                  <img src="collage-6.jpg" alt="Amina in crimson gown soaring on a jungle swing" loading="lazy" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">Flying High, My Queen ❤️</figcaption>
+              </figure>
+            </div>
+
+            <!-- Row 4: Intimate Bridal Shower Keepsake -->
+            <div class="collage-row collage-row-keepsake">
+              <figure class="gallery-card collage-item collage-keepsake reveal-up" data-gallery-idx="5" data-src="collage-4.jpg" data-caption="My Forever Bride 💍">
+                <div class="collage-frame">
+                  <img src="collage-4.jpg" alt="Amina at her bridal shower beside her cake" loading="lazy" decoding="async" />
+                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
+                </div>
+                <figcaption class="collage-caption">My Forever Bride 💍</figcaption>
+              </figure>
+            </div>
+
+            <!-- Row 5: Prominent Featured Memory — Hand-Holding Photo inside My Favorite Person Collage -->
+            <div class="collage-row collage-row-promise">
+              <div class="collage-promise-block reveal-up">
+                <h2 class="section-heading promise-heading collage-promise-heading">My Favorite Promise: Always Holding Your Hand ❤️</h2>
+                <figure class="gallery-card collage-item collage-promise-card" id="promiseInteractive" data-gallery-idx="6" data-src="forever-promise.jpg" data-caption="No matter where life takes us, I’ll always hold your hand. ❤️">
+                  <div class="collage-promise-aura" aria-hidden="true"></div>
+                  <div class="collage-promise-frame">
+                    <img
+                      src="forever-promise.jpg?v=20261228z"
+                      alt="Holding Amina's hand with her diamond ring and fresh floral gajra"
+                      class="collage-promise-img"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <div class="promise-ring-glint" aria-hidden="true">
+                      <span class="ring-pulse-ring"></span>
+                      <span class="ring-star-core">✦</span>
+                    </div>
                     <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
                   </div>
-                  <figcaption class="gallery-caption">My Forever Bride &amp; Best Friend 💍</figcaption>
+                  <figcaption class="collage-promise-caption">“No matter where life takes us, I’ll always hold your hand.” ❤️</figcaption>
                 </figure>
               </div>
             </div>
-
-            <div class="lux-carousel-controls">
-              <button type="button" class="lux-car-btn" id="aminaCarPrev" aria-label="Previous photo">←</button>
-              <div class="lux-car-dots" id="aminaCarDots" aria-label="Select photo">
-                <button type="button" class="lux-car-dot active" data-slide="0" aria-label="Photo 1"></button>
-                <button type="button" class="lux-car-dot" data-slide="1" aria-label="Photo 2"></button>
-                <button type="button" class="lux-car-dot" data-slide="2" aria-label="Photo 3"></button>
-                <button type="button" class="lux-car-dot" data-slide="3" aria-label="Photo 4"></button>
-                <button type="button" class="lux-car-dot" data-slide="4" aria-label="Photo 5"></button>
-              </div>
-              <button type="button" class="lux-car-btn" id="aminaCarNext" aria-label="Next photo">→</button>
-            </div>
-            <p class="lux-car-hint">Swipe or tap a photo to view closer ✨</p>
           </div>
+
+          <p class="collage-tap-hint reveal-up">Tap any memory to view closer ✨</p>
 
           <div class="stage-action-wrap reveal-up">
             <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#usInEveryLifetime">
@@ -916,51 +947,6 @@
               <button type="button" class="membook-nav-btn membook-nav-next" id="memBookNextBtn" aria-label="Next memory page">Next →</button>
             </div>
             <p class="membook-swipe-hint" id="memBookSwipeHint" hidden>Swipe left/right or use arrows to turn pages ✨</p>
-          </div>
-
-          <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#foreverPromise">
-              <span>A Forever Promise →</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3B: HOLD MY HAND / FOREVER PROMISE INTERACTIVE MOMENT -->
-      <section class="story-section section-promise" id="foreverPromise" data-title="Forever Promise">
-        <div class="section-inner promise-inner">
-          <span class="section-tag reveal-up">Forever Yours 💍</span>
-          <h2 class="section-heading reveal-up promise-heading">My Favorite Promise: Always Holding Your Hand ❤️</h2>
-
-          <div class="promise-photo-card reveal-up" id="promiseInteractive" role="button" tabindex="0" aria-label="Tap Amina's hand and ring to reveal your forever promise">
-            <div class="promise-card-aura" aria-hidden="true"></div>
-            <div class="promise-img-frame">
-              <img
-                src="forever-promise.jpg?v=20261228x"
-                alt="Holding Amina's hand with her diamond ring and fresh floral gajra"
-                class="promise-img"
-                loading="eager"
-                decoding="async"
-              />
-              <!-- Delicate Pulsing Diamond Ring Sparkle Hotspot -->
-              <div class="promise-ring-glint" id="promiseRingGlint" aria-hidden="true">
-                <span class="ring-pulse-ring"></span>
-                <span class="ring-star-core">✦</span>
-              </div>
-              <!-- Subtle Floating Hearts Burst on Tap -->
-              <div class="promise-hearts-burst" id="promiseHeartsBurst" aria-hidden="true">
-                <span>❤️</span><span>✨</span><span>💍</span><span>❤️</span><span>✨</span>
-              </div>
-              <!-- Gentle Tap Prompt Pill (hides cleanly on tap) -->
-              <div class="promise-tap-overlay" id="promiseTapOverlay">
-                <span class="promise-tap-pill">Tap My Hand 💍</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Emotional Promise Note (Reveals smoothly when Amina taps the hand/ring) -->
-          <div class="promise-reveal-note" id="promiseRevealNote" aria-live="polite">
-            <p class="promise-quote">No matter where life takes us, I’ll always hold your hand.</p>
           </div>
 
           <div class="stage-action-wrap reveal-up">
@@ -1217,8 +1203,8 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228y"></script>
+  <script src="app.js?v=20261228z"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js?v=20261228y"></script>
+  <script type="module" src="scene3d.js?v=20261228z"></script>
 </body>
 </html>

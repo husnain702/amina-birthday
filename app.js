@@ -621,16 +621,21 @@
         void surpriseCardOverlay.offsetWidth;
         surpriseCardOverlay.classList.add("active");
 
-        // Keep the closed "For Meri Jaan" card visible for exactly 2 seconds before opening automatically
-        setTimeout(() => {
+        // Keep the closed card visible briefly (~1.15s) before smoothly opening, or open smoothly on tap
+        let cardOpened = false;
+        let autoOpenTimer = null;
+        const triggerSurpriseCardOpen = () => {
+          if (cardOpened) return;
+          cardOpened = true;
+          if (autoOpenTimer) clearTimeout(autoOpenTimer);
           surpriseCardBook.classList.add("card-opened");
-          setTimeout(() => launchConfetti(vw / 2, vh * 0.44, 55), 700);
-        }, 2000);
-
-        // Reveal the "Next →" button after the inside message finishes appearing; card stays open until clicked!
-        setTimeout(() => {
-          if (cardToCakeBtn) cardToCakeBtn.classList.remove("hidden");
-        }, 4600);
+          setTimeout(() => launchConfetti(vw / 2, vh * 0.44, 55), 650);
+          setTimeout(() => {
+            if (cardToCakeBtn) cardToCakeBtn.classList.remove("hidden");
+          }, 2100);
+        };
+        surpriseCardBook.addEventListener("click", triggerSurpriseCardOpen, { once: true });
+        autoOpenTimer = setTimeout(triggerSurpriseCardOpen, 1150);
       } else {
         enterCakeCeremonyStage();
       }
