@@ -11098,3 +11098,61 @@ body.world-3d-active .main-experience {
 .magical-msg-sign {
   color: #a63258 !important;
 }
+
+
+/* ============================================================================
+   MAGICAL ROSE GARDEN AT NIGHT — ROMANTIC DARK PINK & WARM GOLD ATMOSPHERE
+   ============================================================================ */
+.section-bouquet {
+  background: radial-gradient(circle at 50% 22%, #340c20 0%, #1d0612 56%, #0f0309 100%) !important;
+  color: #fff5f0 !important;
+  min-height: 100dvh;
+  padding: clamp(2.1rem, 5vh, 3.2rem) 1rem clamp(2.4rem, 6vh, 3.6rem) !important;
+}
+
+.magical-gift-heading {
+  color: #fff4ec !important;
+  text-shadow: 0 4px 24px rgba(244, 152, 186, 0.36) !important;
+}
+
+.magical-gift-subtitle {
+  color: #f6c6d8 !important;
+}
+
+.magical-gift-stage {
+  background: radial-gradient(circle at 50% 48%, rgba(88, 20, 48, 0.52) 0%, rgba(28, 6, 17, 0.82) 64%, rgba(12, 2, 8, 0.94) 100%) !important;
+  border: 1px solid rgba(248, 198, 212, 0.24) !important;
+  box-shadow:
+    0 24px 64px rgba(6, 1, 4, 0.68),
+    inset 0 0 60px rgba(255, 168, 198, 0.08) !important;
+}
+
+.magical-gift-teaser {
+  color: #fff3ee !important;
+  text-shadow: 0 2px 14px rgba(10, 1, 6, 0.92) !important;
+}
+
+.magical-gift-tap-pill {
+  background: linear-gradient(135deg, rgba(248, 208, 172, 0.95), rgba(246, 166, 196, 0.95)) !important;
+  color: #3f0a1d !important;
+  box-shadow: 0 10px 28px rgba(10, 1, 6, 0.52), 0 0 0 1px rgba(255, 240, 224, 0.58) !important;
+}
+
+.magical-gift-message {
+  background: linear-gradient(155deg, rgba(64, 14, 35, 0.82), rgba(28, 6, 16, 0.88)) !important;
+  border: 1px solid rgba(246, 198, 174, 0.34) !important;
+  box-shadow: 0 16px 42px rgba(8, 1, 4, 0.52) !important;
+}
+
+.magical-msg-title {
+  color: #fde0ba !important;
+  text-shadow: 0 2px 14px rgba(252, 214, 152, 0.32) !important;
+}
+
+.magical-msg-line {
+  color: #ffedf2 !important;
+}
+
+.magical-msg-sign {
+  color: #f6bfd4 !important;
+}
