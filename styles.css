@@ -11448,3 +11448,14 @@ body.world-3d-active .main-experience {
   border-radius: 0 !important;
   overflow: visible !important;
 }
+
+
+/* Heading above existing bouquet birthday message */
+.rose-delivery-msg-heading {
+  margin: 0 0 0.42rem;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(1.32rem, 4.6vw, 1.56rem);
+  font-weight: 700;
+  color: #8f183f;
+  letter-spacing: 0.01em;
+}

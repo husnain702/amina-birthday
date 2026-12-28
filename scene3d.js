@@ -2942,7 +2942,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     bouquetGroup.scale.setScalar(0.92);
     scene.add(bouquetGroup);
 
-    const bouquetTex = new THREE.TextureLoader().load("florist-wifey-bouquet.png?v=20261228t");
+    const bouquetTex = new THREE.TextureLoader().load("florist-wifey-bouquet.png?v=20261228u");
     bouquetTex.colorSpace = THREE.SRGBColorSpace;
     bouquetTex.anisotropy = 4;
 
@@ -2955,7 +2955,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const livingMat = new THREE.MeshBasicMaterial({
       map: bouquetTex,
       transparent: true,
-      alphaTest: 0.02,
+      alphaTest: 0.08,
       side: THREE.DoubleSide
     });
     const livingBouquetMesh = new THREE.Mesh(livingGeo, livingMat);
@@ -2971,7 +2971,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     const haloMat = new THREE.SpriteMaterial({
       map: haloTex,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.24,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
@@ -3118,7 +3118,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       // 2. Bouquet smoothly rises & glides forward as if being lovingly presented to Wifey!
       tl.to(bouquetGroup.position, { y: 0.05, z: 0.38, duration: 1.85, ease: "power2.out" }, 0.32)
         .to(bouquetGroup.scale, { x: 1.03, y: 1.03, z: 1.03, duration: 1.85, ease: "power2.out" }, 0.32)
-        .to(haloMat, { opacity: 0.78, duration: 1.4, ease: "power2.out" }, 0.35)
+        .to(haloMat, { opacity: 0.42, duration: 1.4, ease: "power2.out" }, 0.35)
         .call(() => {
           floatingPetals.forEach((fp) => {
             fp.active = true;
@@ -3160,9 +3160,9 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         // Weight motion strictly to the floral dome & leaves (v > 0.44)
         const floralWeight = Math.max(0, (v - 0.44) / 0.56);
         const wSmooth = floralWeight * floralWeight;
-        const swayX = Math.sin(t * 1.45 + by * 2.6 + bx * 3.1) * 0.022 * wSmooth;
-        const swayY = Math.cos(t * 1.25 + bx * 3.5) * 0.014 * wSmooth;
-        const breatheZ = Math.sin(t * 1.65 + bx * 4.2 + by * 2.8) * 0.048 * wSmooth;
+        const swayX = Math.sin(t * 1.15 + by * 2.4 + bx * 2.8) * 0.013 * wSmooth;
+        const swayY = Math.cos(t * 1.05 + bx * 3.0) * 0.009 * wSmooth;
+        const breatheZ = Math.sin(t * 1.25 + bx * 3.6 + by * 2.4) * 0.026 * wSmooth;
         posAttr.setXYZ(i, bx + swayX, by + swayY, breatheZ);
       }
       posAttr.needsUpdate = true;
