@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228j" />
+  <link rel="stylesheet" href="styles.css?v=20261228m" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -608,66 +608,32 @@
         <!-- STAGE 5: INTERACTIVE 100% CODE-GENERATED LUXURY RED ROSE BOUQUET -->
     <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
       <div id="petalShowerLayer" class="petal-shower-layer" aria-hidden="true"></div>
-      <div class="section-inner bouquet-inner">
-        <span class="section-tag reveal-up">A Bouquet of Love ❤️</span>
-        <h2 class="section-heading reveal-up">Red Roses For Meri Jaan Amina ❤️</h2>
-        <p class="section-lead reveal-up bouquet-tap-hint" id="bouquetTapHint">Tap the bouquet to release rose petals &amp; reveal your note 🌹✨</p>
+      <div class="section-inner bouquet-inner magical-gift-section-inner">
+        <h2 class="section-heading reveal-up magical-gift-heading">A Bouquet of Love ❤️</h2>
+        <p class="section-lead reveal-up magical-gift-subtitle">For My Jaan, Amina ❤️</p>
 
-        <div class="svg-bouquet-wrap kitten-video-wrap reveal-up" id="bouquetInteractive">
-          <div class="bouquet-aura-ring" aria-hidden="true"></div>
-          <div class="bouquet-ambient-petals" aria-hidden="true">
-            <span class="b-petal bp-1"></span>
-            <span class="b-petal bp-2"></span>
-            <span class="b-petal bp-3"></span>
-            <span class="b-petal bp-4"></span>
-            <span class="b-petal bp-5"></span>
-            <span class="b-petal bp-6"></span>
-            <span class="b-petal bp-7"></span>
+        <!-- THE MAGICAL ROSE GIFT: Interactive 3D Three.js + GSAP Gift Box & Emerging Bouquet -->
+        <div class="magical-gift-stage reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap to open your luxury birthday rose gift box">
+          <canvas id="magicalGiftCanvas" class="magical-gift-canvas" aria-hidden="true"></canvas>
+
+          <div class="magical-gift-prompt" id="giftInitialPrompt">
+            <p class="magical-gift-teaser">A Little Surprise For You, Amina ❤️</p>
+            <span class="magical-gift-tap-pill">Tap to Open Your Gift ✨</span>
           </div>
-
-          <!-- Photorealistic 3D Animated Kitten Bouquet Video Stage (iPhone-Optimized) -->
-          <div class="kitten-video-stage" id="kittenVideoStage" role="button" tabindex="0" aria-label="Tap to play your animated kitten birthday rose surprise with voice">
-            <video
-              id="kittenBouquetVideo"
-              class="kitten-bouquet-video"
-              poster="kitten-bouquet-poster.jpg?v=20261228j"
-              src="kitten-bouquet.mp4?v=20261228j#t=0.05"
-              playsinline
-              webkit-playsinline
-              preload="metadata"
-            ></video>
-
-            <!-- Tap-to-Play Romantic Overlay (No Autoplay Before Interaction) -->
-            <div class="kitten-video-overlay" id="kittenVideoOverlay">
-              <div class="kitten-play-pill">
-                <span class="kitten-play-icon" aria-hidden="true">🔊</span>
-                <span class="kitten-play-label">Tap to Watch Your Kitten Surprise 🐾</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Clean Replay & Sound Controls Below Video -->
-          <div class="kitten-controls-bar visible" id="kittenControlsBar">
-            <button type="button" id="kittenReplayBtn" class="kitten-replay-btn" aria-label="Play or replay kitten birthday surprise with sound">
-              <span class="kitten-replay-icon" id="kittenReplayIcon" aria-hidden="true">🔊</span>
-              <span id="kittenReplayText">Play With Sound</span>
-            </button>
-          </div>
-
-          <p class="bouquet-caption">For You, <span>Meri Amina</span> — With All My Heart ❤️</p>
         </div>
 
-        <!-- Romantic Reveal Note Card (Unfolds smoothly on bouquet tap) -->
-        <div class="bouquet-reveal-card" id="bouquetRevealCard" aria-live="polite">
-          <span class="bouquet-reveal-bow" aria-hidden="true">🎀</span>
-          <p class="bouquet-reveal-script">Every Rose Whispers Your Name…</p>
-          <p class="bouquet-reveal-text">Each red rose carries a thousand duas, endless smiles, and all my love for you, Meri Jaan Amina ❤️</p>
+        <!-- Birthday Message (Revealed ONLY after the gift box opens and bouquet rises) -->
+        <div class="bouquet-reveal-card magical-gift-message" id="bouquetRevealCard" aria-live="polite">
+          <p class="magical-msg-title">Happy Birthday, Amina! ❤️</p>
+          <p class="magical-msg-line">These roses are just for you, with all my love.</p>
+          <p class="magical-msg-line">Every rose carries a little piece of my heart.</p>
+          <p class="magical-msg-sign">With Love, Your Husband ❤️</p>
         </div>
 
         <div class="stage-action-wrap reveal-up">
           <button type="button" id="bouquetNextStepBtn" class="btn-luxury btn-glow">
             <span class="btn-shimmer" aria-hidden="true"></span>
-            <span>Next →</span>
+            <span>Continue →</span>
           </button>
         </div>
       </div>
@@ -1201,8 +1167,8 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228j"></script>
+  <script src="app.js?v=20261228m"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js?v=20261228k"></script>
+  <script type="module" src="scene3d.js?v=20261228m"></script>
 </body>
 </html>

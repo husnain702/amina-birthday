@@ -2855,4 +2855,744 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       turnPage(relX < 0.34 ? -1 : 1);
     });
   }
+
+  // ========================================================================
+  // 8. THE MAGICAL ROSE GIFT — REAL 3D BURGUNDY GIFT BOX & EMERGING BOUQUET
+  // ========================================================================
+  let giftInitialized = false;
+  let giftOpenedState = false;
+  let giftTriggerOpen = null;
+
+  function makeGiftGlowSpriteTexture(c1, c2, c3) {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 128;
+    const ctx = c.getContext("2d");
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+    g.addColorStop(0, c1);
+    g.addColorStop(0.42, c2);
+    g.addColorStop(1, c3);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function makeWifeyRibbonTexture() {
+    const c = document.createElement("canvas");
+    c.width = 1024;
+    c.height = 220;
+    const ctx = c.getContext("2d");
+
+    // Blush-champagne silk satin ribbon gradient
+    const bg = ctx.createLinearGradient(0, 0, 1024, 0);
+    bg.addColorStop(0, "#e9b9c8");
+    bg.addColorStop(0.25, "#f8d8e2");
+    bg.addColorStop(0.5, "#fff0f4");
+    bg.addColorStop(0.75, "#f8d8e2");
+    bg.addColorStop(1, "#e9b9c8");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1024, 220);
+
+    // Subtle champagne-gold satin border stripes
+    ctx.fillStyle = "#d9a85c";
+    ctx.fillRect(0, 12, 1024, 10);
+    ctx.fillRect(0, 198, 1024, 10);
+
+    // Crisp luxury serif "WIFEY ❤️" lettering centered cleanly
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = '700 108px "Cormorant Garamond", "Playfair Display", Georgia, serif';
+    ctx.fillStyle = "rgba(95, 14, 38, 0.25)";
+    ctx.fillText("WIFEY ❤️", 515, 118);
+
+    const txtGrad = ctx.createLinearGradient(320, 60, 700, 165);
+    txtGrad.addColorStop(0, "#8f1938");
+    txtGrad.addColorStop(0.5, "#b82248");
+    txtGrad.addColorStop(1, "#7a122e");
+    ctx.fillStyle = txtGrad;
+    ctx.fillText("WIFEY ❤️", 512, 114);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  // Sculpted 3-tier velvet rose builder (organic, lush, deeply layered)
+  function createSculptedRoseMesh(scale = 1.0, clipPlanes = []) {
+    const rose = new THREE.Group();
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x5c0416,
+      roughness: 0.48,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+      clippingPlanes: clipPlanes
+    });
+    const midMat = new THREE.MeshStandardMaterial({
+      color: 0x9e0b28,
+      roughness: 0.42,
+      metalness: 0.06,
+      side: THREE.DoubleSide,
+      clippingPlanes: clipPlanes
+    });
+    const outerMat = new THREE.MeshStandardMaterial({
+      color: 0xc91638,
+      roughness: 0.38,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+      clippingPlanes: clipPlanes
+    });
+
+    // Tight inner spiral bud
+    const bud = new THREE.Mesh(new THREE.SphereGeometry(0.11 * scale, 10, 8), coreMat);
+    bud.scale.set(1, 1.15, 1);
+    bud.position.y = 0.05 * scale;
+    rose.add(bud);
+
+    // Curved cup petal geometry (partial sphere shell)
+    const innerPetalGeo = new THREE.SphereGeometry(0.16 * scale, 10, 8, 0, Math.PI * 0.78, Math.PI * 0.16, Math.PI * 0.58);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 + 0.3;
+      const p = new THREE.Mesh(innerPetalGeo, midMat);
+      p.rotation.y = a;
+      p.rotation.z = 0.22;
+      p.position.set(Math.cos(a) * 0.045 * scale, 0.02 * scale, Math.sin(a) * 0.045 * scale);
+      rose.add(p);
+    }
+
+    const outerPetalGeo = new THREE.SphereGeometry(0.23 * scale, 10, 8, 0, Math.PI * 0.72, Math.PI * 0.14, Math.PI * 0.62);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      const p = new THREE.Mesh(outerPetalGeo, outerMat);
+      p.rotation.y = a;
+      p.rotation.z = 0.46;
+      p.position.set(Math.cos(a) * 0.08 * scale, -0.02 * scale, Math.sin(a) * 0.08 * scale);
+      rose.add(p);
+    }
+
+    return rose;
+  }
+
+  // Pointed sculpted green rose leaf
+  function createRoseLeafGeometry() {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0);
+    s.quadraticCurveTo(0.14, 0.12, 0.11, 0.32);
+    s.quadraticCurveTo(0.05, 0.44, 0, 0.50);
+    s.quadraticCurveTo(-0.05, 0.44, -0.11, 0.32);
+    s.quadraticCurveTo(-0.14, 0.12, 0, 0);
+    const geo = new THREE.ShapeGeometry(s, 8);
+    // Gentle organic arch along the leaf
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      const x = pos.getX(i);
+      pos.setZ(i, -Math.sin((y / 0.5) * Math.PI) * 0.06 - Math.abs(x) * 0.12);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function initMagicalRoseGift3D() {
+    if (giftInitialized) return;
+    const canvas = document.getElementById("magicalGiftCanvas");
+    const stageEl = document.getElementById("bouquetInteractive");
+    if (!canvas || !stageEl) return;
+
+    const width = stageEl.clientWidth || 340;
+    const height = stageEl.clientHeight || 420;
+    if (width < 40 || height < 40) return;
+
+    giftInitialized = true;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 40);
+    camera.position.set(0, 1.85, 6.2);
+    camera.lookAt(0, 0.55, 0);
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch (e) {
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
+
+    // Romantic Burgundy, Blush-Pink & Champagne-Gold Lighting Rig
+    const hemi = new THREE.HemisphereLight(0xffe9dc, 0x3b0b1b, 1.05);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffe4c4, 1.75);
+    keyLight.position.set(3.2, 5.8, 4.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.bias = -0.0008;
+    scene.add(keyLight);
+
+    const rimPink = new THREE.PointLight(0xff8fb4, 2.2, 14, 1.4);
+    rimPink.position.set(-3.2, 2.8, -2.4);
+    scene.add(rimPink);
+
+    const fillGold = new THREE.PointLight(0xffd496, 1.35, 12, 1.5);
+    fillGold.position.set(2.6, 1.5, 3.2);
+    scene.add(fillGold);
+
+    // Warm golden light emanating from INSIDE the opening gift box
+    const interiorLight = new THREE.PointLight(0xffd07a, 0.0, 9.5, 1.3);
+    interiorLight.position.set(0, 0.45, 0.1);
+    scene.add(interiorLight);
+
+    // Soft reflective luxury pedestal catching real shadows
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x260611,
+      roughness: 0.34,
+      metalness: 0.32,
+      transparent: true,
+      opacity: 0.86
+    });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(3.8, 48), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.82;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Root hero group (supports gentle idle float & finger drag inspection)
+    const heroGroup = new THREE.Group();
+    heroGroup.position.set(0, -0.05, 0);
+    scene.add(heroGroup);
+
+    // ------------------------------------------------------------------------
+    // A. HOLLOW LUXURY BURGUNDY GIFT BOX + CHAMPAGNE-GOLD TRIM
+    // ------------------------------------------------------------------------
+    const burgundyMat = new THREE.MeshStandardMaterial({
+      color: 0x5c0c24,
+      roughness: 0.36,
+      metalness: 0.18
+    });
+    const innerVelvetMat = new THREE.MeshStandardMaterial({
+      color: 0x280510,
+      roughness: 0.82,
+      metalness: 0.05
+    });
+    const goldSatinMat = new THREE.MeshStandardMaterial({
+      color: 0xe8c27e,
+      roughness: 0.24,
+      metalness: 0.72,
+      emissive: 0x3a2408,
+      emissiveIntensity: 0.18
+    });
+
+    const boxGroup = new THREE.Group();
+    heroGroup.add(boxGroup);
+
+    const bw = 1.78, bh = 1.40, bd = 1.78, wallT = 0.08;
+    const baseY = -0.77;
+
+    // Box bottom slab
+    const bottomSlab = new THREE.Mesh(new THREE.BoxGeometry(bw, wallT, bd), burgundyMat);
+    bottomSlab.position.y = baseY + wallT / 2;
+    bottomSlab.castShadow = true;
+    bottomSlab.receiveShadow = true;
+    boxGroup.add(bottomSlab);
+
+    // 4 hollow walls so the bouquet genuinely rises from INSIDE the box
+    const frontWall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, wallT), burgundyMat);
+    frontWall.position.set(0, baseY + bh / 2, bd / 2 - wallT / 2);
+    frontWall.castShadow = true;
+    boxGroup.add(frontWall);
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, wallT), burgundyMat);
+    backWall.position.set(0, baseY + bh / 2, -bd / 2 + wallT / 2);
+    backWall.castShadow = true;
+    boxGroup.add(backWall);
+
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, bh, bd - wallT * 2), burgundyMat);
+    leftWall.position.set(-bw / 2 + wallT / 2, baseY + bh / 2, 0);
+    leftWall.castShadow = true;
+    boxGroup.add(leftWall);
+
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, bh, bd - wallT * 2), burgundyMat);
+    rightWall.position.set(bw / 2 - wallT / 2, baseY + bh / 2, 0);
+    rightWall.castShadow = true;
+    boxGroup.add(rightWall);
+
+    // Dark velvet interior floor
+    const innerFloor = new THREE.Mesh(new THREE.PlaneGeometry(bw - 0.18, bd - 0.18), innerVelvetMat);
+    innerFloor.rotation.x = -Math.PI / 2;
+    innerFloor.position.y = baseY + wallT + 0.01;
+    boxGroup.add(innerFloor);
+
+    // Champagne-gold bottom trim molding
+    const goldBaseTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.05, 0.06, bd + 0.05), goldSatinMat);
+    goldBaseTrim.position.y = baseY + 0.03;
+    boxGroup.add(goldBaseTrim);
+
+    // Vertical satin ribbon strips on the 4 outer walls
+    const vRibFront = new THREE.Mesh(new THREE.BoxGeometry(0.24, bh, 0.02), goldSatinMat);
+    vRibFront.position.set(0, baseY + bh / 2, bd / 2 + 0.008);
+    boxGroup.add(vRibFront);
+
+    const vRibBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, bh, 0.02), goldSatinMat);
+    vRibBack.position.set(0, baseY + bh / 2, -bd / 2 - 0.008);
+    boxGroup.add(vRibBack);
+
+    const vRibLeft = new THREE.Mesh(new THREE.BoxGeometry(0.02, bh, 0.24), goldSatinMat);
+    vRibLeft.position.set(-bw / 2 - 0.008, baseY + bh / 2, 0);
+    boxGroup.add(vRibLeft);
+
+    const vRibRight = new THREE.Mesh(new THREE.BoxGeometry(0.02, bh, 0.24), goldSatinMat);
+    vRibRight.position.set(bw / 2 + 0.008, baseY + bh / 2, 0);
+    boxGroup.add(vRibRight);
+
+    // ------------------------------------------------------------------------
+    // B. HINGED 3D BURGUNDY LID + UNTYING CHAMPAGNE-GOLD BOW
+    // ------------------------------------------------------------------------
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0, baseY + bh + 0.02, -bd / 2 - 0.03);
+    boxGroup.add(lidPivot);
+
+    const lidW = bw + 0.12, lidH = 0.26, lidD = bd + 0.12;
+    const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(lidW, lidH, lidD), burgundyMat);
+    lidMesh.position.set(0, lidH / 2 - 0.04, lidD / 2 - 0.02);
+    lidMesh.castShadow = true;
+    lidPivot.add(lidMesh);
+
+    const lidGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(lidW + 0.02, 0.045, lidD + 0.02), goldSatinMat);
+    lidGoldTrim.position.set(0, -0.02, lidD / 2 - 0.02);
+    lidPivot.add(lidGoldTrim);
+
+    // Cross ribbons on lid (loosen and glide off when untying!)
+    const lidBandZ = new THREE.Mesh(new THREE.BoxGeometry(0.25, lidH + 0.02, lidD + 0.025), goldSatinMat);
+    lidBandZ.position.set(0, lidH / 2 - 0.035, lidD / 2 - 0.02);
+    lidPivot.add(lidBandZ);
+
+    const lidBandX = new THREE.Mesh(new THREE.BoxGeometry(lidW + 0.025, lidH + 0.02, 0.25), goldSatinMat);
+    lidBandX.position.set(0, lidH / 2 - 0.035, lidD / 2 - 0.02);
+    lidPivot.add(lidBandX);
+
+    // Sculpted 3D Champagne-Gold Satin Bow on top of the lid
+    const bowGroup = new THREE.Group();
+    bowGroup.position.set(0, lidH - 0.02, lidD / 2 - 0.02);
+    lidPivot.add(bowGroup);
+
+    const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), goldSatinMat);
+    bowKnot.scale.set(1.1, 0.85, 1.1);
+    bowKnot.position.y = 0.06;
+    bowGroup.add(bowKnot);
+
+    const bowLoops = [];
+    const loopGeo = new THREE.TorusGeometry(0.24, 0.062, 12, 26);
+    [
+      { rotY: 0.35, rotZ: 0.38, x: -0.22, z: 0.05 },
+      { rotY: -0.35, rotZ: -0.38, x: 0.22, z: 0.05 },
+      { rotY: Math.PI - 0.4, rotZ: 0.42, x: -0.18, z: -0.12 },
+      { rotY: -Math.PI + 0.4, rotZ: -0.42, x: 0.18, z: -0.12 }
+    ].forEach((cfg) => {
+      const lp = new THREE.Mesh(loopGeo, goldSatinMat);
+      lp.scale.set(1.22, 0.72, 0.58);
+      lp.position.set(cfg.x, 0.14, cfg.z);
+      lp.rotation.set(0.22, cfg.rotY, cfg.rotZ);
+      bowGroup.add(lp);
+      bowLoops.push(lp);
+    });
+
+    const tailGeo = new THREE.BoxGeometry(0.14, 0.52, 0.024);
+    const tailL = new THREE.Mesh(tailGeo, goldSatinMat);
+    tailL.position.set(-0.22, -0.05, 0.26);
+    tailL.rotation.set(-0.55, 0.28, -0.35);
+    bowGroup.add(tailL);
+
+    const tailR = new THREE.Mesh(tailGeo, goldSatinMat);
+    tailR.position.set(0.22, -0.05, 0.26);
+    tailR.rotation.set(-0.55, -0.28, 0.35);
+    bowGroup.add(tailR);
+
+    // Warm golden glow sprite swelling from inside the box on reveal
+    const boxGlowTex = makeGiftGlowSpriteTexture(
+      "rgba(255,235,180,0.95)",
+      "rgba(255,190,120,0.48)",
+      "rgba(255,130,150,0.0)"
+    );
+    const boxGlowMat = new THREE.SpriteMaterial({
+      map: boxGlowTex,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const boxGlowSprite = new THREE.Sprite(boxGlowMat);
+    boxGlowSprite.position.set(0, 0.62, 0);
+    boxGlowSprite.scale.set(3.2, 3.2, 1);
+    boxGroup.add(boxGlowSprite);
+
+    // ------------------------------------------------------------------------
+    // C. LARGE, FULL 3D RED ROSE BOUQUET (PHYSICALLY EMERGES FROM INSIDE BOX)
+    // ------------------------------------------------------------------------
+    // Horizontal clipping plane at the box rim prevents any stem from poking out below while closed/rising!
+    const boxRimClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(baseY + 0.16));
+    const bouquetClipPlanes = [boxRimClipPlane];
+
+    const bouquetGroup = new THREE.Group();
+    bouquetGroup.position.set(0, -1.78, 0.04);
+    bouquetGroup.scale.setScalar(0.55);
+    bouquetGroup.visible = false;
+    heroGroup.add(bouquetGroup);
+
+    // 1. Complete visible bundled green stems at the bottom
+    const stemMat = new THREE.MeshStandardMaterial({
+      color: 0x265928,
+      roughness: 0.62,
+      metalness: 0.05,
+      clippingPlanes: bouquetClipPlanes
+    });
+    for (let i = 0; i < 15; i++) {
+      const ang = (i / 15) * Math.PI * 2;
+      const rad = i === 0 ? 0 : 0.06 + (i % 3) * 0.045;
+      const stemH = 1.48 + (i % 3) * 0.12;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, stemH, 7), stemMat);
+      stem.position.set(Math.cos(ang) * rad, -0.58, Math.sin(ang) * rad);
+      stem.rotation.z = Math.cos(ang) * 0.10;
+      stem.rotation.x = Math.sin(ang) * 0.10;
+      bouquetGroup.add(stem);
+    }
+
+    // 2. Luxurious Blush-Pink Multi-Fold Wrapping Paper + Champagne-Gold Rim
+    const wrapBlushMat = new THREE.MeshStandardMaterial({
+      color: 0xf6c6d4,
+      roughness: 0.52,
+      metalness: 0.06,
+      side: THREE.DoubleSide,
+      clippingPlanes: bouquetClipPlanes
+    });
+    const wrapInnerMat = new THREE.MeshStandardMaterial({
+      color: 0xfff0f3,
+      roughness: 0.65,
+      metalness: 0.02,
+      side: THREE.DoubleSide,
+      clippingPlanes: bouquetClipPlanes
+    });
+    const wrapGoldEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0xe6bf7a,
+      roughness: 0.28,
+      metalness: 0.68,
+      clippingPlanes: bouquetClipPlanes
+    });
+
+    // Main pleated blush-pink cone
+    const outerCone = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.22, 1.38, 22, 1, true), wrapBlushMat);
+    outerCone.position.y = 0.04;
+    bouquetGroup.add(outerCone);
+
+    // Layered luxury fanned blush-pink paper collars around the back & sides
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      const fold = new THREE.Mesh(new THREE.ConeGeometry(0.56, 1.24, 6, 1, true), i % 2 === 0 ? wrapBlushMat : wrapInnerMat);
+      fold.rotation.x = Math.PI;
+      fold.position.set(Math.cos(a) * 0.24, 0.34, Math.sin(a) * 0.24);
+      fold.rotation.z = -Math.cos(a) * 0.26;
+      fold.rotation.x = Math.PI + Math.sin(a) * 0.26;
+      bouquetGroup.add(fold);
+    }
+
+    // Delicate gold rim ring around the wrapping top
+    const wrapRim = new THREE.Mesh(new THREE.TorusGeometry(0.87, 0.016, 8, 36), wrapGoldEdgeMat);
+    wrapRim.rotation.x = Math.PI / 2;
+    wrapRim.position.y = 0.72;
+    bouquetGroup.add(wrapRim);
+
+    // 3. Prominent Satin Ribbon with "WIFEY ❤️" Text wrapped cleanly around bouquet waist
+    const wifeyRibbonMat = new THREE.MeshStandardMaterial({
+      map: makeWifeyRibbonTexture(),
+      roughness: 0.32,
+      metalness: 0.14,
+      side: THREE.DoubleSide,
+      clippingPlanes: bouquetClipPlanes
+    });
+    const ribbonBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 0.35, 0.28, 32, 1, true, -Math.PI * 0.58, Math.PI * 1.16),
+      wifeyRibbonMat
+    );
+    ribbonBand.position.y = -0.34;
+    bouquetGroup.add(ribbonBand);
+
+    // Matching satin ribbon tails draping gracefully on the front
+    const bTailMat = new THREE.MeshStandardMaterial({
+      color: 0xf4c7d6,
+      roughness: 0.34,
+      metalness: 0.12,
+      clippingPlanes: bouquetClipPlanes
+    });
+    const bTailL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.46, 0.018), bTailMat);
+    bTailL.position.set(-0.14, -0.62, 0.36);
+    bTailL.rotation.set(0.22, 0.18, -0.24);
+    bouquetGroup.add(bTailL);
+
+    const bTailR = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.46, 0.018), bTailMat);
+    bTailR.position.set(0.14, -0.62, 0.36);
+    bTailR.rotation.set(0.22, -0.18, 0.24);
+    bouquetGroup.add(bTailR);
+
+    // 4. 18 Sculpted Realistic Deep-Green Rose Leaves around the collar
+    const leafGeo = createRoseLeafGeometry();
+    const leafMat = new THREE.MeshStandardMaterial({
+      color: 0x1e5c26,
+      roughness: 0.36,
+      metalness: 0.10,
+      side: THREE.DoubleSide,
+      clippingPlanes: bouquetClipPlanes
+    });
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      const leaf = new THREE.Mesh(leafGeo, leafMat);
+      leaf.position.set(Math.cos(a) * 0.68, 0.68 + (i % 2) * 0.06, Math.sin(a) * 0.68);
+      leaf.rotation.y = -a + Math.PI / 2;
+      leaf.rotation.x = 0.88 + (i % 3) * 0.12;
+      bouquetGroup.add(leaf);
+    }
+
+    // 5. 19 Lush Multi-Layered 3D Velvet Red Roses forming a BIG FULL dome!
+    const roseSpecs = [
+      // Center hero rose
+      { x: 0, y: 1.06, z: 0, s: 1.08, tiltX: 0, tiltZ: 0 }
+    ];
+    // Inner ring: 6 full roses
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.2;
+      roseSpecs.push({
+        x: Math.cos(a) * 0.35,
+        y: 0.96,
+        z: Math.sin(a) * 0.35,
+        s: 0.96,
+        tiltX: Math.sin(a) * 0.34,
+        tiltZ: -Math.cos(a) * 0.34
+      });
+    }
+    // Outer ring: 12 full roses
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      roseSpecs.push({
+        x: Math.cos(a) * 0.65,
+        y: 0.78 + (i % 2) * 0.05,
+        z: Math.sin(a) * 0.65,
+        s: 0.88,
+        tiltX: Math.sin(a) * 0.62,
+        tiltZ: -Math.cos(a) * 0.62
+      });
+    }
+
+    roseSpecs.forEach((sp) => {
+      const r = createSculptedRoseMesh(sp.s, bouquetClipPlanes);
+      r.position.set(sp.x, sp.y, sp.z);
+      r.rotation.set(sp.tiltX, Math.random() * Math.PI * 2, sp.tiltZ);
+      bouquetGroup.add(r);
+    });
+
+    // ------------------------------------------------------------------------
+    // D. SUBTLE GLOWING GOLDEN PARTICLES & FLOATING 3D ROSE PETALS
+    // ------------------------------------------------------------------------
+    const pCount = 72;
+    const pPos = new Float32Array(pCount * 3);
+    const pVel = [];
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 5.2;
+      pPos[i * 3 + 1] = -0.6 + Math.random() * 4.4;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 3.8;
+      pVel.push(0.18 + Math.random() * 0.32);
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({
+      size: 0.16,
+      map: makeGiftGlowSpriteTexture("rgba(255,244,210,1)", "rgba(255,210,140,0.55)", "rgba(255,180,120,0)"),
+      transparent: true,
+      opacity: 0.68,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const dustPoints = new THREE.Points(pGeo, pMat);
+    scene.add(dustPoints);
+
+    // 26 curved 3D red rose petals (6 gentle ambient initially; remaining 20 burst upward when opened!)
+    const floatingPetals = [];
+    const petalGeo = new THREE.SphereGeometry(0.11, 7, 6, 0, Math.PI * 0.65, Math.PI * 0.2, Math.PI * 0.52);
+    const petalMat = new THREE.MeshStandardMaterial({
+      color: 0xc81539,
+      roughness: 0.42,
+      metalness: 0.05,
+      side: THREE.DoubleSide
+    });
+    for (let i = 0; i < 26; i++) {
+      const pm = new THREE.Mesh(petalGeo, petalMat);
+      const isAmbient = i < 6;
+      pm.position.set(
+        isAmbient ? (Math.random() - 0.5) * 4.2 : (Math.random() - 0.5) * 0.9,
+        isAmbient ? -0.4 + Math.random() * 3.2 : 0.45,
+        isAmbient ? (Math.random() - 0.5) * 2.2 : (Math.random() - 0.5) * 0.9
+      );
+      pm.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+      pm.visible = isAmbient;
+      scene.add(pm);
+      floatingPetals.push({
+        mesh: pm,
+        isAmbient,
+        active: isAmbient,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: isAmbient ? -(0.16 + Math.random() * 0.18) : (0.75 + Math.random() * 0.85),
+        vz: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Gentle finger drag rotation after reveal
+    let targetDragRotY = 0;
+    let currentDragRotY = 0;
+    let dragStartX = null;
+    stageEl.addEventListener("pointerdown", (e) => {
+      dragStartX = e.clientX;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = e.clientX;
+      targetDragRotY = Math.max(-0.95, Math.min(0.95, targetDragRotY + dx * 0.008));
+    });
+    window.addEventListener("pointerup", () => { dragStartX = null; });
+
+    // ------------------------------------------------------------------------
+    // E. GSAP INTERACTIVE GIFT REVEAL CHOREOGRAPHY
+    // ------------------------------------------------------------------------
+    giftTriggerOpen = (onRevealComplete) => {
+      if (giftOpenedState) return;
+      giftOpenedState = true;
+
+      const tl = gsap.timeline();
+
+      // Step 1 (0.0s – 1.05s): Ribbon slowly unties itself!
+      bowLoops.forEach((lp, idx) => {
+        const dir = idx % 2 === 0 ? -1 : 1;
+        tl.to(lp.position, { x: lp.position.x + dir * 0.42, y: -0.14, duration: 0.95, ease: "power2.inOut" }, 0.05)
+          .to(lp.rotation, { z: lp.rotation.z + dir * 0.85, x: 0.9, duration: 0.95, ease: "power2.inOut" }, 0.05)
+          .to(lp.scale, { x: 1.5, y: 0.35, duration: 0.85, ease: "power2.in" }, 0.15);
+      });
+      tl.to([tailL.position, tailR.position], { y: -0.45, z: 0.52, duration: 0.9, ease: "power2.inOut" }, 0.08)
+        .to(bowGroup.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.45, ease: "power2.in" }, 0.72)
+        .to([lidBandX.scale, lidBandZ.scale], { y: 0.05, duration: 0.55, ease: "power2.in" }, 0.65)
+        .set([bowGroup, lidBandX, lidBandZ], { visible: false }, 1.18);
+
+      // Step 2 (0.88s – 2.10s): Lid physically swings open & golden light swells from inside!
+      tl.to(lidPivot.position, { y: baseY + bh + 0.10, duration: 0.32, ease: "power2.out" }, 0.85)
+        .to(lidPivot.rotation, { x: -1.96, duration: 1.25, ease: "power3.inOut" }, 0.96)
+        .to(interiorLight, { intensity: 4.8, duration: 1.25, ease: "power2.out" }, 1.05)
+        .to(boxGlowMat, { opacity: 0.86, duration: 1.15, ease: "power2.out" }, 1.05);
+
+      // Step 3 (1.32s – 3.35s): Large, full 3D red rose bouquet rises genuinely from INSIDE the box!
+      tl.set(bouquetGroup, { visible: true }, 1.28)
+        .to(bouquetGroup.position, { y: 0.58, duration: 2.05, ease: "power3.out" }, 1.32)
+        .to(bouquetGroup.scale, { x: 1.06, y: 1.06, z: 1.06, duration: 2.05, ease: "back.out(1.25)" }, 1.32)
+        .fromTo(bouquetGroup.rotation, { y: -0.52 }, { y: 0.0, duration: 2.15, ease: "power2.out" }, 1.32)
+        .to(camera.position, { y: 1.65, z: 5.55, duration: 2.1, ease: "power2.inOut" }, 1.35)
+        .call(() => {
+          // Launch 20 curved 3D red rose petals gracefully upward as bouquet emerges!
+          floatingPetals.forEach((fp) => {
+            if (!fp.isAmbient) {
+              fp.active = true;
+              fp.mesh.visible = true;
+              fp.mesh.position.set((Math.random() - 0.5) * 0.9, 0.55, (Math.random() - 0.5) * 0.9);
+            }
+          });
+        }, null, 1.65)
+        .to(boxGlowMat, { opacity: 0.36, duration: 1.2, ease: "power2.out" }, 2.75)
+        .to(interiorLight, { intensity: 2.2, duration: 1.2, ease: "power2.out" }, 2.75)
+        .call(() => {
+          if (typeof onRevealComplete === "function") onRevealComplete();
+        }, null, 2.95);
+    };
+
+    // Resize handling
+    const handleResize = () => {
+      const w = stageEl.clientWidth;
+      const h = stageEl.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    window.addEventListener("resize", handleResize);
+
+    // Smooth 60fps animation loop (pauses cleanly when section is hidden)
+    const clock = new THREE.Clock();
+    function animateGift() {
+      requestAnimationFrame(animateGift);
+      const bouquetSec = document.getElementById("bouquetStage");
+      if (bouquetSec && bouquetSec.classList.contains("bouquet-hidden")) return;
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      currentDragRotY += (targetDragRotY - currentDragRotY) * 0.09;
+
+      if (!giftOpenedState) {
+        heroGroup.rotation.y = Math.sin(t * 0.7) * 0.16 + currentDragRotY;
+        heroGroup.position.y = -0.05 + Math.sin(t * 1.6) * 0.045;
+      } else {
+        heroGroup.rotation.y = Math.sin(t * 0.55) * 0.12 + currentDragRotY;
+        heroGroup.position.y = -0.05 + Math.sin(t * 1.2) * 0.025;
+      }
+
+      // Drift golden particles gently upward
+      const posAttr = pGeo.attributes.position;
+      for (let i = 0; i < pCount; i++) {
+        let py = posAttr.getY(i) + pVel[i] * dt;
+        if (py > 3.6) py = -0.7;
+        posAttr.setY(i, py);
+      }
+      posAttr.needsUpdate = true;
+
+      // Animate floating 3D rose petals
+      for (const fp of floatingPetals) {
+        if (!fp.active) continue;
+        if (fp.isAmbient) {
+          fp.mesh.position.y += fp.vy * dt;
+          fp.mesh.position.x += Math.sin(t * 1.1 + fp.phase) * 0.18 * dt;
+          fp.mesh.rotation.x += 0.65 * dt;
+          fp.mesh.rotation.y += 0.45 * dt;
+          if (fp.mesh.position.y < -0.75) {
+            fp.mesh.position.y = 2.9 + Math.random() * 0.6;
+            fp.mesh.position.x = (Math.random() - 0.5) * 4.2;
+          }
+        } else {
+          fp.mesh.position.x += (fp.vx + Math.sin(t * 1.8 + fp.phase) * 0.25) * dt;
+          fp.mesh.position.y += fp.vy * dt;
+          fp.mesh.position.z += fp.vz * dt;
+          fp.vy -= 0.22 * dt; // Gentle gravity float after rising
+          if (fp.vy < -0.22) fp.vy = -0.22;
+          fp.mesh.rotation.x += 1.2 * dt;
+          fp.mesh.rotation.z += 0.85 * dt;
+          if (fp.mesh.position.y < -0.85) {
+            fp.mesh.position.set((Math.random() - 0.5) * 3.6, 2.8 + Math.random() * 0.6, (Math.random() - 0.5) * 2.0);
+            fp.vy = -0.18;
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animateGift();
+  }
+
+  window.initMagicalRoseGift3D = initMagicalRoseGift3D;
+  window.openMagicalRoseGift3D = (cb) => {
+    if (!giftInitialized) initMagicalRoseGift3D();
+    if (typeof giftTriggerOpen === "function") giftTriggerOpen(cb);
+    else if (typeof cb === "function") cb();
+  };
+
 })();

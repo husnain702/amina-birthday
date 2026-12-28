@@ -10877,3 +10877,166 @@ body.world-3d-active .main-experience {
     max-width: 340px;
   }
 }
+
+
+/* ============================================================================
+   THE MAGICAL ROSE GIFT — LUXURY 3D BURGUNDY, BLUSH-PINK & CHAMPAGNE-GOLD STAGE
+   ============================================================================ */
+.section-bouquet {
+  background: radial-gradient(circle at 50% 24%, #4b1225 0%, #2b0814 55%, #16040a 100%) !important;
+  color: #fff6ee !important;
+  min-height: 100dvh;
+  padding: clamp(2.1rem, 5vh, 3.2rem) 1rem clamp(2.4rem, 6vh, 3.6rem) !important;
+}
+
+.magical-gift-section-inner {
+  max-width: 480px !important;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.magical-gift-heading {
+  color: #fff5e8 !important;
+  font-size: clamp(1.95rem, 6.2vw, 2.75rem) !important;
+  margin: 0 0 0.35rem !important;
+  text-shadow: 0 4px 22px rgba(245, 198, 134, 0.34);
+  letter-spacing: 0.01em;
+}
+
+.magical-gift-subtitle {
+  color: #f8d2dc !important;
+  font-size: clamp(1.02rem, 3.4vw, 1.18rem) !important;
+  margin: 0 0 0.75rem !important;
+  opacity: 0.94;
+}
+
+.magical-gift-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: clamp(390px, 56vh, 495px);
+  margin: 0.1rem auto 0.55rem;
+  border-radius: 28px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(126, 26, 56, 0.42) 0%, rgba(44, 8, 20, 0.62) 64%, rgba(22, 4, 10, 0.85) 100%);
+  border: 1px solid rgba(246, 209, 158, 0.28);
+  box-shadow:
+    0 24px 64px rgba(10, 1, 5, 0.62),
+    inset 0 0 54px rgba(255, 196, 160, 0.08);
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.magical-gift-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+.magical-gift-prompt {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.magical-gift-prompt.hidden {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.magical-gift-teaser {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(1.18rem, 4.1vw, 1.38rem);
+  font-weight: 600;
+  color: #fff6ea;
+  text-shadow: 0 2px 14px rgba(16, 2, 8, 0.85);
+}
+
+.magical-gift-tap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(250, 224, 184, 0.94), rgba(248, 194, 210, 0.94));
+  color: #4f0e22;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 26px rgba(18, 2, 8, 0.45), 0 0 0 1px rgba(255, 245, 228, 0.65);
+  animation: giftPillPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes giftPillPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.magical-gift-message {
+  width: 100%;
+  max-width: 400px;
+  margin: 0.45rem auto 1.15rem !important;
+  padding: 0 1.35rem !important;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(16px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(84, 18, 40, 0.78), rgba(44, 9, 22, 0.86)) !important;
+  border: 1px solid rgba(246, 210, 160, 0.36) !important;
+  box-shadow: 0 16px 42px rgba(10, 1, 5, 0.45);
+  transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), padding 0.75s ease !important;
+}
+
+.magical-gift-message.revealed {
+  max-height: 360px !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  padding: 1.35rem 1.35rem 1.45rem !important;
+}
+
+.magical-msg-title {
+  margin: 0 0 0.55rem;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(1.38rem, 4.8vw, 1.68rem);
+  font-weight: 700;
+  color: #fce2b6;
+  text-shadow: 0 2px 14px rgba(252, 214, 152, 0.35);
+}
+
+.magical-msg-line {
+  margin: 0 0 0.42rem;
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+  line-height: 1.55;
+  color: #ffeef2;
+}
+
+.magical-msg-sign {
+  margin: 0.75rem 0 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #f8c8d8;
+}
+
+@media (max-width: 430px) {
+  .magical-gift-stage {
+    height: clamp(360px, 53vh, 445px);
+    border-radius: 22px;
+  }
+}

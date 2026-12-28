@@ -985,19 +985,14 @@
   }
 
   // ========================================================================
-  // 6. INTERACTIVE RED ROSE BOUQUET — 3D ANIMATED KITTEN VIDEO & VOICE
+  // 6. THE MAGICAL ROSE GIFT — INTERACTIVE 3D GIFT BOX & EMERGING BOUQUET
   // ========================================================================
   const bouquetInteractive = document.getElementById("bouquetInteractive");
   const bouquetRevealCard = document.getElementById("bouquetRevealCard");
-  const bouquetTapHint = document.getElementById("bouquetTapHint");
+  const giftInitialPrompt = document.getElementById("giftInitialPrompt");
   const petalShowerLayer = document.getElementById("petalShowerLayer");
 
-  const kittenVideoStage = document.getElementById("kittenVideoStage");
-  const kittenBouquetVideo = document.getElementById("kittenBouquetVideo");
-  const kittenVideoOverlay = document.getElementById("kittenVideoOverlay");
-  const kittenReplayBtn = document.getElementById("kittenReplayBtn");
-  const kittenReplayIcon = document.getElementById("kittenReplayIcon");
-  const kittenReplayText = document.getElementById("kittenReplayText");
+  let magicalGiftOpened = false;
 
   function spawnRosePetals(count = 30) {
     if (!petalShowerLayer) return;
@@ -1017,93 +1012,64 @@
     }
   }
 
-  function stopKittenPerformance(resumeBgMusic = true) {
-    if (kittenBouquetVideo && !kittenBouquetVideo.paused) {
-      try { kittenBouquetVideo.pause(); } catch (e) {}
-    }
-    if (kittenReplayBtn) kittenReplayBtn.classList.remove("is-playing");
-    if (kittenReplayIcon) kittenReplayIcon.textContent = "🔊";
-    if (kittenReplayText) kittenReplayText.textContent = "Replay Kitten Surprise";
-    if (resumeBgMusic) {
-      window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
-    }
-  }
-
-  function playKittenVideo(fromStart = true) {
-    if (!kittenBouquetVideo) return;
-
-    if (kittenVideoOverlay) kittenVideoOverlay.classList.add("hidden");
-    if (kittenVideoStage) {
-      kittenVideoStage.classList.remove("kitten-walking-in");
-      void kittenVideoStage.offsetWidth;
-      kittenVideoStage.classList.add("kitten-walking-in");
-    }
-    if (bouquetTapHint) {
-      bouquetTapHint.classList.add("bouquet-hint-hidden");
-      bouquetTapHint.setAttribute("aria-hidden", "true");
-    }
-    if (bouquetInteractive) bouquetInteractive.classList.add("tapped");
-    if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
-
-    // Gently pause background song so Amina hears the kitten's voice clearly
-    window.dispatchEvent(new CustomEvent("amina:memoryVideoPlay"));
-
+  // Soft natural romantic harp/chime flourish (pure instrumental, no voiceover)
+  function playRomanticGiftChime() {
     try {
-      kittenBouquetVideo.muted = false;
-      kittenBouquetVideo.volume = 1;
-      if (fromStart) kittenBouquetVideo.currentTime = 0;
-      const p = kittenBouquetVideo.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {});
-      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98]; // C5 E5 G5 B5 D6 G6
+      const now = ctx.currentTime + 0.05;
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + i * 0.14 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.14);
+        osc.stop(now + i * 0.14 + 2.3);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 3800);
     } catch (e) {}
+  }
 
-    if (kittenReplayBtn) kittenReplayBtn.classList.add("is-playing");
-    if (kittenReplayIcon) kittenReplayIcon.textContent = "🐾";
-    if (kittenReplayText) kittenReplayText.textContent = "Playing Surprise…";
+  function stopKittenPerformance() {}
 
-    spawnRosePetals(24);
-    if (bouquetInteractive) {
-      const rect = bouquetInteractive.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.4, 36);
+  function openMagicalGiftSequence() {
+    if (magicalGiftOpened) return;
+    magicalGiftOpened = true;
+
+    if (giftInitialPrompt) giftInitialPrompt.classList.add("hidden");
+    if (bouquetInteractive) bouquetInteractive.classList.add("tapped");
+
+    playRomanticGiftChime();
+
+    if (typeof window.openMagicalRoseGift3D === "function") {
+      window.openMagicalRoseGift3D(() => {
+        spawnRosePetals(28);
+        if (bouquetInteractive) {
+          const rect = bouquetInteractive.getBoundingClientRect();
+          launchConfetti(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 40);
+        }
+        if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
+      });
+    } else {
+      spawnRosePetals(24);
+      if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
     }
   }
 
-  if (kittenBouquetVideo) {
-    kittenBouquetVideo.addEventListener("ended", () => {
-      spawnRosePetals(20);
-      if (kittenReplayBtn) kittenReplayBtn.classList.remove("is-playing");
-      if (kittenReplayIcon) kittenReplayIcon.textContent = "🔊";
-      if (kittenReplayText) kittenReplayText.textContent = "Replay Kitten Surprise";
-      setTimeout(() => {
-        if (kittenBouquetVideo.paused || kittenBouquetVideo.ended) {
-          window.dispatchEvent(new CustomEvent("amina:memoryVideoStop"));
-        }
-      }, 400);
-    });
-  }
-
-  if (kittenVideoStage) {
-    kittenVideoStage.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (kittenBouquetVideo && !kittenBouquetVideo.paused && !kittenBouquetVideo.ended) {
-        stopKittenPerformance(true);
-      } else {
-        playKittenVideo(true);
-      }
-    });
-    kittenVideoStage.addEventListener("keydown", (e) => {
+  if (bouquetInteractive) {
+    bouquetInteractive.addEventListener("click", openMagicalGiftSequence);
+    bouquetInteractive.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        playKittenVideo(true);
+        openMagicalGiftSequence();
       }
-    });
-  }
-
-  if (kittenReplayBtn) {
-    kittenReplayBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      playKittenVideo(true);
     });
   }
 
@@ -1389,6 +1355,7 @@
       if (bouquetStage) {
         bouquetStage.classList.remove("bouquet-hidden");
         bouquetStage.classList.add("bouquet-visible");
+        requestAnimationFrame(() => { if (typeof window.initMagicalRoseGift3D === "function") window.initMagicalRoseGift3D(); });
         bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
       }
       launchConfetti(vw / 2, vh * 0.36, 55);
