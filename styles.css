@@ -11436,3 +11436,15 @@ body.world-3d-active .main-experience {
     border-radius: 22px;
   }
 }
+
+
+/* ============================================================================
+   TRANSPARENT FLORIST BOUQUET STAGE (EXISTING WEBSITE BACKGROUND 100% VISIBLE)
+   ============================================================================ */
+.rose-delivery-3d-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}

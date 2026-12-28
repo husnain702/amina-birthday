@@ -2857,92 +2857,13 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   }
 
   // ========================================================================
-  // 8. A LITTLE ROSE DELIVERY — GENUINE 3D BOTANICAL RED ROSE BOUQUET
+  // 8. LUXURY FLORIST RED ROSE BOUQUET — LIVING MESH MOTION & UNTYING RIBBON
   // ========================================================================
   let deliveryInitialized = false;
   let deliveryOpened = false;
   let deliveryTriggerFn = null;
 
-  function makeVelvetPetalTexture() {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 256, 0, 0);
-    g.addColorStop(0.0, "#3d020e");
-    g.addColorStop(0.32, "#7e0720");
-    g.addColorStop(0.72, "#bd1034");
-    g.addColorStop(1.0, "#e2264d");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-
-    // Subtle organic botanical petal veins
-    ctx.strokeStyle = "rgba(255, 165, 185, 0.08)";
-    ctx.lineWidth = 2;
-    for (let i = -5; i <= 5; i++) {
-      ctx.beginPath();
-      ctx.moveTo(128, 256);
-      ctx.quadraticCurveTo(128 + i * 16, 130, 128 + i * 24, 0);
-      ctx.stroke();
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  function makeLeafVeinTexture() {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 256, 0, 0);
-    g.addColorStop(0, "#143f1c");
-    g.addColorStop(0.55, "#1f5f2a");
-    g.addColorStop(1, "#327c3d");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-
-    ctx.strokeStyle = "rgba(182, 232, 168, 0.22)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(128, 256);
-    ctx.lineTo(128, 12);
-    ctx.stroke();
-
-    ctx.lineWidth = 1.8;
-    for (let y = 210; y >= 45; y -= 28) {
-      ctx.beginPath();
-      ctx.moveTo(128, y);
-      ctx.quadraticCurveTo(88, y - 16, 52, y - 36);
-      ctx.moveTo(128, y);
-      ctx.quadraticCurveTo(168, y - 16, 204, y - 36);
-      ctx.stroke();
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  function makePinkPaperTexture() {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 256, 256);
-    g.addColorStop(0, "#fde5ee");
-    g.addColorStop(0.5, "#f7cddc");
-    g.addColorStop(1, "#efb8cc");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-    // Subtle silk-matte florist paper weave
-    ctx.fillStyle = "rgba(255,255,255,0.08)";
-    for (let y = 0; y < 256; y += 6) ctx.fillRect(0, y, 256, 1);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  function makeDeliverySparkTexture(c1, c2, c3) {
+  function makeSoftGlowSprite(c1, c2, c3) {
     const c = document.createElement("canvas");
     c.width = 128;
     c.height = 128;
@@ -2958,38 +2879,14 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     return tex;
   }
 
-  // Sculpted organic curved rose petal (cupped base + delicately curled outer lip)
-  function createBotanicalRosePetalGeometry() {
-    const geo = new THREE.PlaneGeometry(0.24, 0.28, 8, 8);
+  function makeCurvedPetalGeo() {
+    const geo = new THREE.PlaneGeometry(0.16, 0.20, 5, 5);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      const u = pos.getX(i) / 0.12; // -1..1
-      const v = (pos.getY(i) + 0.14) / 0.28; // 0 (base) .. 1 (tip)
-      // Organic heart-rounded rose petal width taper
-      const widthScale = Math.sin(Math.pow(v, 0.72) * Math.PI) * 1.08 + 0.08;
-      const x = pos.getX(i) * widthScale;
-      const y = pos.getY(i) + 0.14;
-      // Cupped inward belly + outward curl at the upper lip!
-      const cupZ = -(1 - u * u) * Math.sin(v * Math.PI) * 0.068;
-      const curlZ = Math.pow(Math.max(0, v - 0.55) / 0.45, 2.0) * 0.055;
-      pos.setXYZ(i, x, y, cupZ + curlZ);
-    }
-    geo.computeVertexNormals();
-    return geo;
-  }
-
-  // Curved glossy botanical rose leaf geometry
-  function createBotanicalLeafGeometry() {
-    const geo = new THREE.PlaneGeometry(0.24, 0.54, 6, 10);
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const u = pos.getX(i) / 0.12;
-      const v = (pos.getY(i) + 0.27) / 0.54;
-      const taper = Math.sin(Math.pow(v, 0.85) * Math.PI);
-      const x = pos.getX(i) * taper;
-      const y = pos.getY(i) + 0.27;
-      const archZ = -Math.sin(v * Math.PI) * 0.08 - Math.abs(u) * 0.025;
-      pos.setXYZ(i, x, y, archZ);
+      const u = pos.getX(i) / 0.08;
+      const v = (pos.getY(i) + 0.10) / 0.20;
+      const taper = Math.sin(Math.pow(v, 0.72) * Math.PI) * 1.05 + 0.08;
+      pos.setXYZ(i, pos.getX(i) * taper, pos.getY(i), -(1 - u * u) * Math.sin(v * Math.PI) * 0.045);
     }
     geo.computeVertexNormals();
     return geo;
@@ -3008,9 +2905,9 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     deliveryInitialized = true;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 40);
-    camera.position.set(0, 0.78, 5.75);
-    camera.lookAt(0, 0.12, 0);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 40);
+    camera.position.set(0, 0.08, 5.65);
+    camera.lookAt(0, 0.02, 0);
 
     let renderer;
     try {
@@ -3020,322 +2917,158 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
+    renderer.setClearColor(0x000000, 0); // 100% transparent so website background remains visible!
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.14;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMappingExposure = 1.04;
 
-    // Soft Romantic Studio Lighting & Real Shadows
-    const hemi = new THREE.HemisphereLight(0xfff9f6, 0xf2c8d8, 1.32);
+    // Soft studio lighting for 3D ribbon & floating rose petals
+    const hemi = new THREE.HemisphereLight(0xfff9f6, 0xf2ccd9, 1.35);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e2, 1.78);
-    keyLight.position.set(3.2, 5.5, 4.6);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.bias = -0.0006;
+    const keyLight = new THREE.DirectionalLight(0xfff2e4, 1.55);
+    keyLight.position.set(2.8, 4.6, 4.2);
     scene.add(keyLight);
 
-    const pinkRim = new THREE.PointLight(0xffaec9, 1.9, 12, 1.4);
-    pinkRim.position.set(-3.0, 2.2, 2.0);
+    const pinkRim = new THREE.PointLight(0xffb4ce, 1.4, 10, 1.4);
+    pinkRim.position.set(-2.6, 1.8, 2.2);
     scene.add(pinkRim);
 
-    const warmGlowLight = new THREE.PointLight(0xffd699, 1.35, 10, 1.4);
-    warmGlowLight.position.set(2.2, 1.2, 2.8);
-    scene.add(warmGlowLight);
+    // ------------------------------------------------------------------------
+    // A. REAL LUXURY FLORIST BOUQUET ON LIVING SUBDIVIDED 3D MESH
+    //    (Individual flowers & leaves gently breathe & sway in organic breeze!)
+    // ------------------------------------------------------------------------
+    const bouquetGroup = new THREE.Group();
+    bouquetGroup.position.set(0, -0.14, -0.62);
+    bouquetGroup.scale.setScalar(0.92);
+    scene.add(bouquetGroup);
 
-    // Subtle soft-shadow catcher disc beneath the bouquet
-    const shadowPlane = new THREE.Mesh(
-      new THREE.CircleGeometry(2.6, 36),
-      new THREE.ShadowMaterial({ opacity: 0.14 })
+    const bouquetTex = new THREE.TextureLoader().load("florist-wifey-bouquet.png?v=20261228t");
+    bouquetTex.colorSpace = THREE.SRGBColorSpace;
+    bouquetTex.anisotropy = 4;
+
+    const meshW = 2.86;
+    const meshH = meshW * (1013 / 760);
+    const livingGeo = new THREE.PlaneGeometry(meshW, meshH, 26, 34);
+    const basePos = new Float32Array(livingGeo.attributes.position.array);
+    const uvAttr = livingGeo.attributes.uv;
+
+    const livingMat = new THREE.MeshBasicMaterial({
+      map: bouquetTex,
+      transparent: true,
+      alphaTest: 0.02,
+      side: THREE.DoubleSide
+    });
+    const livingBouquetMesh = new THREE.Mesh(livingGeo, livingMat);
+    livingBouquetMesh.renderOrder = 4;
+    bouquetGroup.add(livingBouquetMesh);
+
+    // Subtle warm sunlit romantic halo right behind the bouquet
+    const haloTex = makeSoftGlowSprite(
+      "rgba(255,244,230,0.85)",
+      "rgba(252,202,220,0.38)",
+      "rgba(252,202,220,0.0)"
     );
-    shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -1.62;
-    shadowPlane.receiveShadow = true;
-    scene.add(shadowPlane);
-
-    // Shared high-craft geometries & botanical textures
-    const petalGeo = createBotanicalRosePetalGeometry();
-    const leafGeo = createBotanicalLeafGeometry();
-    const velvetTex = makeVelvetPetalTexture();
-    const leafTex = makeLeafVeinTexture();
-    const paperTex = makePinkPaperTexture();
-
-    const innerPetalMat = new THREE.MeshStandardMaterial({
-      map: velvetTex,
-      color: 0xb01432,
-      roughness: 0.56,
-      metalness: 0.04,
-      side: THREE.DoubleSide
+    const haloMat = new THREE.SpriteMaterial({
+      map: haloTex,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
     });
-    const outerPetalMat = new THREE.MeshStandardMaterial({
-      map: velvetTex,
-      color: 0xffd2da,
-      roughness: 0.46,
-      metalness: 0.05,
-      side: THREE.DoubleSide
-    });
-    const leafMat = new THREE.MeshStandardMaterial({
-      map: leafTex,
-      roughness: 0.34,
-      metalness: 0.10,
-      side: THREE.DoubleSide
-    });
-    const stemMat = new THREE.MeshStandardMaterial({
-      color: 0x205727,
-      roughness: 0.55,
-      metalness: 0.04
-    });
-
-    // Helper: build ONE realistic multi-layered 3D rose (22 curved velvet petals in golden-angle phyllotaxis!)
-    function buildBotanicalRose(scale = 1.0) {
-      const rose = new THREE.Group();
-      const goldenAngle = 2.3999632; // 137.5° natural botanical spiral
-
-      // Tight velvety inner heart bud
-      const bud = new THREE.Mesh(new THREE.SphereGeometry(0.068 * scale, 10, 8), innerPetalMat);
-      bud.scale.set(1, 1.25, 1);
-      bud.position.y = 0.08 * scale;
-      rose.add(bud);
-
-      const totalPetals = 21;
-      for (let i = 0; i < totalPetals; i++) {
-        const f = i / (totalPetals - 1); // 0 (innermost) .. 1 (outermost)
-        const ang = i * goldenAngle;
-        const rad = (0.032 + f * 0.115) * scale;
-        const tilt = 0.16 + Math.pow(f, 0.85) * 0.96; // Gently opens outward from center to outer rim
-        const pScale = (0.58 + f * 0.74) * scale;
-
-        const p = new THREE.Mesh(petalGeo, f < 0.38 ? innerPetalMat : outerPetalMat);
-        p.scale.set(pScale, pScale, pScale);
-        p.position.set(Math.cos(ang) * rad, (0.02 - f * 0.05) * scale, Math.sin(ang) * rad);
-        p.rotation.order = "YXZ";
-        p.rotation.y = -ang + Math.PI / 2;
-        p.rotation.x = tilt;
-        p.castShadow = true;
-        rose.add(p);
-      }
-      return rose;
-    }
+    const haloSprite = new THREE.Sprite(haloMat);
+    haloSprite.position.set(0, 0.12, -0.25);
+    haloSprite.scale.set(3.8, 4.2, 1);
+    bouquetGroup.add(haloSprite);
 
     // ------------------------------------------------------------------------
-    // A. COMPLETE 3D RED ROSE BOUQUET (STARTS SLIGHTLY BACK, PRESENTS FORWARD)
-    // ------------------------------------------------------------------------
-    const bouquetRoot = new THREE.Group();
-    bouquetRoot.position.set(0, -0.22, -0.55);
-    bouquetRoot.scale.setScalar(0.92);
-    scene.add(bouquetRoot);
-
-    // 1. 18 Bundled Complete Visible Green Stems below the wrapping
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2;
-      const rad = i === 0 ? 0 : 0.055 + (i % 3) * 0.045;
-      const len = 1.62 + (i % 3) * 0.12;
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.025, len, 7), stemMat);
-      stem.position.set(Math.cos(a) * rad, -0.58, Math.sin(a) * rad);
-      stem.rotation.z = Math.cos(a) * 0.12;
-      stem.rotation.x = Math.sin(a) * 0.12;
-      stem.castShadow = true;
-      bouquetRoot.add(stem);
-    }
-
-    // 2. Realistic Soft-Pink Pleated Wrapping Paper + Ivory Silk Tissue Collar
-    const pinkPaperMat = new THREE.MeshStandardMaterial({
-      map: paperTex,
-      roughness: 0.50,
-      metalness: 0.04,
-      side: THREE.DoubleSide
-    });
-    const ivoryTissueMat = new THREE.MeshStandardMaterial({
-      color: 0xfff6f2,
-      roughness: 0.62,
-      metalness: 0.02,
-      side: THREE.DoubleSide
-    });
-
-    // Sculpted pleated main cone
-    const mainWrap = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.23, 1.48, 28, 1, true), pinkPaperMat);
-    mainWrap.position.y = 0.04;
-    mainWrap.castShadow = true;
-    bouquetRoot.add(mainWrap);
-
-    // 9 layered soft-pink & ivory fanned florist paper sheets around the back & sides
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2;
-      const isBack = Math.sin(a) < 0.25;
-      const sheetH = isBack ? 1.52 : 1.18;
-      const sheet = new THREE.Mesh(
-        new THREE.ConeGeometry(0.56, sheetH, 7, 1, true),
-        i % 3 === 0 ? ivoryTissueMat : pinkPaperMat
-      );
-      sheet.position.set(Math.cos(a) * 0.28, isBack ? 0.42 : 0.22, Math.sin(a) * 0.28);
-      sheet.rotation.x = Math.PI + Math.sin(a) * 0.24;
-      sheet.rotation.z = -Math.cos(a) * 0.24;
-      sheet.castShadow = true;
-      bouquetRoot.add(sheet);
-    }
-
-    // 3. 22 Individual Botanical Green Rose Leaves (with independent subtle sway!)
-    const animatedLeaves = [];
-    for (let i = 0; i < 22; i++) {
-      const a = (i / 22) * Math.PI * 2;
-      const leaf = new THREE.Mesh(leafGeo, leafMat);
-      const baseRx = 0.85 + (i % 3) * 0.14;
-      leaf.position.set(Math.cos(a) * 0.72, 0.68 + (i % 2) * 0.08, Math.sin(a) * 0.72);
-      leaf.rotation.order = "YXZ";
-      leaf.rotation.y = -a + Math.PI / 2;
-      leaf.rotation.x = baseRx;
-      leaf.castShadow = true;
-      bouquetRoot.add(leaf);
-      animatedLeaves.push({ mesh: leaf, baseRx, phase: Math.random() * Math.PI * 2 });
-    }
-
-    // 4. 21 Individual 3D Velvet Red Roses (with subtle organic flower movement!)
-    const animatedRoses = [];
-    const roseLayout = [
-      { x: 0, y: 1.08, z: 0, s: 1.14, rx: 0.06, rz: 0 }
-    ];
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.25;
-      roseLayout.push({
-        x: Math.cos(a) * 0.36,
-        y: 0.96 + (i % 2) * 0.04,
-        z: Math.sin(a) * 0.36,
-        s: 1.02,
-        rx: Math.sin(a) * 0.34,
-        rz: -Math.cos(a) * 0.34
-      });
-    }
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * Math.PI * 2;
-      roseLayout.push({
-        x: Math.cos(a) * 0.70,
-        y: 0.76 + (i % 3) * 0.045,
-        z: Math.sin(a) * 0.70,
-        s: 0.90 + (i % 2) * 0.06,
-        rx: Math.sin(a) * 0.62,
-        rz: -Math.cos(a) * 0.62
-      });
-    }
-
-    roseLayout.forEach((rl) => {
-      const rMesh = buildBotanicalRose(rl.s);
-      rMesh.position.set(rl.x, rl.y, rl.z);
-      rMesh.rotation.set(rl.rx, Math.random() * Math.PI * 2, rl.rz);
-      bouquetRoot.add(rMesh);
-      animatedRoses.push({
-        mesh: rMesh,
-        baseY: rl.y,
-        baseRx: rl.rx,
-        baseRz: rl.rz,
-        phase: Math.random() * Math.PI * 2
-      });
-    });
-
-    // ------------------------------------------------------------------------
-    // B. REALISTIC 3D PINK SATIN RIBBON & BOW (UNTIES & FALLS NATURALLY!)
+    // B. GENTLY UNTYING 3D BLUSH-PINK SATIN RIBBON ACCENT AT BOUQUET WAIST
     // ------------------------------------------------------------------------
     const ribbonGroup = new THREE.Group();
-    ribbonGroup.position.set(0, -0.34, 0);
-    bouquetRoot.add(ribbonGroup);
+    ribbonGroup.position.set(0, -0.58, 0.08);
+    bouquetGroup.add(ribbonGroup);
 
-    const pinkSatinMat = new THREE.MeshStandardMaterial({
-      color: 0xea7ca3,
-      roughness: 0.24,
-      metalness: 0.22,
-      emissive: 0x3b0d1f,
-      emissiveIntensity: 0.12,
+    const satinMat = new THREE.MeshStandardMaterial({
+      color: 0xf1b2c7,
+      roughness: 0.26,
+      metalness: 0.16,
       transparent: true,
-      opacity: 1.0,
+      opacity: 0.94,
       side: THREE.DoubleSide
     });
 
-    // Waist satin band around the bouquet
-    const waistBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.42, 0.34, 0.22, 32, 1, true),
-      pinkSatinMat
-    );
-    ribbonGroup.add(waistBand);
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), satinMat);
+    knot.scale.set(1.2, 0.85, 0.65);
+    ribbonGroup.add(knot);
 
-    // Sculpted center knot
-    const knotMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), pinkSatinMat);
-    knotMesh.scale.set(1.15, 0.85, 0.9);
-    knotMesh.position.set(0, 0, 0.40);
-    ribbonGroup.add(knotMesh);
+    const loopGeo = new THREE.TorusGeometry(0.18, 0.042, 12, 24);
+    const loopL = new THREE.Mesh(loopGeo, satinMat);
+    loopL.scale.set(1.32, 0.72, 0.45);
+    loopL.position.set(-0.20, 0.02, 0.02);
+    loopL.rotation.set(0.12, 0.25, 0.22);
+    ribbonGroup.add(loopL);
 
-    // 4 curved satin bow loops
-    const bowLoopGeo = new THREE.TorusGeometry(0.22, 0.055, 12, 26);
-    const loopLeft = new THREE.Mesh(bowLoopGeo, pinkSatinMat);
-    loopLeft.scale.set(1.28, 0.72, 0.55);
-    loopLeft.position.set(-0.24, 0.04, 0.42);
-    loopLeft.rotation.set(0.18, 0.32, 0.26);
-    ribbonGroup.add(loopLeft);
+    const loopR = new THREE.Mesh(loopGeo, satinMat);
+    loopR.scale.set(1.32, 0.72, 0.45);
+    loopR.position.set(0.20, 0.02, 0.02);
+    loopR.rotation.set(0.12, -0.25, -0.22);
+    ribbonGroup.add(loopR);
 
-    const loopRight = new THREE.Mesh(bowLoopGeo, pinkSatinMat);
-    loopRight.scale.set(1.28, 0.72, 0.55);
-    loopRight.position.set(0.24, 0.04, 0.42);
-    loopRight.rotation.set(0.18, -0.32, -0.26);
-    ribbonGroup.add(loopRight);
+    const tailGeo = new THREE.BoxGeometry(0.10, 0.48, 0.014);
+    const tailL = new THREE.Mesh(tailGeo, satinMat);
+    tailL.position.set(-0.12, -0.26, 0.02);
+    tailL.rotation.set(0.08, 0.10, -0.20);
+    ribbonGroup.add(tailL);
 
-    // 2 flowing satin ribbon tails draping naturally down the front
-    const tailGeo = new THREE.BoxGeometry(0.13, 0.64, 0.018);
-    const tailLeft = new THREE.Mesh(tailGeo, pinkSatinMat);
-    tailLeft.position.set(-0.15, -0.34, 0.42);
-    tailLeft.rotation.set(0.16, 0.14, -0.22);
-    ribbonGroup.add(tailLeft);
-
-    const tailRight = new THREE.Mesh(tailGeo, pinkSatinMat);
-    tailRight.position.set(0.15, -0.34, 0.42);
-    tailRight.rotation.set(0.16, -0.14, 0.22);
-    ribbonGroup.add(tailRight);
+    const tailR = new THREE.Mesh(tailGeo, satinMat);
+    tailR.position.set(0.12, -0.26, 0.02);
+    tailR.rotation.set(0.08, -0.10, 0.20);
+    ribbonGroup.add(tailR);
 
     // ------------------------------------------------------------------------
-    // C. SUBTLE WARM SPARKLES & FLOATING INDIVIDUAL 3D ROSE PETALS
+    // C. SUBTLE WARM SPARKLES & DELICATE FLOATING RED ROSE PETALS
     // ------------------------------------------------------------------------
-    const sparkTex = makeDeliverySparkTexture(
+    const sparkTex = makeSoftGlowSprite(
       "rgba(255,248,220,1.0)",
-      "rgba(255,214,154,0.58)",
+      "rgba(255,214,156,0.55)",
       "rgba(255,180,196,0.0)"
     );
-    const sCount = 54;
+    const sCount = 38;
     const sPos = new Float32Array(sCount * 3);
     const sSpeed = [];
     for (let i = 0; i < sCount; i++) {
-      sPos[i * 3] = (Math.random() - 0.5) * 4.8;
-      sPos[i * 3 + 1] = -1.2 + Math.random() * 3.8;
-      sPos[i * 3 + 2] = (Math.random() - 0.5) * 2.8;
-      sSpeed.push(0.14 + Math.random() * 0.24);
+      sPos[i * 3] = (Math.random() - 0.5) * 4.2;
+      sPos[i * 3 + 1] = -1.4 + Math.random() * 3.4;
+      sPos[i * 3 + 2] = (Math.random() - 0.5) * 1.8;
+      sSpeed.push(0.12 + Math.random() * 0.20);
     }
     const sGeo = new THREE.BufferGeometry();
     sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
     const sMat = new THREE.PointsMaterial({
-      size: 0.14,
+      size: 0.13,
       map: sparkTex,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.65,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const sparklePoints = new THREE.Points(sGeo, sMat);
-    scene.add(sparklePoints);
+    scene.add(new THREE.Points(sGeo, sMat));
 
-    // 18 individual curved 3D red rose petals floating naturally around the bouquet
     const floatingPetals = [];
-    const floatPetalMat = new THREE.MeshStandardMaterial({
-      map: velvetTex,
-      color: 0xffd0d8,
+    const pGeo = makeCurvedPetalGeo();
+    const pMat = new THREE.MeshStandardMaterial({
+      color: 0xb80e30,
       roughness: 0.42,
-      metalness: 0.05,
+      metalness: 0.04,
       side: THREE.DoubleSide
     });
-    for (let i = 0; i < 18; i++) {
-      const pm = new THREE.Mesh(petalGeo, floatPetalMat);
-      pm.scale.setScalar(0.55 + Math.random() * 0.28);
-      const isAmbient = i < 4;
+    for (let i = 0; i < 14; i++) {
+      const pm = new THREE.Mesh(pGeo, pMat);
+      pm.scale.setScalar(0.68 + Math.random() * 0.28);
+      const isAmbient = i < 3;
       pm.position.set(
-        (Math.random() - 0.5) * 3.8,
-        -0.8 + Math.random() * 3.2,
-        (Math.random() - 0.5) * 1.8
+        (Math.random() - 0.5) * 3.4,
+        -0.8 + Math.random() * 2.8,
+        0.15 + Math.random() * 0.8
       );
       pm.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
       pm.visible = isAmbient;
@@ -3343,27 +3076,27 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       floatingPetals.push({
         mesh: pm,
         active: isAmbient,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: -(0.22 + Math.random() * 0.22),
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -(0.20 + Math.random() * 0.18),
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // Gentle touch/drag 3D inspection on iPhone
-    let targetDragY = 0;
-    let currentDragY = 0;
-    let dragStartX = null;
-    stageEl.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; });
+    // Subtle interactive tilt on finger drag
+    let targetTiltY = 0;
+    let currentTiltY = 0;
+    let dragX = null;
+    stageEl.addEventListener("pointerdown", (e) => { dragX = e.clientX; });
     window.addEventListener("pointermove", (e) => {
-      if (dragStartX === null) return;
-      const dx = e.clientX - dragStartX;
-      dragStartX = e.clientX;
-      targetDragY = Math.max(-0.85, Math.min(0.85, targetDragY + dx * 0.007));
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      targetTiltY = Math.max(-0.28, Math.min(0.28, targetTiltY + dx * 0.004));
     });
-    window.addEventListener("pointerup", () => { dragStartX = null; });
+    window.addEventListener("pointerup", () => { dragX = null; });
 
     // ------------------------------------------------------------------------
-    // D. GSAP RIBBON UNTIE, NATURAL FALL & FORWARD BOUQUET PRESENTATION
+    // D. GSAP GENTLE RIBBON UNTIE & SMOOTH FORWARD PRESENTATION
     // ------------------------------------------------------------------------
     deliveryTriggerFn = (onComplete) => {
       if (deliveryOpened) return;
@@ -3371,34 +3104,31 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
 
       const tl = gsap.timeline();
 
-      // 1. Pink satin ribbon loops slowly untie, open outward, and fall naturally!
-      tl.to(loopLeft.position, { x: -0.62, y: -0.22, z: 0.56, duration: 1.15, ease: "power2.inOut" }, 0.05)
-        .to(loopLeft.rotation, { z: 1.15, x: 0.85, duration: 1.15, ease: "power2.inOut" }, 0.05)
-        .to(loopRight.position, { x: 0.62, y: -0.22, z: 0.56, duration: 1.15, ease: "power2.inOut" }, 0.05)
-        .to(loopRight.rotation, { z: -1.15, x: 0.85, duration: 1.15, ease: "power2.inOut" }, 0.05)
-        .to(tailLeft.position, { x: -0.45, y: -1.05, z: 0.58, duration: 1.35, ease: "power2.in" }, 0.12)
-        .to(tailLeft.rotation, { z: -0.58, x: 0.45, duration: 1.35, ease: "power2.in" }, 0.12)
-        .to(tailRight.position, { x: 0.45, y: -1.05, z: 0.58, duration: 1.35, ease: "power2.in" }, 0.12)
-        .to(tailRight.rotation, { z: 0.58, x: 0.45, duration: 1.35, ease: "power2.in" }, 0.12)
-        .to(ribbonGroup.position, { y: -1.45, duration: 1.25, ease: "power2.in" }, 0.55)
-        .to(pinkSatinMat, { opacity: 0.0, duration: 0.85, ease: "power2.in" }, 0.95)
-        .set(ribbonGroup, { visible: false }, 1.85);
+      // 1. Satin ribbon gently unties & glides naturally away to reveal the integrated "Wifey" ribbon cleanly
+      tl.to(loopL.position, { x: -0.58, y: -0.18, z: 0.24, duration: 1.15, ease: "power2.inOut" }, 0.04)
+        .to(loopL.rotation, { z: 1.15, x: 0.72, duration: 1.15, ease: "power2.inOut" }, 0.04)
+        .to(loopR.position, { x: 0.58, y: -0.18, z: 0.24, duration: 1.15, ease: "power2.inOut" }, 0.04)
+        .to(loopR.rotation, { z: -1.15, x: 0.72, duration: 1.15, ease: "power2.inOut" }, 0.04)
+        .to(tailL.position, { x: -0.38, y: -0.82, z: 0.26, duration: 1.25, ease: "power2.in" }, 0.10)
+        .to(tailR.position, { x: 0.38, y: -0.82, z: 0.26, duration: 1.25, ease: "power2.in" }, 0.10)
+        .to(ribbonGroup.position, { y: -1.18, duration: 1.15, ease: "power2.in" }, 0.45)
+        .to(satinMat, { opacity: 0.0, duration: 0.85, ease: "power2.in" }, 0.75)
+        .set(ribbonGroup, { visible: false }, 1.65);
 
-      // 2. Bouquet gently rises and moves forward as if being lovingly presented to Wifey!
-      tl.to(bouquetRoot.position, { y: 0.12, z: 0.72, duration: 1.95, ease: "power2.out" }, 0.48)
-        .to(bouquetRoot.scale, { x: 1.05, y: 1.05, z: 1.05, duration: 1.95, ease: "power2.out" }, 0.48)
-        .to(bouquetRoot.rotation, { x: 0.16, duration: 1.85, ease: "power2.out" }, 0.55)
-        .to(warmGlowLight, { intensity: 2.4, duration: 1.4, ease: "power2.out" }, 0.45)
+      // 2. Bouquet smoothly rises & glides forward as if being lovingly presented to Wifey!
+      tl.to(bouquetGroup.position, { y: 0.05, z: 0.38, duration: 1.85, ease: "power2.out" }, 0.32)
+        .to(bouquetGroup.scale, { x: 1.03, y: 1.03, z: 1.03, duration: 1.85, ease: "power2.out" }, 0.32)
+        .to(haloMat, { opacity: 0.78, duration: 1.4, ease: "power2.out" }, 0.35)
         .call(() => {
           floatingPetals.forEach((fp) => {
             fp.active = true;
             fp.mesh.visible = true;
-            fp.mesh.position.set((Math.random() - 0.5) * 3.4, 1.5 + Math.random() * 1.4, (Math.random() - 0.5) * 1.4);
+            fp.mesh.position.set((Math.random() - 0.5) * 3.2, 1.4 + Math.random() * 1.2, 0.25 + Math.random() * 0.7);
           });
-        }, null, 0.85)
+        }, null, 0.75)
         .call(() => {
           if (typeof onComplete === "function") onComplete();
-        }, null, 2.25);
+        }, null, 2.05);
     };
 
     window.addEventListener("resize", () => {
@@ -3411,55 +3141,62 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     });
 
     const clock = new THREE.Clock();
-    function animateDelivery() {
-      requestAnimationFrame(animateDelivery);
+    function animateFloristBouquet() {
+      requestAnimationFrame(animateFloristBouquet);
       const bouquetSec = document.getElementById("bouquetStage");
       if (bouquetSec && bouquetSec.classList.contains("bouquet-hidden")) return;
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      currentDragY += (targetDragY - currentDragY) * 0.08;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
 
-      // Natural gentle floating sway of the presented bouquet
-      bouquetRoot.rotation.y = Math.sin(t * 0.65) * 0.14 + currentDragY;
-      if (deliveryOpened) {
-        bouquetRoot.position.y += (0.12 + Math.sin(t * 1.35) * 0.055 - bouquetRoot.position.y) * 0.04;
-      }
-
-      // Subtle individual organic movement in the flowers and leaves!
-      for (const ar of animatedRoses) {
-        ar.mesh.rotation.x = ar.baseRx + Math.sin(t * 1.6 + ar.phase) * 0.032;
-        ar.mesh.rotation.z = ar.baseRz + Math.cos(t * 1.4 + ar.phase) * 0.032;
-      }
-      for (const al of animatedLeaves) {
-        al.mesh.rotation.x = al.baseRx + Math.sin(t * 1.9 + al.phase) * 0.055;
-      }
-
-      // Warm sparkles drift upward
-      const posAttr = sGeo.attributes.position;
-      for (let i = 0; i < sCount; i++) {
-        let py = posAttr.getY(i) + sSpeed[i] * dt;
-        if (py > 2.6) py = -1.2;
-        posAttr.setY(i, py);
+      // Subtle living breeze movement in individual roses & leaves across the dome (lower ribbon stays crisp!)
+      const posAttr = livingGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const bx = basePos[i * 3];
+        const by = basePos[i * 3 + 1];
+        const v = uvAttr.getY(i); // 0 bottom stems .. 1 top roses/wrapping
+        // Weight motion strictly to the floral dome & leaves (v > 0.44)
+        const floralWeight = Math.max(0, (v - 0.44) / 0.56);
+        const wSmooth = floralWeight * floralWeight;
+        const swayX = Math.sin(t * 1.45 + by * 2.6 + bx * 3.1) * 0.022 * wSmooth;
+        const swayY = Math.cos(t * 1.25 + bx * 3.5) * 0.014 * wSmooth;
+        const breatheZ = Math.sin(t * 1.65 + bx * 4.2 + by * 2.8) * 0.048 * wSmooth;
+        posAttr.setXYZ(i, bx + swayX, by + swayY, breatheZ);
       }
       posAttr.needsUpdate = true;
 
-      // Delicate individual 3D rose petals floating gently around the bouquet
+      // Gentle overall presentation sway & float
+      bouquetGroup.rotation.y = Math.sin(t * 0.65) * 0.075 + currentTiltY;
+      if (deliveryOpened) {
+        bouquetGroup.position.y += (0.05 + Math.sin(t * 1.35) * 0.045 - bouquetGroup.position.y) * 0.04;
+      }
+
+      // Warm sparkles drift upward
+      const spAttr = sGeo.attributes.position;
+      for (let i = 0; i < sCount; i++) {
+        let py = spAttr.getY(i) + sSpeed[i] * dt;
+        if (py > 2.2) py = -1.4;
+        spAttr.setY(i, py);
+      }
+      spAttr.needsUpdate = true;
+
+      // Subtle floating red rose petals
       for (const fp of floatingPetals) {
         if (!fp.active) continue;
         fp.mesh.position.y += fp.vy * dt;
-        fp.mesh.position.x += (fp.vx * 0.35 + Math.sin(t * 1.3 + fp.phase) * 0.24) * dt;
-        fp.mesh.rotation.x += 0.85 * dt;
-        fp.mesh.rotation.y += 0.65 * dt;
+        fp.mesh.position.x += (fp.vx * 0.35 + Math.sin(t * 1.25 + fp.phase) * 0.20) * dt;
+        fp.mesh.rotation.x += 0.78 * dt;
+        fp.mesh.rotation.y += 0.58 * dt;
         if (fp.mesh.position.y < -1.85) {
-          fp.mesh.position.set((Math.random() - 0.5) * 3.6, 2.1 + Math.random() * 0.8, (Math.random() - 0.5) * 1.4);
+          fp.mesh.position.set((Math.random() - 0.5) * 3.4, 2.0 + Math.random() * 0.6, 0.25 + Math.random() * 0.7);
         }
       }
 
       renderer.render(scene, camera);
     }
-    animateDelivery();
+    animateFloristBouquet();
   }
 
   window.initRoseDelivery3D = initRoseDelivery3D;
