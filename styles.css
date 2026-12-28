@@ -13023,3 +13023,25 @@ body {
     0 1px 0 rgba(255, 255, 255, 0.9),
     0 2px 14px rgba(238, 168, 198, 0.35) !important;
 }
+
+
+/* ============================================================================
+   ZERO-SHIFT CAKE CELEBRATION STABILITY (NO SCROLL OR LAYOUT JUMP)
+   ============================================================================ */
+.section-cake {
+  align-items: flex-start !important;
+  overflow-anchor: none;
+}
+
+.section-cake .cake-card {
+  overflow-anchor: none;
+}
+
+.section-cake .cake-actions {
+  min-height: 54px;
+}
+
+.section-cake #continueAfterCakeBtn,
+.section-cake #relightCakeBtn {
+  transition: opacity 0.65s ease, transform 0.35s ease;
+}

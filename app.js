@@ -821,11 +821,7 @@
       relightCakeBtn.hidden = false;
       relightCakeBtn.style.display = "inline-flex";
     }
-    setTimeout(() => {
-      if (continueAfterCakeBtn && typeof continueAfterCakeBtn.scrollIntoView === "function") {
-        continueAfterCakeBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }, 180);
+    // Keep page completely stable — no automatic scroll when text & buttons appear
   }
 
   let cakeAutoNextTimer = null;
@@ -912,16 +908,16 @@
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        gravity: 0.042,
-        drag: 0.962,
-        size: 1.7 + Math.random() * 1.2,
+        gravity: 0.032,
+        drag: 0.966,
+        size: 1.8 + Math.random() * 1.2,
         color: palette[i % palette.length],
         trail: [],
-        maxTrail: 7,
+        maxTrail: 8,
         twinkle: true,
         phase: Math.random() * Math.PI * 2,
         life: 1,
-        decay: 0.012 + Math.random() * 0.007
+        decay: 0.0082 + Math.random() * 0.0048
       });
     }
 
@@ -944,8 +940,8 @@
         maxTrail: 5,
         twinkle: true,
         phase: Math.random() * Math.PI * 2,
-        life: 0.92,
-        decay: 0.015 + Math.random() * 0.008
+        life: 0.95,
+        decay: 0.010 + Math.random() * 0.0055
       });
     }
   }
@@ -979,10 +975,13 @@
 
     const skyBursts = [
       { delay: 40,   x: vw * 0.22, y: vh * 0.19, colors: ["#ffd678", "#ff7aa8", "#fff3cc"] },
-      { delay: 420,  x: vw * 0.78, y: vh * 0.17, colors: ["#ff85b3", "#d4b0ff", "#ffe296"] },
-      { delay: 880,  x: vw * 0.50, y: vh * 0.14, colors: ["#ffe088", "#ff917d", "#ffd2e6"] },
-      { delay: 1360, x: vw * 0.28, y: vh * 0.27, colors: ["#9ad8ff", "#ffd478", "#ff88b6"] },
-      { delay: 1840, x: vw * 0.72, y: vh * 0.25, colors: ["#f8c572", "#ff7aa6", "#fff1cf"] }
+      { delay: 500,  x: vw * 0.78, y: vh * 0.17, colors: ["#ff85b3", "#d4b0ff", "#ffe296"] },
+      { delay: 1020, x: vw * 0.50, y: vh * 0.14, colors: ["#ffe088", "#ff917d", "#ffd2e6"] },
+      { delay: 1580, x: vw * 0.26, y: vh * 0.26, colors: ["#9ad8ff", "#ffd478", "#ff88b6"] },
+      { delay: 2180, x: vw * 0.74, y: vh * 0.24, colors: ["#f8c572", "#ff7aa6", "#fff1cf"] },
+      { delay: 2820, x: vw * 0.36, y: vh * 0.16, colors: ["#ffc7de", "#ffe49e", "#c9b3ff"] },
+      { delay: 3480, x: vw * 0.66, y: vh * 0.18, colors: ["#ffd882", "#ff8ab4", "#fff5d8"] },
+      { delay: 4160, x: vw * 0.48, y: vh * 0.21, colors: ["#ffe29c", "#ffa6c8", "#fff7e2"] }
     ];
 
     skyBursts.forEach((fw) => {
@@ -992,8 +991,11 @@
     });
 
     cakeCelebrationTimers.push(setTimeout(() => {
-      launchSoftFallingConfetti(36);
-    }, 1150));
+      launchSoftFallingConfetti(34);
+    }, 1400));
+    cakeCelebrationTimers.push(setTimeout(() => {
+      launchSoftFallingConfetti(26);
+    }, 2900));
   }
 
   function checkCeremonyComplete() {
