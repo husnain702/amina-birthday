@@ -2486,7 +2486,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     });
   }
 
-  // 2. MY FOREVER FAVOURITE PERSON — 4-Photo Luxury Interactive Carousel
+  // 2. MY FOREVER FAVOURITE PERSON — 5-Photo Smooth Romantic Interactive Slider
   const carTrack = document.getElementById("aminaGalleryGrid");
   const carViewport = document.getElementById("aminaCarouselViewport");
   const carPrev = document.getElementById("aminaCarPrev");
@@ -2497,9 +2497,11 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
   if (carTrack && carSlides.length > 0) {
     let currentSlide = 0;
     const totalSlides = carSlides.length;
+    let suppressNextClick = false;
 
     function goToSlide(idx) {
       currentSlide = (idx + totalSlides) % totalSlides;
+      carTrack.classList.remove("is-dragging");
       carTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
       carSlides.forEach((s, i) => s.classList.toggle("is-active", i === currentSlide));
       carDots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
@@ -2510,22 +2512,90 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
     carDots.forEach((dot, i) => dot.addEventListener("click", () => goToSlide(i)));
 
     if (carViewport) {
-      let touchStartX = 0;
-      let touchStartY = 0;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let startTime = 0;
+      let isHorizontalDrag = false;
+      let gestureLocked = false;
+      let dragging = false;
+
+      // Prevent accidental lightbox tap immediately after a swipe gesture
+      carViewport.addEventListener("click", (e) => {
+        if (suppressNextClick) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          suppressNextClick = false;
+        }
+      }, true);
+
+      const onDragStart = (clientX, clientY) => {
+        startX = clientX;
+        startY = clientY;
+        lastX = clientX;
+        startTime = performance.now();
+        isHorizontalDrag = false;
+        gestureLocked = false;
+        dragging = true;
+      };
+
+      const onDragMove = (clientX, clientY, ev) => {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (!gestureLocked && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) {
+          gestureLocked = true;
+          isHorizontalDrag = Math.abs(dx) > Math.abs(dy) * 1.1;
+          if (isHorizontalDrag) {
+            carTrack.classList.add("is-dragging");
+          }
+        }
+        if (!isHorizontalDrag) return;
+        if (ev && ev.cancelable) ev.preventDefault();
+        lastX = clientX;
+        let offsetPx = dx;
+        if ((currentSlide === 0 && dx > 0) || (currentSlide === totalSlides - 1 && dx < 0)) {
+          offsetPx = dx * 0.38;
+        }
+        carTrack.style.transform = `translate3d(calc(-${currentSlide * 100}% + ${offsetPx}px), 0, 0)`;
+      };
+
+      const onDragEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!isHorizontalDrag) return;
+
+        const dx = lastX - startX;
+        const elapsed = Math.max(performance.now() - startTime, 1);
+        const velocity = Math.abs(dx) / elapsed;
+        const width = carViewport.clientWidth || 340;
+        const threshold = Math.min(width * 0.19, 64);
+
+        if (Math.abs(dx) > 10) {
+          suppressNextClick = true;
+          setTimeout(() => { suppressNextClick = false; }, 260);
+        }
+
+        if (Math.abs(dx) > threshold || (Math.abs(dx) > 22 && velocity > 0.3)) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        } else {
+          goToSlide(currentSlide);
+        }
+        isHorizontalDrag = false;
+      };
+
       carViewport.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
+        onDragStart(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
 
-      carViewport.addEventListener("touchend", (e) => {
-        if (!e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
-        }
-      }, { passive: true });
+      carViewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        onDragMove(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+
+      carViewport.addEventListener("touchend", onDragEnd, { passive: true });
+      carViewport.addEventListener("touchcancel", onDragEnd, { passive: true });
     }
   }
 
