@@ -1612,81 +1612,45 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       });
     });
 
-    // --- 4. ONE PROPER WALL-MOUNTED 3D ILLUMINATED LED NEON SIGNBOARD ("HAPPY BIRTHDAY / WIFEY ❤️") ---
-    // Centered cleanly on the back wall at y = 0.78, sized to fit inside iPhone viewport with generous wall margins!
-    const signCenterY = 0.78;
-    const signBoardZ = -4.92;
-    const heartScale = isPortrait ? 0.088 : 0.098;
+    // --- 4. ONE PROPER WALL-MOUNTED 3D ILLUMINATED LED NEON SIGNBOARD ("HAPPY BIRTHDAY WIFEY ❤️") ---
+    // Centered cleanly on the burgundy back wall, realistic physical acrylic/LED glow, zero side borders
+    const signCenterY = 0.82;
+    const signBoardZ = -4.90;
+    const signW = isPortrait ? 3.55 : 4.25;
+    const signH = signW * (820 / 960);
 
-    const heartPts = [];
-    const heartShape2D = new THREE.Shape();
-    for (let i = 0; i <= 88; i++) {
-      const t = (i / 88) * Math.PI * 2;
-      const bx = 16 * Math.pow(Math.sin(t), 3);
-      const by = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-      heartPts.push(new THREE.Vector3(bx * heartScale, by * heartScale + signCenterY, signBoardZ + 0.06));
-      if (i === 0) heartShape2D.moveTo(bx * (heartScale * 1.035), by * (heartScale * 1.035));
-      else heartShape2D.lineTo(bx * (heartScale * 1.035), by * (heartScale * 1.035));
-    }
-
-    // Physical extruded smoked-acrylic signboard backing mounted slightly off the wall
-    const acrylicGeo = new THREE.ExtrudeGeometry(heartShape2D, {
-      depth: 0.055,
-      bevelEnabled: true,
-      bevelThickness: 0.015,
-      bevelSize: 0.015,
-      bevelSegments: 2
-    });
-    const acrylicMat = new THREE.MeshStandardMaterial({
-      color: 0x1a0711,
-      roughness: 0.16,
-      metalness: 0.38,
+    // Subtle physical depth backing plate & 4 brass wall standoffs so the sign sits realistically off the back wall
+    const signBackMat = new THREE.MeshStandardMaterial({
+      color: 0x240710,
+      roughness: 0.45,
+      metalness: 0.25,
       transparent: true,
-      opacity: 0.82
+      opacity: 0.0
     });
-    const acrylicBoard = new THREE.Mesh(acrylicGeo, acrylicMat);
-    acrylicBoard.position.set(0, signCenterY, signBoardZ - 0.02);
-    acrylicBoard.renderOrder = 5;
-    roomScene.add(acrylicBoard);
+    const signTex = new THREE.TextureLoader().load("wifey-neon-signboard.png?v=20261228k");
+    signTex.colorSpace = THREE.SRGBColorSpace;
+    signTex.anisotropy = 4;
 
-    // 4 realistic brass wall-mount standoffs anchoring the signboard to the main wall
-    const standoffGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.44, 8);
-    standoffGeo.rotateX(Math.PI / 2);
-    const sOff = isPortrait ? 0.78 : 0.88;
-    [[-sOff, signCenterY + 0.38], [sOff, signCenterY + 0.38], [-sOff * 0.65, signCenterY - 0.56], [sOff * 0.65, signCenterY - 0.56]].forEach(([sx, sy]) => {
-      const pin = new THREE.Mesh(standoffGeo, goldTrimMat);
-      pin.position.set(sx, sy, -5.16);
-      roomScene.add(pin);
-    });
-
-    // ONE soft blush-pink illuminated LED heart outline framing the lettering cleanly
-    const heartCurve = new THREE.CatmullRomCurve3(heartPts, true);
-    heartTubeMat = new THREE.MeshBasicMaterial({
-      color: 0xffb6d2,
+    nameSignMat = new THREE.MeshBasicMaterial({
+      map: signTex,
       transparent: true,
-      opacity: 0.05
+      opacity: 0.04,
+      depthWrite: false
     });
-    const heartPinkTube = new THREE.Mesh(new THREE.TubeGeometry(heartCurve, 96, 0.026, 8, true), heartTubeMat);
-    heartPinkTube.renderOrder = 8;
-    roomScene.add(heartPinkTube);
+    const nameSignPlane = new THREE.Mesh(new THREE.PlaneGeometry(signW, signH), nameSignMat);
+    nameSignPlane.position.set(0, signCenterY, signBoardZ + 0.08);
+    nameSignPlane.renderOrder = 10;
+    roomScene.add(nameSignPlane);
 
-    // Soft additive blush-pink LED neon bloom around the tube
-    heartOuterBloomMat = new THREE.MeshBasicMaterial({
-      color: 0xff7eb2,
-      transparent: true,
-      opacity: 0.0,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-    const heartBloomSleeve = new THREE.Mesh(new THREE.TubeGeometry(heartCurve, 96, 0.068, 8, true), heartOuterBloomMat);
-    heartBloomSleeve.renderOrder = 7;
-    roomScene.add(heartBloomSleeve);
+    // Keep references valid for reveal timeline without adding any extra disconnected borders or shapes
+    heartTubeMat = signBackMat;
+    heartOuterBloomMat = signBackMat;
 
-    // Natural subtle wall glow halo spreading onto the back wall behind the signboard
+    // Natural soft warm champagne-gold & blush-pink light halo spilling onto the burgundy wall behind the signboard
     const signHaloTex = makeGlowSpriteTexture(
-      "rgba(255,212,188,0.88)",
-      "rgba(255,148,188,0.40)",
-      "rgba(255,108,154,0.06)"
+      "rgba(255,216,184,0.82)",
+      "rgba(255,146,182,0.36)",
+      "rgba(255,102,148,0.04)"
     );
     heartGlowMat = new THREE.SpriteMaterial({
       map: signHaloTex,
@@ -1696,23 +1660,9 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       blending: THREE.AdditiveBlending
     });
     const heartGlowSprite = new THREE.Sprite(heartGlowMat);
-    heartGlowSprite.scale.set(4.5, 4.0, 1);
-    heartGlowSprite.position.set(0, signCenterY, -5.33);
+    heartGlowSprite.scale.set(signW * 1.32, signH * 1.32, 1);
+    heartGlowSprite.position.set(0, signCenterY, -5.28);
     roomScene.add(heartGlowSprite);
-
-    // Champagne-gold 3D illuminated lettering ("HAPPY BIRTHDAY" / "WIFEY ❤️") centered cleanly INSIDE the heart
-    const textW = isPortrait ? 2.16 : 2.42;
-    const textH = textW * 0.5;
-    nameSignMat = new THREE.MeshBasicMaterial({
-      map: makeWifeyNeonSignTexture(),
-      transparent: true,
-      opacity: 0.0,
-      depthWrite: false
-    });
-    const nameSignPlane = new THREE.Mesh(new THREE.PlaneGeometry(textW, textH), nameSignMat);
-    nameSignPlane.position.set(0, signCenterY + 0.03, signBoardZ + 0.10);
-    nameSignPlane.renderOrder = 10;
-    roomScene.add(nameSignPlane);
 
     // --- 5. FLICKERING PILLAR CANDLES & RED ROSE DECORATIONS ---
     const waxMat = new THREE.MeshStandardMaterial({
@@ -1982,8 +1932,8 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         .to(chandelierRingMat, { emissiveIntensity: 0.72, duration: 1.2, ease: "power2.out" }, 0.08)
         .to(chandelierBulbMat, { opacity: 0.96, duration: 1.0, ease: "power2.out" }, 0.08)
         .to(beamMats, { opacity: 0.05, duration: 1.4, stagger: 0.12, ease: "power2.out" }, 0.25)
-        .to(heartTubeMat, { opacity: 0.98, duration: 1.15, ease: "power2.out" }, 0.42)
-        .to(heartOuterBloomMat, { opacity: 0.28, duration: 1.3, ease: "power2.out" }, 0.45)
+        .to(nameSignMat, { opacity: 1.0, duration: 1.15, ease: "power2.out" }, 0.42)
+        .to(heartGlowMat, { opacity: 0.36, duration: 1.3, ease: "power2.out" }, 0.45)
         .to(nameSignMat, { opacity: 1.0, duration: 1.2, ease: "power2.out" }, 0.60)
         .to(camState, { z: 4.18, y: 0.22, lookY: 0.52, swayAmp: 0.15, duration: 2.5, ease: "power2.inOut" }, 0.15)
         .to(revealState, { petals: 1.0, duration: 1.0, ease: "power2.out" }, 0.65)
