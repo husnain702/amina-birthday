@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228p" />
+  <link rel="stylesheet" href="styles.css?v=20261228r" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -608,26 +608,117 @@
         <!-- STAGE 5: INTERACTIVE 100% CODE-GENERATED LUXURY RED ROSE BOUQUET -->
     <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
       <div id="petalShowerLayer" class="petal-shower-layer" aria-hidden="true"></div>
-      <div class="section-inner bouquet-inner magical-gift-section-inner">
-        <h2 class="section-heading reveal-up magical-gift-heading">A Bouquet of Love ❤️</h2>
-        <p class="section-lead reveal-up magical-gift-subtitle">For My Jaan, Amina ❤️</p>
+      <div class="section-inner bouquet-inner rose-delivery-inner">
+        <h2 class="section-heading reveal-up rose-delivery-heading">A Bouquet of Love ❤️</h2>
+        <p class="section-lead reveal-up rose-delivery-subtitle">For My Jaan, Amina ❤️</p>
 
-        <!-- THE MAGICAL ROSE GIFT: Interactive 3D Three.js + GSAP Gift Box & Emerging Bouquet -->
-        <div class="magical-gift-stage reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap the deep-red rose to awaken the magical rose garden">
-          <canvas id="magicalGiftCanvas" class="magical-gift-canvas" aria-hidden="true"></canvas>
+        <!-- A LITTLE ROSE DELIVERY: Realistic Red Rose Bouquet + Untying Pink Satin Ribbon -->
+        <div class="rose-delivery-stage reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap to untie the pink satin ribbon and reveal your red rose bouquet">
+          <!-- Soft Warm Romantic Lighting & Backlight Halo -->
+          <div class="rose-delivery-glow" id="roseDeliveryGlow" aria-hidden="true"></div>
 
-          <div class="magical-gift-prompt" id="giftInitialPrompt">
-            <p class="magical-gift-teaser">A Single Rose Waits In The Night Garden 🌹</p>
-            <span class="magical-gift-tap-pill">Tap the Rose to Bloom ✨</span>
+          <!-- Subtle Warm Sparkles -->
+          <div class="rose-delivery-sparkles" id="roseDeliverySparkles" aria-hidden="true">
+            <span class="rd-spark s1">✦</span>
+            <span class="rd-spark s2">✦</span>
+            <span class="rd-spark s3">✧</span>
+            <span class="rd-spark s4">✦</span>
+            <span class="rd-spark s5">✧</span>
+            <span class="rd-spark s6">✦</span>
+          </div>
+
+          <!-- Delicate Floating Red Rose Petals around the bouquet -->
+          <div class="rose-delivery-petals" id="roseDeliveryPetals" aria-hidden="true">
+            <span class="rd-petal p1"></span>
+            <span class="rd-petal p2"></span>
+            <span class="rd-petal p3"></span>
+            <span class="rd-petal p4"></span>
+            <span class="rd-petal p5"></span>
+            <span class="rd-petal p6"></span>
+            <span class="rd-petal p7"></span>
+          </div>
+
+          <!-- Main Realistic Red Rose Bouquet Wrapper (gently rises & floats on tap) -->
+          <div class="rose-delivery-bouquet-wrap" id="roseDeliveryBouquetWrap">
+            <img
+              src="luxury-rose-bouquet.png?v=20261228r"
+              alt="Gorgeous realistic red rose bouquet wrapped in soft-pink paper"
+              class="rose-delivery-img"
+              loading="eager"
+              decoding="async"
+            />
+
+            <!-- Interactive Shaded Pink Satin Ribbon & Bow (smoothly unties itself via GSAP!) -->
+            <svg class="pink-satin-ribbon-svg" id="pinkSatinRibbonSvg" viewBox="0 0 360 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="satinPinkMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f9c2d6"/>
+                  <stop offset="42%" stop-color="#ea88ab"/>
+                  <stop offset="72%" stop-color="#f7b9cf"/>
+                  <stop offset="100%" stop-color="#cf638b"/>
+                </linearGradient>
+                <linearGradient id="satinPinkDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#d86d94"/>
+                  <stop offset="50%" stop-color="#b94872"/>
+                  <stop offset="100%" stop-color="#8f2c52"/>
+                </linearGradient>
+                <linearGradient id="satinHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                  <stop offset="50%" stop-color="rgba(255,244,248,0.68)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                </linearGradient>
+                <filter id="ribbonDropShadow" x="-15%" y="-15%" width="130%" height="135%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#6b1a38" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+
+              <!-- Waist Satin Band wrapping around bouquet -->
+              <g id="ribbonWaistGroup" filter="url(#ribbonDropShadow)">
+                <path d="M98,64 Q180,82 262,64 L257,96 Q180,114 103,96 Z" fill="url(#satinPinkMain)"/>
+                <path d="M104,72 Q180,88 256,72 L255,78 Q180,94 105,78 Z" fill="url(#satinHighlight)"/>
+              </g>
+
+              <!-- Left & Right Draped Satin Ribbon Tails -->
+              <g id="ribbonTailLeft" filter="url(#ribbonDropShadow)">
+                <path d="M168,86 C144,122 122,162 110,204 L134,194 L144,208 C156,166 168,128 180,92 Z" fill="url(#satinPinkMain)"/>
+                <path d="M164,94 C146,126 130,162 121,192" stroke="rgba(255,245,249,0.52)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <g id="ribbonTailRight" filter="url(#ribbonDropShadow)">
+                <path d="M192,86 C216,122 238,162 250,204 L226,194 L216,208 C204,166 192,128 180,92 Z" fill="url(#satinPinkMain)"/>
+                <path d="M196,94 C214,126 230,162 239,192" stroke="rgba(255,245,249,0.52)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Left Satin Bow Loop -->
+              <g id="ribbonLoopLeft" filter="url(#ribbonDropShadow)">
+                <path d="M174,78 C132,32 74,40 78,80 C82,112 138,108 174,88 Z" fill="url(#satinPinkDark)"/>
+                <path d="M174,78 C134,42 86,48 90,78 C93,100 138,98 174,86 Z" fill="url(#satinPinkMain)"/>
+                <path d="M158,76 C132,56 104,58 102,75" stroke="rgba(255,245,249,0.58)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Right Satin Bow Loop -->
+              <g id="ribbonLoopRight" filter="url(#ribbonDropShadow)">
+                <path d="M186,78 C228,32 286,40 282,80 C278,112 222,108 186,88 Z" fill="url(#satinPinkDark)"/>
+                <path d="M186,78 C226,42 274,48 270,78 C267,100 222,98 186,86 Z" fill="url(#satinPinkMain)"/>
+                <path d="M202,76 C228,56 256,58 258,75" stroke="rgba(255,245,249,0.58)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Center Satin Knot -->
+              <g id="ribbonCenterKnot" filter="url(#ribbonDropShadow)">
+                <rect x="164" y="64" width="32" height="32" rx="12" fill="url(#satinPinkMain)"/>
+                <ellipse cx="180" cy="74" rx="10" ry="4" fill="rgba(255,246,250,0.52)"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Subtle Tap-to-Untie Prompt (fades away cleanly when tapped) -->
+          <div class="rose-delivery-prompt" id="giftInitialPrompt">
+            <span class="rose-delivery-tap-pill">Tap to Untie Your Ribbon 🎀</span>
           </div>
         </div>
 
-        <!-- Birthday Message (Revealed ONLY after the gift box opens and bouquet rises) -->
-        <div class="bouquet-reveal-card magical-gift-message" id="bouquetRevealCard" aria-live="polite">
-          <p class="magical-msg-title">Happy Birthday, Amina! ❤️</p>
-          <p class="magical-msg-line">These roses are just for you, with all my love.</p>
-          <p class="magical-msg-line">Every rose carries a little piece of my heart.</p>
-          <p class="magical-msg-sign">With Love, Your Husband ❤️</p>
+        <!-- Exact Romantic Message (Revealed smoothly once the bouquet animation finishes) -->
+        <div class="bouquet-reveal-card rose-delivery-message" id="bouquetRevealCard" aria-live="polite">
+          <p class="rose-delivery-quote">“A bouquet of roses for my favourite flower, Wifey. ❤️”</p>
         </div>
 
         <div class="stage-action-wrap reveal-up">
@@ -1167,7 +1258,7 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228p"></script>
+  <script src="app.js?v=20261228r"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
   <script type="module" src="scene3d.js?v=20261228p"></script>
 </body>
