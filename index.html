@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228z" />
+  <link rel="stylesheet" href="styles.css?v=20261228aa" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -797,26 +797,47 @@
               </figure>
             </div>
 
-            <!-- Row 4: Intimate Bridal Shower Keepsake -->
-            <div class="collage-row collage-row-keepsake">
-              <figure class="gallery-card collage-item collage-keepsake reveal-up" data-gallery-idx="5" data-src="collage-4.jpg" data-caption="My Forever Bride 💍">
-                <div class="collage-frame">
-                  <img src="collage-4.jpg" alt="Amina at her bridal shower beside her cake" loading="lazy" decoding="async" />
-                  <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
-                </div>
-                <figcaption class="collage-caption">My Forever Bride 💍</figcaption>
-              </figure>
-            </div>
-
-            <!-- Row 5: Prominent Featured Memory — Hand-Holding Photo inside My Favorite Person Collage -->
+            <!-- Row 4: Romantic Heirloom Holding-Hands Keepsake inside My Favorite Person -->
             <div class="collage-row collage-row-promise">
-              <div class="collage-promise-block reveal-up">
+              <div class="collage-promise-sanctuary reveal-up" id="promiseSanctuary">
+                <!-- Luxury Intertwined Gold Rings & Rose-Heart Crest -->
+                <div class="promise-crest-wrap" aria-hidden="true">
+                  <span class="promise-crest-line"></span>
+                  <svg class="promise-crest-svg" viewBox="0 0 96 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="champagneGoldRing" x1="0" y1="0" x2="96" y2="46" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f3d7a4"/>
+                        <stop offset="48%" stop-color="#d49b54"/>
+                        <stop offset="100%" stop-color="#e8bd84"/>
+                      </linearGradient>
+                      <linearGradient id="roseHeartGlow" x1="48" y1="12" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#e06d94"/>
+                        <stop offset="100%" stop-color="#9e244c"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="38" cy="24" r="14.5" stroke="url(#champagneGoldRing)" stroke-width="1.9" opacity="0.95"/>
+                    <circle cx="58" cy="24" r="14.5" stroke="url(#champagneGoldRing)" stroke-width="1.9" opacity="0.95"/>
+                    <path d="M48 27.6C48 27.6 41.2 22.9 41.2 18.4C41.2 16.2 42.9 14.6 45 14.6C46.4 14.6 47.4 15.3 48 16.3C48.6 15.3 49.6 14.6 51 14.6C53.1 14.6 54.8 16.2 54.8 18.4C54.8 22.9 48 27.6 48 27.6Z" fill="url(#roseHeartGlow)"/>
+                    <path d="M48 5.5L49.1 8.4L52 9.5L49.1 10.6L48 13.5L46.9 10.6L44 9.5L46.9 8.4L48 5.5Z" fill="#dfaa62" opacity="0.9"/>
+                    <circle cx="16" cy="24" r="1.6" fill="#dfb074" opacity="0.7"/>
+                    <circle cx="80" cy="24" r="1.6" fill="#dfb074" opacity="0.7"/>
+                  </svg>
+                  <span class="promise-crest-line"></span>
+                </div>
+
+                <span class="promise-kicker">A Special Memory • Forever Yours</span>
                 <h2 class="section-heading promise-heading collage-promise-heading">My Favorite Promise: Always Holding Your Hand ❤️</h2>
-                <figure class="gallery-card collage-item collage-promise-card" id="promiseInteractive" data-gallery-idx="6" data-src="forever-promise.jpg" data-caption="No matter where life takes us, I’ll always hold your hand. ❤️">
+
+                <figure class="gallery-card collage-item collage-promise-card" id="promiseInteractive" data-gallery-idx="5" data-src="forever-promise.jpg" data-caption="No matter where life takes us, I’ll always hold your hand. ❤️">
                   <div class="collage-promise-aura" aria-hidden="true"></div>
                   <div class="collage-promise-frame">
+                    <span class="promise-frame-corner pf-tl" aria-hidden="true">✦</span>
+                    <span class="promise-frame-corner pf-tr" aria-hidden="true">✦</span>
+                    <span class="promise-frame-corner pf-bl" aria-hidden="true">✦</span>
+                    <span class="promise-frame-corner pf-br" aria-hidden="true">✦</span>
+                    <div class="promise-frame-sheen" aria-hidden="true"></div>
                     <img
-                      src="forever-promise.jpg?v=20261228z"
+                      src="forever-promise.jpg?v=20261228aa"
                       alt="Holding Amina's hand with her diamond ring and fresh floral gajra"
                       class="collage-promise-img"
                       loading="eager"
@@ -826,10 +847,26 @@
                       <span class="ring-pulse-ring"></span>
                       <span class="ring-star-core">✦</span>
                     </div>
+                    <div class="promise-hearts-burst" aria-hidden="true">
+                      <span>❤️</span><span>✨</span><span>💍</span><span>❤️</span><span>✨</span>
+                    </div>
                     <span class="gallery-zoom-pill" aria-hidden="true">⤢</span>
                   </div>
-                  <figcaption class="collage-promise-caption">“No matter where life takes us, I’ll always hold your hand.” ❤️</figcaption>
                 </figure>
+
+                <div class="promise-editorial-copy">
+                  <div class="promise-divider-ornament" aria-hidden="true">
+                    <span></span><i>♥</i><span></span>
+                  </div>
+                  <p class="collage-promise-caption">“No matter where life takes us, I’ll always hold your hand.” ❤️</p>
+                  <p class="promise-subnote" id="promiseSubnote">Sealed with love — today, tomorrow &amp; always</p>
+                </div>
+
+                <button type="button" class="promise-vow-btn" id="promiseVowBtn" aria-pressed="false">
+                  <span class="promise-vow-sheen" aria-hidden="true"></span>
+                  <span class="promise-vow-icon" aria-hidden="true">💍</span>
+                  <span class="promise-vow-label">Hold My Hand Forever</span>
+                </button>
               </div>
             </div>
           </div>
@@ -837,8 +874,10 @@
           <p class="collage-tap-hint reveal-up">Tap any memory to view closer ✨</p>
 
           <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-soft smooth-next-btn" data-scroll-to="#usInEveryLifetime">
-              <span>Our Little Book of Memories →</span>
+            <button type="button" class="btn-luxury btn-promise-next smooth-next-btn" data-scroll-to="#usInEveryLifetime">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span>Our Little Book of Memories</span>
+              <span class="btn-next-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -1203,8 +1242,8 @@
 
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261228z"></script>
+  <script src="app.js?v=20261228aa"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js?v=20261228z"></script>
+  <script type="module" src="scene3d.js?v=20261228aa"></script>
 </body>
 </html>

@@ -12164,8 +12164,8 @@ body.world-3d-active .main-experience {
 }
 
 .section-editorial-collage .collage-spotlight {
-  max-width: 88% !important;
-  transform: rotate(-0.5deg);
+  max-width: 76% !important;
+  transform: rotate(-0.45deg);
 }
 
 .section-editorial-collage .collage-keepsake {
@@ -12337,4 +12337,326 @@ body.world-3d-active .main-experience {
   .collage-caption {
     font-size: 0.9rem;
   }
+}
+
+
+/* ============================================================================
+   REDESIGNED ROMANTIC & INTERACTIVE HOLDING HANDS SANCTUARY (#photo bottom)
+   ============================================================================ */
+.collage-promise-sanctuary {
+  position: relative;
+  width: 100%;
+  max-width: 404px;
+  margin: 0.9rem auto 0.25rem;
+  padding: 26px 20px 28px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 246, 236, 0.92) 0%, transparent 56%),
+    linear-gradient(168deg, rgba(255, 253, 254, 0.95) 0%, rgba(254, 241, 246, 0.92) 56%, rgba(252, 232, 240, 0.94) 100%);
+  border: 1.5px solid rgba(229, 190, 148, 0.56);
+  box-shadow:
+    0 24px 56px rgba(140, 44, 78, 0.13),
+    0 6px 18px rgba(140, 44, 78, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+.collage-promise-sanctuary.promised {
+  border-color: rgba(224, 174, 118, 0.85);
+  box-shadow:
+    0 28px 64px rgba(148, 42, 82, 0.19),
+    0 0 38px rgba(245, 206, 160, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.promise-crest-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 220px;
+  margin-bottom: 8px;
+}
+
+.promise-crest-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 166, 112, 0.68), transparent);
+}
+
+.promise-crest-svg {
+  width: 78px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(212, 155, 84, 0.25));
+  animation: promiseCrestFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes promiseCrestFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.promise-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a45b74;
+  margin-bottom: 6px;
+}
+
+.collage-promise-sanctuary .collage-promise-heading {
+  margin: 0 auto 1.15rem !important;
+  font-size: clamp(1.42rem, 5.2vw, 1.76rem) !important;
+  line-height: 1.24 !important;
+  max-width: 18ch;
+  color: #7c1839 !important;
+}
+
+.collage-promise-sanctuary .collage-promise-card {
+  position: relative;
+  width: 100% !important;
+  max-width: 318px !important;
+  margin: 0 auto !important;
+}
+
+.collage-promise-sanctuary .collage-promise-aura {
+  inset: -16px;
+  background: radial-gradient(circle, rgba(255, 240, 218, 0.94) 0%, rgba(246, 198, 218, 0.44) 55%, transparent 78%);
+  animation: promiseAuraBreathe 5.2s ease-in-out infinite;
+}
+
+.collage-promise-sanctuary.promised .collage-promise-aura {
+  opacity: 1;
+  transform: scale(1.07);
+}
+
+@keyframes promiseAuraBreathe {
+  0%, 100% { opacity: 0.72; transform: scale(0.985); }
+  50% { opacity: 0.96; transform: scale(1.03); }
+}
+
+.collage-promise-sanctuary .collage-promise-frame {
+  position: relative;
+  padding: 11px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #ffffff 0%, #fff7fa 50%, #fcecf2 100%);
+  border: 1.5px solid rgba(226, 184, 138, 0.76);
+  box-shadow:
+    0 20px 44px rgba(138, 42, 76, 0.17),
+    0 4px 14px rgba(138, 42, 76, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.94);
+  overflow: hidden;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+}
+
+.collage-promise-sanctuary.promised .collage-promise-frame {
+  transform: scale(1.018);
+  box-shadow:
+    0 24px 54px rgba(146, 40, 78, 0.24),
+    0 0 32px rgba(245, 206, 158, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 1);
+}
+
+.promise-frame-corner {
+  position: absolute;
+  font-size: 0.62rem;
+  color: rgba(212, 156, 94, 0.78);
+  z-index: 4;
+  pointer-events: none;
+  line-height: 1;
+}
+.promise-frame-corner.pf-tl { top: 4px; left: 6px; }
+.promise-frame-corner.pf-tr { top: 4px; right: 6px; }
+.promise-frame-corner.pf-bl { bottom: 4px; left: 6px; }
+.promise-frame-corner.pf-br { bottom: 4px; right: 6px; }
+
+.promise-frame-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 250, 240, 0.32) 48%, transparent 66%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.collage-promise-sanctuary.promised .promise-frame-sheen {
+  animation: promiseSheenSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes promiseSheenSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+.collage-promise-sanctuary.promised .promise-hearts-burst span {
+  animation: promiseHeartRise 2.2s ease-out forwards;
+}
+.collage-promise-sanctuary.promised .promise-hearts-burst span:nth-child(1) { --tx: -28px; --ty: -82px; animation-delay: 0.02s; }
+.collage-promise-sanctuary.promised .promise-hearts-burst span:nth-child(2) { --tx: 24px; --ty: -96px; animation-delay: 0.12s; }
+.collage-promise-sanctuary.promised .promise-hearts-burst span:nth-child(3) { --tx: -4px; --ty: -115px; animation-delay: 0.22s; }
+.collage-promise-sanctuary.promised .promise-hearts-burst span:nth-child(4) { --tx: 44px; --ty: -74px; animation-delay: 0.30s; }
+.collage-promise-sanctuary.promised .promise-hearts-burst span:nth-child(5) { --tx: -42px; --ty: -68px; animation-delay: 0.38s; }
+
+.promise-editorial-copy {
+  margin-top: 18px;
+  padding: 0 6px;
+  max-width: 320px;
+}
+
+.promise-divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 12px;
+  width: 130px;
+}
+
+.promise-divider-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 158, 114, 0.65), transparent);
+}
+
+.promise-divider-ornament i {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #c95c82;
+}
+
+.collage-promise-sanctuary .collage-promise-caption {
+  margin: 0 !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic;
+  font-size: clamp(1.18rem, 4.3vw, 1.32rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.46 !important;
+  color: #6b1a37 !important;
+  letter-spacing: 0.01em;
+}
+
+.promise-subnote {
+  margin: 8px 0 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(140, 62, 92, 0.78);
+  transition: color 0.45s ease;
+}
+
+.collage-promise-sanctuary.promised .promise-subnote {
+  color: #9e2752;
+}
+
+/* Interactive "Hold My Hand Forever" Pill Button */
+.promise-vow-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 174, 124, 0.72);
+  background: linear-gradient(135deg, #fffdfb 0%, #fdebf1 52%, #f9dce7 100%);
+  color: #7c1c3e;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px rgba(146, 52, 86, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background 0.38s ease, color 0.38s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.promise-vow-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.promise-vow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(146, 52, 86, 0.20),
+    0 0 18px rgba(242, 198, 152, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.promise-vow-btn:hover .promise-vow-sheen {
+  transform: translateX(120%);
+}
+
+.promise-vow-btn:active {
+  transform: scale(0.96);
+}
+
+.promise-vow-btn.vow-sealed {
+  background: linear-gradient(135deg, #a62c56 0%, #c6537b 55%, #d68d6c 100%);
+  color: #fffaf6;
+  border-color: rgba(245, 212, 168, 0.72);
+  box-shadow:
+    0 12px 28px rgba(154, 40, 80, 0.28),
+    0 0 22px rgba(240, 194, 146, 0.34);
+}
+
+/* Upgraded Luxury Romantic CTA Button ("Our Little Book of Memories →") */
+.section-editorial-collage .btn-promise-next {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #98244b 0%, #ba446d 52%, #d48c6e 100%) !important;
+  color: #fffaf8 !important;
+  border: 1px solid rgba(248, 222, 186, 0.62) !important;
+  box-shadow:
+    0 14px 30px rgba(148, 38, 76, 0.24),
+    0 4px 12px rgba(148, 38, 76, 0.12),
+    inset 0 1px 0 rgba(255, 245, 238, 0.45) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease !important;
+}
+
+.section-editorial-collage .btn-promise-next:hover {
+  transform: translateY(-2.5px) !important;
+  box-shadow:
+    0 18px 36px rgba(148, 38, 76, 0.30),
+    0 0 24px rgba(238, 186, 144, 0.36),
+    inset 0 1px 0 rgba(255, 248, 242, 0.65) !important;
+}
+
+.section-editorial-collage .btn-promise-next:active {
+  transform: scale(0.965) !important;
+}
+
+.section-editorial-collage .btn-promise-next .btn-next-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-editorial-collage .btn-promise-next:hover .btn-next-arrow {
+  transform: translateX(4px);
 }

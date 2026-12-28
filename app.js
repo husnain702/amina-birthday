@@ -1822,34 +1822,33 @@
 
 
   // ========================================================================
-  // HOLD MY HAND / FOREVER PROMISE INTERACTIVE MOMENT
+  // HOLD MY HAND / FOREVER PROMISE INTERACTIVE SANCTUARY
   // ========================================================================
   (function initForeverPromiseSection() {
-    const promiseInteractive = document.getElementById("promiseInteractive");
-    const promiseRevealNote = document.getElementById("promiseRevealNote");
-    if (!promiseInteractive) return;
-    let promiseUnlocked = false;
-    const unlockPromise = () => {
-      if (promiseUnlocked) {
-        promiseInteractive.classList.remove("promised");
-        void promiseInteractive.offsetWidth;
-        promiseInteractive.classList.add("promised");
-        return;
-      }
-      promiseUnlocked = true;
-      promiseInteractive.classList.add("promised");
-      if (promiseRevealNote) promiseRevealNote.classList.add("revealed");
+    const sanctuary = document.getElementById("promiseSanctuary");
+    const vowBtn = document.getElementById("promiseVowBtn");
+    const subnote = document.getElementById("promiseSubnote");
+    if (!sanctuary || !vowBtn) return;
+
+    const triggerPromiseGlow = () => {
+      sanctuary.classList.remove("promised");
+      void sanctuary.offsetWidth;
+      sanctuary.classList.add("promised");
+
+      vowBtn.classList.add("vow-sealed");
+      vowBtn.setAttribute("aria-pressed", "true");
+      const labelEl = vowBtn.querySelector(".promise-vow-label");
+      const iconEl = vowBtn.querySelector(".promise-vow-icon");
+      if (labelEl) labelEl.textContent = "Hand Held Forever";
+      if (iconEl) iconEl.textContent = "❤️";
+      if (subnote) subnote.textContent = "Always & forever — my heart is yours ❤️";
+
       if (typeof playRomanticGiftChime === "function") {
         try { playRomanticGiftChime(); } catch (_) {}
       }
     };
-    promiseInteractive.addEventListener("click", unlockPromise);
-    promiseInteractive.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        unlockPromise();
-      }
-    });
+
+    vowBtn.addEventListener("click", triggerPromiseGlow);
   })();
 
   initFairyLights();
