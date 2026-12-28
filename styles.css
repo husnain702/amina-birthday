@@ -12798,3 +12798,52 @@ body.world-3d-active .main-experience {
 .cake-stage .cake-ambient-sparkles {
   display: none !important;
 }
+
+
+/* ============================================================================
+   iPHONE SAFARI EDGE-TO-EDGE FULL-BLEED FIX (ZERO TOP/BOTTOM BLACK BARS)
+   ============================================================================ */
+html {
+  background-color: #1b050f;
+  min-height: 100%;
+  height: -webkit-fill-available;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Fix iOS Safari background-attachment: fixed bottom-bar clipping bug */
+@supports (-webkit-touch-callout: none) {
+  body {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Ensure all full-screen stages cover full physical glass behind Safari top/bottom bars */
+.cinematic-env-intro,
+.dark-room-overlay,
+.surprise-card-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
+  padding-top: max(16px, env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.section-cake,
+.section-bouquet {
+  min-height: 100dvh;
+  padding-top: max(2.2rem, calc(env(safe-area-inset-top, 0px) + 1.2rem));
+  padding-bottom: max(2.4rem, calc(env(safe-area-inset-bottom, 0px) + 1.4rem));
+}
+
+.section-finale {
+  padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem)) !important;
+}

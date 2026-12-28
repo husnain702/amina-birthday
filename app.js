@@ -2173,5 +2173,44 @@
     vowBtn.addEventListener("click", triggerPromiseGlow);
   })();
 
+
+  // ========================================================================
+  // iPHONE SAFARI DYNAMIC THEME-COLOR & FULL-BLEED BAR SYNC
+  // ========================================================================
+  (function initSafariEdgeToEdgeSync() {
+    const themeMeta = document.getElementById("safariThemeColor") || document.querySelector('meta[name="theme-color"]');
+    const setSafariBarColor = (hex) => {
+      if (themeMeta && themeMeta.getAttribute("content") !== hex) {
+        themeMeta.setAttribute("content", hex);
+      }
+      if (document.documentElement.style.backgroundColor !== hex) {
+        document.documentElement.style.backgroundColor = hex;
+      }
+    };
+
+    const syncBarToActiveStage = () => {
+      const envIntro = document.getElementById("cinematicEnvelopeIntro");
+      const darkRoom = document.getElementById("darkRoomOverlay");
+      const cardOverlay = document.getElementById("surpriseCardOverlay");
+
+      if (envIntro && !envIntro.hidden && !envIntro.classList.contains("dismissed")) {
+        setSafariBarColor("#1b050f");
+      } else if (darkRoom && !darkRoom.hidden && !darkRoom.classList.contains("dismissed")) {
+        setSafariBarColor(darkRoom.classList.contains("lights-on") ? "#2b0816" : "#090308");
+      } else if (cardOverlay && !cardOverlay.hidden && !cardOverlay.classList.contains("dismissed")) {
+        setSafariBarColor("#260713");
+      } else {
+        setSafariBarColor("#fdf1f5");
+      }
+    };
+
+    syncBarToActiveStage();
+    const obs = new MutationObserver(syncBarToActiveStage);
+    ["cinematicEnvelopeIntro", "darkRoomOverlay", "surpriseCardOverlay", "cake", "bouquetStage"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el, { attributes: true, attributeFilter: ["class", "hidden"] });
+    });
+  })();
+
   initFairyLights();
 })();
