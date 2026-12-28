@@ -985,26 +985,16 @@
   }
 
   // ========================================================================
-  // 6. A LITTLE ROSE DELIVERY — GSAP RIBBON UNTIE, FLOAT & ROMANTIC REVEAL
+  // 6. A LITTLE ROSE DELIVERY — 3D THREE.JS + GSAP BOUQUET PRESENTATION
   // ========================================================================
   const bouquetInteractive = document.getElementById("bouquetInteractive");
   const bouquetRevealCard = document.getElementById("bouquetRevealCard");
   const giftInitialPrompt = document.getElementById("giftInitialPrompt");
   const petalShowerLayer = document.getElementById("petalShowerLayer");
 
-  const roseDeliveryBouquetWrap = document.getElementById("roseDeliveryBouquetWrap");
-  const roseDeliveryGlow = document.getElementById("roseDeliveryGlow");
-  const pinkSatinRibbonSvg = document.getElementById("pinkSatinRibbonSvg");
-  const ribbonLoopLeft = document.getElementById("ribbonLoopLeft");
-  const ribbonLoopRight = document.getElementById("ribbonLoopRight");
-  const ribbonTailLeft = document.getElementById("ribbonTailLeft");
-  const ribbonTailRight = document.getElementById("ribbonTailRight");
-  const ribbonCenterKnot = document.getElementById("ribbonCenterKnot");
-  const ribbonWaistGroup = document.getElementById("ribbonWaistGroup");
-
   let roseDeliveryOpened = false;
 
-  function spawnRosePetals(count = 20) {
+  function spawnRosePetals(count = 18) {
     if (!petalShowerLayer) return;
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
@@ -1018,7 +1008,7 @@
         petal.style.height = `${16 + Math.random() * 13}px`;
         petalShowerLayer.appendChild(petal);
         setTimeout(() => petal.remove(), 6800);
-      }, i * 85);
+      }, i * 90);
     }
   }
 
@@ -1057,74 +1047,12 @@
 
     playRomanticGiftChime();
 
-    if (typeof window.gsap !== "undefined" && roseDeliveryBouquetWrap) {
-      const tl = window.gsap.timeline();
-
-      // 1. Pink satin ribbon gently & smoothly unties itself
-      if (ribbonLoopLeft) {
-        tl.to(ribbonLoopLeft, {
-          x: -54, y: 24, rotation: -34, scaleX: 1.18, scaleY: 0.62, opacity: 0,
-          transformOrigin: "174px 82px", duration: 1.15, ease: "power2.inOut"
-        }, 0.05);
-      }
-      if (ribbonLoopRight) {
-        tl.to(ribbonLoopRight, {
-          x: 54, y: 24, rotation: 34, scaleX: 1.18, scaleY: 0.62, opacity: 0,
-          transformOrigin: "186px 82px", duration: 1.15, ease: "power2.inOut"
-        }, 0.05);
-      }
-      if (ribbonTailLeft) {
-        tl.to(ribbonTailLeft, {
-          x: -44, y: 58, rotation: -18, opacity: 0,
-          transformOrigin: "174px 86px", duration: 1.25, ease: "power2.inOut"
-        }, 0.12);
-      }
-      if (ribbonTailRight) {
-        tl.to(ribbonTailRight, {
-          x: 44, y: 58, rotation: 18, opacity: 0,
-          transformOrigin: "186px 86px", duration: 1.25, ease: "power2.inOut"
-        }, 0.12);
-      }
-      if (ribbonCenterKnot) {
-        tl.to(ribbonCenterKnot, {
-          scale: 0.5, y: 12, opacity: 0,
-          transformOrigin: "180px 80px", duration: 0.85, ease: "power2.in"
-        }, 0.35);
-      }
-      if (ribbonWaistGroup) {
-        tl.to(ribbonWaistGroup, {
-          scaleX: 1.12, y: 16, opacity: 0,
-          transformOrigin: "180px 80px", duration: 0.95, ease: "power2.inOut"
-        }, 0.42);
-      }
-      if (pinkSatinRibbonSvg) {
-        tl.set(pinkSatinRibbonSvg, { display: "none" }, 1.42);
-      }
-
-      // 2. Soft warm romantic lighting swells & bouquet slowly rises slightly
-      if (roseDeliveryGlow) {
-        tl.to(roseDeliveryGlow, { scale: 1.14, opacity: 0.96, duration: 1.35, ease: "power2.out" }, 0.35);
-      }
-      tl.to(roseDeliveryBouquetWrap, {
-        y: -12, scale: 1.04, duration: 1.55, ease: "power2.out"
-      }, 0.55);
-
-      // 3. Delicate red rose petals float gently around the bouquet
-      tl.call(() => {
-        if (bouquetInteractive) bouquetInteractive.classList.add("petals-active");
+    if (typeof window.openRoseDelivery3D === "function") {
+      window.openRoseDelivery3D(() => {
         spawnRosePetals(16);
-      }, null, 0.95);
-
-      // 4. Continuous natural floating animation + smooth reveal of exact message underneath
-      tl.call(() => {
-        window.gsap.to(roseDeliveryBouquetWrap, {
-          y: -20, duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut"
-        });
         if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
-      }, null, 1.95);
+      });
     } else {
-      if (pinkSatinRibbonSvg) pinkSatinRibbonSvg.style.opacity = "0";
-      if (bouquetInteractive) bouquetInteractive.classList.add("petals-active");
       spawnRosePetals(16);
       if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
     }
@@ -1422,6 +1350,7 @@
       if (bouquetStage) {
         bouquetStage.classList.remove("bouquet-hidden");
         bouquetStage.classList.add("bouquet-visible");
+        requestAnimationFrame(() => { if (typeof window.initRoseDelivery3D === "function") window.initRoseDelivery3D(); });
         bouquetStage.querySelectorAll(".reveal-up").forEach((el) => el.classList.add("in-view"));
       }
       launchConfetti(vw / 2, vh * 0.36, 55);
