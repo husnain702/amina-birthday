@@ -1627,7 +1627,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       transparent: true,
       opacity: 0.0
     });
-    const signTex = new THREE.TextureLoader().load("wifey-neon-signboard.png?v=20261229e");
+    const signTex = new THREE.TextureLoader().load("wifey-neon-signboard.png?v=20261229f");
     signTex.colorSpace = THREE.SRGBColorSpace;
     signTex.anisotropy = 4;
 
