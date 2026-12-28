@@ -3066,7 +3066,7 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       "rgba(255,214,156,0.55)",
       "rgba(255,180,196,0.0)"
     );
-    const sCount = 12;
+    const sCount = 8;
     const sPos = new Float32Array(sCount * 3);
     const sSpeed = [];
     for (let i = 0; i < sCount; i++) {
@@ -3205,6 +3205,11 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
       bouquetGroup.rotation.y = Math.sin(t * 0.65) * 0.075 + currentTiltY;
       if (deliveryOpened) {
         bouquetGroup.position.y += (0.05 + Math.sin(t * 1.15) * 0.032 - bouquetGroup.position.y) * 0.035;
+      }
+
+      // Delicate breathing lighting transition behind the roses
+      if (typeof roseWarmMat !== "undefined") {
+        roseWarmMat.opacity = (deliveryOpened ? 0.42 : 0.28) + Math.sin(t * 1.4) * 0.08;
       }
 
       // Warm sparkles drift upward

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261228v" />
+  <link rel="stylesheet" href="styles.css?v=20261228w" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -608,12 +608,21 @@
         <!-- STAGE 5: INTERACTIVE 100% CODE-GENERATED LUXURY RED ROSE BOUQUET -->
     <section class="story-section section-bouquet bouquet-hidden" id="bouquetStage" data-title="Flowers For You">
       <div id="petalShowerLayer" class="petal-shower-layer" aria-hidden="true"></div>
-      <div class="section-inner bouquet-inner rose-delivery-inner">
-        <h2 class="section-heading reveal-up rose-delivery-heading">A Bouquet of Love ❤️</h2>
-        <p class="section-lead reveal-up rose-delivery-subtitle">For My Jaan, Amina ❤️</p>
+      <div class="bouquet-scene-backdrop" aria-hidden="true"></div>
 
-        <!-- A LITTLE ROSE DELIVERY: Real 3D Three.js + GSAP Animated Red Rose Bouquet -->
-        <div class="rose-delivery-3d-stage reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap to untie the pink satin ribbon and receive your 3D red rose bouquet">
+      <div class="section-inner bouquet-inner rose-delivery-inner">
+        <h2 class="section-heading reveal-up bouquet-luxury-title">A Bouquet of Love for You, My Wifey ❤️</h2>
+        <div class="bouquet-title-flourish reveal-up" aria-hidden="true"></div>
+
+        <!-- Luxury Romantic Bouquet Presentation Stage (Same Florist Bouquet + Soft Light Rays & Breathing Glow) -->
+        <div class="rose-delivery-3d-stage bouquet-luxury-stage reveal-up" id="bouquetInteractive" role="button" tabindex="0" aria-label="Tap to untie the pink satin ribbon and reveal your bouquet">
+          <!-- Elegant Soft Champagne-Gold & Warm White Light Rays Behind the Bouquet -->
+          <div class="bouquet-light-rays" aria-hidden="true"></div>
+          <!-- Soft Blush-Pink & Champagne-Gold Breathing Aura -->
+          <div class="bouquet-lush-aura" aria-hidden="true"></div>
+          <!-- Soft Grounded Floor Shadow Ellipse -->
+          <div class="bouquet-floor-shadow" aria-hidden="true"></div>
+
           <canvas id="roseDeliveryCanvas" class="rose-delivery-canvas" aria-hidden="true"></canvas>
 
           <div class="rose-delivery-prompt rose-delivery-prompt-overlay" id="giftInitialPrompt">
@@ -621,9 +630,8 @@
           </div>
         </div>
 
-        <!-- Exact Romantic Message (Revealed smoothly once the bouquet presentation finishes) -->
-        <div class="bouquet-reveal-card rose-delivery-message" id="bouquetRevealCard" aria-live="polite">
-          <h3 class="rose-delivery-msg-heading">Hello, For My Wifey ❤️</h3>
+        <!-- Existing Birthday Message Underneath (Clean, No Extra Box, No Extra Heading) -->
+        <div class="bouquet-reveal-card bouquet-clean-message" id="bouquetRevealCard" aria-live="polite">
           <p class="rose-delivery-quote">“A bouquet of roses for my favourite flower, Wifey. ❤️”</p>
         </div>
 
@@ -1166,6 +1174,6 @@
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="app.js?v=20261228v"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
-  <script type="module" src="scene3d.js?v=20261228v"></script>
+  <script type="module" src="scene3d.js?v=20261228w"></script>
 </body>
 </html>

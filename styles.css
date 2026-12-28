@@ -11465,3 +11465,186 @@ body.world-3d-active .main-experience {
 .rose-delivery-canvas {
   filter: drop-shadow(0 18px 28px rgba(124, 24, 58, 0.19)) drop-shadow(0 6px 12px rgba(96, 18, 44, 0.12));
 }
+
+
+/* ============================================================================
+   LUXURY BOUQUET PRESENTATION — SOFT PINK, WARM WHITE & CHAMPAGNE-GOLD SCENE
+   ============================================================================ */
+.section-bouquet {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 58% at 50% 18%, rgba(255, 250, 244, 0.96) 0%, rgba(255, 240, 244, 0.72) 48%, transparent 80%),
+    radial-gradient(ellipse 90% 62% at 50% 62%, rgba(248, 212, 180, 0.28) 0%, rgba(247, 198, 216, 0.34) 52%, transparent 82%),
+    linear-gradient(180deg, #fffaf8 0%, #fdeaf1 46%, #f9d8e5 82%, #f6cedf 100%) !important;
+  overflow: hidden;
+  padding: clamp(2.2rem, 5.2vh, 3.4rem) 1rem clamp(2.5rem, 6vh, 3.6rem) !important;
+}
+
+.bouquet-scene-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(246, 212, 168, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 78% 28%, rgba(249, 192, 214, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(255, 246, 236, 0.55) 0%, transparent 55%);
+  z-index: 0;
+}
+
+.rose-delivery-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Main Luxury Romantic Heading Above Bouquet */
+.bouquet-luxury-title {
+  margin: 0 auto 0.55rem !important;
+  max-width: 350px;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.88rem, 6vw, 2.58rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: 0.015em !important;
+  background: linear-gradient(135deg, #9d244c 0%, #c9587a 42%, #c99254 78%, #a63458 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(212, 146, 132, 0.28));
+}
+
+.bouquet-title-flourish {
+  width: 84px;
+  height: 2px;
+  margin: 0 auto 0.45rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent 0%, rgba(216, 168, 114, 0.85) 50%, transparent 100%);
+  opacity: 0.9;
+}
+
+/* Luxury Centerpiece Stage with Soft Light Rays & Breathing Blush-Gold Aura */
+.bouquet-luxury-stage {
+  position: relative;
+  height: clamp(390px, 56vh, 480px) !important;
+  margin: 0 auto 0.35rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Soft Champagne-Gold & Warm White Cinematic Light Rays Behind Bouquet */
+.bouquet-light-rays {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 138%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 244, 224, 0.42) 0deg 10deg,
+    rgba(255, 212, 226, 0.04) 10deg 26deg,
+    rgba(246, 210, 162, 0.28) 26deg 34deg,
+    rgba(255, 212, 226, 0.02) 34deg 52deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.65) 45%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.65) 45%, transparent 72%);
+  filter: blur(8px);
+  opacity: 0.72;
+  animation: bouquetRaysBreathe 16s ease-in-out infinite;
+}
+
+.bouquet-luxury-stage.tapped .bouquet-light-rays {
+  opacity: 0.92;
+}
+
+@keyframes bouquetRaysBreathe {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-5deg) scale(0.98); opacity: 0.66; }
+  50% { transform: translate(-50%, -50%) rotate(7deg) scale(1.05); opacity: 0.88; }
+}
+
+/* Soft Blush-Pink & Champagne-Gold Breathing Aura Directly Behind Bouquet */
+.bouquet-lush-aura {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 92%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 236, 0.94) 0%,
+    rgba(250, 214, 176, 0.48) 34%,
+    rgba(246, 182, 208, 0.34) 58%,
+    transparent 76%
+  );
+  filter: blur(18px);
+  animation: bouquetAuraBreathe 4.8s ease-in-out infinite;
+}
+
+@keyframes bouquetAuraBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.76; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.98; }
+}
+
+/* Soft Natural Grounded Shadow Ellipse Beneath the Bouquet Stems */
+.bouquet-floor-shadow {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  width: 48%;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(118, 26, 58, 0.24) 0%, rgba(140, 42, 74, 0.08) 55%, transparent 78%);
+  filter: blur(7px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bouquet-luxury-stage .rose-delivery-canvas {
+  position: relative;
+  z-index: 4;
+  filter:
+    drop-shadow(0 24px 36px rgba(132, 24, 62, 0.24))
+    drop-shadow(0 8px 16px rgba(90, 16, 42, 0.14)) !important;
+}
+
+/* Clean Floating Birthday Message Underneath (NO Separate Box, NO Extra Heading) */
+.bouquet-clean-message {
+  width: 100%;
+  max-width: 360px;
+  margin: 0.15rem auto 1.15rem !important;
+  padding: 0 0.75rem !important;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(12px);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), padding 0.7s ease !important;
+}
+
+.bouquet-clean-message.revealed {
+  max-height: 150px !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  padding: 0.45rem 0.75rem 0.35rem !important;
+}
+
+.bouquet-clean-message .rose-delivery-quote {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(1.24rem, 4.4vw, 1.48rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #7d1a3d;
+  text-shadow: 0 1px 12px rgba(255, 250, 245, 0.9);
+}
