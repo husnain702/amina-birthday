@@ -14038,3 +14038,228 @@ body.secret-gift-open {
     animation: none !important;
   }
 }
+
+
+/* ============================================================================
+   REFINED CAKE CELEBRATION HEADING & ROMANTIC BOUQUET PRESENTATION
+   ============================================================================ */
+
+/* Cake celebration banner ("HAPPY BIRTHDAY MERI AMINA ❤️") */
+.cake-celebration-msg {
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-celebration-msg.show .celebration-script {
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 2px 18px rgba(242, 152, 186, 0.48),
+    0 0 28px rgba(245, 211, 140, 0.34);
+  animation: cakeBannerSoftGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes cakeBannerSoftGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(246, 178, 206, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(245, 208, 138, 0.48));
+  }
+}
+
+/* Soft Romantic Pink Glow Around Bouquet */
+.bouquet-pink-halo {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 96%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(0.95);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 198, 220, 0.56) 0%,
+    rgba(248, 166, 200, 0.32) 38%,
+    rgba(246, 214, 174, 0.16) 62%,
+    transparent 78%
+  );
+  filter: blur(22px);
+  opacity: 0.78;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease;
+  animation: bouquetPinkGlowPulse 5.2s ease-in-out infinite;
+}
+
+.bouquet-luxury-stage.tapped .bouquet-pink-halo {
+  transform: translate(-50%, -50%) scale(1.16);
+  opacity: 1;
+}
+
+@keyframes bouquetPinkGlowPulse {
+  0%, 100% {
+    opacity: 0.68;
+    filter: blur(22px);
+  }
+  50% {
+    opacity: 0.92;
+    filter: blur(26px);
+  }
+}
+
+/* Smoother, More Magical Bouquet Tap Interaction */
+.bouquet-luxury-stage {
+  cursor: pointer;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bouquet-luxury-stage:active {
+  transform: scale(0.985);
+}
+
+.bouquet-luxury-stage.tapped {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.bouquet-luxury-stage .rose-delivery-canvas {
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), filter 1.05s ease;
+}
+
+.bouquet-luxury-stage.tapped .rose-delivery-canvas {
+  filter:
+    drop-shadow(0 28px 42px rgba(206, 86, 132, 0.28))
+    drop-shadow(0 0 28px rgba(255, 206, 224, 0.42))
+    drop-shadow(0 8px 16px rgba(90, 16, 42, 0.14)) !important;
+}
+
+.bouquet-luxury-stage .rose-delivery-prompt-overlay {
+  transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bouquet-luxury-stage .rose-delivery-prompt-overlay.hidden {
+  opacity: 0 !important;
+  transform: translateY(8px) scale(0.95) !important;
+  pointer-events: none;
+}
+
+/* Delicate Floating Rose Petals Around Bouquet Section */
+.bouquet-ambient-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.bouquet-ambient-petals .bp {
+  position: absolute;
+  top: -8%;
+  width: 11px;
+  height: 15px;
+  border-radius: 68% 32% 64% 36% / 58% 42% 58% 42%;
+  background: radial-gradient(circle at 35% 30%, #ffe6ef 0%, #f3a4bf 58%, #db7698 100%);
+  opacity: 0;
+  box-shadow: 0 2px 8px rgba(214, 108, 144, 0.18);
+  animation: bouquetPetalDrift 12s ease-in-out infinite;
+}
+
+.bouquet-ambient-petals .bp-1 { left: 8%;  animation-duration: 11.5s; animation-delay: 0s;   transform: scale(0.9); }
+.bouquet-ambient-petals .bp-2 { left: 20%; animation-duration: 13.8s; animation-delay: 2.1s; transform: scale(0.75); }
+.bouquet-ambient-petals .bp-3 { left: 34%; animation-duration: 12.2s; animation-delay: 4.8s; transform: scale(1.05); }
+.bouquet-ambient-petals .bp-4 { left: 52%; animation-duration: 14.4s; animation-delay: 1.3s; transform: scale(0.8); }
+.bouquet-ambient-petals .bp-5 { left: 68%; animation-duration: 11.8s; animation-delay: 3.6s; transform: scale(0.95); }
+.bouquet-ambient-petals .bp-6 { left: 81%; animation-duration: 13.1s; animation-delay: 6.2s; transform: scale(0.78); }
+.bouquet-ambient-petals .bp-7 { left: 91%; animation-duration: 12.6s; animation-delay: 0.9s; transform: scale(0.88); }
+.bouquet-ambient-petals .bp-8 { left: 42%; animation-duration: 15.0s; animation-delay: 7.4s; transform: scale(0.72); }
+
+@keyframes bouquetPetalDrift {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(20px, 46vh, 0) rotate(130deg);
+    opacity: 0.48;
+  }
+  88% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(-14px, 98vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+/* Subtle Twinkling Sparkles Around Bouquet */
+.bouquet-sparkles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.bouquet-sparkles-layer .bs {
+  position: absolute;
+  font-size: 0.72rem;
+  color: #e6b970;
+  text-shadow: 0 0 10px rgba(246, 206, 132, 0.72);
+  opacity: 0;
+  animation: bouquetSparkleTwinkle 3.8s ease-in-out infinite;
+}
+
+.bouquet-sparkles-layer .bs-1 { top: 20%; left: 14%; animation-delay: 0.2s; font-size: 0.68rem; }
+.bouquet-sparkles-layer .bs-2 { top: 28%; right: 13%; animation-delay: 1.1s; font-size: 0.82rem; color: #f6b2ca; }
+.bouquet-sparkles-layer .bs-3 { top: 44%; left: 9%;  animation-delay: 2.0s; font-size: 0.62rem; }
+.bouquet-sparkles-layer .bs-4 { top: 52%; right: 10%; animation-delay: 0.6s; font-size: 0.74rem; }
+.bouquet-sparkles-layer .bs-5 { top: 66%; left: 17%; animation-delay: 2.7s; font-size: 0.76rem; color: #f5b4cc; }
+.bouquet-sparkles-layer .bs-6 { top: 72%; right: 18%; animation-delay: 1.7s; font-size: 0.64rem; }
+.bouquet-sparkles-layer .bs-7 { top: 16%; left: 50%; animation-delay: 3.1s; font-size: 0.7rem; }
+
+@keyframes bouquetSparkleTwinkle {
+  0%, 100% { opacity: 0.08; transform: scale(0.72); }
+  50% { opacity: 0.78; transform: scale(1.18); }
+}
+
+/* Refined Typography, Spacing & Soft-Glow Reveal Underneath Bouquet */
+.bouquet-clean-message {
+  max-width: 390px !important;
+  margin: 0.3rem auto 1.05rem !important;
+  transform: translateY(18px) scale(0.97) !important;
+  transition:
+    max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.8s ease !important;
+}
+
+.bouquet-clean-message.revealed {
+  max-height: 160px !important;
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  padding: 0.55rem 0.9rem 0.35rem !important;
+}
+
+.bouquet-clean-message .rose-delivery-quote {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.28rem, 4.5vw, 1.54rem) !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  line-height: 1.52 !important;
+  letter-spacing: 0.012em !important;
+  color: #7c183c !important;
+  text-shadow:
+    0 1px 10px rgba(255, 250, 246, 0.95),
+    0 0 22px rgba(246, 182, 206, 0.34) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouquet-pink-halo,
+  .bouquet-ambient-petals .bp,
+  .bouquet-sparkles-layer .bs,
+  .cake-celebration-msg.show .celebration-script {
+    animation: none !important;
+  }
+}

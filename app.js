@@ -869,19 +869,10 @@
   // Luxury Pink, Rose-Gold, Champagne-Gold & Soft White Celebration Palette
   const CAKE_LUX_PALETTE = ["#ff98be", "#e7a4a8", "#f5d38c", "#fff8f4", "#ffb9d3", "#e6bd74", "#d98ca0"];
 
-  // Preloaded Cute Female Birthday Voice ("Happy Birthday, Amina! Yayyy!") + Subtle Firework SFX
-  let cakeVoiceAudio = null;
-  let cakeVoiceUnlocked = false;
+  // Subtle Realistic Fireworks & Sparkle SFX (No AI voice, no extra celebratory music)
   let cakeSfxCtx = null;
-  let cakeMusicDuckTimer = null;
 
   function ensureCakeCelebrationAudio() {
-    if (!cakeVoiceAudio) {
-      cakeVoiceAudio = new Audio("cake-birthday-voice.mp3?v=20261229j");
-      cakeVoiceAudio.preload = "auto";
-      cakeVoiceAudio.playsInline = true;
-      cakeVoiceAudio.volume = 0.94;
-    }
     if (!cakeSfxCtx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
@@ -894,65 +885,6 @@
     ensureCakeCelebrationAudio();
     if (cakeSfxCtx && cakeSfxCtx.state === "suspended") {
       cakeSfxCtx.resume().catch(() => {});
-    }
-    if (cakeVoiceAudio && !cakeVoiceUnlocked) {
-      cakeVoiceUnlocked = true;
-      try {
-        const prevVol = cakeVoiceAudio.volume;
-        cakeVoiceAudio.volume = 0;
-        const p = cakeVoiceAudio.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            cakeVoiceAudio.pause();
-            cakeVoiceAudio.currentTime = 0;
-            cakeVoiceAudio.volume = prevVol;
-          }).catch(() => {
-            cakeVoiceUnlocked = false;
-            cakeVoiceAudio.volume = prevVol;
-          });
-        } else {
-          cakeVoiceAudio.pause();
-          cakeVoiceAudio.currentTime = 0;
-          cakeVoiceAudio.volume = prevVol;
-        }
-      } catch (_) {
-        cakeVoiceUnlocked = false;
-      }
-    }
-  }
-
-  function playCakeBirthdayVoice() {
-    ensureCakeCelebrationAudio();
-    if (!cakeVoiceAudio) return;
-
-    // Gently duck background music while the birthday voice speaks, then restore smoothly
-    let prevYtVol = null;
-    if (ytPlayer && ytReady && !isMuted && typeof ytPlayer.getVolume === "function" && typeof ytPlayer.setVolume === "function") {
-      try {
-        prevYtVol = ytPlayer.getVolume();
-        if (prevYtVol > 26) ytPlayer.setVolume(22);
-      } catch (_) {}
-    }
-
-    clearTimeout(cakeMusicDuckTimer);
-    const restoreBgMusic = () => {
-      if (prevYtVol !== null && ytPlayer && ytReady && !isMuted && typeof ytPlayer.setVolume === "function") {
-        try { ytPlayer.setVolume(prevYtVol); } catch (_) {}
-      }
-    };
-
-    try {
-      cakeVoiceAudio.pause();
-      cakeVoiceAudio.currentTime = 0;
-      cakeVoiceAudio.volume = 0.94;
-      cakeVoiceAudio.onended = restoreBgMusic;
-      const playPromise = cakeVoiceAudio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => restoreBgMusic());
-      }
-      cakeMusicDuckTimer = setTimeout(restoreBgMusic, 3800);
-    } catch (_) {
-      restoreBgMusic();
     }
   }
 
@@ -1217,10 +1149,7 @@
     clearCakeCelebrationTimers();
     if (cakeCardEl) cakeCardEl.classList.add("cake-celebrating");
 
-    // 1. Play cute, joyful female birthday voice ("Happy Birthday, Amina! Yayyy!")
-    playCakeBirthdayVoice();
-
-    // 2. Immediate floating heart confetti + soft blush/champagne confetti
+    // 1. Immediate floating heart confetti + soft blush/champagne confetti
     launchFloatingHeartConfetti(22);
     launchSoftFallingConfetti(38);
 
@@ -1257,10 +1186,14 @@
     if (cakeHasBeenCut && candlesBlownOut) {
       stopMicBlow();
       if (cakeInstruction) {
-        cakeInstruction.textContent = "Happy Birthday Meri Jaan Amina! Tap Next whenever you're ready ❤️";
+        cakeInstruction.textContent = "Happy Birthday Meri Amina! Tap Next whenever you're ready ❤️";
       }
-      if (cakeCelebrationMsg) cakeCelebrationMsg.classList.add("show");
       triggerCakeCelebrationShow();
+
+      // Show "HAPPY BIRTHDAY MERI AMINA ❤️" gracefully just after the fireworks begin
+      cakeCelebrationTimers.push(setTimeout(() => {
+        if (cakeCelebrationMsg) cakeCelebrationMsg.classList.add("show");
+      }, 650));
 
       // Smoothly reveal existing Next & Replay controls as the 4–5.5s celebration finishes (zero auto-scroll!)
       cakeCelebrationTimers.push(setTimeout(() => {
@@ -1625,11 +1558,11 @@
 
     if (typeof window.openRoseDelivery3D === "function") {
       window.openRoseDelivery3D(() => {
-        spawnRosePetals(6);
+        spawnRosePetals(12);
         if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
       });
     } else {
-      spawnRosePetals(6);
+      spawnRosePetals(12);
       if (bouquetRevealCard) bouquetRevealCard.classList.add("revealed");
     }
   }
