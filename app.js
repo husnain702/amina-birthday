@@ -1989,14 +1989,14 @@
         window.dispatchEvent(new CustomEvent("amina:enterCelebration3D"));
       }, 680);
 
-      // Step 3: Curtain dissolves upward smoothly into the glowing 3D birthday celebration
+      // Step 3: Hold the message ~2.7s so Amina can read comfortably before dissolving smoothly
       setTimeout(() => {
         if (curtain) {
           curtain.classList.remove("curtain-in");
           curtain.classList.add("curtain-out");
         }
         launchConfetti(vw / 2, vh * 0.28, 48);
-      }, 1180);
+      }, 3400);
 
       setTimeout(() => {
         if (curtain) {
@@ -2004,7 +2004,7 @@
           curtain.hidden = true;
         }
         bouquetTransitioning = false;
-      }, 2050);
+      }, 4300);
     });
   }
 
