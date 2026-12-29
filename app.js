@@ -744,7 +744,7 @@
           }, 4800);
         };
         surpriseCardBook.addEventListener("click", triggerSurpriseCardOpen, { once: true });
-        autoOpenTimer = setTimeout(triggerSurpriseCardOpen, 1200);
+        autoOpenTimer = setTimeout(triggerSurpriseCardOpen, 2600);
       } else {
         enterCakeCeremonyStage();
       }

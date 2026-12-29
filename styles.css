@@ -13322,40 +13322,45 @@ body {
 
 
 /* ============================================================================
-   LUXURY PEARL-WHITE & CHAMPAGNE-GOLD OUTER FRONT COVER (#surpriseCardBook)
-   (Inner card & Next button remain completely untouched)
+   LUXURY ROMANTIC GREETING CARD — OUTER COVER & MAGICAL INNER LOVE NOTE
    ============================================================================ */
+
+/* Outer Front Cover — Rich Romantic Velvet Rose-Burgundy & Champagne-Gold */
 .card-cover-front.card-cover-pearl-front {
   background:
-    radial-gradient(circle at 50% 38%, #ffffff 0%, #fffafd 58%, #fcebf2 100%) !important;
-  border: 1.5px solid rgba(218, 178, 114, 0.72) !important;
+    radial-gradient(circle at 50% 34%, rgba(214, 92, 134, 0.36) 0%, transparent 56%),
+    radial-gradient(circle at 50% 78%, rgba(245, 198, 122, 0.16) 0%, transparent 52%),
+    linear-gradient(155deg, #741a3e 0%, #4e0f29 52%, #2f0819 100%) !important;
+  border: 1.5px solid rgba(245, 206, 136, 0.72) !important;
   padding: 13px !important;
   box-shadow:
-    inset 0 0 28px rgba(246, 198, 218, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 18px 42px rgba(32, 6, 18, 0.34) !important;
+    inset 0 0 38px rgba(246, 196, 146, 0.18),
+    inset 0 1px 0 rgba(255, 232, 196, 0.35),
+    0 20px 46px rgba(22, 3, 12, 0.52) !important;
 }
 
 .card-cover-frame.card-cover-pearl-frame {
   position: relative !important;
   border-radius: 12px !important;
-  border: 1px solid rgba(214, 170, 102, 0.78) !important;
-  outline: 1px solid rgba(232, 198, 146, 0.36);
+  border: 1px solid rgba(242, 198, 126, 0.68) !important;
+  outline: 1px solid rgba(245, 212, 152, 0.28);
   outline-offset: -5px;
-  padding: 20px 14px 18px !important;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 246, 250, 0.86) 100%) !important;
+  padding: 22px 16px 20px !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 186, 214, 0.12) 0%, transparent 66%),
+    linear-gradient(160deg, rgba(124, 28, 66, 0.32) 0%, rgba(48, 8, 26, 0.42) 100%) !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   overflow: hidden;
 }
 
 .cc-corner {
   position: absolute;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   pointer-events: none;
   opacity: 0.94;
 }
@@ -13365,11 +13370,11 @@ body {
 .cc-corner.cc-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
 
 .cc-pearl-kicker {
-  color: #a67834 !important;
+  color: #f6d598 !important;
   letter-spacing: 0.22em !important;
-  font-size: 0.68rem !important;
+  font-size: 0.7rem !important;
   font-weight: 600 !important;
-  text-shadow: none !important;
+  text-shadow: 0 1px 10px rgba(245, 196, 122, 0.34) !important;
 }
 
 .cc-flourish {
@@ -13377,43 +13382,43 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 110px;
+  width: 118px;
   margin: -2px 0 2px;
 }
 
 .cc-flourish span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 166, 98, 0.78), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 206, 134, 0.8), transparent);
 }
 
 .cc-flourish i {
   font-style: normal;
-  font-size: 0.64rem;
-  color: #cf9644;
+  font-size: 0.68rem;
+  color: #f6d28c;
   line-height: 1;
 }
 
 .cc-pearl-script {
-  color: #7c1c42 !important;
+  color: #fff3e6 !important;
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95),
-    0 3px 16px rgba(236, 166, 194, 0.36) !important;
+    0 2px 16px rgba(245, 152, 188, 0.45),
+    0 0 24px rgba(245, 204, 132, 0.24) !important;
   line-height: 1.24 !important;
 }
 
 .cc-heart-monogram {
   position: relative;
-  width: 72px;
-  height: 66px;
+  width: 74px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 6px 0 2px;
+  margin: 8px 0 4px;
   filter:
-    drop-shadow(0 0 12px rgba(244, 174, 204, 0.56))
-    drop-shadow(0 0 20px rgba(244, 208, 138, 0.36));
-  animation: ccHeartPulse 3.2s ease-in-out infinite;
+    drop-shadow(0 0 14px rgba(255, 158, 198, 0.62))
+    drop-shadow(0 0 24px rgba(246, 204, 126, 0.42));
+  animation: ccHeartPulse 3s ease-in-out infinite;
 }
 
 .cc-heart-svg {
@@ -13430,28 +13435,133 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: 700;
-  font-size: 2.05rem;
+  font-size: 2.08rem;
   line-height: 1;
-  color: #fff6e0;
+  color: #fff8e8;
   text-shadow:
-    0 1px 2px rgba(102, 22, 52, 0.5),
-    0 0 12px rgba(255, 232, 176, 0.72);
+    0 1px 3px rgba(84, 14, 42, 0.55),
+    0 0 14px rgba(255, 232, 176, 0.8);
 }
 
-.cc-pearl-sub {
-  color: #9e5a72 !important;
-  letter-spacing: 0.14em !important;
-  font-size: 0.68rem !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-  text-shadow: none !important;
+.cc-cover-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cc-cover-ambient span {
+  position: absolute;
+  font-size: 0.72rem;
+  color: rgba(248, 214, 148, 0.68);
+  animation: ciSparkTwinkle 3.4s ease-in-out infinite;
+}
+.cc-cover-ambient span:nth-child(1) { top: 20%; left: 16%; color: rgba(255, 172, 202, 0.72); animation-delay: 0.2s; }
+.cc-cover-ambient span:nth-child(2) { top: 24%; right: 16%; animation-delay: 1.1s; }
+.cc-cover-ambient span:nth-child(3) { bottom: 20%; right: 18%; color: rgba(255, 172, 202, 0.7); animation-delay: 1.8s; }
+.cc-cover-ambient span:nth-child(4) { bottom: 22%; left: 18%; animation-delay: 2.4s; }
+
+/* Inside Greeting Card — Magical Romantic Love-Note Atmosphere */
+.card-3d-inside.card-inside-romantic {
+  background:
+    radial-gradient(circle at 50% 35%, #fffefd 0%, #fff7fa 56%, #fcebf2 100%) !important;
+  border: 1.5px solid rgba(218, 176, 112, 0.74) !important;
+  padding: 15px !important;
+  box-shadow:
+    inset 14px 0 32px rgba(132, 42, 74, 0.1),
+    inset 0 0 32px rgba(248, 206, 222, 0.28) !important;
+}
+
+.card-inside-border.card-inside-romantic-border {
+  position: relative;
+  border-radius: 12px !important;
+  border: 1px solid rgba(214, 168, 98, 0.64) !important;
+  outline: 1px solid rgba(232, 194, 140, 0.3);
+  outline-offset: -5px;
+  padding: 24px 18px !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 244, 249, 0.76) 100%);
+  overflow: hidden;
+}
+
+.ci-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.ci-corner.ci-tl { top: 6px; left: 6px; }
+.ci-corner.ci-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.ci-corner.ci-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.ci-corner.ci-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+.ci-ambient-magic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ci-heart {
+  position: absolute;
+  bottom: -12px;
+  font-size: 0.72rem;
+  color: rgba(218, 98, 138, 0.48);
+  opacity: 0;
+  animation: ciHeartFloat 6.2s ease-in-out infinite;
+}
+.ci-heart.ch-1 { left: 12%; animation-delay: 0.4s; font-size: 0.68rem; }
+.ci-heart.ch-2 { right: 14%; animation-delay: 2.3s; font-size: 0.78rem; color: rgba(226, 128, 162, 0.45); }
+.ci-heart.ch-3 { left: 50%; animation-delay: 4.1s; font-size: 0.6rem; color: rgba(216, 168, 98, 0.48); }
+
+.ci-spark {
+  position: absolute;
+  font-size: 0.66rem;
+  color: rgba(218, 170, 92, 0.72);
+  text-shadow: 0 0 8px rgba(246, 208, 138, 0.65);
+  animation: ciSparkTwinkle 3.2s ease-in-out infinite;
+}
+.ci-spark.cs-1 { top: 18%; left: 15%; animation-delay: 0.1s; }
+.ci-spark.cs-2 { top: 22%; right: 15%; animation-delay: 1.2s; font-size: 0.74rem; color: rgba(232, 128, 164, 0.66); }
+.ci-spark.cs-3 { bottom: 24%; left: 18%; animation-delay: 2.0s; font-size: 0.62rem; }
+.ci-spark.cs-4 { bottom: 18%; right: 17%; animation-delay: 2.8s; font-size: 0.7rem; }
+
+.card-inside-romantic .card-inside-title {
+  text-shadow: 0 1px 12px rgba(244, 186, 208, 0.34);
+}
+
+.card-inside-romantic .card-inside-message {
+  font-style: italic;
+  color: #542236;
+  max-width: 24ch;
+}
+
+.card-inside-romantic .card-inside-sign {
+  text-shadow: 0 2px 14px rgba(236, 166, 194, 0.38);
 }
 
 @keyframes ccHeartPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ciHeartFloat {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.62; }
+  80% { opacity: 0.38; }
+  100% { transform: translateY(-250px) scale(1.12); opacity: 0; }
+}
+
+@keyframes ciSparkTwinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.75); }
+  50% { opacity: 0.88; transform: scale(1.2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-heart-monogram { animation: none !important; }
+  .cc-heart-monogram,
+  .cc-cover-ambient span,
+  .ci-heart,
+  .ci-spark {
+    animation: none !important;
+  }
 }
