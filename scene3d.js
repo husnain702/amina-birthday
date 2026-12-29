@@ -2630,18 +2630,18 @@ window.addEventListener("amina:enterCelebration3D", boot3DExperience, { once: tr
         caption: "In the rain, right beside you — my favourite place in the whole world ❤️"
       },
       {
+        type: "photo",
+        chapter: "Memory II",
+        src: "memory-2.jpg?v=20261230n",
+        alt: "Together by the ocean at night",
+        caption: "Every quiet moment feels brighter with you by my side ✨"
+      },
+      {
         type: "video",
-        chapter: "Memory II • Video",
+        chapter: "Memory III • Video",
         src: "memory-video-1.mp4",
         poster: "memory-video-1-poster.jpg",
         caption: "Twirling in your arms — my whole heart belongs to you ❤️"
-      },
-      {
-        type: "photo",
-        chapter: "Memory III",
-        src: "memory-2.jpg",
-        alt: "Every quiet moment together",
-        caption: "Every quiet moment feels brighter with you by my side ✨"
       },
       {
         type: "video",

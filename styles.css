@@ -13302,3 +13302,20 @@ body {
     animation: none !important;
   }
 }
+
+
+/* ============================================================================
+   REFINED BOUQUET ROMANTIC TEXT HIERARCHY
+   ============================================================================ */
+.bouquet-intro-tag {
+  margin: 0 auto 0.35rem !important;
+  letter-spacing: 0.08em !important;
+  color: #a64a6c !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+}
+
+.bouquet-luxury-title {
+  max-width: 390px !important;
+  margin-bottom: 0.5rem !important;
+}

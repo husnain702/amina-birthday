@@ -738,12 +738,13 @@
           if (autoOpenTimer) clearTimeout(autoOpenTimer);
           surpriseCardBook.classList.add("card-opened");
           setTimeout(() => launchConfetti(vw / 2, vh * 0.44, 55), 650);
+          // Keep card open & readable ~3.5-4s longer so she can read comfortably
           setTimeout(() => {
             if (cardToCakeBtn) cardToCakeBtn.classList.remove("hidden");
-          }, 1250);
+          }, 4800);
         };
         surpriseCardBook.addEventListener("click", triggerSurpriseCardOpen, { once: true });
-        autoOpenTimer = setTimeout(triggerSurpriseCardOpen, 920);
+        autoOpenTimer = setTimeout(triggerSurpriseCardOpen, 1200);
       } else {
         enterCakeCeremonyStage();
       }
