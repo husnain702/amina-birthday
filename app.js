@@ -1358,9 +1358,7 @@
     if (sliceTrail) sliceTrail.style.width = "240px";
     emitGoldenCakeSparkles(cx, cy, 30);
 
-    if (typeof playRomanticGiftChime === "function") {
-      try { playRomanticGiftChime(); } catch (_) {}
-    }
+
 
     if (!candlesBlownOut) {
       launchSoftFallingConfetti(40);
@@ -1553,8 +1551,6 @@
 
     if (giftInitialPrompt) giftInitialPrompt.classList.add("hidden");
     if (bouquetInteractive) bouquetInteractive.classList.add("tapped");
-
-    playRomanticGiftChime();
 
     if (typeof window.openRoseDelivery3D === "function") {
       window.openRoseDelivery3D(() => {

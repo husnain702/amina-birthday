@@ -14044,26 +14044,40 @@ body.secret-gift-open {
    REFINED CAKE CELEBRATION HEADING & ROMANTIC BOUQUET PRESENTATION
    ============================================================================ */
 
-/* Cake celebration banner ("HAPPY BIRTHDAY MERI AMINA ❤️") */
+/* Restore original cake typography, full message visibility & proper spacing */
+.section-cake {
+  padding-top: max(4.2rem, calc(env(safe-area-inset-top, 0px) + 3rem)) !important;
+  padding-bottom: max(4.5rem, calc(env(safe-area-inset-bottom, 0px) + 3.2rem)) !important;
+}
+
 .cake-celebration-msg {
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.7s ease, opacity 0.7s ease, margin 0.5s ease;
+}
+
+.cake-celebration-msg.show {
+  max-height: 280px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  margin: 10px 0 20px !important;
 }
 
 .cake-celebration-msg.show .celebration-script {
-  letter-spacing: 0.04em;
-  text-shadow:
-    0 2px 18px rgba(242, 152, 186, 0.48),
-    0 0 28px rgba(245, 211, 140, 0.34);
-  animation: cakeBannerSoftGlow 2.8s ease-in-out infinite;
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 7vw, 2.9rem);
+  color: var(--rose-gold-deep);
+  line-height: 1.18;
+  letter-spacing: normal;
+  margin-bottom: 6px;
 }
 
-@keyframes cakeBannerSoftGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(246, 178, 206, 0.28));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px rgba(245, 208, 138, 0.48));
-  }
+.cake-celebration-msg.show .celebration-sub {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  margin-top: 4px;
 }
 
 /* Soft Romantic Pink Glow Around Bouquet */
@@ -14258,8 +14272,7 @@ body.secret-gift-open {
 @media (prefers-reduced-motion: reduce) {
   .bouquet-pink-halo,
   .bouquet-ambient-petals .bp,
-  .bouquet-sparkles-layer .bs,
-  .cake-celebration-msg.show .celebration-script {
+  .bouquet-sparkles-layer .bs {
     animation: none !important;
   }
 }
