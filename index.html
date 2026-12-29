@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229h" />
+  <link rel="stylesheet" href="styles.css?v=20261229i" />
   <!-- Real ES Module Import Map for Three.js & GSAP ScrollTrigger -->
   <script type="importmap">
     {
@@ -1211,7 +1211,7 @@
           </div>
 
           <div class="stage-action-wrap reveal-up">
-            <button type="button" class="btn-luxury btn-glow smooth-next-btn" data-scroll-to="#finale">
+            <button type="button" id="openSecretGiftBtn" class="btn-luxury btn-glow smooth-next-btn" aria-controls="secretGiftPage" aria-expanded="false">
               <span class="btn-shimmer" aria-hidden="true"></span>
               <span>Final Surprise → 🎆</span>
             </button>
@@ -1306,9 +1306,203 @@
     <span id="lightboxCounter" class="lightbox-counter"></span>
   </div>
 
+
+  <!-- ========================================================================
+       FULL-SCREEN SECRET GIFT SURPRISE EXPERIENCE
+       ======================================================================== -->
+  <div
+    id="secretGiftPage"
+    class="secret-gift-page"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="secretGiftHeading"
+    hidden
+  >
+    <canvas id="secretGiftAmbientCanvas" class="sg-ambient-canvas" aria-hidden="true"></canvas>
+    <div class="sg-bg-halo" aria-hidden="true"></div>
+
+    <!-- Top-Left Return Navigation (sits harmoniously opposite the floating music player) -->
+    <header class="sg-topbar">
+      <button type="button" id="secretGiftBackTopBtn" class="sg-back-pill" aria-label="Return to Birthday Website">
+        <span class="sg-back-arrow" aria-hidden="true">←</span>
+        <span>Back to Birthday</span>
+      </button>
+    </header>
+
+    <div class="sg-scroll-container" id="secretGiftScroll">
+      <div class="sg-stage-inner">
+        <!-- Intro Header -->
+        <div class="sg-header" id="secretGiftHeader">
+          <p class="section-tag sg-eyebrow">30 December • Secret Gift</p>
+          <h1 id="secretGiftHeading" class="sg-title">Amina, One Last Surprise Just For You! ❤️</h1>
+          <div class="rose-divider sg-divider" aria-hidden="true">
+            <span></span><i>♥</i><span></span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Luxury Gift Box -->
+        <div class="sg-gift-stage" id="secretGiftBoxStage">
+          <div class="sg-box-aura" aria-hidden="true"></div>
+
+          <!-- Warm Glowing Light Emerging From Inside On Open -->
+          <div class="sg-inner-light-beam" aria-hidden="true"></div>
+          <div class="sg-inner-glow-orb" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            id="secretGiftBoxBtn"
+            class="sg-gift-scene"
+            aria-label="Tap to open your secret birthday gift"
+          >
+            <div class="sg-gift-3d" id="secretGift3d">
+              <!-- Ground Soft Shadow -->
+              <div class="sg-box-shadow" aria-hidden="true"></div>
+
+              <!-- 3D Gift Box Base -->
+              <div class="sg-box-base">
+                <div class="sg-face sg-face-front">
+                  <span class="sg-ribbon-v"><i class="sg-ribbon-sheen"></i></span>
+                  <span class="sg-ribbon-h"></span>
+                </div>
+                <div class="sg-face sg-face-back">
+                  <span class="sg-ribbon-v"></span>
+                </div>
+                <div class="sg-face sg-face-left">
+                  <span class="sg-ribbon-v"><i class="sg-ribbon-sheen"></i></span>
+                </div>
+                <div class="sg-face sg-face-right">
+                  <span class="sg-ribbon-v"><i class="sg-ribbon-sheen"></i></span>
+                </div>
+                <div class="sg-face sg-face-bottom"></div>
+                <div class="sg-box-interior-glow" aria-hidden="true"></div>
+              </div>
+
+              <!-- 3D Gift Box Lid + Animated Champagne-Gold Satin Bow -->
+              <div class="sg-box-lid-pivot" id="secretGiftLidPivot">
+                <div class="sg-box-lid">
+                  <div class="sg-lid-face sg-lid-top">
+                    <span class="sg-lid-ribbon-x"><i class="sg-ribbon-sheen"></i></span>
+                    <span class="sg-lid-ribbon-y"><i class="sg-ribbon-sheen"></i></span>
+                    <!-- Sculpted 3D Champagne-Gold Satin Bow -->
+                    <div class="sg-bow" aria-hidden="true">
+                      <span class="sg-bow-loop sg-bow-loop-l"></span>
+                      <span class="sg-bow-loop sg-bow-loop-r"></span>
+                      <span class="sg-bow-loop sg-bow-loop-bl"></span>
+                      <span class="sg-bow-loop sg-bow-loop-br"></span>
+                      <span class="sg-bow-tail sg-bow-tail-l"></span>
+                      <span class="sg-bow-tail sg-bow-tail-r"></span>
+                      <span class="sg-bow-knot"></span>
+                    </div>
+                  </div>
+                  <div class="sg-lid-face sg-lid-front"><span class="sg-ribbon-v"></span></div>
+                  <div class="sg-lid-face sg-lid-back"><span class="sg-ribbon-v"></span></div>
+                  <div class="sg-lid-face sg-lid-left"><span class="sg-ribbon-v"></span></div>
+                  <div class="sg-lid-face sg-lid-right"><span class="sg-ribbon-v"></span></div>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <p class="sg-tap-hint" id="secretGiftTapHint">
+            <span class="sg-hint-sparkle" aria-hidden="true">✨</span>
+            <span>Tap the gift box to open</span>
+            <span class="sg-hint-sparkle" aria-hidden="true">✨</span>
+          </p>
+        </div>
+
+        <!-- Revealed Romantic Photo Frame & Final Love Message -->
+        <div class="sg-reveal-panel" id="secretGiftReveal" aria-hidden="true">
+          <!-- Romantic Heirloom Photo Frame -->
+          <div class="sg-frame-card">
+            <div class="sg-frame-inner">
+              <!-- Delicate Floral Champagne-Gold Corners -->
+              <svg class="sg-corner sg-corner-tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 34 C4 14 14 4 34 4" stroke="#d4aa6a" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M8 28 C10 16 16 10 28 8" stroke="#e4a6b8" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="11" cy="11" r="2.1" fill="#e5b874"/>
+                <circle cx="17.5" cy="8.5" r="1.3" fill="#e89cb4"/>
+                <circle cx="8.5" cy="17.5" r="1.3" fill="#e89cb4"/>
+              </svg>
+              <svg class="sg-corner sg-corner-tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 34 C4 14 14 4 34 4" stroke="#d4aa6a" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M8 28 C10 16 16 10 28 8" stroke="#e4a6b8" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="11" cy="11" r="2.1" fill="#e5b874"/>
+                <circle cx="17.5" cy="8.5" r="1.3" fill="#e89cb4"/>
+                <circle cx="8.5" cy="17.5" r="1.3" fill="#e89cb4"/>
+              </svg>
+              <svg class="sg-corner sg-corner-bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 34 C4 14 14 4 34 4" stroke="#d4aa6a" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M8 28 C10 16 16 10 28 8" stroke="#e4a6b8" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="11" cy="11" r="2.1" fill="#e5b874"/>
+                <circle cx="17.5" cy="8.5" r="1.3" fill="#e89cb4"/>
+                <circle cx="8.5" cy="17.5" r="1.3" fill="#e89cb4"/>
+              </svg>
+              <svg class="sg-corner sg-corner-br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 34 C4 14 14 4 34 4" stroke="#d4aa6a" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M8 28 C10 16 16 10 28 8" stroke="#e4a6b8" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="11" cy="11" r="2.1" fill="#e5b874"/>
+                <circle cx="17.5" cy="8.5" r="1.3" fill="#e89cb4"/>
+                <circle cx="8.5" cy="17.5" r="1.3" fill="#e89cb4"/>
+              </svg>
+
+              <p class="sg-frame-kicker">Our Forever Keepsake</p>
+
+              <div class="sg-photo-viewport" id="secretGiftPhotoViewport">
+                <img
+                  id="secretGiftPhotoImg"
+                  class="sg-photo-img"
+                  src="couple-1.jpg"
+                  alt="Our cherished memory together"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div class="sg-photo-vignette" aria-hidden="true"></div>
+                <button type="button" id="sgPhotoPrev" class="sg-photo-nav sg-photo-prev" aria-label="Previous photo">‹</button>
+                <button type="button" id="sgPhotoNext" class="sg-photo-nav sg-photo-next" aria-label="Next photo">›</button>
+              </div>
+
+              <div class="sg-photo-meta">
+                <p id="sgPhotoCaption" class="sg-photo-caption">Every moment with you is my favourite memory ❤️</p>
+                <div id="sgPhotoDots" class="sg-photo-dots" role="tablist" aria-label="Gift photos"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Romantic Reveal Quote -->
+          <div class="sg-love-message-card">
+            <p class="sg-reveal-quote">
+              “You are my favourite surprise, my greatest happiness and my forever love. ❤️”
+            </p>
+          </div>
+
+          <div class="rose-divider sg-closing-divider" aria-hidden="true">
+            <span></span><i>♥</i><span></span>
+          </div>
+
+          <!-- Final Closing Blessing -->
+          <div class="sg-final-card">
+            <p class="sg-final-headline">Happy Birthday Once Again, My Queen Amina! ❤️</p>
+            <p class="sg-final-subline">I Love You More Than Words Can Ever Explain. 💋</p>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="sg-footer-actions">
+            <button type="button" id="secretGiftReplayBtn" class="btn-ghost sg-replay-btn">
+              Replay Gift Surprise ✨
+            </button>
+            <button type="button" id="secretGiftReturnBtn" class="btn-luxury btn-glow sg-return-btn">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span>← Return to Birthday Website</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Official YouTube IFrame API (loads asynchronously for Tum Ho Toh playback) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="app.js?v=20261229h"></script>
+  <script src="app.js?v=20261229i"></script>
   <!-- Real ES Module 3D Engine (imports Three.js + GSAP + ScrollTrigger) -->
   <script type="module" src="scene3d.js?v=20261229f"></script>
 </body>

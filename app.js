@@ -2226,9 +2226,422 @@
 
     syncBarToActiveStage();
     const obs = new MutationObserver(syncBarToActiveStage);
-    ["cinematicEnvelopeIntro", "darkRoomOverlay", "surpriseCardOverlay", "cake", "bouquetStage"].forEach((id) => {
+    ["cinematicEnvelopeIntro", "darkRoomOverlay", "surpriseCardOverlay", "cake", "bouquetStage", "secretGiftPage"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el, { attributes: true, attributeFilter: ["class", "hidden"] });
+    });
+  })();
+
+
+  // ========================================================================
+  // FULL-SCREEN INTERACTIVE SECRET GIFT SURPRISE EXPERIENCE
+  // ========================================================================
+  (function initSecretGiftExperience() {
+    const entryBtn = document.getElementById("openSecretGiftBtn");
+    const page = document.getElementById("secretGiftPage");
+    if (!entryBtn || !page) return;
+
+    // Easy-to-customize photo list for the Secret Gift romantic frame:
+    // Replace or add your own photo filenames here anytime.
+    const SECRET_GIFT_PHOTOS = [
+      { src: "couple-1.jpg", caption: "Every moment with you is my favourite memory ❤️" },
+      { src: "couple-2.jpg", caption: "My heart chose you — today, tomorrow & forever ✨" },
+      { src: "couple-3.jpg", caption: "Together is my favourite place to be ❤️" },
+      { src: "couple-4.jpg", caption: "Always my Queen, my peace, my home 👑❤️" }
+    ];
+
+    const scrollContainer = document.getElementById("secretGiftScroll");
+    const backTopBtn = document.getElementById("secretGiftBackTopBtn");
+    const returnBtn = document.getElementById("secretGiftReturnBtn");
+    const replayBtn = document.getElementById("secretGiftReplayBtn");
+    const giftBoxBtn = document.getElementById("secretGiftBoxBtn");
+    const gift3d = document.getElementById("secretGift3d");
+    const revealPanel = document.getElementById("secretGiftReveal");
+    const ambientCanvas = document.getElementById("secretGiftAmbientCanvas");
+
+    const photoViewport = document.getElementById("secretGiftPhotoViewport");
+    const photoImg = document.getElementById("secretGiftPhotoImg");
+    const photoCaption = document.getElementById("sgPhotoCaption");
+    const photoDots = document.getElementById("sgPhotoDots");
+    const photoPrevBtn = document.getElementById("sgPhotoPrev");
+    const photoNextBtn = document.getElementById("sgPhotoNext");
+
+    let isOpen = false;
+    let isBoxOpened = false;
+    let openRevealTimer = null;
+    let closeHideTimer = null;
+    let currentPhotoIdx = 0;
+    let touchStartX = 0;
+
+    // ----------------------------------------------------------------------
+    // Dedicated Lightweight Ambient Canvas (Petals, Hearts & Golden Sparkles)
+    // ----------------------------------------------------------------------
+    const ctx = ambientCanvas ? ambientCanvas.getContext("2d") : null;
+    let animId = null;
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    let particles = [];
+    let burstParticles = [];
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resizeAmbient() {
+      if (!ambientCanvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      ambientCanvas.width = Math.floor(cw * dpr);
+      ambientCanvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makeAmbientParticle(randomY) {
+      const r = Math.random();
+      const type = r < 0.42 ? "petal" : r < 0.72 ? "sparkle" : "heart";
+      return {
+        type,
+        x: Math.random() * (cw || window.innerWidth),
+        y: randomY ? Math.random() * (ch || window.innerHeight) : (type === "petal" ? -24 : (ch || window.innerHeight) + 20),
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: type === "petal" ? 0.38 + Math.random() * 0.55 : -(0.28 + Math.random() * 0.48),
+        size: type === "petal" ? 6 + Math.random() * 6 : type === "heart" ? 7 + Math.random() * 6 : 2 + Math.random() * 2.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.018,
+        swayAmp: 0.35 + Math.random() * 0.55,
+        swayFreq: 0.008 + Math.random() * 0.014,
+        phase: Math.random() * Math.PI * 2,
+        alpha: type === "sparkle" ? 0.32 + Math.random() * 0.48 : 0.28 + Math.random() * 0.38
+      };
+    }
+
+    function seedAmbient() {
+      const count = cw < 520 ? 28 : 42;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push(makeAmbientParticle(true));
+      }
+    }
+
+    function triggerGiftOpenBurst() {
+      if (!ctx || reduceMotion) return;
+      const boxRect = giftBoxBtn ? giftBoxBtn.getBoundingClientRect() : null;
+      const originX = boxRect ? boxRect.left + boxRect.width / 2 : cw * 0.5;
+      const originY = boxRect ? boxRect.top + boxRect.height * 0.38 : ch * 0.44;
+
+      for (let i = 0; i < 44; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.25;
+        const speed = 1.6 + Math.random() * 4.2;
+        const r = Math.random();
+        burstParticles.push({
+          type: r < 0.5 ? "sparkle" : r < 0.8 ? "petal" : "heart",
+          x: originX + (Math.random() - 0.5) * 34,
+          y: originY + (Math.random() - 0.5) * 18,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6,
+          gravity: 0.032 + Math.random() * 0.02,
+          size: r < 0.5 ? 2.4 + Math.random() * 3.4 : 6.5 + Math.random() * 5.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.09,
+          alpha: 0.95,
+          decay: 0.009 + Math.random() * 0.008
+        });
+      }
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.alpha;
+      const grad = ctx.createRadialGradient(-p.size * 0.2, -p.size * 0.2, 1, 0, 0, p.size * 1.1);
+      grad.addColorStop(0, "#ffe4ec");
+      grad.addColorStop(0.55, "#f3a8c0");
+      grad.addColorStop(1, "#d97797");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.55, p.size * 0.72, p.size * 0.65, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 0.72, p.size * 0.65, -p.size * 0.85, -p.size * 0.55, 0, -p.size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHeart(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.sin(p.angle) * 0.25);
+      ctx.globalAlpha = p.alpha;
+      const s = p.size * 0.58;
+      ctx.fillStyle = "#e688a8";
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.7);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.25, -s * 0.7, -s * 1.4, 0, -s * 0.45);
+      ctx.bezierCurveTo(s * 0.7, -s * 1.4, s * 1.4, -s * 0.25, 0, s * 0.7);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSparkle(p, tick) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      const twinkle = 0.6 + 0.4 * Math.sin(tick * 0.04 + (p.phase || 0));
+      ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
+      const s = p.size;
+      ctx.fillStyle = "#e8c27a";
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.7);
+      ctx.quadraticCurveTo(s * 0.22, -s * 0.22, s * 1.7, 0);
+      ctx.quadraticCurveTo(s * 0.22, s * 0.22, 0, s * 1.7);
+      ctx.quadraticCurveTo(-s * 0.22, s * 0.22, -s * 1.7, 0);
+      ctx.quadraticCurveTo(-s * 0.22, -s * 0.22, 0, -s * 1.7);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let tickCount = 0;
+    function renderAmbient() {
+      if (!isOpen || !ctx) {
+        animId = null;
+        return;
+      }
+      tickCount += 1;
+      ctx.clearRect(0, 0, cw, ch);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx + Math.sin(tickCount * p.swayFreq + p.phase) * p.swayAmp;
+        p.y += p.vy;
+        p.angle += p.spin;
+
+        if (p.type === "petal" && p.y > ch + 28) {
+          particles[i] = makeAmbientParticle(false);
+        } else if (p.type !== "petal" && p.y < -28) {
+          particles[i] = makeAmbientParticle(false);
+        } else if (p.x < -30) {
+          p.x = cw + 24;
+        } else if (p.x > cw + 30) {
+          p.x = -24;
+        }
+
+        if (p.type === "petal") drawPetal(p);
+        else if (p.type === "heart") drawHeart(p);
+        else drawSparkle(p, tickCount);
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += b.gravity;
+        b.vx *= 0.992;
+        b.angle += b.spin;
+        b.alpha -= b.decay;
+
+        if (b.alpha <= 0.01) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        if (b.type === "petal") drawPetal(b);
+        else if (b.type === "heart") drawHeart(b);
+        else drawSparkle(b, tickCount);
+      }
+
+      animId = requestAnimationFrame(renderAmbient);
+    }
+
+    function startAmbient() {
+      if (!ctx || reduceMotion) return;
+      resizeAmbient();
+      if (!particles.length) seedAmbient();
+      if (!animId) animId = requestAnimationFrame(renderAmbient);
+    }
+
+    function stopAmbient() {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (isOpen) resizeAmbient();
+    });
+
+    // ----------------------------------------------------------------------
+    // Romantic Photo Frame Gallery (Prev/Next, Dots, Swipe)
+    // ----------------------------------------------------------------------
+    function buildPhotoDots() {
+      if (!photoDots) return;
+      photoDots.innerHTML = "";
+      SECRET_GIFT_PHOTOS.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "sg-photo-dot" + (idx === currentPhotoIdx ? " is-active" : "");
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Photo ${idx + 1}`);
+        dot.setAttribute("aria-selected", idx === currentPhotoIdx ? "true" : "false");
+        dot.addEventListener("click", () => showGiftPhoto(idx));
+        photoDots.appendChild(dot);
+      });
+    }
+
+    function showGiftPhoto(index, immediate = false) {
+      if (!photoImg || !SECRET_GIFT_PHOTOS.length) return;
+      currentPhotoIdx = (index + SECRET_GIFT_PHOTOS.length) % SECRET_GIFT_PHOTOS.length;
+      const item = SECRET_GIFT_PHOTOS[currentPhotoIdx];
+
+      const applyPhoto = () => {
+        photoImg.src = item.src;
+        photoImg.alt = item.caption || "Our cherished memory together";
+        if (photoCaption) photoCaption.textContent = item.caption || "";
+        photoImg.classList.remove("sg-photo-fading");
+      };
+
+      if (immediate) {
+        applyPhoto();
+      } else {
+        photoImg.classList.add("sg-photo-fading");
+        setTimeout(applyPhoto, 180);
+      }
+
+      if (photoDots) {
+        Array.from(photoDots.children).forEach((dot, idx) => {
+          const active = idx === currentPhotoIdx;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+    }
+
+    if (photoPrevBtn) {
+      photoPrevBtn.addEventListener("click", () => showGiftPhoto(currentPhotoIdx - 1));
+    }
+    if (photoNextBtn) {
+      photoNextBtn.addEventListener("click", () => showGiftPhoto(currentPhotoIdx + 1));
+    }
+    if (photoViewport) {
+      photoViewport.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      photoViewport.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          showGiftPhoto(dx < 0 ? currentPhotoIdx + 1 : currentPhotoIdx - 1);
+        }
+      }, { passive: true });
+    }
+
+    buildPhotoDots();
+    showGiftPhoto(0, true);
+
+    // ----------------------------------------------------------------------
+    // Subtle Interactive 3D Pointer Tilt on Desktop
+    // ----------------------------------------------------------------------
+    if (giftBoxBtn && gift3d && !reduceMotion) {
+      giftBoxBtn.addEventListener("pointermove", (e) => {
+        if (isBoxOpened || e.pointerType === "touch") return;
+        const rect = giftBoxBtn.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        gift3d.style.setProperty("--sg-tilt-x", `${(-16 - ny * 14).toFixed(1)}deg`);
+        gift3d.style.setProperty("--sg-tilt-y", `${(-26 + nx * 24).toFixed(1)}deg`);
+      });
+
+      giftBoxBtn.addEventListener("pointerleave", () => {
+        if (isBoxOpened) return;
+        gift3d.style.setProperty("--sg-tilt-x", "-16deg");
+        gift3d.style.setProperty("--sg-tilt-y", "-26deg");
+      });
+    }
+
+    // ----------------------------------------------------------------------
+    // Open / Replay Gift Box Sequence
+    // ----------------------------------------------------------------------
+    function openGiftBox() {
+      if (isBoxOpened) return;
+      isBoxOpened = true;
+      page.classList.add("sg-opening");
+      triggerGiftOpenBurst();
+
+      if (giftBoxBtn) {
+        giftBoxBtn.setAttribute("aria-label", "Your secret birthday gift is open");
+      }
+
+      clearTimeout(openRevealTimer);
+      openRevealTimer = setTimeout(() => {
+        page.classList.add("sg-opened");
+        if (revealPanel) revealPanel.setAttribute("aria-hidden", "false");
+        triggerGiftOpenBurst();
+      }, 620);
+    }
+
+    function resetGiftBox() {
+      clearTimeout(openRevealTimer);
+      isBoxOpened = false;
+      page.classList.remove("sg-opening", "sg-opened");
+      if (revealPanel) revealPanel.setAttribute("aria-hidden", "true");
+      if (giftBoxBtn) {
+        giftBoxBtn.setAttribute("aria-label", "Tap to open your secret birthday gift");
+      }
+      if (scrollContainer) {
+        scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    if (giftBoxBtn) {
+      giftBoxBtn.addEventListener("click", openGiftBox);
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", resetGiftBox);
+    }
+
+    // ----------------------------------------------------------------------
+    // Open & Close Full-Screen Secret Gift Page
+    // ----------------------------------------------------------------------
+    function openSecretGiftPage() {
+      clearTimeout(closeHideTimer);
+      isOpen = true;
+      page.hidden = false;
+      document.body.classList.add("secret-gift-open");
+      entryBtn.setAttribute("aria-expanded", "true");
+
+      if (scrollContainer) scrollContainer.scrollTop = 0;
+
+      requestAnimationFrame(() => {
+        page.classList.add("sg-visible");
+        startAmbient();
+      });
+    }
+
+    function closeSecretGiftPage() {
+      if (!isOpen) return;
+      isOpen = false;
+      page.classList.remove("sg-visible");
+      document.body.classList.remove("secret-gift-open");
+      entryBtn.setAttribute("aria-expanded", "false");
+      stopAmbient();
+
+      clearTimeout(closeHideTimer);
+      closeHideTimer = setTimeout(() => {
+        page.hidden = true;
+      }, 600);
+    }
+
+    entryBtn.addEventListener("click", openSecretGiftPage);
+    if (backTopBtn) backTopBtn.addEventListener("click", closeSecretGiftPage);
+    if (returnBtn) returnBtn.addEventListener("click", closeSecretGiftPage);
+
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen) return;
+      if (e.key === "Escape") {
+        closeSecretGiftPage();
+      } else if (isBoxOpened && e.key === "ArrowLeft") {
+        showGiftPhoto(currentPhotoIdx - 1);
+      } else if (isBoxOpened && e.key === "ArrowRight") {
+        showGiftPhoto(currentPhotoIdx + 1);
+      }
     });
   })();
 
