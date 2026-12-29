@@ -285,8 +285,14 @@
           const burstX = p.x;
           const burstY = p.y;
           const palette = p.palette;
+          const shape = p.shape || "circle";
+          const withSound = !!p.withSound;
           fxParticles.splice(i, 1);
-          spawnRealisticFireworkBurst(burstX, burstY, palette);
+          if (shape === "heart") {
+            spawnHeartFireworkBurst(burstX, burstY, palette, withSound);
+          } else {
+            spawnRealisticFireworkBurst(burstX, burstY, palette, withSound);
+          }
         }
         continue;
       }
@@ -860,95 +866,333 @@
     }
   }
 
-  function launchSoftFallingConfetti(count = 46) {
-    const celebColors = ["#ff88b2", "#ffd77d", "#ffb3ce", "#b9e0ff", "#dcc0ff", "#fff1cf", "#ff9a8b"];
-    for (let i = 0; i < count; i++) {
+  // Luxury Pink, Rose-Gold, Champagne-Gold & Soft White Celebration Palette
+  const CAKE_LUX_PALETTE = ["#ff98be", "#e7a4a8", "#f5d38c", "#fff8f4", "#ffb9d3", "#e6bd74", "#d98ca0"];
+
+  // Preloaded Cute Female Birthday Voice ("Happy Birthday, Amina! Yayyy!") + Subtle Firework SFX
+  let cakeVoiceAudio = null;
+  let cakeVoiceUnlocked = false;
+  let cakeSfxCtx = null;
+  let cakeMusicDuckTimer = null;
+
+  function ensureCakeCelebrationAudio() {
+    if (!cakeVoiceAudio) {
+      cakeVoiceAudio = new Audio("cake-birthday-voice.mp3?v=20261229j");
+      cakeVoiceAudio.preload = "auto";
+      cakeVoiceAudio.playsInline = true;
+      cakeVoiceAudio.volume = 0.94;
+    }
+    if (!cakeSfxCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        try { cakeSfxCtx = new AudioCtx(); } catch (_) {}
+      }
+    }
+  }
+
+  function unlockCakeCelebrationAudio() {
+    ensureCakeCelebrationAudio();
+    if (cakeSfxCtx && cakeSfxCtx.state === "suspended") {
+      cakeSfxCtx.resume().catch(() => {});
+    }
+    if (cakeVoiceAudio && !cakeVoiceUnlocked) {
+      cakeVoiceUnlocked = true;
+      try {
+        const prevVol = cakeVoiceAudio.volume;
+        cakeVoiceAudio.volume = 0;
+        const p = cakeVoiceAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            cakeVoiceAudio.pause();
+            cakeVoiceAudio.currentTime = 0;
+            cakeVoiceAudio.volume = prevVol;
+          }).catch(() => {
+            cakeVoiceUnlocked = false;
+            cakeVoiceAudio.volume = prevVol;
+          });
+        } else {
+          cakeVoiceAudio.pause();
+          cakeVoiceAudio.currentTime = 0;
+          cakeVoiceAudio.volume = prevVol;
+        }
+      } catch (_) {
+        cakeVoiceUnlocked = false;
+      }
+    }
+  }
+
+  function playCakeBirthdayVoice() {
+    ensureCakeCelebrationAudio();
+    if (!cakeVoiceAudio) return;
+
+    // Gently duck background music while the birthday voice speaks, then restore smoothly
+    let prevYtVol = null;
+    if (ytPlayer && ytReady && !isMuted && typeof ytPlayer.getVolume === "function" && typeof ytPlayer.setVolume === "function") {
+      try {
+        prevYtVol = ytPlayer.getVolume();
+        if (prevYtVol > 26) ytPlayer.setVolume(22);
+      } catch (_) {}
+    }
+
+    clearTimeout(cakeMusicDuckTimer);
+    const restoreBgMusic = () => {
+      if (prevYtVol !== null && ytPlayer && ytReady && !isMuted && typeof ytPlayer.setVolume === "function") {
+        try { ytPlayer.setVolume(prevYtVol); } catch (_) {}
+      }
+    };
+
+    try {
+      cakeVoiceAudio.pause();
+      cakeVoiceAudio.currentTime = 0;
+      cakeVoiceAudio.volume = 0.94;
+      cakeVoiceAudio.onended = restoreBgMusic;
+      const playPromise = cakeVoiceAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => restoreBgMusic());
+      }
+      cakeMusicDuckTimer = setTimeout(restoreBgMusic, 3800);
+    } catch (_) {
+      restoreBgMusic();
+    }
+  }
+
+  function playSubtleFireworkSfx(isHeart = false) {
+    if (isMuted) return;
+    ensureCakeCelebrationAudio();
+    if (!cakeSfxCtx) return;
+    if (cakeSfxCtx.state === "suspended") {
+      cakeSfxCtx.resume().catch(() => {});
+    }
+
+    try {
+      const now = cakeSfxCtx.currentTime;
+
+      // 1. Soft, warm distant firework bloom (low-pass filtered airy pop)
+      const dur = isHeart ? 0.38 : 0.30;
+      const bufferSize = Math.floor(cakeSfxCtx.sampleRate * dur);
+      const noiseBuf = cakeSfxCtx.createBuffer(1, bufferSize, cakeSfxCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = Math.pow(1 - i / bufferSize, 2.6);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+
+      const noiseSrc = cakeSfxCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+
+      const filter = cakeSfxCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(isHeart ? 1150 : 920, now);
+      filter.Q.setValueAtTime(0.85, now);
+
+      const noiseGain = cakeSfxCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(isHeart ? 0.085 : 0.068, now + 0.025);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      noiseSrc.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(cakeSfxCtx.destination);
+      noiseSrc.start(now);
+
+      // 2. Delicate champagne-gold sparkle chime synchronized with burst
+      const notes = isHeart ? [1046.5, 1318.5, 1568.0, 2093.0] : [1174.7, 1568.0];
+      notes.forEach((freq, idx) => {
+        const osc = cakeSfxCtx.createOscillator();
+        const gain = cakeSfxCtx.createGain();
+        osc.type = "sine";
+        const t0 = now + idx * 0.045;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0008, t0);
+        gain.gain.exponentialRampToValueAtTime(isHeart ? 0.036 : 0.026, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0005, t0 + (isHeart ? 0.65 : 0.42));
+        osc.connect(gain);
+        gain.connect(cakeSfxCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + (isHeart ? 0.68 : 0.45));
+      });
+    } catch (_) {}
+  }
+
+  function launchSoftFallingConfetti(count = 42) {
+    const mobileScale = vw < 520 ? 0.72 : 1;
+    const total = Math.max(14, Math.round(count * mobileScale));
+    for (let i = 0; i < total; i++) {
+      const isHeart = i % 3 === 0;
       fxParticles.push({
-        type: "confetti",
+        type: isHeart ? "heart" : "confetti",
         x: vw * (0.04 + Math.random() * 0.92),
-        y: -12 - Math.random() * 110,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: 0.95 + Math.random() * 1.45,
-        gravity: 0.022,
+        y: -14 - Math.random() * 110,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: 0.78 + Math.random() * 1.25,
+        gravity: 0.017,
         drag: 0.994,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.04 + Math.random() * 0.04,
-        swayAmp: 0.45 + Math.random() * 0.65,
-        size: 4.5 + Math.random() * 4.5,
+        swaySpeed: 0.038 + Math.random() * 0.035,
+        swayAmp: 0.48 + Math.random() * 0.62,
+        size: isHeart ? (5.2 + Math.random() * 3.8) : (4.2 + Math.random() * 3.8),
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.12,
-        color: celebColors[Math.floor(Math.random() * celebColors.length)],
-        life: 1.25,
-        decay: 0.0038 + Math.random() * 0.0028
+        vRot: (Math.random() - 0.5) * 0.11,
+        color: CAKE_LUX_PALETTE[Math.floor(Math.random() * CAKE_LUX_PALETTE.length)],
+        life: 1.32,
+        decay: 0.0038 + Math.random() * 0.0026
       });
     }
   }
 
-  function spawnRealisticFireworkBurst(x, y, palette) {
+  function launchFloatingHeartConfetti(count = 24) {
+    const mobileScale = vw < 520 ? 0.75 : 1;
+    const total = Math.max(10, Math.round(count * mobileScale));
+    const heartColors = ["#ff98be", "#ffb8d2", "#e8a5aa", "#f5d38c", "#fff8f4"];
+    for (let i = 0; i < total; i++) {
+      fxParticles.push({
+        type: "heart",
+        x: vw * (0.08 + Math.random() * 0.84),
+        y: vh * (0.58 + Math.random() * 0.34),
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: -(0.75 + Math.random() * 1.25),
+        gravity: -0.004,
+        drag: 0.995,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.035 + Math.random() * 0.03,
+        swayAmp: 0.55 + Math.random() * 0.6,
+        size: 5.5 + Math.random() * 4.5,
+        color: heartColors[i % heartColors.length],
+        life: 1.18,
+        decay: 0.0046 + Math.random() * 0.0032
+      });
+    }
+  }
+
+  function spawnHeartFireworkBurst(x, y, palette, withSound = false) {
+    if (withSound) playSubtleFireworkSfx(true);
+
+    // Warm rose-gold & champagne bloom flash
+    fxParticles.push({
+      type: "fw-flash",
+      x,
+      y,
+      radius: 10,
+      maxRadius: vw < 520 ? 84 : 108,
+      glowColor: "rgba(255, 194, 216, ALPHA)",
+      life: 0.96,
+      decay: 0.042
+    });
+
+    // Parametric romantic heart silhouette
+    const heartPoints = vw < 520 ? 34 : 44;
+    const scale = vw < 520 ? 0.24 : 0.30;
+    for (let i = 0; i < heartPoints; i++) {
+      const t = (Math.PI * 2 * i) / heartPoints;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      fxParticles.push({
+        type: "fw-streak",
+        x,
+        y,
+        vx: hx * scale + (Math.random() - 0.5) * 0.16,
+        vy: hy * scale + (Math.random() - 0.5) * 0.16,
+        gravity: 0.022,
+        drag: 0.964,
+        size: 1.9 + Math.random() * 1.1,
+        color: palette[i % palette.length],
+        trail: [],
+        maxTrail: 8,
+        twinkle: true,
+        phase: Math.random() * Math.PI * 2,
+        life: 1.05,
+        decay: 0.0092 + Math.random() * 0.0042
+      });
+    }
+
+    // Inner sparkling champagne-gold & white stardust
+    const sparkCount = vw < 520 ? 12 : 18;
+    for (let i = 0; i < sparkCount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.7 + Math.random() * 2.1;
+      fxParticles.push({
+        type: "spark",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        gravity: 0.018,
+        drag: 0.968,
+        size: 1.6 + Math.random() * 1.8,
+        color: i % 2 === 0 ? "#ffe7b0" : "#fffaf6",
+        life: 0.98,
+        decay: 0.012 + Math.random() * 0.008
+      });
+    }
+  }
+
+  function spawnRealisticFireworkBurst(x, y, palette, withSound = false) {
+    if (withSound) playSubtleFireworkSfx(false);
+
     // Soft luminous bloom flash at burst center
     fxParticles.push({
       type: "fw-flash",
       x,
       y,
       radius: 8,
-      maxRadius: 96,
-      glowColor: "rgba(255, 224, 152, ALPHA)",
+      maxRadius: vw < 520 ? 78 : 96,
+      glowColor: "rgba(255, 224, 168, ALPHA)",
       life: 0.95,
       decay: 0.045
     });
 
-    // Outer chrysanthemum colourful streaks
-    const outerCount = 46;
+    // Outer chrysanthemum luminous streaks
+    const outerCount = vw < 520 ? 34 : 46;
     for (let i = 0; i < outerCount; i++) {
       const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.09;
-      const speed = 2.6 + Math.random() * 3.4;
+      const speed = 2.4 + Math.random() * 3.1;
       fxParticles.push({
         type: "fw-streak",
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        gravity: 0.032,
+        gravity: 0.030,
         drag: 0.966,
-        size: 1.8 + Math.random() * 1.2,
+        size: 1.75 + Math.random() * 1.15,
         color: palette[i % palette.length],
         trail: [],
         maxTrail: 8,
         twinkle: true,
         phase: Math.random() * Math.PI * 2,
         life: 1,
-        decay: 0.0082 + Math.random() * 0.0048
+        decay: 0.0092 + Math.random() * 0.0046
       });
     }
 
-    // Inner delicate champagne-gold shimmer ring
-    const innerCount = 20;
+    // Inner delicate champagne-gold & white shimmer ring
+    const innerCount = vw < 520 ? 14 : 20;
     for (let i = 0; i < innerCount; i++) {
       const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.12;
-      const speed = 1.2 + Math.random() * 1.8;
+      const speed = 1.1 + Math.random() * 1.65;
       fxParticles.push({
         type: "fw-streak",
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        gravity: 0.032,
-        drag: 0.956,
-        size: 1.4,
-        color: "#ffe7a8",
+        gravity: 0.028,
+        drag: 0.958,
+        size: 1.35,
+        color: i % 2 === 0 ? "#ffe7b0" : "#fffaf6",
         trail: [],
         maxTrail: 5,
         twinkle: true,
         phase: Math.random() * Math.PI * 2,
         life: 0.95,
-        decay: 0.010 + Math.random() * 0.0055
+        decay: 0.011 + Math.random() * 0.0055
       });
     }
   }
 
-  function launchRealisticSkyFirework(targetX, targetY, palette) {
-    const startX = targetX + (Math.random() - 0.5) * 44;
-    const startY = Math.min(vh * 0.72, targetY + 185);
+  function launchRealisticSkyFirework(targetX, targetY, palette, shape = "circle", withSound = false) {
+    const startX = targetX + (Math.random() - 0.5) * 38;
+    const startY = Math.min(vh * 0.72, targetY + 175);
     fxParticles.push({
       type: "fw-rocket",
       x: startX,
@@ -957,45 +1201,55 @@
       prevY: startY,
       targetY,
       vx: (targetX - startX) / 22,
-      vy: -10.5,
+      vy: -10.4,
       gravity: 0.24,
-      palette
+      palette,
+      shape,
+      withSound
     });
   }
 
   function launchRomanticFireworkBurst(x, y, palette) {
-    spawnRealisticFireworkBurst(x, y, palette);
+    spawnRealisticFireworkBurst(x, y, palette, false);
   }
 
   function triggerCakeCelebrationShow() {
     clearCakeCelebrationTimers();
     if (cakeCardEl) cakeCardEl.classList.add("cake-celebrating");
 
-    launchSoftFallingConfetti(48);
+    // 1. Play cute, joyful female birthday voice ("Happy Birthday, Amina! Yayyy!")
+    playCakeBirthdayVoice();
 
+    // 2. Immediate floating heart confetti + soft blush/champagne confetti
+    launchFloatingHeartConfetti(22);
+    launchSoftFallingConfetti(38);
+
+    // 3. Cinematic ~4.5–5.5s pink, rose-gold, champagne-gold & soft white fireworks (with 3 heart fireworks)
     const skyBursts = [
-      { delay: 40,   x: vw * 0.22, y: vh * 0.19, colors: ["#ffd678", "#ff7aa8", "#fff3cc"] },
-      { delay: 500,  x: vw * 0.78, y: vh * 0.17, colors: ["#ff85b3", "#d4b0ff", "#ffe296"] },
-      { delay: 1020, x: vw * 0.50, y: vh * 0.14, colors: ["#ffe088", "#ff917d", "#ffd2e6"] },
-      { delay: 1580, x: vw * 0.26, y: vh * 0.26, colors: ["#9ad8ff", "#ffd478", "#ff88b6"] },
-      { delay: 2180, x: vw * 0.74, y: vh * 0.24, colors: ["#f8c572", "#ff7aa6", "#fff1cf"] },
-      { delay: 2820, x: vw * 0.36, y: vh * 0.16, colors: ["#ffc7de", "#ffe49e", "#c9b3ff"] },
-      { delay: 3480, x: vw * 0.66, y: vh * 0.18, colors: ["#ffd882", "#ff8ab4", "#fff5d8"] },
-      { delay: 4160, x: vw * 0.48, y: vh * 0.21, colors: ["#ffe29c", "#ffa6c8", "#fff7e2"] }
+      { delay: 40,   x: vw * 0.22, y: vh * 0.20, shape: "circle", colors: ["#f5d38c", "#ff98be", "#fff8f4"] },
+      { delay: 520,  x: vw * 0.78, y: vh * 0.18, shape: "circle", colors: ["#e7a4a8", "#fff9f5", "#ffe4a8"] },
+      { delay: 1050, x: vw * 0.50, y: vh * 0.17, shape: "heart",  colors: ["#ff94ba", "#f5d38c", "#fff8f4", "#e7a4a8"] },
+      { delay: 1680, x: vw * 0.27, y: vh * 0.25, shape: "heart",  colors: ["#ffb3cf", "#fff8f4", "#e8a5aa"] },
+      { delay: 2320, x: vw * 0.74, y: vh * 0.23, shape: "circle", colors: ["#f5d38c", "#e7a4a8", "#fff9f5"] },
+      { delay: 3020, x: vw * 0.62, y: vh * 0.18, shape: "heart",  colors: ["#ff98be", "#ffe4a8", "#fff8f4"] },
+      { delay: 3680, x: vw * 0.38, y: vh * 0.19, shape: "circle", colors: ["#ffe4a8", "#ffb8d0", "#fff9f5"] }
     ];
 
     skyBursts.forEach((fw) => {
       cakeCelebrationTimers.push(setTimeout(() => {
-        launchRealisticSkyFirework(fw.x, fw.y, fw.colors);
+        launchRealisticSkyFirework(fw.x, fw.y, fw.colors, fw.shape, true);
       }, fw.delay));
     });
 
+    // Mid-celebration floating heart confetti & sparkling shower
     cakeCelebrationTimers.push(setTimeout(() => {
-      launchSoftFallingConfetti(34);
-    }, 1400));
-    cakeCelebrationTimers.push(setTimeout(() => {
+      launchFloatingHeartConfetti(18);
       launchSoftFallingConfetti(26);
-    }, 2900));
+    }, 1850));
+
+    cakeCelebrationTimers.push(setTimeout(() => {
+      launchFloatingHeartConfetti(14);
+    }, 3300));
   }
 
   function checkCeremonyComplete() {
@@ -1008,15 +1262,16 @@
       if (cakeCelebrationMsg) cakeCelebrationMsg.classList.add("show");
       triggerCakeCelebrationShow();
 
-      // Reveal Next & Replay controls smoothly after the fireworks celebration finishes; NEVER auto-advance!
+      // Smoothly reveal existing Next & Replay controls as the 4–5.5s celebration finishes (zero auto-scroll!)
       cakeCelebrationTimers.push(setTimeout(() => {
         showCakeNextControls();
-      }, 2400));
+      }, 4200));
     }
   }
 
   function extinguishSingleCandle(idx) {
     if (blownSet.has(idx) || !candleBtns[idx]) return;
+    unlockCakeCelebrationAudio();
     blownSet.add(idx);
     const btn = candleBtns[idx];
     btn.classList.remove("blowing");
@@ -1176,8 +1431,8 @@
 
     if (!candlesBlownOut) {
       launchSoftFallingConfetti(40);
-      launchRomanticFireworkBurst(vw * 0.3, vh * 0.24, ["#ffd77a", "#ff85b3", "#fff4d2"]);
-      setTimeout(() => launchRomanticFireworkBurst(vw * 0.72, vh * 0.22, ["#ff7ba9", "#d8b4ff", "#ffe39c"]), 280);
+      spawnHeartFireworkBurst(vw * 0.32, vh * 0.23, ["#ff98be", "#f5d38c", "#fff8f4"], true);
+      setTimeout(() => spawnRealisticFireworkBurst(vw * 0.70, vh * 0.22, ["#e7a4a8", "#ffe4a8", "#fff9f5"], true), 280);
       if (cakeInstruction) cakeInstruction.textContent = "Cake cut! Now blow or tap the glowing candles to make your wish 🕯️✨";
       updateCakeStatusUI();
     } else {
@@ -1187,6 +1442,7 @@
 
   function beginSlice(clientX, clientY) {
     if (cakeHasBeenCut) return;
+    unlockCakeCelebrationAudio();
     isSlicingCake = true;
     sliceStartX = clientX;
     sliceStartY = clientY;
